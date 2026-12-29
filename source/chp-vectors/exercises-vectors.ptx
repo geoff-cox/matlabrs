@@ -1,0 +1,2599 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xml:id="vectors-coding-exercises" label="vectors-coding-exercises">
+	<title>💻 Coding Exercises</title>
+
+	<exercise label="vectors-coding-exercise-1">
+		<title>Creating and Indexing Vectors</title>
+
+		<task label="vectors-coding-firstAndLast">
+			<statement>
+				<p>
+					⭐ Write a function <pf>firstAndLast()</pf> that takes a vector <pf>v</pf> and returns its first and last elements as two separate outputs.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with at least one element</p></cell>
+					</row>
+					<row>
+						<cell>Outputs:</cell>
+						<cell><p><pf>first</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>first element of <pf>v</pf></p></cell>
+					</row>
+					<row bottom="minor">
+						<cell></cell>
+						<cell><p><pf>last</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>last element of <pf>v</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="60% 38%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							[a, b] = firstAndLast([3, 7, 2, 9, 5])
+							[a, b] = firstAndLast([42])
+							[a, b] = firstAndLast(1:10)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							a = 3,  b = 5
+							a = 42, b = 42
+							a = 1,  b = 10
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-indexing-vectors"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.1 -->
+		</task>
+
+		<task label="vectors-coding-swapEnds">
+			<statement>
+				<p>
+					👩🏻‍💻 Write a function <pf>swapEnds()</pf> that takes a vector <pf>v</pf> and returns a new vector with the first and last elements swapped. All other elements should remain in place.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with at least two elements</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with the first and last elements swapped</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="49% 49%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = swapEnds([1, 2, 3, 4, 5])
+							w = swapEnds([10, 20])
+							w = swapEnds([7, 7, 7, 7])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [5, 2, 3, 4, 1]
+							w = [20, 10]
+							w = [7, 7, 7, 7]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-indexing-vectors"/> and <xref ref="subsec-modifying-vectors"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.2 -->
+		</task>
+
+		<task label="vectors-coding-dropEnds">
+			<statement>
+				<p>
+					👩🏻‍💻 Write a function <pf>dropEnds()</pf> that takes a vector <pf>v</pf> and returns a new vector with the first and last elements removed.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with at least two elements</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1x(n-2)) double</p></cell>
+						<cell><p>vector with the first and last elements removed</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="56% 42%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = dropEnds([10, 20, 30, 40, 50])
+							w = dropEnds([1, 2, 3])
+							w = dropEnds([4, 9])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [20, 30, 40]
+							w = [2]
+							w = []
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-slicing-vectors"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.3 -->
+		</task>
+
+		<task label="vectors-coding-everyOther">
+			<statement>
+				<p>
+					⭐ Write a function <pf>everyOther()</pf> that takes a vector <pf>v</pf> and returns a new vector containing the elements at the odd positions: positions 1, 3, 5, and so on.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of any length</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1xm) double</p></cell>
+						<cell><p>elements of <pf>v</pf> at positions 1, 3, 5, ...</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="64% 34%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = everyOther([10, 20, 30, 40, 50, 60])
+							w = everyOther([1, 2, 3, 4, 5])
+							w = everyOther([99])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [10, 30, 50]
+							w = [1, 3, 5]
+							w = [99]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-slicing-vectors"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.4 -->
+		</task>
+
+		<task label="vectors-coding-reverseVector">
+			<statement>
+				<p>
+					Write a function <pf>reverseVector()</pf> that takes a vector <pf>v</pf> and returns a new vector with the elements in reverse order. Use slicing, not a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of any length</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>elements of <pf>v</pf> in reverse order</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="58% 40%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = reverseVector([1, 2, 3, 4, 5])
+							w = reverseVector([10, 20])
+							w = reverseVector(1:6)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [5, 4, 3, 2, 1]
+							w = [20, 10]
+							w = [6, 5, 4, 3, 2, 1]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-slicing-vectors"/> and <xref ref="subsec-building-vectors-with-colon"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.5 -->
+		</task>
+
+		<task label="vectors-coding-innerSum">
+			<statement>
+				<p>
+					👩🏻‍💻 Write a function <pf>innerSum()</pf> that takes a vector <pf>v</pf> and returns the sum of all elements except the first and last. If <pf>v</pf> has fewer than three elements, return <pf>0</pf>. Use slicing and the <pf>sum</pf> function.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of any length</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>s</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>sum of all elements of <pf>v</pf> except the first and last</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="72% 26%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							s = innerSum([111, -90, 20, 66, -167, 42])
+							s = innerSum([10, 20, 30, 40])
+							s = innerSum([4, 9])
+							s = innerSum([7])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							s = -171
+							s = 50
+							s = 0
+							s = 0
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-slicing-vectors"/> and <xref ref="subsec-aggregate-functions"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.6 -->
+		</task>
+
+		<task label="vectors-coding-replaceElement">
+			<statement>
+				<p>
+					Write a function <pf>replaceElement()</pf> that takes a vector <pf>v</pf>, a position <pf>i</pf>, and a new value <pf>newval</pf>, and returns a new vector with the element at position <pf>i</pf> replaced by <pf>newval</pf>. All other elements should remain unchanged.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector to modify</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>i</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>position to replace (between 1 and n)</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>newval</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>value to store at position <pf>i</pf></p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with position <pf>i</pf> replaced</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="64% 34%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = replaceElement([10, 20, 30, 40], 2, 99)
+							w = replaceElement([1, 2, 3], 1, 0)
+							w = replaceElement([5, 6, 7, 8], 4, -1)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [10, 99, 30, 40]
+							w = [0, 2, 3]
+							w = [5, 6, 7, -1]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-indexing-vectors"/> and <xref ref="subsec-modifying-vectors"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.7 -->
+		</task>
+
+		<task label="vectors-coding-appendValue">
+			<statement>
+				<p>
+					👩🏻‍💻 Write a function <pf>appendValue()</pf> that takes a vector <pf>v</pf> and a value <pf>x</pf>, and returns a new vector with <pf>x</pf> added to the end.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector to extend</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>x</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>value to append</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1x(n+1)) double</p></cell>
+						<cell><p>vector with <pf>x</pf> tacked on at the end</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="52% 46%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = appendValue([1, 2, 3], 99)
+							w = appendValue([], 5)
+							w = appendValue([10, 20], 30)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [1, 2, 3, 99]
+							w = [5]
+							w = [10, 20, 30]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-modifying-vectors"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.8 -->
+		</task>
+
+		<task label="vectors-coding-removeElement">
+			<statement>
+				<p>
+					Write a function <pf>removeElement()</pf> that takes a vector <pf>v</pf> and a position <pf>i</pf>, and returns a new vector with the element at position <pf>i</pf> removed. All elements after position <pf>i</pf> should shift down by one.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector to modify</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>i</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>position to remove (between 1 and n)</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1x(n-1)) double</p></cell>
+						<cell><p>vector with position <pf>i</pf> removed</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="63% 35%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = removeElement([10, 20, 30, 40, 50], 3)
+							w = removeElement([1, 2, 3], 1)
+							w = removeElement([7, 8, 9], 3)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [10, 20, 40, 50]
+							w = [2, 3]
+							w = [7, 8]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-slicing-vectors"/> and <xref ref="subsec-modifying-vectors"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.9 -->
+		</task>
+
+	</exercise>
+
+	<exercise label="vectors-coding-exercise-2">
+		<title>Vector Arithmetic</title>
+
+		<task label="vectors-coding-shiftAndScale">
+			<statement>
+				<p>
+					⭐ Write a function <pf>shiftAndScale()</pf> that takes a vector <pf>v</pf>, a shift <pf>s</pf>, and a scale factor <pf>k</pf>, and returns a new vector where every element has had <pf>s</pf> added to it and then been multiplied by <pf>k</pf>. Do not use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector to transform</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>s</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>shift to add to every element</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>k</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>factor to multiply every element by</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>transformed vector</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="60% 38%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = shiftAndScale([1, 2, 3, 4], 0, 10)
+							w = shiftAndScale([1, 2, 3, 4], 1, 2)
+							w = shiftAndScale([5, 10, 15], -5, 0.5)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [10, 20, 30, 40]
+							w = [4, 6, 8, 10]
+							w = [0, 2.5, 5]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-scalar-vector-ops"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.10 -->
+		</task>
+
+		<task label="vectors-coding-celsiusToFahrenheit">
+			<statement>
+				<p>
+					👩🏻‍💻 Write a function <pf>tempsC2F()</pf> that takes a vector of temperatures in degrees Celsius and returns a vector of the same temperatures in degrees Fahrenheit. The conversion formula is:
+					<md>F = \frac{9}{5} C + 32</md>
+					Do not use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>C</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>temperatures in degrees Celsius</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>F</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>temperatures in degrees Fahrenheit</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="52% 46%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							F = tempsC2F([0, 100])
+							F = tempsC2F([-40, 0, 20, 37])
+							F = tempsC2F(25)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							F = [32, 212]
+							F = [-40, 32, 68, 98.6]
+							F = 77
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-scalar-vector-ops"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.11 -->
+		</task>
+
+		<task label="vectors-coding-circleAreas">
+			<statement>
+				<p>
+					Write a function <pf>circleAreas()</pf> that takes a vector of circle radii and returns a vector of the corresponding areas. The area of a circle of radius <m>r</m> is <m>\pi r^2</m>. Do not use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>r</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>radii of circles</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>A</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>areas of the corresponding circles</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="50% 48%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							A = circleAreas([1, 2, 3])
+							A = circleAreas([0.5, 2.0])
+							A = circleAreas(10)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							A ≈ [3.1416, 12.566, 28.274]
+							A ≈ [0.7854, 3.1416]
+							A ≈ 314.16
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-elementwise-ops"/> and <xref ref="subsec-broadcasting-functions"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.12 -->
+		</task>
+
+		<task label="vectors-coding-magnitudes">
+			<statement>
+				<p>
+					⭐ A two-dimensional vector with components <m>(x, y)</m> has magnitude <m>\sqrt{x^2 + y^2}</m>. Write a function <pf>magnitudes()</pf> that takes two equal-length vectors <pf>x</pf> and <pf>y</pf> <mdash/> the <m>x</m>- and <m>y</m>-components of a collection of vectors and returns a vector of their magnitudes. Do not use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>x</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>x-components</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>y</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>y-components</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>m</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>magnitudes of the vectors</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="58% 40%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							m = magnitudes([3, 0, 5], [4, 1, 12])
+							m = magnitudes([1, 1], [1, 1])
+							m = magnitudes(0, 0)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							m = [5, 1, 13]
+							m ≈ [1.4142, 1.4142]
+							m = 0
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-elementwise-ops"/> and <xref ref="subsec-broadcasting-functions"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.13 -->
+		</task>
+
+		<task label="vectors-coding-distances">
+			<statement>
+				<p>
+					Write a function <pf>distances()</pf> that takes four equal-length vectors <pf>x1</pf>, <pf>y1</pf>, <pf>x2</pf>, and <pf>y2</pf>, where each set of four entries describes a pair of points, and returns a vector of the straight-line distances between them. The distance between <m>(x_1, y_1)</m> and <m>(x_2, y_2)</m> is:
+					<md>d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}</md>
+					Do not use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>x1</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>x-coordinates of starting points</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>y1</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>y-coordinates of starting points</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>x2</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>x-coordinates of ending points</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>y2</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>y-coordinates of ending points</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>d</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>distances between corresponding point pairs</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="68% 30%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							d = distances([0, 0], [0, 0], [3, 5], [4, 12])
+							d = distances(0, 0, 1, 1)
+							d = distances([1, 2], [1, 2], [1, 2], [1, 2])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							d = [5, 13]
+							d ≈ 1.4142
+							d = [0, 0]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-elementwise-ops"/> and <xref ref="subsec-broadcasting-functions"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.14 -->
+		</task>
+
+		<task label="vectors-coding-evaluateQuadratic">
+			<statement>
+				<p>
+					Write a function <pf>evalQuad()</pf> that takes three scalar coefficients <pf>a</pf>, <pf>b</pf>, and <pf>c</pf>, and a vector <pf>x</pf>, and returns a vector containing the value of the quadratic
+					<md>y = ax^2 + bx + c</md>
+					evaluated at every element of <pf>x</pf>. Do not use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>a</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>coefficient of <m>x^2</m></p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>b</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>coefficient of <m>x</m></p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>c</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>constant term</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>x</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>values at which to evaluate the quadratic</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>y</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>quadratic values at each <pf>x</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="60% 38%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							y = evalQuad(1, 0, 0, [-2, -1, 0, 1, 2])
+							y = evalQuad(1, -3, 2, [0, 1, 2, 3])
+							y = evalQuad(2, 1, -1, [0, 1])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							y = [4, 1, 0, 1, 4]
+							y = [2, 0, 0, 2]
+							y = [-1, 2]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-scalar-vector-ops"/> and <xref ref="subsec-elementwise-ops"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.15 -->
+		</task>
+
+		<task label="vectors-coding-compoundBalance">
+			<statement>
+				<p>
+					⭐ An investment of principal <m>P</m> dollars earning annual interest rate <m>r</m> (compounded yearly) grows to
+					<md>B = P(1 + r)^t</md>
+					after <m>t</m> years. Write a function <pf>compBalance()</pf> that takes a scalar principal <pf>P</pf>, a scalar interest rate <pf>r</pf>, and a vector of times <pf>t</pf>, and returns a vector of the corresponding account balances. Do not use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>P</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>initial principal in dollars</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>r</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>annual interest rate (e.g., 0.05 for 5%)</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>t</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>number of years</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>B</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>account balances at each year in <pf>t</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="55% 43%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							format shortG  % compact display
+							B = compBalance(1000, 0.05, [0,1,2])
+							B = compBalance(500, 0.10, [10,20])
+							B = compBalance(1000, 0, [0,1,2,3])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							B ≈ [1000, 1050, 1102.5]
+							B ≈ [1296.9, 3363.7]
+							B = [1000, 1000, 1000, 1000]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-scalar-vector-ops"/> and <xref ref="subsec-elementwise-ops"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.16 -->
+		</task>
+
+		<task label="vectors-coding-digitsToNumber">
+			<statement>
+				<p>
+					⭐ Write a function <pf>digitsToNumber()</pf> that takes a row vector of decimal digits and returns the nonnegative integer formed by those digits. Do not use a loop. Instead use element-wise operations and the <pf>sum</pf> function to combine the digits into a single number.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="46%" halign="left"/>
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>digits</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>row vector of digits between <pf>0</pf> and <pf>9</pf></p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>num</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>number formed by the digits in <pf>digits</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="60% 38%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							num = digitsToNumber([3, 0, 0, 4])
+							num = digitsToNumber([0, 0, 6, 6])
+							num = digitsToNumber([9])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							num = 3004
+							num = 66
+							num = 9
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-building-vectors-with-colon"/>, <xref ref="subsec-elementwise-ops"/>, and <xref ref="subsec-aggregate-functions"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.17 -->
+		</task>
+
+	</exercise>
+
+	<exercise label="vectors-coding-exercise-3">
+		<title>Vectors and Loops - Write your own Built-in Functions</title>
+
+		<task label="vectors-coding-mySum">
+			<statement>
+				<p>
+					Write a function <pf>mySum()</pf> that takes a vector <pf>v</pf> and returns the sum of all its elements. Use a loop and do not use the built-in <pf>sum</pf> function.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with at least one element</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>s</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>sum of all elements of <pf>v</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="49% 49%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							s = mySum([1, 2, 3, 4, 5])
+							s = mySum([10])
+							s = mySum([-1, 1, -2, 2])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							s = 15
+							s = 10
+							s = 0
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-aggregate-functions"/> and <xref ref="subsec-loop-over-values"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.18 -->
+		</task>
+
+		<task label="vectors-coding-myMax">
+			<statement>
+				<p>
+					Write a function <pf>myMax()</pf> that takes a vector <pf>v</pf> and returns its largest element. Use a loop and do not use the built-in <pf>max</pf> function.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with at least one element</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>m</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>largest element of <pf>v</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="49% 49%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							m = myMax([3, 7, 2, 9, 5])
+							m = myMax([10])
+							m = myMax([-5, -3, -1, -8])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							m = 9
+							m = 10
+							m = -1
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-aggregate-functions"/> and <xref ref="subsec-loop-by-index"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.19 -->
+		</task>
+
+		<task label="vectors-coding-myMin">
+			<statement>
+				<p>
+					Write a function <pf>myMin()</pf> that takes a vector <pf>v</pf> and returns its smallest element. Use a loop and do not use the built-in <pf>min</pf> function.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with at least one element</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>m</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>smallest element of <pf>v</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="49% 49%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							m = myMin([3, 7, 2, 9, 5])
+							m = myMin([10])
+							m = myMin([-5, -3, -1, -8])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							m = 2
+							m = 10
+							m = -8
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-aggregate-functions"/> and <xref ref="subsec-loop-by-index"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.20 -->
+		</task>
+
+		<task label="vectors-coding-myMean">
+			<statement>
+				<p>
+					Write a function <pf>myMean()</pf> that takes a vector <pf>v</pf> and returns the average (arithmetic mean) of its elements. Use a loop and do not use the built-in <pf>mean</pf> function.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with at least one element</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>m</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>average of the elements of <pf>v</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="49% 49%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							m = myMean([2, 4, 6, 8])
+							m = myMean([10])
+							m = myMean([1, 2, 3, 4, 5])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							m = 5
+							m = 10
+							m = 3
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-aggregate-functions"/> and <xref ref="subsec-loop-over-values"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.21 -->
+		</task>
+
+		<task label="vectors-coding-myDiff">
+			<statement>
+				<p>
+					Write a function <pf>myDiff()</pf> that takes a vector <pf>v</pf> of length <m>n</m> and returns a vector <pf>w</pf> of length <m>n - 1</m>, where each element of <pf>w</pf> is the difference between consecutive elements of <pf>v</pf>:
+					<md>w(i) = v(i+1) - v(i)</md>
+					Preallocate the result vector with <pf>zeros</pf>, then fill it in using a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with at least two elements</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1x(n-1)) double</p></cell>
+						<cell><p>differences between consecutive elements</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="56% 42%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = myDiff([1, 3, 6, 10])
+							w = myDiff([5, 5, 5])
+							w = myDiff([10, 7, 12, 8])
+							w = myDiff([0, 1])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [2, 3, 4]
+							w = [0, 0]
+							w = [-3, 5, -4]
+							w = [1]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-building-result-vectors"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.22 -->
+		</task>
+
+		<task label="vectors-coding-myReplace">
+			<statement>
+				<p>
+					Write a function <pf>myReplace()</pf> that replaces all occurrences of a value <pf>val</pf> in a vector <pf>v</pf> with a new value <pf>newVal</pf>. Use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector to scan</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>val</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>value to search for</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>newVal</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>value to replace with</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with specified elements replaced</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="63% 35%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = myReplace([1, 9, 3, 9, 9], 9, 0)
+							w = myReplace([1, 2, 3], 2, 99)
+							w = myReplace([2, 2, 2], 5, 0)
+							w = myReplace([6, 6, 6, 6], 6, 66)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [1, 0, 3, 0, 0]
+							w = [1, 99, 3]
+							w = [2, 2, 2]
+							w = [66, 66, 66, 66]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-building-result-vectors"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.23 -->
+		</task>
+
+		<task label="vectors-coding-myFind">
+			<statement>
+				<p>
+					Write a function <pf>myFind()</pf> that takes a vector <pf>v</pf> and a target value <pf>target</pf>, and returns a vector containing every position where <pf>target</pf> appears in <pf>v</pf>. If <pf>target</pf> does not appear in <pf>v</pf>, return <pf>[]</pf>. Use a loop. Do not use the built-in <pf>find</pf> function.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="15%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="48%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector to search</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>target</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>value to search for</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>idx</pf></p></cell>
+						<cell><p>(1xm) double</p></cell>
+						<cell><p>positions where <pf>target</pf> appears in <pf>v</pf>, or <pf>[]</pf> if there are no matches</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="71% 27%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							idx = myFind([1, 0, 0, 6, 1, 0, 2], 0)
+							idx = myFind([1, 0, 0, 6, 1, 0, 2], 1)
+							idx = myFind([1, 0, 0, 6, 1, 0, 2], 2)
+							idx = myFind([1, 0, 0, 6, 1, 0, 2], 3)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							idx = [2, 3, 6]
+							idx = [1, 5]
+							idx = [7]
+							idx = []
+						</program>
+					</stack>
+				</sidebyside>
+
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-building-result-vectors"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.24 -->
+		</task>
+	</exercise>
+
+	<exercise label="vectors-coding-exercise-4">
+		<title>Vectors and Loops</title>
+
+		<task label="vectors-coding-countEvens">
+			<statement>
+				<p>
+					⭐ Write a function <pf>countEvens()</pf> that takes a vector <pf>v</pf> of integers and returns the number of even elements. Use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of integers</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>count</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>number of even elements in <pf>v</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="62% 36%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							count = countEvens([1, 2, 3, 4, 5, 6])
+							count = countEvens([1, 3, 5, 7])
+							count = countEvens([2, 4, 6, 8])
+							count = countEvens([0, -2, -3, 7])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							count = 3
+							count = 0
+							count = 4
+							count = 2
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-over-values"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.25 -->
+		</task>
+
+		<task label="vectors-coding-countAbove">
+			<statement>
+				<p>
+					⭐ Write a function <pf>countAbove()</pf> that takes a vector <pf>v</pf> and a threshold <pf>t</pf>, and returns the number of elements in <pf>v</pf> that are strictly greater than <pf>t</pf>. Use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector to scan</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>t</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>threshold value</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>count</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>number of elements strictly greater than <pf>t</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="62% 36%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							count = countAbove([1, 2, 3, 4, 5], 3)
+							count = countAbove([10, 20, 30], 100)
+							count = countAbove([5, 5, 5], 5)
+							count = countAbove([-3, -1, 0, 1, 3], 0)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							count = 2
+							count = 0
+							count = 0
+							count = 2
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-over-values"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.26 -->
+		</task>
+
+		<task label="vectors-coding-firstAbove">
+			<statement>
+				<p>
+					⭐ Write a function <pf>firstAbove()</pf> that takes a vector <pf>v</pf> and a threshold <pf>t</pf>, and returns the position of the <em>first</em> element in <pf>v</pf> that is strictly greater than <pf>t</pf>. If no such element exists, return <pf>-1</pf>. Use a loop, and use <pf>return</pf> to stop the loop as soon as you find a match.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector to scan</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>t</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>threshold value</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>idx</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>position of first element above <pf>t</pf>, or <pf>-1</pf> if none</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="70% 28%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							idx = firstAbove([1, 2, 3, 4, 5], 3)
+							idx = firstAbove([10, 20, 30], 100)
+							idx = firstAbove([5, 10, 15], 0)
+							idx = firstAbove([3, 1, 4, 1, 5, 9, 2, 6], 4)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							idx = 4
+							idx = -1
+							idx = 1
+							idx = 5
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.27 -->
+		</task>
+
+		<task label="vectors-coding-runningTotal">
+			<statement>
+				<p>
+					Write a function <pf>runningTotal()</pf> that takes a vector <pf>v</pf> and returns a new vector <pf>w</pf> of the same length, where <pf>w(i)</pf> is the sum of the first <pf>i</pf> elements of <pf>v</pf>. Preallocate the result vector with <pf>zeros</pf>, then fill it in using a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with at least one element</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>running totals of <pf>v</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="56% 42%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = runningTotal([1, 2, 3, 4])
+							w = runningTotal([5])
+							w = runningTotal([2, 0, 0, 5])
+							w = runningTotal([1, -1, 1, -1])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [1, 3, 6, 10]
+							w = [5]
+							w = [2, 2, 2, 7]
+							w = [1, 0, 1, 0]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-building-result-vectors"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.28 -->
+		</task>
+
+		<task label="vectors-coding-indexOfMax">
+			<statement>
+				<p>
+					⭐ Write a function <pf>indexOfMax()</pf> that takes a vector <pf>v</pf> and returns the <em>position</em> of its largest element, not the value itself. If the largest value appears more than once, return the position of the first occurrence. Use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with at least one element</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>idx</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>position of the largest element of <pf>v</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="58% 40%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							idx = indexOfMax([3, 7, 2, 9, 5])
+							idx = indexOfMax([10])
+							idx = indexOfMax([5, 5, 5])
+							idx = indexOfMax([-3, -1, -8, -2])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							idx = 4
+							idx = 1
+							idx = 1
+							idx = 2
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-aggregate-functions"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.29 -->
+		</task>
+
+		<task label="vectors-coding-vectorContains">
+			<statement>
+				<p>
+					⭐ Write a function <pf>vectorContains()</pf> that takes a vector <pf>v</pf> and a target value <pf>target</pf>, and returns <pf>true</pf> if <pf>target</pf> appears anywhere in <pf>v</pf>, and <pf>false</pf> otherwise. Use a loop. Do not use the built-in <pf>find</pf> or <pf>any</pf> functions.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector to search</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>target</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>value to search for</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>found</pf></p></cell>
+						<cell><p>(1x1) logical</p></cell>
+						<cell><p><pf>true</pf> if <pf>target</pf> appears in <pf>v</pf>, otherwise <pf>false</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="64% 34%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							found = vectorContains([1, 2, 3, 4, 5], 3)
+							found = vectorContains([1, 2, 3], 99)
+							found = vectorContains([7], 7)
+							found = vectorContains([10, 20, 30], 5)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							found = true
+							found = false
+							found = true
+							found = false
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-over-values"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.30 -->
+		</task>
+
+		<task label="vectors-coding-firstIndexOf">
+			<statement>
+				<p>
+					⭐ Write a function <pf>firstIndexOf()</pf> that takes a vector <pf>v</pf> and a target value <pf>target</pf>, and returns the position of the first time <pf>target</pf> appears in <pf>v</pf>. If <pf>target</pf> does not appear in <pf>v</pf>, return <pf>[]</pf>. Use a loop. Do not use the built-in <pf>find</pf> function.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="15%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="48%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector to search</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>target</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>value to search for</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>idx</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>position of the first occurrence of <pf>target</pf> in <pf>v</pf>, or <pf>[]</pf> if there is no match</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="74% 24%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							idx = firstIndexOf([1, 1, 1, -9, 0, 0, 6, 6], 6)
+							idx = firstIndexOf([5, 2, 5, 2, 5], 5)
+							idx = firstIndexOf([4, 8, 15, 16, 23, 42], 7)
+							idx = firstIndexOf([9, -1, -1, 3], -1)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							idx = 7
+							idx = 1
+							idx = []
+							idx = 2
+						</program>
+					</stack>
+				</sidebyside>
+
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.31 -->
+		</task>
+
+		<task label="vectors-coding-extractDigits">
+			<statement>
+				<p>
+					⭐ Write a function <pf>extractDigits()</pf> that takes a nonnegative integer <pf>n</pf> and returns a row vector containing its decimal digits in order. Use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>n</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>nonnegative integer</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>digits</pf></p></cell>
+						<cell><p>(1xm) double</p></cell>
+						<cell><p>row vector containing the digits of <pf>n</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="48% 48%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							digits = extractDigits(3004)
+							digits = extractDigits(66)
+							digits = extractDigits(0)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							digits = [3, 0, 0, 4]
+							digits = [6, 6]
+							digits = [0]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-building-result-vectors"/> and <xref ref="subsec-modifying-vectors"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.32 -->
+		</task>
+
+		<task label="vectors-coding-countVals">
+			<statement>
+				<p>
+					Write a function <pf>countVals()</pf> that takes a vector <pf>v</pf> and a target value <pf>target</pf>, and returns the number of times <pf>target</pf> appears in <pf>v</pf>. Use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of any length</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>target</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>value to count</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>count</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>number of times <pf>target</pf> appears in <pf>v</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="70% 28%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							count = countVals([1, 1, 1, -1, 6, 7, 1], 1)
+							count = countVals([0, 6, 6, -1, 6, 7], 5)
+							count = countVals([5, 2, 5, 2, 5], 5)
+							count = countVals([], 0)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							count = 4
+							count = 0
+							count = 3
+							count = 0
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-over-values"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.33 -->
+		</task>
+
+		<task label="vectors-coding-allPositive">
+			<statement>
+				<p>
+					⭐ Write a function <pf>allPositive()</pf> that takes a vector <pf>v</pf> and returns <pf>true</pf> if every element of <pf>v</pf> is positive, and <pf>false</pf> otherwise. Zero does not count as positive. Use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="15%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="48%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of any length</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>result</pf></p></cell>
+						<cell><p>(1x1) logical</p></cell>
+						<cell><p><pf>true</pf> if every element of <pf>v</pf> is positive, otherwise <pf>false</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="70% 28%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							result = allPositive([11, -90, 20, 66, -1, 4])
+							result = allPositive([1, 1, 1, 0, 1, 2])
+							result = allPositive([1])
+							result = allPositive([])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							result = false
+							result = false
+							result = true
+							result = false
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-over-values"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.34 -->
+		</task>
+	</exercise>
+
+	<exercise label="vectors-coding-exercise-5">
+		<title>Vectors and Loops Extended</title>
+
+		<task label="vectors-coding-reverseWithLoop">
+			<statement>
+				<p>
+					⭐ Write a function <pf>reverseWithLoop()</pf> that uses a loop to reverse the order of the values inside a vector. Preallocate the result vector with <pf>zeros</pf>.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of any length</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>elements of <pf>v</pf> in reverse order</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="58% 40%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = reverseWithLoop([1, 2, 3, 4, 5])
+							w = reverseWithLoop([10, 20])
+							w = reverseWithLoop([99])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [5, 4, 3, 2, 1]
+							w = [20, 10]
+							w = [99]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-building-result-vectors"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.35 -->
+		</task>
+
+		<task label="vectors-coding-interweave">
+			<statement>
+				<p>
+					⭐ Write a function <pf>interweave()</pf> that takes two equal-length vectors <pf>v</pf> and <pf>u</pf> and returns a new vector that alternates between them: the first element of <pf>v</pf>, then the first element of <pf>u</pf>, then the second of <pf>v</pf>, then the second of <pf>u</pf>, and so on. Preallocate the result vector with <pf>zeros</pf>.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>first vector</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>u</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>second vector, same length as <pf>v</pf></p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1x(2n)) double</p></cell>
+						<cell><p>elements of <pf>v</pf> and <pf>u</pf> alternating</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="58% 40%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = interweave([1, 2, 3], [10, 20, 30])
+							w = interweave([1, 1], [2, 2])
+							w = interweave([7], [8])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [1, 10, 2, 20, 3, 30]
+							w = [1, 2, 1, 2]
+							w = [7, 8]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-building-result-vectors"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.36 -->
+		</task>
+
+		<task label="vectors-coding-findClosest">
+			<statement>
+				<p>
+					⭐ Write a function <pf>findClosest()</pf> that takes a vector <pf>v</pf> and a target value <pf>target</pf>, and returns the element of <pf>v</pf> that is closest to <pf>target</pf>. The closest element is the one whose absolute difference from <pf>target</pf> is smallest. If two elements are equally close, return the one that appears first. Use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="14%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="49%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector with at least one element</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>target</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>value to compare against</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>closest</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>element of <pf>v</pf> closest to <pf>target</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="64% 34%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							closest = findClosest([1, 5, 10, 15], 7)
+							closest = findClosest([1, 5, 10, 15], 12)
+							closest = findClosest([10], 100)
+							closest = findClosest([-3, -1, 2, 4], 0)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							closest = 5
+							closest = 10
+							closest = 10
+							closest = -1
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-broadcasting-functions"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.37 -->
+		</task>
+
+		<task label="vectors-coding-properDivisors">
+			<statement>
+				<p>
+					⭐ Write a function <pf>proper_divisors()</pf> that takes a positive integer and returns a vector of its proper divisors. Use a loop.
+				</p>
+
+				<p>
+					A <em>proper divisor</em> of <m>N</m> is any integer less than <m>N</m> that divides <m>N</m> evenly (remainder zero). For example, the proper divisors of <m>12</m> are <m>1, 2, 3, 4, 6</m>.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="15%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="48%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>num</pf></p></cell>
+						<cell><p>(1x1) integer</p></cell>
+						<cell><p>positive integer</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>divisors</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>proper divisors of <pf>num</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="54% 44%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							divisors = proper_divisors(81)
+							divisors = proper_divisors(18111)
+							divisors = proper_divisors(11)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							divisors = [1  3  9  27]
+							divisors = [1  3  6037]
+							divisors = [1]
+						</program>
+					</stack>
+				</sidebyside>
+
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-building-vectors-with-colon"/> and <xref ref="subsec-building-result-vectors"/>.
+				</p>
+			</statement>
+			<!-- private-solution: vectors-coding-exercises.38 -->
+		</task>
+
+		<task label="vectors-coding-amicablePartner">
+			<statement>
+				<p>
+					Write a function <pf>amicablePartner()</pf> that takes a positive integer <pf>n</pf> and 
+					returns its amicable partner, or <pf>-1</pf> if no amicable partner exists. Assume you 
+					have already written a helper function <pf>properDivisors()</pf> that returns a row vector 
+					of the proper divisors of a positive integer.
+				</p>
+
+				<p>
+					Two numbers are <term>amicable</term> if the sum of the proper divisors of the first equals 
+					the second, and the sum of the proper divisors of the second equals the first.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>n</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>positive integer to test</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>other</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>amicable partner of <pf>n</pf>, or <pf>-1</pf> if none exists</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="48% 48%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							other = amicablePartner(220)
+							other = amicablePartner(284)
+							other = amicablePartner(10)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							other = 284
+							other = 220
+							other = -1
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-aggregate-functions"/> and <xref ref="subsec-building-result-vectors"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.39 -->
+		</task>
+
+		<task label="vectors-coding-isSymmetric">
+			<statement>
+				<p>
+					⭐ Write a function <pf>isSymmetric()</pf> that takes a vector <pf>v</pf> and returns <pf>true</pf> if <pf>v</pf> reads the same forward and backward, and <pf>false</pf> otherwise. Use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of any length</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>result</pf></p></cell>
+						<cell><p>(1x1) logical</p></cell>
+						<cell><p><pf>true</pf> if <pf>v</pf> is symmetric, otherwise <pf>false</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="62% 36%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							result = isSymmetric([1, -3, 1, -3, 2])
+							result = isSymmetric([1, -3, 1, -3, 1])
+							result = isSymmetric([1, -3, -3, 1])
+							result = isSymmetric([])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							result = false
+							result = true
+							result = true
+							result = true
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-indexing-vectors"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.40 -->
+		</task>
+
+		<task label="vectors-coding-dropEqualNeighbors">
+			<statement>
+				<p>
+					⭐ Write a function <pf>dropEqualNeighbors()</pf> that takes a vector <pf>v</pf> and returns a new vector with consecutive duplicate values merged together. In other words, whenever the same value appears several times in a row, keep only the first one. Use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of any length</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1xm) double</p></cell>
+						<cell><p>vector with consecutive duplicates removed</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="70% 28%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = dropEqualNeighbors([1, 1, 2, 2, 2, 3, 3])
+							w = dropEqualNeighbors([5, 5, 5, 5, 5])
+							w = dropEqualNeighbors([7, 8, 9])
+							w = dropEqualNeighbors([])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [1, 2, 3]
+							w = [5]
+							w = [7, 8, 9]
+							w = []
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-building-result-vectors"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.41 -->
+		</task>
+
+		<task label="vectors-coding-peakIndices">
+			<statement>
+				<p>
+					⭐ Write a function <pf>peakIndices()</pf> that takes a vector <pf>v</pf> and returns the positions of all peaks. A peak is an element that is strictly greater than its immediate neighbors. The first and last elements cannot be peaks. Use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of any length</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>idx</pf></p></cell>
+						<cell><p>(1xm) double</p></cell>
+						<cell><p>positions of all peaks in <pf>v</pf>, or <pf>[]</pf> if there are none</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="68% 30%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							idx = peakIndices([1, 3, -3, 5, 4.5, 7, 2])
+							idx = peakIndices([7, 6, 5])
+							idx = peakIndices([1, 4, 1])
+							idx = peakIndices([1, 2, 2, 1])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							idx = [2, 4, 6]
+							idx = []
+							idx = [2]
+							idx = []
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-building-result-vectors"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.42 -->
+		</task>
+
+		<task label="vectors-coding-signChangeCount">
+			<statement>
+				<p>
+					⭐ Write a function <pf>signChangeCount()</pf> that takes a vector <pf>v</pf> and returns the number of times adjacent nonzero elements have opposite signs. A change from positive to zero, or from negative to zero, does not count as a sign change. Use a loop.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of any length</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>count</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>number of adjacent sign changes in <pf>v</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="68% 30%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							count = signChangeCount([1, -1, 1, -9, 6])
+							count = signChangeCount([1, 1, -2, 0, 3, -4])
+							count = signChangeCount([0, 0, 0])
+							count = signChangeCount([-3, -2, -1])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							count = 4
+							count = 2
+							count = 0
+							count = 0
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-indexing-vectors"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.43 -->
+		</task>
+
+		<task label="vectors-coding-smoothValues">
+			<statement>
+				<p>
+					⭐ Write a function <pf>smoothValues()</pf> that takes a vector <pf>v</pf> and a nonnegative integer <pf>k</pf>, and returns a new vector where each element is replaced by the average of itself and up to <pf>k</pf> neighbors on each side. 
+				</p>
+
+				<p>
+					Near the ends, use as many neighbors as are available without going out of bounds. Use a loop and slicing to access the neighboring elements. You may use MATLAB's <pf>mean()</pf> to calculate the average and <pf>max</pf>/<pf>min</pf> to help with the slicing at the ends, but do not use any other built-in functions.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of values to smooth</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>k</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>number of neighbors to include on each side</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>smoothed vector</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="58% 40%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = smoothValues([-4, 0, 4, 8, -12], 1)
+							w = smoothValues([-4, 0, 4, 8, -12], 2)
+							w = smoothValues([10, 20, 30], 1)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [-2, 0, 4, 0, -2]
+							w = [0, 2, -0.8, 0, 0]
+							w = [15, 20, 25]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-slicing-vectors"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.44 -->
+		</task>
+
+		<task label="vectors-coding-nthLargest">
+			<statement>
+				<p>
+					⭐ Write a function <pf>nthLargest()</pf> that takes a vector <pf>v</pf> and an integer <pf>n</pf>, and returns the nth largest value and the position of its first occurrence. If the largest value appears more than once, the nth largest value is still the largest value strictly less than that maximum. If no such value exists, return <pf>NaN</pf> and <pf>-1</pf>.
+				</p>
+				<p>
+					Use a loop and MATLAB's <xref ref="func-max-vector" text="title" /> function, but no other built-in functions.
+				</p>
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector containing numeric values</p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>n</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>which largest value to find (1 for largest, 2 for second largest, etc.)</p></cell>
+					</row>
+					<row>
+						<cell>Outputs:</cell>
+						<cell><p><pf>val</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>nth largest value in <pf>v</pf></p></cell>
+					</row>
+					<row bottom="minor">
+						<cell></cell>
+						<cell><p><pf>loc</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>position of the first occurrence of <pf>val</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="68% 28%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							[val, loc] = nthLargest([5 6 6 -1 6 7 5], 2)
+							[val, loc] = nthLargest([5 6 6 -1 6 7 5], 3)
+							[val, loc] = nthLargest([7 1 6 3], 2)
+							[val, loc] = nthLargest([-3 -1 -8 -2], 2)
+							[val, loc] = nthLargest([10 10 10], 2)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							val= 6, loc= 2
+							val= 5, loc= 1
+							val= 6, loc= 3
+							val= -2, loc= 4
+							val= NaN, loc= -1
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-modifying-vectors"/>.
+				</p>
+			</statement>
+
+			<hint>
+				<p>
+					To find the nth largest value, you can repeatedly find the maximum value using MATLAB's <pf>max()</pf> function and replace it with something smaller (like <pf>-Inf</pf>) until you have found the maximum n times. Be careful to handle the case where the maximum value appears more than once.
+				</p>
+			</hint>
+
+			<!-- private-solution: vectors-coding-exercises.45 -->
+		</task>
+
+		<task label="vectors-coding-histogramBins">
+			<statement>
+				<p>
+					Write a function <pf>histogramBins()</pf> that takes a vector <pf>v</pf> of values in the interval <m>[0,1]</m> and a positive integer <pf>k</pf>, and returns a length-<pf>k</pf> vector of histogram bin counts. Use <pf>k</pf> equal-width bins. Values in <pf>[0, 1)</pf> should go into bin <pf>floor(k*x) + 1</pf>, and the value <pf>1</pf> should go into the last bin. Use a loop. Do not use MATLAB's built-in <pf>histcounts</pf> function.
+				</p>
+
+				<tabular valign="top" top="minor" right="minor" left="minor">
+					<col width="11%" halign="right" right="none"/>
+					<col width="13%" halign="left" right="none"/>
+					<col width="26%" halign="center" right="none"/>
+					<col width="50%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>values between <pf>0</pf> and <pf>1</pf></p></cell>
+					</row>
+					<row>
+						<cell></cell>
+						<cell><p><pf>k</pf></p></cell>
+						<cell><p>(1x1) double</p></cell>
+						<cell><p>number of bins</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>counts</pf></p></cell>
+						<cell><p>(1xk) double</p></cell>
+						<cell><p>number of values in each bin</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="58% 40%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							counts = histogramBins([0.1, 0.3, 0.25, 0.5, 0.9, 1], 4)
+							counts = histogramBins([0, 0.24, 0.2499, 0.75, 0.9999, 1], 4)
+							counts = histogramBins([0.2, 0.4, 0.6, 0.8], 2)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							counts = [1, 2, 1, 2]
+							counts = [3, 0, 1, 2]
+							counts = [2, 2]
+						</program>
+					</stack>
+				</sidebyside>
+				<p>
+					<em>Helpful review:</em> See <xref ref="subsec-loop-by-index"/> and <xref ref="subsec-building-result-vectors"/>.
+				</p>
+			</statement>
+
+			<!-- private-solution: vectors-coding-exercises.46 -->
+		</task>
+	</exercise>
+</exercises>

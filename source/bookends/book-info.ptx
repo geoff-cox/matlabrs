@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<docinfo>
+
+	<document-id edition="1">matlabrs</document-id> 
+
+	<!-- Where images and other files not made by PreTeXt are kept,  -->
+	<!-- relative to source/main.ptx.  (PreTeXt used to read this    -->
+	<!-- from each publication file.)                               -->
+	<directories external="../assets" />
+
+	<blurb shelf="Mathematics">
+		An interactive introduction to programming in MATLAB for students of mathematics, engineering, and science: variables, scripts and functions, conditional statements, loops, vectors, and matrices, with interactive questions and code that runs in the page. The book is in active development and is used as the text for a first programming course.
+	</blurb>
+
+	<!-- the other option is "long" which will produce an -->
+	<!-- entire front matter section with more headings   -->
+	<author-biographies length="short" />
+
+	<rename element="fact">🤔💭 Check Your Understanding</rename>
+	<rename element="exploration">✍🏻 Method</rename>
+	<rename element="outcomes">🎯 After this section, you will be able to...</rename>
+	<rename element="theorem">🧠 Derivation</rename>
+	<rename element="lemma">👀 Quick Review</rename>
+	<rename element="corollary">🎮 Interactive</rename>
+	<rename element="identity">🗺️ Summary</rename>
+	<rename element="example">🌌 Example</rename>
+	<rename element="objectives">🗝️ Key Takeaways...</rename>
+	<rename element="definition">📙 Definition</rename>
+	<rename element="warning">⚠️</rename>
+	<rename element="note">📝</rename>
+	<rename element="proposition">🎮❓ Interactive Question</rename>
+	<rename element="aside">📝</rename>
+	<!-- <rename element="reading-questions">🧑🏻‍💻 Activities </rename> -->
+
+	<!-- document-wide defaults; links show the title of their target, since subsections have no numbers -->
+	<defaults>
+		<programs language="matlab"/>
+		<!-- <programs language="octave"/> -->
+		<xrefs text="title"/>
+	</defaults>
+
+	<!-- <covers
+		front="../source/figures/some.png"
+		back="../figures/some.pdf"
+	/> -->
+
+	<!-- Prefix to enhance Sage notebook contents -->
+	<initialism> MATLAB-BOOK </initialism>
+
+	<!-- Math-related macros from "macros.tex" in previous LaTeX version -->
+	<macros>
+		% ===== Good Dark/Light Mode Colors =====
+		\newcommand\DLGray{\color{Gray}}
+		\newcommand\DLO{\color{BurntOrange}}
+		\newcommand\DLRa{\color{WildStrawberry}}
+		\newcommand\DLGa{\color{Green}}
+		\newcommand\DLGb{\color{PineGreen}}
+		\newcommand\DLBa{\color{RoyalBlue}}
+		\newcommand\DLBb{\color{Cerulean}}
+		\newcommand\ds{\displaystyle}
+		\newcommand\ddx{\frac{d}{dx}}
+		\newcommand\os{\overset}
+		\newcommand\us{\underset}
+		\newcommand\ob{\overbrace}
+		\newcommand\obt{\overbracket}
+		\newcommand\ub{\underbrace}
+		\newcommand\ubt{\underbracket}
+		\newcommand\ul{\underline}
+		\newcommand\tikznode[3][]%
+			{\tikz[remember picture,baseline=(#2.base)]
+				\node[minimum size=0pt,inner sep=0pt,#1](#2){#3};%
+			}
+		\newcommand\del{\nabla}
+		\newcommand\R{\mathbb{R}}
+		\newcommand\C{\mathcal{C}}
+		\newcommand\N{\mathcal{N}}
+		\newcommand\eps{\varepsilon}
+		\renewcommand\epsilon{\varepsilon}
+		\renewcommand\subset{\subseteq}
+		\newcommand\norm[1]{\|{#1}\|}
+		\newcommand\matrixbrackets[4][1]{
+			\draw (#3,#2) -- (\fpeval{#3+0.2},#2); 
+			\draw (#3,#1) -- (#3 ,#2); 
+			\draw (#3,#1) -- (\fpeval{#3+0.2},#1);
+			\draw (#4,#2) -- (\fpeval{#4-0.2},#2); 
+			\draw (#4,#1) -- (#4 ,#2); 
+			\draw (#4,#1) -- (\fpeval{#4-0.2},#1);
+		}
+		% Node styles
+		\tikzstyle{circle node 0}=[fill=white, draw=black, shape=circle, inner sep=0pt]
+		\tikzstyle{circle node 2}=[fill=white, draw=black, shape=circle, inner sep=2pt]
+		\tikzstyle{hrect node 0}=[fill=white, draw=black, inner sep=2pt, outer sep=0pt]
+		\tikzstyle{hrect node 2}=[fill=white, draw=black, inner sep=2pt, outer sep=2pt]
+		\tikzstyle{hrect node 3}=[fill=white, draw=black, inner sep=2pt, outer sep=3pt]
+		\tikzstyle{vrect node 0}=[fill=white, draw=black, inner sep=0pt, outer sep=0pt]
+		\tikzstyle{vrect node 2}=[fill=white, draw=black, inner sep=0pt, outer sep=2pt]
+		\tikzstyle{vrect node 3}=[fill=white, draw=black, inner sep=0pt, outer sep=3pt]
+		\tikzstyle{hidden node 0}=[inner sep=0pt, outer sep=0pt] 
+		\tikzstyle{hidden node 2}=[fill=white, inner sep=2pt, outer sep=2pt]
+		\tikzstyle{rect node 1}=[fill=white, inner sep=2pt, outer sep=0pt]
+		\tikzstyle{rect node 2}=[fill=white, draw=black, inner sep=2pt, outer sep=0pt]
+	</macros>
+
+	<math-package latex-name="mathtools" mathjax-name="mathtools"/>
+	
+	<!-- tikz package and libraries for images -->
+	<latex-image-preamble>
+		\usepackage{tikz}
+		\usepackage{mathtools} % for underbracket
+		\usepackage{xfp}
+		\usetikzlibrary{backgrounds}
+		\usetikzlibrary{arrows,arrows.meta,matrix}
+		\usetikzlibrary{decorations}
+		\usetikzlibrary{animations}
+		\usetikzlibrary{calc}
+	  \usetikzlibrary{snakes}
+		\usetikzlibrary{bending, positioning}
+	  \usepackage{circuitikz}
+		\usetikzlibrary{3d}
+		\usepackage{pgfplots, pgfplotstable}
+		\pgfplotsset{compat=1.18}
+		\usepgfmodule {nonlineartransformations}
+		\usetikzlibrary {curvilinear}
+		\usepackage{graphicx} % For scalebox
+	</latex-image-preamble>
+
+</docinfo>

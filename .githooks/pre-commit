@@ -1,0 +1,27 @@
+#!/bin/sh
+# This repository is public.  Refuse a commit while a solution, a quiz key or
+# another private part is in the working tree or in what is being committed
+# (see scripts/private_store.py).
+# Switch this hook on once per clone:   git config core.hooksPath .githooks
+root=$(git rev-parse --show-toplevel) || exit 1
+py=
+for p in python3 python; do
+    # "command -v" is not enough: on Windows a python3 that only opens the Store can be found
+    if "$p" -c "import sys" >/dev/null 2>&1; then py=$p; break; fi
+done
+if [ -z "$py" ]; then
+    echo "pre-commit: no working python found, so the private-parts guard could not run" >&2
+    exit 1
+fi
+"$py" "$root/scripts/private_store.py" guard || exit 1
+# What is staged can differ from the working tree (git add, then extract): check it too.
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT
+git checkout-index --all --prefix="$tmp/" || exit 1
+if ! "$py" "$root/scripts/private_store.py" guard --book "$tmp" >"$tmp/guard.out" 2>&1; then
+    sed "s|^guard: |guard (STAGED files): |" "$tmp/guard.out"
+    echo "The working tree is clean, but the files you staged are not: run  git add -u  (and" >&2
+    echo "git rm --cached <path>  for a staged private file), then commit again." >&2
+    exit 1
+fi
+exit 0

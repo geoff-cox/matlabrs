@@ -1,0 +1,2108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-while-loop" label="sec-while-loop">
+	<title>While Loops</title>
+
+	<subsection xml:id="subsec-while-loop">
+		<title>The while-Loop</title>
+
+		<p>
+			The <pf>while</pf>-loop is a fundamental programming structure that allows you to repeat a block of code as long as a specified condition remains true. It is particularly useful when the number of iterations is not known beforehand and depends on dynamic conditions during execution.
+		</p>
+
+		<p>
+			Sometimes you need to repeat code until a specific condition changes, but you do not know in advance how many iterations that will take. For example, suppose you want to double a number until it exceeds 1000:
+		</p>
+
+		<sidebyside widths="49% 49%">
+			<stack>
+				<p>Without Loops ⤵︎</p>
+				<program language="matlab">
+					num = 1;
+
+					num = num * 2;  % 2
+					num = num * 2;  % 4
+					num = num * 2;  % 8
+					num = num * 2;  % 16
+					num = num * 2;  % 32
+					num = num * 2;  % 64
+					num = num * 2;  % 128
+					num = num * 2;  % 256
+					num = num * 2;  % 512
+					num = num * 2;  % 1024
+
+					fprintf('Final value: %i\n', num)
+				</program>
+			</stack>
+			<stack>
+				<p>With a while-Loop ⤵︎</p>
+				<program language="matlab">
+					num = 1;
+
+					while num &lt;= 1000
+						num = num * 2;
+					end
+
+					fprintf('Final value: %i\n', num)
+				</program>
+			</stack>
+		</sidebyside>
+
+		<p>
+			The loop version automatically stops the moment <pf>num &lt;= 1000</pf> becomes false. In this sense, a <pf>while</pf>-loop is like an <xref ref="sec-if-statement" text="custom"><pf>if</pf>-statement</xref> that repeats: it checks the condition, runs the code if true, then checks again, and so on until the condition becomes false.
+		</p>
+
+		<sidebyside widths="43% 56%">
+			<stack>
+				<p>An if-statement ⤵︎</p>
+				<program language="matlab">
+					num = 5;
+
+					if num &lt;= 50
+						num = num * 2;  % run once
+					end
+				</program>
+				<p><pf>num = 5 → 10</pf>.</p>
+			</stack>
+			<stack>
+				<p>A while-Loop ⤵︎</p>
+				<program language="matlab">
+					num = 5;
+
+					while num &lt;= 50
+						num = num * 2;  % run until num &gt; 50
+					end
+				</program>
+				<p><pf>num: 5 → 10 → 20 → 40 → 80</pf>.</p>
+			</stack>
+		</sidebyside>
+
+		<p>
+			The basic syntax is:
+		</p>
+
+		<program language="matlab">
+			while loop_condition
+				loop_body
+			end
+		</program>
+
+		<p>
+			Notes:
+			<ul marker="square">
+				<li>The  <pf>loop_body</pf> repeats as long as the <pf>loop_condition</pf> is true.</li>
+				<li>If <pf>loop_condition</pf> is not initially true, the <pf>loop_body</pf> never runs.</li>
+				<li>Something inside the <pf>loop_body</pf> must eventually make the <pf>loop_condition</pf> false, otherwise you get an <term>infinite loop</term>.</li>
+				<li>If MATLAB becomes unresponsive due to an infinite loop, press <pf>Ctrl+C</pf> (Windows) or <pf>Command+C</pf> (Mac) to stop execution.</li>
+			</ul>
+		</p>
+
+		<exercise label="while-loop-structure-reading-quiz">
+			<title>While-Loop Structure Quiz</title>
+
+			<task label="while-loop-structure-reading-quiz-a">
+				<title>While-loop condition timing</title>
+				<statement>
+					<p>
+						When does MATLAB check the <pf>loop_condition</pf> in a while-loop?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement>
+							<p>
+								Before each iteration, including the first one.
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								MATLAB checks the condition before every iteration. If it's false initially, the loop body never runs.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								After each iteration completes.
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								The condition is checked before executing the loop body, not after.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								Only once, at the start of the loop.
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								The condition is checked repeatedly before each iteration until it becomes false.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								Only when the loop body updates a variable.
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								The condition is checked before each iteration regardless of what happens in the loop body.
+							</p>
+						</feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="while-loop-structure-reading-quiz-b">
+				<title>Avoiding infinite loops</title>
+				<statement correct="no">
+					<p>
+						To avoid an infinite loop, something inside the <pf>loop_body</pf> must eventually make the <pf>loop_condition</pf> true.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						If the <pf>loop_condition</pf> never becomes <term>false</term>, the loop continues forever. You must update variables inside the <pf>loop_body</pf> to make the <pf>loop_condition</pf> false.
+					</p>
+				</feedback>
+			</task>
+
+			<task label="while-loop-structure-reading-quiz-c">
+				<title>While-loop as repeating if-statement</title>
+				<statement correct="yes">
+					<p>
+						A while-loop can be thought of as a repeating <pf>if</pf>-statement that checks the <pf>loop_condition</pf>, runs the <pf>loop_body</pf> if true, then checks again.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						This mental model helps understand how <pf>while</pf>-loops work: they repeatedly check and execute, just like an <pf>if</pf>-statement that repeats.
+					</p>
+				</feedback>
+			</task>
+
+		</exercise>
+
+		<example xml:id="while-loop-example-expand-trace">
+			<title>Expand &amp; Trace the While Loop</title>
+
+			<statement>
+				<p>
+					Consider the while loop code below.
+				</p>
+
+				<p>
+					At each line where either the <pf>loop</pf> or <pf>x</pf> variable is updated, write the value of each variable and whether the loop condition is true or false at that line.
+				</p>
+			
+				<sidebyside width="45%" valign="middle">
+					<program language="matlab" line-numbers="yes">
+						loop = 0;
+						x = 10;
+
+						while loop &lt; 2
+							loop = loop + 1;
+							x = 2*(x + loop);
+						end
+
+						fprintf('x = %i\n', x)
+					</program>
+					<tabular halign="center" top="minor" bottom="minor" left="minor" right="minor">
+						<row header="yes">
+							<cell>current line</cell><cell><pf>loop</pf></cell><cell><pf>x</pf></cell><cell><pf>loop &lt; 2</pf></cell>
+						</row>
+						<row><cell>1</cell><cell/><cell/><cell/></row>
+						<row><cell>2</cell><cell/><cell/><cell/></row>
+						<row><cell>5</cell><cell/><cell/><cell/></row>
+						<row><cell>6</cell><cell/><cell/><cell/></row>
+						<row><cell>5</cell><cell/><cell/><cell/></row>
+						<row><cell>6</cell><cell/><cell/><cell/></row>
+						<row><cell>9</cell><cell/><cell/><cell/></row>
+					</tabular>
+				</sidebyside>
+			</statement>
+			<solution>
+				<p>
+					The loop runs twice. The first time, <pf>loop</pf> goes from 0 to 1 and <pf>x</pf> goes from 10 to 22. The second time, <pf>loop</pf> goes from 1 to 2 and <pf>x</pf> goes from 22 to 48. After the second iteration, the condition <pf>loop &lt; 2</pf> becomes false, so the loop exits with <pf>x = 48</pf>.
+				</p>
+				<sidebyside widths="44% 54%" valign="middle">
+					<program language="matlab" line-numbers="yes">
+						loop = 0;
+						x = 10;
+
+						while loop &lt; 2
+							loop = loop + 1;
+							x = 2*(x + loop);
+						end
+
+						fprintf('x = %i\n', x)
+					</program>
+					<tabular halign="center" top="minor" bottom="minor" left="minor" right="minor">
+						<row header="yes">
+							<cell>current line</cell><cell><pf>loop</pf></cell><cell><pf>x</pf></cell><cell><pf>loop &lt; 2</pf></cell>
+						</row>
+						<row>
+							<cell>1</cell><cell><pf>0</pf></cell><cell><pf>-</pf></cell><cell><pf>true</pf></cell>
+						</row>
+						<row>
+							<cell>2</cell><cell><pf>0</pf></cell><cell><pf>10</pf></cell><cell><pf>true</pf></cell>
+						</row>
+						<row>
+							<cell>5</cell><cell><pf>1</pf></cell><cell><pf>10</pf></cell><cell><pf>true</pf></cell>
+						</row>
+						<row>
+							<cell>6</cell><cell><pf>1</pf></cell><cell><pf>22</pf></cell><cell><pf>true</pf></cell>
+						</row>
+						<row>
+							<cell>5</cell><cell><pf>2</pf></cell><cell><pf>22</pf></cell><cell><pf>false</pf></cell>
+						</row>
+						<row>
+							<cell>6</cell><cell><pf>2</pf></cell><cell><pf>48</pf></cell><cell><pf>false</pf></cell>
+						</row>
+						<row>
+							<cell>9</cell><cell><pf>2</pf></cell><cell><pf>48</pf></cell><cell><pf>false</pf></cell>
+						</row>
+					</tabular>
+				</sidebyside>
+			</solution>
+
+		</example>
+
+		<example xml:id="ssub-while-harmonic-threshold">
+			<title>Summing Until a Threshold</title>
+			<statement>
+				<p>
+					Give the commands to find the first integer <m>N</m> such that 
+					<md>\frac{1}{1}+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{N} \ge 2.5</md>.
+				</p>
+			</statement>
+			<solution>
+				<p>
+					Expanding this sum by hand, we see <m>S</m> increase as follows:
+					<md>
+						S = 
+						\underbracket{
+							\underbracket{
+								\underbracket{
+									\underbracket{
+										\underbracket{
+											\underbracket{
+												\frac11 
+												+ \frac12}_{1.5} 
+												+ \frac13}_{1.8333} 
+												+ \frac14}_{2.0833} 
+												+ \frac15}_{2.2833} 
+												+ \frac16}_{2.45} 
+												+ \frac17}_{2.5929} 
+												+ \cdots
+					</md>
+					So the smallest integer <m>N</m> that makes <m>S \ge 2.5</m> is <m>N=6</m>.
+				</p>
+
+				<p>
+					Here is one way to code this. Press <kbd>Evaluate</kbd> to see the output.
+				</p>
+
+				<sage language="octave">
+					<input>
+						S = 0; k = 0;
+
+						while S &lt; 2.5
+							k = k + 1;
+							fprintf('S = %g + 1/%i = ', S, k)
+							S = S + 1/k;
+							fprintf('%g\n', S)
+						end
+						N = k - 1;
+					</input>
+				</sage>
+			</solution>
+		</example>
+
+	</subsection>
+
+	<subsection xml:id="subsec-for-vs-while">
+		<title>For vs. While Loops</title>
+
+		<p>
+			Both <xref ref="sec-for-loop" text="custom"><pf>for</pf>-loops</xref> and <xref ref="sec-while-loop" text="custom"><pf>while</pf>-loops</xref> repeat code, but they serve different purposes. Choose the loop that matches your situation to make your code easier to read and understand.
+		</p>
+
+		<aside>
+			<title><q>Iteration</q></title>
+			<p>
+				The word <term>iteration</term> refers to one complete run (execution) of the loop body. For example, if a loop repeats 5 times, it has 5 iterations.
+			</p>
+		</aside>
+
+		<tabular halign="center" valign="top" bottom="minor" left="minor" right="minor" top="minor">
+			<col width="15%"/>
+			<col width="35%"/>
+			<col width="50%"/>
+			<row header="yes">
+				<cell><p>Feature</p></cell>
+				<cell><p><pf>for</pf>-loops</p></cell>
+				<cell><p><pf>while</pf>-loops</p></cell>
+			</row>
+			<row>
+				<cell><p>Structure</p></cell>
+				<cell halign="left">
+					<p>
+						<cd>
+							<cline>for k = k_values</cline>
+							<cline>    loop_body</cline>
+							<cline>end</cline>
+						</cd>
+					</p>
+				</cell>
+				<cell halign="left">
+					<p>
+						<cd>
+							<cline>while loop_condition</cline>
+							<cline>    loop_body</cline>
+							<cline>end</cline>
+						</cd>
+					</p>
+				</cell>
+			</row>
+			<row>
+				<cell><p>Repeats <pf>loop_body</pf></p></cell>
+				<cell><p>once for each <pf>k</pf> in <pf>k_values</pf></p></cell>
+				<cell><p>as long as <pf>loop_condition</pf> is true</p></cell>
+			</row>
+			<row>
+				<cell><p>Ends</p></cell>
+				<cell><p>after the last <pf>k</pf> is used</p></cell>
+				<cell><p>when <pf>loop_condition</pf> becomes false</p></cell>
+			</row>
+			<row>
+				<cell><p>Best when</p></cell>
+				<cell><p>you know exactly how many iterations you need</p></cell>
+				<cell><p>you do not know how many iterations you will need</p></cell>
+			</row>
+		</tabular>
+
+		<p>
+			Technically, <pf>for</pf> and <pf>while</pf>-loops are interchangeable. However, using a loop that naturally fits the problem makes your code clearer.
+		</p>
+
+		<exercise label="for-vs-while-quiz">
+			<title>For vs. While Quiz</title>
+
+			<task label="for-vs-while-quiz-a">
+				<title>When to use a for-loop</title>
+				<statement>
+					<p>
+						When is it better to use a <pf>for</pf>-loop instead of a <pf>while</pf>-loop?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement>
+							<p>
+								When you know how many times to repeat code.
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								A <pf>for</pf>-loop works with a fixed list of values, making it ideal when you know the number of iterations in advance.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								When you need to repeat until a condition becomes false.
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								This describes a <pf>while</pf>-loop, not a <pf>for</pf>-loop.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								When you need to skip certain iterations.
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								Both <pf>for</pf>-loops and <pf>while</pf>-loops can skip iterations using <pf>continue</pf>.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								When you don't know how many times to repeat code.
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								If the number of iterations is unknown, a <pf>while</pf>-loop is more appropriate.
+							</p>
+						</feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="for-vs-while-quiz-b">
+				<title>For-loop requires a list of values</title>
+				<statement correct="yes">
+					<p>
+						A <pf>for</pf>-loop requires a fixed list of values to iterate through.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						Unlike <pf>while</pf>-loops which use a condition, <pf>for</pf>-loops need a list of values (like <pf>1:10</pf> or <pf>[2, 4, 6, 8]</pf>).
+					</p>
+				</feedback>
+			</task>
+
+			<task label="for-vs-while-quiz-c">
+				<title>Choosing the right loop type</title>
+				<statement>
+					<p>
+						Which loop should you use when you don't know in advance how many iterations are needed?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice>
+						<statement>
+							<p>
+								A <pf>for</pf>-loop
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								A <pf>for</pf>-loop requires knowing the number of iterations (or a list of values) in advance.
+							</p>
+						</feedback>
+					</choice>
+					<choice correct="yes">
+						<statement>
+							<p>
+								A <pf>while</pf>-loop
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								A <pf>while</pf>-loop is perfect when the number of iterations depends on a condition that changes during execution.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								Either one works equally well
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								While technically interchangeable, a <pf>while</pf>-loop is clearer and more natural when the iteration count is unknown.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								Neither, you need an <pf>if</pf>-statement
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								An <pf>if</pf>-statement doesn't repeat code. You need a loop for repetition.
+							</p>
+						</feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="for-vs-while-quiz-d">
+				<title>Loops are interchangeable</title>
+				<statement correct="yes">
+					<p>
+						Technically, any <pf>for</pf>-loop can be rewritten as a <pf>while</pf>-loop and vice versa.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						Both loop types can accomplish the same tasks, but choosing the one that fits naturally makes your code easier to read and understand.
+					</p>
+				</feedback>
+			</task>
+
+		</exercise>
+
+	</subsection>
+
+	<reading-questions xml:id="while-loop-reading-quiz" label="while-loop-reading-quiz">
+		<title>📖 Reading Quiz</title>
+
+		<exercise label="while-loop-reading-question-1">
+			<title>While Loop Concepts</title>
+
+			<task label="while-loop-reading-question-1a">
+				<statement>
+					<p>
+						Which statement best describes when to use a <pf>while</pf>-loop instead of a <pf>for</pf>-loop?
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement><p>Use it when you do not know how many iterations are needed before the loop starts.</p></statement>
+						<feedback><p>A <pf>while</pf>-loop is ideal when the number of repetitions depends on a condition that changes during execution.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Use it when you want to loop over a known range of values like <pf>1:10</pf>.</p></statement>
+						<feedback><p>A known range is better suited for a <pf>for</pf>-loop, which handles the counting automatically.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Use it whenever you need a loop inside a function.</p></statement>
+						<feedback><p>Both <pf>for</pf>-loops and <pf>while</pf>-loops work inside functions. The choice depends on whether the iteration count is known ahead of time.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Use it only when performance matters more than readability.</p></statement>
+						<feedback><p>Performance is not the deciding factor. Choose <pf>while</pf> when the stopping point depends on a run-time condition.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="while-loop-reading-question-1b">
+				<statement>
+					<p>
+						What is the value of <pf>x</pf> after this code runs?
+					</p>
+					<program language="matlab">
+						x = 1;
+						while x &lt; 20
+							x = x * 3;
+						end
+					</program>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement><p><pf>27</pf></p></statement>
+						<feedback><p>The values are 1 → 3 → 9 → 27. When <pf>x = 27</pf>, the condition <pf>27 &lt; 20</pf> is false, so the loop exits with <pf>x = 27</pf>.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>9</pf></p></statement>
+						<feedback><p>After <pf>x = 9</pf>, the condition <pf>9 &lt; 20</pf> is still true, so the loop runs one more time.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>81</pf></p></statement>
+						<feedback><p>The loop exits as soon as <pf>x &gt;= 20</pf>. Since <pf>27 &gt;= 20</pf>, the loop does not continue to <pf>81</pf>.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>20</pf></p></statement>
+						<feedback><p>The loop does not stop at exactly 20. It exits when the condition <pf>x &lt; 20</pf> first becomes false, which occurs at <pf>x = 27</pf>.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="while-loop-reading-question-1c">
+				<statement>
+					<p>
+						What happens when this code runs?
+					</p>
+					<program language="matlab">
+						x = 50;
+						while x &lt; 10
+							x = x + 1;
+						end
+						fprintf('x = %i\n', x)
+					</program>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement><p>It prints <pf>x = 50</pf> because the loop body never runs.</p></statement>
+						<feedback><p>The condition <pf>50 &lt; 10</pf> is false from the start, so MATLAB skips the loop body entirely and <pf>x</pf> remains 50.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It prints <pf>x = 10</pf>.</p></statement>
+						<feedback><p>The condition is checked before the first iteration. Since <pf>50 &lt; 10</pf> is already false, the body never runs.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It runs forever because <pf>x + 1</pf> moves away from the condition.</p></statement>
+						<feedback><p>The loop body never starts because the condition is false initially. There is no infinite loop.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>MATLAB produces an error.</p></statement>
+						<feedback><p>A false initial condition is valid MATLAB code. The loop simply executes zero iterations.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="while-loop-reading-question-1d">
+				<statement>
+					<p>
+						Consider the following code. What does it print?
+					</p>
+					<program language="matlab">
+						count = 0;
+						n = 81;
+						while n &gt; 1
+							n = floor(n / 3);
+							count = count + 1;
+						end
+						fprintf('count = %i\n', count)
+					</program>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement><p><pf>count = 4</pf></p></statement>
+						<feedback><p>The values of <pf>n</pf> are 81 → 27 → 9 → 3 → 1. Each division is one iteration, so <pf>count = 4</pf>. When <pf>n = 1</pf>, the condition <pf>1 &gt; 1</pf> is false and the loop exits.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>count = 3</pf></p></statement>
+						<feedback><p>Trace through carefully: <pf>n</pf> goes 81 → 27 → 9 → 3 → 1. That is four divisions, not three.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>count = 5</pf></p></statement>
+						<feedback><p>The loop exits when <pf>n = 1</pf> because <pf>1 &gt; 1</pf> is false. It does not run an extra time.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It runs forever because <pf>n</pf> never reaches exactly 0.</p></statement>
+						<feedback><p>The condition is <pf>n &gt; 1</pf>, not <pf>n &gt; 0</pf>. When <pf>n</pf> reaches 1, the loop stops.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="while-loop-reading-question-1e">
+				<statement>
+					<p>
+						Which of the following is an infinite loop?
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice>
+						<statement>
+							<program language="matlab">
+								x = 10;
+								while x &gt; 0
+									x = x - 2;
+								end
+							</program>
+						</statement>
+						<feedback><p>This loop terminates. The value of <pf>x</pf> decreases by 2 each iteration: 10, 8, 6, 4, 2, 0. When <pf>x = 0</pf>, the condition is false.</p></feedback>
+					</choice>
+					<choice correct="yes">
+						<statement>
+							<program language="matlab">
+								x = 1;
+								while x &gt; 0
+									x = x + 1;
+								end
+							</program>
+						</statement>
+						<feedback><p>Since <pf>x</pf> starts positive and increases every iteration, the condition <pf>x &gt; 0</pf> is always true.</p></feedback>
+					</choice>
+					<choice>
+						<statement>
+							<program language="matlab">
+								x = 100;
+								while x &gt;= 1
+									x = floor(x / 2);
+								end
+							</program>
+						</statement>
+						<feedback><p>This loop terminates. Repeatedly halving and flooring: 100, 50, 25, 12, 6, 3, 1, 0. When <pf>x = 0</pf>, the condition is false.</p></feedback>
+					</choice>
+					<choice>
+						<statement>
+							<program language="matlab">
+								x = 5;
+								while x ~= 1
+									x = x - 1;
+								end
+							</program>
+						</statement>
+						<feedback><p>This loop terminates. The value of <pf>x</pf> decreases by 1 each iteration until it reaches 1.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="while-loop-reading-question-1f">
+				<statement correct="no">
+					<p>
+						In a <pf>while</pf>-loop, MATLAB automatically updates a loop counter for you, just like in a <pf>for</pf>-loop.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						Unlike a <pf>for</pf>-loop, a <pf>while</pf>-loop does not manage any counter automatically. If you need a counter, you must initialize it before the loop and update it yourself inside the loop body.
+					</p>
+				</feedback>
+			</task>
+
+			<task label="while-loop-reading-question-1g">
+				<statement>
+					<p>
+						What is printed by this code?
+					</p>
+					<program language="matlab">
+						k = 1;
+						total = 0;
+						while total &lt; 10
+							total = total + k;
+							k = k + 1;
+						end
+						fprintf('k = %i, total = %i\n', k, total)
+					</program>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement><p><pf>k = 5, total = 10</pf></p></statement>
+						<feedback><p>Iteration 1: total = 1, k = 2. Iteration 2: total = 3, k = 3. Iteration 3: total = 6, k = 4. Iteration 4: total = 10, k = 5. Now <pf>total &lt; 10</pf> is false, so the loop exits with <pf>k = 5</pf> and <pf>total = 10</pf>.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>k = 4, total = 10</pf></p></statement>
+						<feedback><p>Remember that <pf>k</pf> is incremented inside the loop body after adding to the total. On the last iteration, <pf>k</pf> becomes 5 before the condition is checked again.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>k = 5, total = 15</pf></p></statement>
+						<feedback><p>When <pf>total = 10</pf>, the condition <pf>10 &lt; 10</pf> is false, so the loop does not run again.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>k = 4, total = 6</pf></p></statement>
+						<feedback><p>After <pf>total = 6</pf>, the condition <pf>6 &lt; 10</pf> is still true, so the loop runs at least one more time.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="while-loop-reading-question-1h">
+				<statement correct="yes">
+					<p>
+						If you accidentally write a <pf>while</pf>-loop that never ends, you can press <pf>Ctrl+C</pf> (Windows) or <pf>Command+C</pf> (Mac) to stop execution.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						This keyboard shortcut interrupts MATLAB's execution. If you suspect an infinite loop, this is the way to regain control. Common causes of infinite loops include forgetting to update the variable in the condition.
+					</p>
+				</feedback>
+			</task>
+
+			<task label="while-loop-reading-question-1i">
+				<statement>
+					<p>
+						Consider the following code. How many times does the loop body execute?
+					</p>
+					<program language="matlab">
+						x = 7;
+						while x &gt; 10
+							x = x - 1;
+						end
+					</program>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement><p>0 times</p></statement>
+						<feedback><p>The condition <pf>7 &gt; 10</pf> is false from the start, so the loop body is skipped entirely.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>1 time</p></statement>
+						<feedback><p>MATLAB checks the condition before the first iteration. Since <pf>7 &gt; 10</pf> is false, the body never runs.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>7 times</p></statement>
+						<feedback><p>The condition is <pf>x &gt; 10</pf>, which is false when <pf>x = 7</pf>. The loop does not run at all.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It runs forever.</p></statement>
+						<feedback><p>The loop body never starts because the condition is initially false.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="while-loop-reading-question-1j">
+				<statement>
+					<p>
+						Which of the following correctly converts this <pf>for</pf>-loop to a <pf>while</pf>-loop?
+					</p>
+					<program language="matlab">
+						total = 0;
+						for k = 1:5
+							total = total + k;
+						end
+					</program>
+				</statement>
+				<choices randomize="no">
+					<choice>
+						<statement>
+							<program language="matlab">
+								total = 0;
+								while k &lt;= 5
+									total = total + k;
+									k = k + 1;
+								end
+							</program>
+						</statement>
+						<feedback><p>This is missing the initialization <pf>k = 1</pf> before the loop. Without it, <pf>k</pf> is undefined.</p></feedback>
+					</choice>
+					<choice>
+						<statement>
+							<program language="matlab">
+								total = 0;
+								k = 1;
+								while k &lt;= 5
+									total = total + k;
+								end
+							</program>
+						</statement>
+						<feedback><p>This loop never updates <pf>k</pf>, so <pf>k</pf> stays at 1 forever. You must include <pf>k = k + 1</pf> inside the loop body.</p></feedback>
+					</choice>
+					<choice correct="yes">
+						<statement>
+							<program language="matlab">
+								total = 0;
+								k = 1;
+								while k &lt;= 5
+									total = total + k;
+									k = k + 1;
+								end
+							</program>
+						</statement>
+						<feedback><p>This correctly initializes <pf>k</pf>, checks the condition, performs the work, and increments <pf>k</pf> each iteration.</p></feedback>
+					</choice>
+					<choice>
+						<statement>
+							<program language="matlab">
+								total = 0;
+								k = 0;
+								while k &lt;= 5
+									total = total + k;
+									k = k + 1;
+								end
+							</program>
+						</statement>
+						<feedback><p>This starts <pf>k</pf> at 0, so it adds 0 + 1 + 2 + 3 + 4 + 5 = 15 instead of 1 + 2 + 3 + 4 + 5 = 15. Wait <mdash/> the totals match here, but <pf>k</pf> takes the value 0, which the original <pf>for</pf>-loop does not. This is not equivalent.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="while-loop-reading-question-1k">
+				<statement>
+					<p>
+						Why does the following loop cause an error or unexpected behavior?
+					</p>
+					<program language="matlab">
+						total = 0;
+						k = 10;
+						while k &gt;= 1
+							total = total + k;
+						end
+					</program>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement><p>It runs forever because <pf>k</pf> is never updated inside the loop.</p></statement>
+						<feedback><p>Since <pf>k</pf> stays at 10, the condition <pf>10 &gt;= 1</pf> is always true. A line like <pf>k = k - 1</pf> is needed inside the loop body.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It runs 0 times because the condition is wrong.</p></statement>
+						<feedback><p>The condition <pf>10 &gt;= 1</pf> is true, so the loop body does run <mdash/> it just never stops.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It produces an error because <pf>k</pf> should start at 1, not 10.</p></statement>
+						<feedback><p>Starting <pf>k</pf> at 10 is valid. The problem is that <pf>k</pf> never changes.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It prints <pf>total = 55</pf> and exits normally.</p></statement>
+						<feedback><p>Without updating <pf>k</pf>, the loop keeps adding 10 to <pf>total</pf> indefinitely.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="while-loop-reading-question-1l">
+				<statement>
+					<p>
+						Give the correct <pf>loop_condition</pf> that allows <pf>x</pf> to double until it exceeds 100:
+					</p>
+					<program language="matlab">
+						x = 3;
+						while loop_condition
+							x = x * 2;
+						end
+					</program>
+					<p>
+						where <pf>loop_condition</pf> is <fillin answer="x &lt;= 100" mode="string" width="12"/>.
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<strcmp>x\s*&lt;=\s*100</strcmp>
+							<feedback><p>Correct. The loop continues while <pf>x</pf> is at most 100, so it exits once <pf>x</pf> exceeds 100.</p></feedback>
+						</test>
+						<test>
+							<strcmp>100\s*&gt;=\s*x</strcmp>
+							<feedback><p>This is technicallay correct, but reverse the inequality for clarity.</p></feedback>
+						</test>
+						<test>
+							<strcmp>x\s*&lt;\s*100</strcmp>
+							<feedback><p>Close! This would exit when <pf>x</pf> reaches exactly 100, not when it exceeds 100.</p></feedback>
+						</test>
+						<test>
+							<strcmp>100\s*&gt;\s*x</strcmp>
+							<feedback><p>Close! This would exit when <pf>x</pf> reaches exactly 100, not when it exceeds 100.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>The condition should keep the loop running while <pf>x</pf> has not yet exceeded 100.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+
+			<task label="while-loop-reading-question-1m">
+				<statement correct="yes">
+					<p>
+						A <pf>while</pf>-loop with a condition that is initially false will execute its body zero times.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						MATLAB checks the condition before the first iteration. If the condition is already false, the entire loop body is skipped and execution continues with the code after <pf>end</pf>.
+					</p>
+				</feedback>
+			</task>
+
+			<task label="while-loop-reading-question-1n">
+				<statement>
+					<p>
+						Which statement best describes when to use a <pf>for</pf>-loop in this chapter?
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement><p>Use it when you know the sequence of values or the number of repeats ahead of time.</p></statement>
+						<feedback><p>That is the main use case for <pf>for</pf>-loops in beginner MATLAB programming.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Use it only when you need nested loops.</p></statement>
+						<feedback><p>Nested loops are not required for ordinary repetition tasks.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Use it only when you need random numbers.</p></statement>
+						<feedback><p>Loops are useful for many repeated tasks, not just random-number tasks.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Use it only inside functions, not scripts.</p></statement>
+						<feedback><p><pf>for</pf>-loops work in both scripts and functions.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+		</exercise>
+
+		<exercise label="while-loop-drill-code-build-a" language="octave" adaptive="yes" indentation="hide">
+			<title>Halving until below 1</title>
+
+			<statement>
+				<p>
+					Put the blocks in order to create a script that starts with <pf>x = 100</pf> and repeatedly halves it until <pf>x</pf> drops below 1. Count and print the number of halvings.
+				</p>
+				<p>
+					<em>Use correct indentation to show which lines are inside the loop.</em>
+				</p>
+			</statement>
+
+			<blocks>
+				<block>	<cline>x = 100;											</cline>
+								<cline>count = 0;										</cline></block>
+				<block>	<cline>while x &gt;= 1							</cline></block>
+				<block>	<cline>	x = x / 2;									</cline>
+								<cline>	count = count + 1;					</cline></block>
+				<block>	<cline>end													</cline></block>
+				<block>	<cline>fprintf('count=%i\n',count)	</cline></block>
+			</blocks>
+		</exercise>
+
+		<exercise label="while-loop-drill-code-build-b" language="octave" adaptive="yes" indentation="hide">
+			<title>Sum until threshold</title>
+
+			<statement>
+				<p>
+					Put the blocks in order to create a script that adds <m>1 + 2 + 3 + \cdots</m> until the total first reaches or exceeds 50 and print the last integer added.
+				</p>
+				<p>
+					<em>Use correct indentation to show which lines are inside the loop.</em>
+				</p>
+			</statement>
+
+			<blocks>
+				<block>	<cline>total = 0;						</cline>
+								<cline>k = 0;								</cline></block>
+				<block>	<cline>while total &lt; 50	</cline></block>
+				<block>	<cline>	k = k + 1;					</cline>
+								<cline>	total = total + k;	</cline></block>
+				<block>	<cline>end									</cline></block>
+				<block>	<cline>fprintf('k=%i\n',k)	</cline></block>
+			</blocks>
+		</exercise>
+
+		<exercise label="while-loop-drill-code-build-c" language="octave" adaptive="yes" indentation="hide">
+			<title>Doubling past a target</title>
+
+			<statement>
+				<p>
+					Put the blocks in order to create a script that repeatedly doubles <pf>x</pf> until it exceeds <pf>N</pf>. Count how many doublings were performed.
+				</p>
+				<p>
+					<em>Use correct indentation to show which lines are inside the loop.</em>
+				</p>
+			</statement>
+
+			<blocks>
+				<block>	<cline>x = 3;							</cline>
+							<cline>N = 200;						</cline>
+								<cline>ct = 0;					</cline></block>
+				<block>	<cline>while x &lt;= N				</cline></block>
+				<block>	<cline>	x = x * 2;				</cline>
+								<cline>	ct = ct + 1;	</cline></block>
+				<block>	<cline>end									</cline></block>
+				<block>	
+					<cline>fprintf('steps=%i\n',ct)</cline>
+					<cline>fprintf('⇒ x=%i\n',x)</cline>
+				</block>
+			</blocks>
+		</exercise>
+
+		<exercise label="while-loop-drill-code-build-d" language="octave" adaptive="yes" indentation="hide">
+			<title>Interest until doubled</title>
+
+			<statement>
+				<p>
+					Place the blocks to construct a function called <pf>double</pf> that returns how many years it takes for a balance to double given an annual interest rate.
+				</p>
+				<p>
+					Inputs: <pf>r</pf> = the interest rate (e.g. 0.05 for 5%), <pf>bal</pf> = balance.
+				</p>
+				<p>
+					Output: <pf>yrs</pf> = the number of years to double.
+				</p>
+				<p>
+					<em>Use correct indentation to show which lines are inside the loop.</em>
+				</p>
+			</statement>
+
+			<blocks>
+				<block>	<cline>function yrs=double(bal,r)	</cline></block>
+				<block>	<cline>	goal = 2 * bal;										</cline>
+								<cline>	yrs = 0;													</cline></block>
+				<block>	<cline>	while bal &lt; goal								</cline></block>
+				<block>	<cline>		bal = bal + bal * r;						</cline>
+								<cline>		yrs = yrs + 1;									</cline></block>
+				<block>	<cline>	end																</cline>
+								<cline>end																</cline></block>
+			</blocks>
+		</exercise>
+
+	</reading-questions>
+
+	<reading-questions xml:id="while-loop-coding-practice" label="while-loop-coding-practice">
+		<title>🧑🏻‍💻 Coding Practice</title>
+
+		<introduction>
+			<p>
+				These questions and activities help you practice the concepts covered in this section. Try to answer each question on your own before checking the provided solutions.
+			</p>
+		</introduction>
+
+		<exercise xml:id="while-loop-drills" label="while-loop-drills">
+			<title><pf>while</pf> Loop Drills</title>
+
+				<task label="while-loop-drill-expand-1">
+					<statement>
+						<p>
+							Expand each <pf>while</pf>-loop into equivalent repeated code. Write out each iteration as if there were no loop at all.
+						</p>
+						<program language="matlab" line-numbers="yes">
+							x = 1
+							while x &lt; 10
+								x = x * 2
+							end
+						</program>
+						<sage language="octave">
+							<input>
+								%─── TYPE YOUR CODE HERE ───%
+
+								%───────────────────────────%
+							</input>
+						</sage>
+						<p>
+							When done, press <kbd>Evaluate</kbd> to confirm the final value: <pf>x = 16</pf>.
+						</p>
+					</statement>
+					<solution component="example-solution">
+						<sidebyside widths="48% 48%">
+							<stack>
+								<p>Executed code lines ⤵︎</p>
+								<program language="matlab">
+									x = 1      % line 1
+									x = x * 2  % line 3 ⟳
+									x = x * 2  % line 3 ⟳
+									x = x * 2  % line 3 ⟳
+									x = x * 2  % line 3 ⟳✖
+								</program>
+								<p><ul><li><pf>⟳</pf> = inside the loop,</li><li><pf>⟳✖</pf> = exiting the loop.</li></ul></p>
+							</stack>
+							<stack>
+								<p>Tracked <pf>x</pf> values ⤵︎</p>
+								<program language="matlab">
+									x = 1  % x &lt; 10 ➝ true
+									x = 2  % x &lt; 10 ➝ true
+									x = 4  % x &lt; 10 ➝ true
+									x = 8  % x &lt; 10 ➝ true
+									x = 16 % x &lt; 10 ➝ false
+								</program>
+							</stack>
+						</sidebyside>
+					</solution>
+				</task>
+
+				<task label="while-loop-drill-expand-2">
+					<statement>
+						<p>
+							Expand each <pf>while</pf>-loop into equivalent repeated code.
+						</p>
+						<program language="matlab" line-numbers="yes">
+							n = 100
+							step = 0
+							while n &gt;= 10
+								n = floor(n / 10)
+								step = step + 1
+							end
+						</program>
+						<sage language="octave">
+							<input>
+								%─── TYPE YOUR CODE HERE ───%
+
+								%───────────────────────────%
+							</input>
+						</sage>
+						<p>
+							When done, press <kbd>Evaluate</kbd> to confirm the final values: <pf>step = 2</pf>, <pf>n = 1</pf>.
+						</p>
+					</statement>
+					<solution component="example-solution">
+						<sidebyside widths="50% 48%">
+							<stack>
+								<p>Executed code lines ⤵︎</p>
+								<program language="matlab">
+									n = 100           % line 1
+									step = 0          % line 2
+									n = floor(n / 10) % line 4 ⟳
+									step = step + 1   % line 5 ⟳
+									n = floor(n / 10) % line 4 ⟳
+									step = step + 1   % line 5 ⟳✖
+								</program>
+								<p><ul><li><pf>⟳</pf> = inside the loop,</li><li><pf>⟳✖</pf> = exiting the loop.</li></ul></p>
+							</stack>
+							<stack>
+								<p>Tracked <pf>n</pf>, <pf>step</pf> values ⤵︎</p>
+								<program language="matlab">
+									n = 100   % n &gt;= 10 ➝ true
+									step = 0
+									n = 10    % n &gt;= 10 ➝ true
+									step = 1
+									n = 1     % n &gt;= 10 ➝ false
+									step = 2
+								</program>
+							</stack>
+						</sidebyside>
+					</solution>
+				</task>
+
+				<task label="while-loop-drill-expand-3">
+					<statement>
+						<p>
+							Expand each <pf>while</pf>-loop into equivalent repeated code.
+						</p>
+						<program language="matlab" line-numbers="yes">
+							k = 5
+							total = 0
+							while k &gt;= 1
+								k = k - 2
+								total = total + k
+							end
+						</program>
+						<sage language="octave">
+							<input>
+								%─── TYPE YOUR CODE HERE ───%
+
+								%───────────────────────────%
+							</input>
+						</sage>
+						<p>
+							When done, press <kbd>Evaluate</kbd> to confirm the final values: <pf>total = 3</pf>, <pf>k = -1</pf>.
+						</p>
+					</statement>
+					<solution component="example-solution">
+						<sidebyside widths="52% 46%">
+							<stack>
+								<p>Executed code lines ⤵︎</p>
+								<program language="matlab">
+									k = 5              % line 1
+									total = 0          % line 2
+									k = k - 2          % line 4 ⟳
+									total = total + k  % line 5 ⟳
+									k = k - 2          % line 4 ⟳
+									total = total + k  % line 5 ⟳
+									k = k - 2          % line 4 ⟳
+									total = total + k  % line 5 ⟳✖
+								</program>
+								<p><ul><li><pf>⟳</pf> = inside the loop,</li><li><pf>⟳✖</pf> = exiting the loop.</li></ul></p>
+							</stack>
+							<stack>
+								<p>Tracked <pf>total</pf>, <pf>k</pf> values ⤵︎</p>
+								<program language="matlab">
+									k = 5      % k &gt;= 1 ➝ true
+									total = 0
+									k = 3      % k &gt;= 1 ➝ true
+									total = 3
+									k = 1      % k &gt;= 1 ➝ true
+									total = 4
+									k = -1     % k &gt;= 1 ➝ false
+									total = 3  % loop exits here
+								</program>
+							</stack>
+						</sidebyside>
+					</solution>
+				</task>
+
+				<task label="while-loop-drill-expand-4">
+					<statement>
+						<p>
+							Expand each <pf>while</pf>-loop into equivalent repeated code.
+						</p>
+						<program language="matlab">
+							a = 30
+							b = 12
+							while b ~= 0
+								r = mod(a, b)
+								a = b
+								b = r
+							end
+						</program>
+						<sage language="octave">
+							<input>
+								%─── TYPE YOUR CODE HERE ───%
+
+								%───────────────────────────%
+							</input>
+						</sage>
+						<p>
+							When done, press <kbd>Evaluate</kbd> to confirm the final values: <pf>a = 6</pf>, <pf>b = 0</pf>, <pf>r = 0</pf>.
+						</p>
+					</statement>
+					<solution component="example-solution">
+						<sidebyside widths="48% 48%">
+							<stack>
+								<p>Executed code lines ⤵︎</p>
+								<program language="matlab">
+									a = 30        % line 1
+									b = 12        % line 2
+									r = mod(a, b) % line 4 ⟳
+									a = b         % line 5 ⟳
+									b = r         % line 6 ⟳
+									r = mod(a, b) % line 4 ⟳
+									a = b         % line 5 ⟳
+									b = r         % line 6 ⟳✖
+								</program>
+								<p><ul><li><pf>⟳</pf> = inside the loop,</li><li><pf>⟳✖</pf> = exiting the loop.</li></ul></p>
+							</stack>
+							<stack>
+								<p>Tracked <pf>a</pf>, <pf>b</pf>, <pf>r</pf> values ⤵︎</p>
+								<program language="matlab">
+									a = 30
+									b = 12 % b ~= 0 ➝ true
+									r = 6
+									a = 12
+									b = 6  % b ~= 0 ➝ true
+									r = 0
+									a = 6
+									b = 0  % b ~= 0 ➝ false
+								</program>
+							</stack>
+						</sidebyside>
+						
+					</solution>
+				</task>
+
+				<task label="while-loop-drill-write-c">
+					<statement>
+						<p>
+							Write a <pf>while</pf>-loop that prints the following countdown and message. Use a variable <pf>n</pf> that starts at <pf>5</pf> and decreases by 1.
+						</p>
+						<pre>
+							5
+							4
+							3
+							2
+							1
+							Liftoff!
+						</pre>
+						<sage language="octave">
+							<input>
+								n = 5;
+								%─── TYPE YOUR CODE HERE ───%
+
+
+								%───────────────────────────%
+								fprintf('Liftoff!\n');
+							</input>
+						</sage>
+					</statement>
+					<solution component="example-solution">
+						<program language="matlab">
+							n = 5;
+							while n &gt;= 1
+								fprintf('%i\n', n);
+								n = n - 1;
+							end
+							fprintf('Liftoff!\n');
+						</program>
+					</solution>
+				</task>
+
+				<task label="while-loop-drill-write-b">
+					<statement>
+						<p>
+							Write a <pf>while</pf>-loop that starts with <pf>x = 1000</pf> and repeatedly divides <pf>x</pf> by 3 (using <pf>floor</pf>) until <pf>x</pf> reaches 0. Count how many divisions are needed and store the count in <pf>steps</pf>.
+						</p>
+						<sage language="octave">
+							<input>
+								x = 1000;
+								steps = 0;
+								%─── TYPE YOUR CODE HERE ───%
+
+
+								%───────────────────────────%
+								fprintf('steps = %i\n', steps);
+							</input>
+						</sage>
+						<p>
+							When done, evaluate and confirm it prints <pf>steps = 7</pf>.
+						</p>
+					</statement>
+					<solution component="example-solution">
+						<program language="matlab">
+							x = 1000;
+							steps = 0;
+							while x &gt; 0
+								x = floor(x / 3);
+								steps = steps + 1;
+							end
+							fprintf('steps = %i\n', steps);
+						</program>
+					</solution>
+				</task>
+
+				<task label="while-loop-drill-write-d">
+					<statement>
+						<p>
+							Write a <pf>while</pf>-loop that finds the smallest power of 2 that is greater than a given number <pf>N</pf>. Store the power in <pf>result</pf>.
+						</p>
+						<sage language="octave">
+							<input>
+								N = 1000;
+								result = 1;
+								%─── TYPE YOUR CODE HERE ───%
+
+
+								%───────────────────────────%
+								fprintf('result = %i\n', result);
+							</input>
+						</sage>
+						<p>
+							When done, evaluate and confirm it prints <pf>result = 1024</pf>.
+						</p>
+					</statement>
+					<solution component="example-solution">
+						<program language="matlab">
+							N = 1000;
+							result = 1;
+							while result &lt;= N
+								result = result * 2;
+							end
+							fprintf('result = %i\n', result);
+						</program>
+					</solution>
+				</task>
+				
+				<task label="while-loop-drill-write-3">
+					<statement>
+						<p>
+							Write a <pf>while</pf>-loop that finds the smallest value of <m>N</m> needed so that
+							<md>\sum_{k=1}^N k = 1 + 2 + 3 + \cdots + N \ge 123456</md>.
+						</p>
+						<sage language="octave">
+							<input>
+								total = 0;
+								%─── TYPE YOUR CODE HERE ───%
+								
+
+								%───────────────────────────%
+								fprintf('smallest N = %i, total = %i\n', N, total);
+							</input>
+						</sage>
+					</statement>
+					<solution component="example-solution">
+						<p>
+							Here is one possible solution:
+						</p>
+						<program language="matlab">
+							total = 0;
+							%─── TYPE YOUR CODE HERE ───%
+							N = 0;
+							while total &lt; 123456
+								N = N + 1;
+								total = total + N;
+							end
+							%───────────────────────────%
+							fprintf('smallest N = %i, total = %i\n', N, total);
+						</program>
+					</solution>
+				</task>
+
+		</exercise>
+
+		<exercise xml:id="while-loop-convert-for-to-while" label="while-loop-convert-for-to-while">
+			<title>Converting <pf>for</pf> loops to <pf>while</pf> loops</title>
+				<task label="while-loop-drill-convert-a">
+					<statement>
+						<p>
+							Every <pf>for</pf>-loop can be rewritten as a <pf>while</pf>-loop. The pattern is:
+						</p>
+
+						<sidebyside widths="48% 48%">
+							<stack>
+								<p>for-loop ⤵︎</p>
+								<program language="matlab">
+									for k = start:step:stop
+										loop_body
+									end
+								</program>
+							</stack>
+							<stack>
+								<p>Equivalent while-loop ⤵︎</p>
+								<program language="matlab">
+									k = start;
+									while k &lt;= stop
+										loop_body
+										k = k + step;
+									end
+								</program>
+							</stack>
+						</sidebyside>
+
+						<p>
+							For each <pf>for</pf>-loop below, rewrite it as an equivalent <pf>while</pf>-loop. Replace each <pf>?</pf> with the appropriate code.
+						</p>
+						<program language="matlab">
+							total = 0;
+							for k = 1:5
+								total = total + k;
+							end
+							fprintf('total = %i\n', total)
+						</program>
+						<sage language="octave">
+							<input>
+								total = 0;
+								%─── TYPE YOUR CODE HERE ───%
+
+								%───────────────────────────%
+								fprintf('total = %i\n', total);
+							</input>
+						</sage>
+						<p>
+							When done, evaluate and confirm it prints <pf>total = 15</pf>.
+						</p>
+					</statement>
+					<solution component="example-solution">
+						<program language="matlab">
+							total = 0;
+							k = 1;
+							while k &lt;= 5
+								total = total + k;
+								k = k + 1;
+							end
+							fprintf('total = %i\n', total);
+						</program>
+					</solution>
+				</task>
+
+				<task label="while-loop-drill-convert-b">
+					<statement>
+						<program language="matlab">
+							product = 1;
+							for k = 2:2:10
+								product = product * k;
+							end
+							fprintf('product = %i\n', product)
+						</program>
+						<sage language="octave">
+							<input>
+								product = 1;
+								%─── TYPE YOUR CODE HERE ───%
+
+								%───────────────────────────%
+								fprintf('product = %i\n', product);
+							</input>
+						</sage>
+						<p>
+							When done, evaluate and confirm it prints <pf>product = 3840</pf>.
+						</p>
+					</statement>
+					<solution component="example-solution">
+						<program language="matlab">
+							product = 1;
+							k = 2;
+							while k &lt;= 10
+								product = product * k;
+								k = k + 2;
+							end
+							fprintf('product = %i\n', product);
+						</program>
+					</solution>
+				</task>
+
+				<task label="while-loop-drill-convert-c">
+					<statement>
+						<program language="matlab">
+							for n = 10:-3:1
+								fprintf('%d, ', n)
+							end
+							fprintf('\n')
+						</program>
+						<sage language="octave">
+							<input>
+								%─── TYPE YOUR CODE HERE ───%
+
+								%───────────────────────────%
+								fprintf('\n');
+							</input>
+						</sage>
+						<p>
+							When done, evaluate and confirm it prints <pf>10, 7, 4, 1,</pf>.
+						</p>
+					</statement>
+					<solution component="example-solution">
+						<program language="matlab">
+							n = 10;
+							while n &gt;= 1
+								fprintf('%d, ', n);
+								n = n - 3;
+							end
+							fprintf('\n');
+						</program>
+					</solution>
+				</task>
+
+				<task label="while-loop-drill-convert-d">
+					<statement>
+						<program language="matlab">
+							count = 0;
+							n = 20;
+							for k = 1:n
+								if mod(k, 4) == 0
+									count = count + 1;
+								end
+							end
+							fprintf('count = %i\n', count)
+						</program>
+						<sage language="octave">
+							<input>
+								count = 0;
+								n = 20;
+								%─── TYPE YOUR CODE HERE ───%
+
+								%───────────────────────────%
+								fprintf('count = %i\n', count);
+							</input>
+						</sage>
+						<p>
+							When done, evaluate and confirm it prints <pf>count = 5</pf>.
+						</p>
+					</statement>
+					<solution component="example-solution">
+						<program language="matlab">
+							count = 0;
+							n = 20;
+							k = 1;
+							while k &lt;= n
+								if mod(k, 4) == 0
+									count = count + 1;
+								end
+								k = k + 1;
+							end
+							fprintf('count = %i\n', count);
+						</program>
+					</solution>
+				</task>
+
+		</exercise>
+
+		<exercise xml:id="while-loop-activity-functions" label="while-loop-activity-functions">
+			<title>Writing Functions with for Loops</title>
+
+			<task label="while-loop-drill-pi-a">
+				<title>Approximating Pi</title>
+				<statement>
+					<p>
+						Rewrite the <pf>for</pf>-loop above as a <pf>while</pf>-loop that computes the first 10 terms of the Leibniz series. Verify that both versions give the same result.
+					</p>
+					<sage language="octave">
+						<input>
+							N = 10;  total = 0;
+							%─── TYPE YOUR CODE HERE ───%
+
+
+							%───────────────────────────%
+							approx = total * 4;
+							fprintf('          pi ≈ %10.8g\n', pi);
+							fprintf('approx of pi ≈ %10.8g\n', approx);
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						N = 10;  total = 0;
+						%─── TYPE YOUR CODE HERE ───%
+						k = 1;
+						while k &lt;= N
+							total = total + (-1)^(k+1) * 1/(2*k - 1);
+							k = k + 1;
+						end
+						%───────────────────────────%
+						approx = total * 4;
+						fprintf('          pi ≈ %10.8g\n', pi);
+						fprintf('approx of pi ≈ %10.8g\n', approx);
+					</program>
+				</solution>
+			</task>
+
+			<task label="while-loop-drill-pi-b">
+				<title>Approximating Pi</title>
+				<statement>
+				<p>
+					In <xref ref="sec-for-loop" text="custom">the previous section</xref>, you approximated <m>\pi</m> using the Leibniz formula:
+					<md>\frac{\pi}{4} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \frac{1}{9} - \cdots</md>
+					with a <pf>for</pf>-loop:
+				</p>
+
+				<program language="matlab">
+					N = 10;  total = 0;
+					for k = 1:N
+						total = total + (-1)^(k+1) * 1/(2*k - 1);
+					end
+					approx = total * 4;
+					fprintf('          pi ≈ %10.8g\n', pi);
+					fprintf('approx of pi ≈ %10.8g\n', approx);
+				</program>
+
+				<p>
+					Work through the tasks below to convert this to a <pf>while</pf>-loop.
+				</p>
+					<p>
+						Now update your <pf>while</pf>-loop so that instead of stopping after a 
+						fixed number of terms, it keeps adding terms until the approximation 
+						is within <pf>0.001</pf> of <pf>pi</pf>. Track the number of terms needed 
+						in <pf>N</pf>.
+					</p>
+
+					<sage language="octave">
+						<input>
+							N = 10;  total = 0;
+							%─── TYPE YOUR CODE HERE ───%
+
+
+							%───────────────────────────%
+							approx = total * 4;
+							fprintf('          pi ≈ %10.8g\n', pi);
+							fprintf('approx of pi ≈ %10.8g\n', approx);
+							fprintf('terms needed = %i\n', N);
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						N = 10;  total = 0;
+						%─── TYPE YOUR CODE HERE ───%
+						distFromPi = Inf;
+						while distFromPi &gt; 0.001
+							N = N + 1;
+							total = total + (-1)^(N+1) * 1/(2*N - 1);
+							distFromPi = abs(4 * total - pi);
+						end
+						%───────────────────────────%
+						approx = total * 4;
+						fprintf('          pi ≈ %10.8g\n', pi);
+						fprintf('approx of pi ≈ %10.8g\n', approx);
+						fprintf('terms needed = %i\n', N);
+					</program>
+				</solution>
+			</task>
+
+			<task label="while-loop-drill-pi-c">
+				<title>Approximating Pi</title>
+				<statement>
+					<p>
+						Introduce a variable called <pf>tol</pf> to represent the <q>closeness</q> tolerance. Experiment with the different tolerances: <pf>0.0001</pf> and <pf>0.00001</pf>. How does the number of terms change?
+					</p>
+					<sage language="octave">
+						<input>
+							N = 10;  total = 0;
+							%─── TYPE YOUR CODE HERE ───%
+
+
+							%───────────────────────────%
+							approx = total * 4;
+							fprintf('          pi ≈ %10.8g\n', pi);
+							fprintf('approx of pi ≈ %10.8g\n', approx);
+							fprintf('with tolerance = %10.8g\n', tol);
+							fprintf('terms needed = %i\n', N);
+						</input>
+					</sage>
+					<p>
+						Notice that each extra digit of accuracy requires roughly 10 times as many terms. This series converges very slowly.
+					</p>
+				</statement>
+				<solution>
+					<program language="matlab">
+						N = 10;  total = 0;
+						%─── TYPE YOUR CODE HERE ───%
+						tol = 0.001;
+						distFromPi = Inf;
+						while distFromPi &gt; tol
+							N = N + 1;
+							total = total + (-1)^(N+1) * 1/(2*N - 1);
+							distFromPi = abs(4 * total - pi);
+						end
+						%───────────────────────────%
+						approx = total * 4;
+						fprintf('          pi ≈ %10.8g\n', pi);
+						fprintf('approx of pi ≈ %10.8g\n', approx);
+						fprintf('with tolerance = %10.8g\n', tol);
+						fprintf('terms needed = %i\n', N);
+					</program>
+				</solution>
+			</task>
+
+			<task label="while-loop-drill-doubling">
+				<statement>
+
+					<p>
+						Write a function <pf>doubleUntil(x, N)</pf> that uses a <pf>while</pf>-loop to determine how many times <pf>x</pf> must be doubled before it exceeds <pf>N</pf>. Return the number of doublings and the final value.
+					</p>
+
+					<p>
+						For example, if <m>x = 3</m> and <m>N = 20</m>, then repeatedly doubling <m>3</m> gives: 
+						<md>
+							3 \overset{1}{\to} 6 \overset{2}{\to} 12 \overset{3}{\to} 24
+						</md>.
+						So, <m>3</m> was doubled <m>3</m> times and the final value was <m>24</m>.
+					</p>
+
+					<tabular valign="top" top="minor">
+						<col width="11%" halign="right" />
+						<col width="15%" halign="left" />
+						<col width="28%" halign="center" />
+						<col width="46%" halign="left" />
+						<row>
+							<cell>Inputs:</cell>
+							<cell><p><pf>x</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>positive starting value</p></cell>
+						</row>
+						<row>
+							<cell></cell>
+							<cell><p><pf>N</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>threshold to exceed</p></cell>
+						</row>
+						<row>
+							<cell>Outputs:</cell>
+							<cell><p><pf>count</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>number of doublings performed</p></cell>
+						</row>
+						<row bottom="minor">
+							<cell></cell>
+							<cell><p><pf>final</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>final value after the last doubling</p></cell>
+						</row>
+					</tabular>
+
+					<sidebyside widths="58% 40%">
+						<stack>
+							<p>Test Cases ⤵︎</p>
+							<program language="matlab">
+								[c, v] = doubleUntil(5, 76)
+								[c, v] = doubleUntil(13.2, 52.7)
+								[c, v] = doubleUntil(3, 2)
+							</program>
+						</stack>
+						<stack>
+							<p>Expected ⤵︎</p>
+							<program language="matlab">
+								c = 4   v = 80
+								c = 2   v = 52.8
+								c = 0   v = 3
+							</program>
+						</stack>
+					</sidebyside>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						function [count, final] = doubleUntil(x, N)
+							count = 0;
+							final = x;
+
+							while final &lt;= N
+								final = 2 * final;
+								count = count + 1;
+							end
+						end
+					</program>
+				</solution>
+			</task>
+
+			<task label="while-loop-drill-digit-count">
+				<statement>
+					<p>
+						Write a function <pf>numDigits(n)</pf> that takes a positive integer <pf>n</pf> and returns the number of digits in <pf>n</pf>.
+					</p>
+
+					<p>
+						Use a <pf>while</pf>-loop that repeatedly divides the number by 10 (moving the decimal point one place left) and counts how many times this can be done before the number becomes less than 1.
+					</p>
+
+					<tabular valign="top" top="minor">
+						<col width="11%" halign="right" />
+						<col width="15%" halign="left" />
+						<col width="28%" halign="center" />
+						<col width="46%" halign="left" />
+						<row>
+							<cell>Inputs:</cell>
+							<cell><p><pf>n</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>positive integer</p></cell>
+						</row>
+						<row bottom="minor">
+							<cell>Outputs:</cell>
+							<cell><p><pf>count</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>number of digits in <pf>n</pf></p></cell>
+						</row>
+					</tabular>
+
+					<sidebyside widths="48% 50%">
+						<stack>
+							<p>Test Cases ⤵︎</p>
+							<program language="matlab">
+								count = numDigits(7)
+								count = numDigits(42)
+								count = numDigits(10000)
+								count = numDigits(938271)
+							</program>
+						</stack>
+						<stack>
+							<p>Expected ⤵︎</p>
+							<program language="matlab">
+								count = 1
+								count = 2
+								count = 5
+								count = 6
+							</program>
+						</stack>
+					</sidebyside>
+				</statement>
+				<!-- private-solution: while-loop-activity-functions.1 -->
+			</task>
+
+			<task label="while-loop-drill-interest">
+				<statement>
+					<p>
+						Write a function <pf>yearsToDouble(rate)</pf> that determines how many years it takes for an investment to double at a given annual interest rate. Each year, the balance grows by <pf>balance = balance * (1 + rate)</pf>. Assume an initial balance of $1.
+					</p>
+
+					<tabular valign="top" top="minor">
+						<col width="11%" halign="right" />
+						<col width="15%" halign="left" />
+						<col width="28%" halign="center" />
+						<col width="46%" halign="left" />
+						<row>
+							<cell>Inputs:</cell>
+							<cell><p><pf>rate</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>annual interest rate as a decimal (e.g., 0.05 for 5%)</p></cell>
+						</row>
+						<row bottom="minor">
+							<cell>Outputs:</cell>
+							<cell><p><pf>years</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>number of years to at least double the investment</p></cell>
+						</row>
+					</tabular>
+
+					<sidebyside widths="55% 43%">
+						<stack>
+							<p>Test Cases ⤵︎</p>
+							<program language="matlab">
+								years = yearsToDouble(0.05)
+								years = yearsToDouble(0.10)
+								years = yearsToDouble(0.01)
+							</program>
+						</stack>
+						<stack>
+							<p>Expected ⤵︎</p>
+							<program language="matlab">
+								years = 15
+								years = 8
+								years = 70
+							</program>
+						</stack>
+					</sidebyside>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						function years = yearsToDouble(rate)
+							balance = 1;
+							goal = 2;
+							years = 0;
+
+							while balance &lt; goal
+								balance = balance * (1 + rate);
+								years = years + 1;
+							end
+						end
+					</program>
+				</solution>
+			</task>
+
+			<task label="activity-change-machine-b">
+				<statement>
+					<p>
+						Write a function called <pf>makeChange</pf> that breaks a number of cents into quarters, dimes, nickels, and pennies using the greedy algorithm.
+					</p>
+
+					<p>
+						Use a separate <pf>while</pf>-loop for each coin type. Start with quarters, then dimes, then nickels, and finally pennies. Return the number of each coin used and <pf>totalCoins</pf>, the total number of coins in the final breakdown.
+					</p>
+
+					<p>
+						For U.S. coins, this greedy process gives the fewest coins possible.
+					</p>
+
+					<tabular valign="top" top="minor">
+						<col width="11%" halign="right" />
+						<col width="15%" halign="left" />
+						<col width="28%" halign="center" />
+						<col width="46%" halign="left"/>
+						<row>
+							<cell>Inputs:</cell>
+							<cell><p><pf>amount</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>nonnegative integer</p></cell>
+						</row>
+						<row>
+							<cell>Outputs:</cell>
+							<cell><p><pf>q</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>number of quarters used</p></cell>
+						</row>
+						<row>
+							<cell></cell>
+							<cell><p><pf>d</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>number of dimes used</p></cell>
+						</row>
+						<row>
+							<cell></cell>
+							<cell><p><pf>n</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>number of nickels used</p></cell>
+						</row>
+						<row>
+							<cell></cell>
+							<cell><p><pf>p</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>number of pennies used</p></cell>
+						</row>
+						<row bottom="minor">
+							<cell></cell>
+							<cell><p><pf>change</pf></p></cell>
+							<cell><p>(1x1) double</p></cell>
+							<cell><p>total number of coins used</p></cell>
+						</row>
+					</tabular>
+
+					<sidebyside widths="54% 44%">
+						<stack>
+							<p>Test Cases ⤵︎</p>
+							<program language="matlab">
+								[q, d, n, p, tot] = makeChange(99)
+								[q, d, n, p, tot] = makeChange(41)
+								[q, d, n, p, tot] = makeChange(30)
+							</program>
+						</stack>
+						<stack>
+							<p>Expected ⤵︎</p>
+							<program language="matlab">
+								q=3, d=2, n=0, p=4, tot=9
+								q=1, d=1, n=1, p=1, tot=4
+								q=1, d=0, n=1, p=0, tot=2
+							</program>
+						</stack>
+					</sidebyside>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						function [quarters, dimes, nickels, pennies, totalCoins] = makeChange(amount)
+							quarters = 0;
+							dimes = 0;
+							nickels = 0;
+							pennies = 0;
+							remainder = amount;
+
+							while remainder &gt;= 25
+								remainder = remainder - 25;
+								quarters = quarters + 1;
+							end
+
+							while remainder &gt;= 10
+								remainder = remainder - 10;
+								dimes = dimes + 1;
+							end
+
+							while remainder &gt;= 5
+								remainder = remainder - 5;
+								nickels = nickels + 1;
+							end
+
+							while remainder &gt;= 1
+								remainder = remainder - 1;
+								pennies = pennies + 1;
+							end
+
+							totalCoins = quarters + dimes + nickels + pennies;
+						end
+					</program>
+				</solution>
+			</task>
+
+		</exercise>
+	</reading-questions>
+
+</section>

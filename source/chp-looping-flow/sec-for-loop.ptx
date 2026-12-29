@@ -1,0 +1,1769 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-for-loop" label="sec-for-loop"> 
+	<title>For Loops</title>
+
+	<subsection xml:id="subsec-for-loop">
+		<title>The for-Loop</title>
+		
+		<p>
+			Loops are a powerful tool for automating repetitive tasks. They allow you to execute the same block of code multiple times with different values, which is essential for many programming tasks. In this chapter, we will explore the first of two types of loops in MATLAB: the <pf>for</pf>-loop.
+		</p>
+
+		<p>
+			Imagine you want to print the message <q>Hello!</q> five times. Without loops, you would write the same command repeatedly. With a loop, it is much cleaner:
+		</p>
+
+		<sidebyside widths="48% 48%">
+			<stack>
+				<p>Without a loop ⤵︎</p>
+				<program language="matlab">
+					fprintf('Hello!\n')
+					fprintf('Hello!\n')
+					fprintf('Hello!\n')
+					fprintf('Hello!\n')
+					fprintf('Hello!\n')
+				</program>
+			</stack>
+			<stack>
+				<p>With a loop ⤵︎</p>
+				<program language="matlab">
+					for i = 1:5
+						fprintf('Hello!\n')
+					end
+				</program>
+			</stack>
+		</sidebyside>
+
+		<p>
+			The <pf>for</pf>-loop version is shorter, clearer, and easier to modify. If you later need 100 repetitions instead of 5, you only change one number rather than copying and pasting 95 more lines.
+		</p>
+
+		<p>
+			There are two basic options for defining a <pf>for</pf> loop in MATLAB:
+		</p>
+
+		<sidebyside widths="48% 48%">
+			<program language="matlab">
+				% Fixed range with step size
+				for k = start:step:stop
+					blockToRepeat
+				end
+			</program>
+			<program language="matlab">
+				% Explicit list of values
+				for k = [v1, v2, v3, ... vn]
+					blockToRepeat
+				end
+			</program>
+		</sidebyside>
+
+		<p>
+			Key rules:
+			<ul marker="square">
+				<li>The variable <pf>k</pf> is called the <term>loop variable</term> or <term>loop index</term> and can be named anything.</li>
+				<li>The loop automatically updates <pf>k</pf> to the next value after each iteration.</li>
+				<li>Every <pf>for</pf>-loop must end with <pf>end</pf>.</li>
+				<li>You can place any code inside a loop, including other loops.</li>
+			</ul>
+		</p>
+
+		<table>
+			<title>Sample Usage of <pf>start:step:stop</pf> When you don't specify a step, it defaults to 1.</title>
+			<tabular halign="center" top="minor" bottom="minor" left="minor" right="minor">
+				<row header="yes">
+					<cell>Expression</cell>
+					<cell>Resulting List</cell>
+				</row>
+				<row>
+					<cell><pf>1:10</pf></cell><cell><pf>[1, 2, 3, ..., 10]</pf></cell>
+				</row>
+				<row>
+					<cell><pf>1:2:10</pf></cell><cell><pf>[1, 3, 5, 7, 9]</pf></cell>
+				</row>
+				<row>
+					<cell><pf>1:n</pf></cell><cell><pf>[1, 2, 3, ..., n]</pf></cell>
+				</row>
+				<row>
+					<cell><pf>n:-1:1</pf></cell><cell><pf>[n, n-1, n-2, ..., 1]</pf></cell>
+				</row>
+				<row>
+					<cell><pf>0.5:0.5:2</pf></cell><cell><pf>[0.5, 1.0, 1.5, 2.0]</pf></cell>
+				</row>
+			</tabular>
+		</table>
+
+		<exercise label="for-loop-reading-ckpt-1">
+			<title>For-Loop Structure Quiz</title>
+
+			<task label="looping-structures-reading-ckpt-1a">
+				<statement correct="yes">
+					<p>
+						In a <pf>for</pf>-loop, the loop variable is automatically updated to the next value after each iteration.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						MATLAB handles the loop variable update automatically, so you don't need to manually increment it.
+					</p>
+				</feedback>
+			</task>
+
+			<task label="looping-structures-reading-ckpt-1b">
+				<statement>
+					<p>
+						What list of values does <pf>5:2:15</pf> produce?
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement>
+							<p>
+								<pf>[5, 7, 9, 11, 13, 15]</pf>
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								Correct! The loop starts at 5, adds 2 each time, and stops at or before 15.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								<pf>[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]</pf>
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								This would be <pf>5:15</pf> (step size defaults to 1 when omitted).
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								<pf>[5, 10, 15]</pf>
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								This would be <pf>5:5:15</pf> with a step size of 5, not 2.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								<pf>[2, 4, 6, 8, 10, 12, 14]</pf>
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								The start value is 5, not 2. This would be <pf>2:2:14</pf>.
+							</p>
+						</feedback>
+					</choice>
+				</choices>
+			</task>
+
+		</exercise>
+		
+		<p>
+			Here is a concrete example showing repeated calculations. Suppose you want to compute and display several powers of 2. Without a loop, you must explicitly write each calculation:
+		</p>
+
+		<sidebyside widths="48% 48%">
+			<stack>
+				<p>Without Loops ⤵︎</p>
+				<program language="matlab">
+					n = 1;
+					x = 2^n;
+					fprintf('2^%i = %i\n', n, x)
+
+					n = 2;
+					x = 2^n;
+					fprintf('2^%i = %i\n', n, x)
+
+					n = 3;
+					x = 2^n;
+					fprintf('2^%i = %i\n', n, x)
+
+					n = 4;
+					x = 2^n;
+					fprintf('2^%i = %i\n', n, x)
+
+					n = 5;
+					x = 2^n;
+					fprintf('2^%i = %i\n', n, x)
+				</program>
+			</stack>
+			<stack>
+				<p>With a for-Loop ⤵︎</p>
+				<program language="matlab">
+					for n = 1:5
+						x = 2^n;
+						fprintf('2^%i = %i\n', n, x)
+					end
+				</program>
+			</stack>
+		</sidebyside>
+
+		<p>
+			Both versions produce the same output: <c>2^1 = 2</c>, <c>2^2 = 4</c>, <c>2^3 = 8</c>, <c>2^4 = 16</c>, and <c>2^5 = 32</c>. The loop version eliminates redundancy by automatically updating the loop variable <pf>n</pf> from 1 to 5.
+		</p>
+
+		<example xml:id="ex_forexampleonsums">
+			<title>Accumulating a Sum</title>
+
+			<statement>
+				<p>
+					A common loop pattern is <term>accumulation</term>: 
+					start with an initial value, then repeatedly update it. 
+					Also known as a <term>running sum</term>. 
+					Here we compute the sum <m>1+2+3+4+5</m>:
+				</p>
+
+				<program language="matlab">
+					<code>
+						totalSum = 0; % initialize
+						for i = 1:5
+							totalSum = totalSum + i;
+						end
+						fprintf('Total Sum: %i\n', totalSum)
+					</code>
+				</program>
+
+				<p>
+					Here, <pf>totalSum</pf> starts at 0, then increases by 1, then 2, and so on, reaching 15.
+				</p>
+
+				<p>Expanded loop for the accumulation of <pf>totalSum</pf> ⤵︎</p>
+				<program language="matlab">
+					totalSum = 0;
+					i = 1;
+					totalSum = totalSum + i;   % = 0 + 1 = 1;
+					i = 2;
+					totalSum = totalSum + i;   % = 1 + 2 = 3;
+					i = 3;
+					totalSum = totalSum + i;   % = 3 + 3 = 6;
+					i = 4;
+					totalSum = totalSum + i;   % = 6 + 4 = 10;
+					i = 5;
+					totalSum = totalSum + i;   % = 10 + 5 = 15;
+				</program>
+
+			</statement>
+
+		</example>
+
+		<example xml:id="ex_factorial">
+			<title>Factorial</title>
+
+			<statement>
+				<p>
+					This example shows another accumulation pattern: a running product, called a <term>factorial</term>:
+					<md>n! = 1 \cdot 2 \cdot 3 \cdots n</md>.
+				</p>
+
+				<sidebyside widths="52% 44%">
+					<stack>
+						<p>Loop version ⤵︎</p>
+						<program language="matlab">
+							n = 6; % Compute 6! 
+
+							factorial = 1; % initialize
+							for k = 1:n
+								factorial = factorial * k;
+							end
+							fprintf('%i! = %i\n', n, factorial)
+						</program>
+					</stack>
+					<stack>
+						<p>Expanded version ⤵︎</p>
+						<program language="matlab">
+							factorial = 1; % initial
+							factorial = 1 * 1 = 1;
+							factorial = 1 * 2 = 2;
+							factorial = 2 * 3 = 6;
+							factorial = 6 * 4 = 24;
+							factorial = 24 * 5 = 120;
+							factorial = 120 * 6 = 720;
+						</program>
+					</stack>
+				</sidebyside>
+
+				<p>
+					After the loop completes, <pf>factorial</pf> holds <m>1\cdot 2\cdot\cdots\cdot 6=720</m> (<m>6!</m>).
+				</p>
+			</statement>
+
+		</example>
+
+	</subsection>
+
+	<reading-questions xml:id="for-loop-reading-quiz" label="for-loop-reading-quiz">
+		<title>📖 Reading Quiz</title>
+		
+		<exercise label="for-loop-reading-question-1">
+			<title>For Loop Concepts</title>
+			
+			<task label="for-loop-reading-question-1a">
+				<statement>
+					<p>
+						Which line correctly starts a loop that runs exactly 7 times?
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice>
+						<statement><p><pf>for t = 0:7</pf></p></statement>
+						<feedback><p>This runs 8 times because it includes both 0 and 7.</p></feedback>
+					</choice>
+					<choice correct="yes">
+						<statement><p><pf>for t = 1:7</pf></p></statement>
+						<feedback><p>The values 1 through 7 give exactly 7 iterations.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>for t = 7</pf></p></statement>
+						<feedback><p>This runs only once with <pf>t = 7</pf>.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>for t = 7:-1</pf></p></statement>
+						<feedback><p>This is not a complete descending range.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="for-loop-reading-question-1b">
+				<statement>
+					<p>
+						Which statement best describes when to use a <pf>for</pf>-loop in this chapter?
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement><p>Use it when you know the sequence of values or the number of repeats ahead of time.</p></statement>
+						<feedback><p>That is the main use case for <pf>for</pf>-loops in beginner MATLAB programming.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Use it only when you need nested loops.</p></statement>
+						<feedback><p>Nested loops are not required for ordinary repetition tasks.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Use it only when you need random numbers.</p></statement>
+						<feedback><p>Loops are useful for many repeated tasks, not just random-number tasks.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Use it only inside functions, not scripts.</p></statement>
+						<feedback><p><pf>for</pf>-loops work in both scripts and functions.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="for-loop-reading-question-1c">
+				<statement>
+					<p>
+						What list of values does <pf>5:2:15</pf> produce?
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement>
+							<p>
+								<pf>[5, 7, 9, 11, 13, 15]</pf>
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								Correct! The loop starts at 5, adds 2 each time, and stops at or before 15.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								<pf>[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]</pf>
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								This would be <pf>5:15</pf> (step size defaults to 1 when omitted).
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								<pf>[5, 10, 15]</pf>
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								This would be <pf>5:5:15</pf> with a step size of 5, not 2.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								<pf>[2, 4, 6, 8, 10, 12, 14]</pf>
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								The start value is 5, not 2. This would be <pf>2:2:14</pf>.
+							</p>
+						</feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="for-loop-reading-question-1d">
+				<statement correct="yes">
+					<p>
+						If you run <pf>for k = 2:2:8</pf>, then <pf>k</pf> takes the values 2, 4, 6, and 8.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						The loop starts at 2, steps by 2, and stops at 8.
+					</p>
+				</feedback>
+			</task>
+
+			<task label="for-loop-reading-question-1e">
+				<statement correct="yes">
+					<p>
+						Every MATLAB <pf>for</pf>-loop must end with the keyword <pf>end</pf>.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						The <pf>end</pf> keyword closes the loop body so MATLAB knows where the repeated block stops.
+					</p>
+				</feedback>
+			</task>
+
+			<task label="for-loop-reading-question-1f">
+				<statement>
+					<p>
+						What happens when MATLAB runs the loop header <pf>for k = 5:2</pf>?
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement><p>The loop body runs 0 times.</p></statement>
+						<feedback><p>With the default step of 1, MATLAB cannot count up from 5 to reach 2, so the range is empty.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The loop body runs exactly 1 time, with <pf>k = 5</pf>.</p></statement>
+						<feedback><p>A <pf>for</pf>-loop iterates over the values in its range; an empty range produces no iterations.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The loop body runs exactly 1 time, with <pf>k = 2</pf>.</p></statement>
+						<feedback><p>If the range is empty, MATLAB never assigns a loop value.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>MATLAB produces an error because the start value is larger than the stop value.</p></statement>
+						<feedback><p>This situation does not cause an error; it simply produces 0 iterations.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="for-loop-reading-question-1g">
+				<statement>
+					<p>
+						In a loop header like <pf>for k = start:stop</pf>, what step size does MATLAB use if you do not write one?
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement><p>It uses a step size of 1.</p></statement>
+						<feedback><p>If you omit the step, MATLAB counts by 1 each iteration.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It uses a step size of 0.</p></statement>
+						<feedback><p>A step of 0 would never move to a new value, so MATLAB does not default to 0.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It uses a step size of 2.</p></statement>
+						<feedback><p>MATLAB only uses 2 if you explicitly write it (for example, <pf>start:2:stop</pf>).</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It chooses the step size automatically based on <pf>stop</pf>.</p></statement>
+						<feedback><p>The step size is not inferred; the default is 1 unless you specify otherwise.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="for-loop-reading-question-1h">
+				<statement correct="yes">
+					<p>
+						In the loop <pf>for k = 1:4</pf>, if the code inside the loop sets <pf>k = 99</pf>, the next iteration still uses the next value from the loop range.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						The loop iterates over the values determined by the loop header. Even if you assign a different value to the loop variable inside the body, MATLAB overwrites it with the next loop value on the next iteration.
+					</p>
+				</feedback>
+			</task>
+
+			<task label="for-loop-reading-question-1i">
+				<statement>
+					<p>
+						Suppose <pf>a = 3</pf>. How many times does this loop run?
+					</p>
+					<program language="matlab">
+						a = 3;
+						for k = a:2:(a+6)
+								fprintf('%d\n', k)
+						end
+					</program>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement><p>4 times</p></statement>
+						<feedback><p>The loop values are 3, 5, 7, 9, which gives 4 iterations.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>3 times</p></statement>
+						<feedback><p>With step 2 from 3 up to 9, there are 4 values: 3, 5, 7, 9.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>5 times</p></statement>
+						<feedback><p>The stop value is <pf>a+6 = 9</pf>, so the values stop at 9.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It depends on what gets printed in the loop body.</p></statement>
+						<feedback><p>The number of iterations is determined by the loop range, not by what the body prints.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="for-loop-reading-question-1j">
+				<statement correct="yes">
+					<p>
+						For a loop like <pf>for n = start:step:stop</pf> to count downward, the step must be negative and the start value must be larger than the stop value.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						A negative step moves the loop variable down. If the start is already below the stop, there is no way to reach the stop while moving downward, so the loop would run 0 times.
+					</p>
+				</feedback>
+			</task>
+
+			<task label="for-loop-reading-question-1k">
+				<statement correct="yes">
+					<p>
+						In a <pf>for</pf>-loop, the loop variable is automatically updated to the next value after each iteration.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						MATLAB handles the loop variable update automatically, so you don't need to manually increment it.
+					</p>
+				</feedback>
+			</task>
+
+			<task label="for-loop-reading-question-1l">
+				<statement>
+					<p>
+						Fill in the loop range so <pf>k</pf> takes the values 12, 9, 6, 3 (in that order):
+					</p>
+					<program language="matlab">
+						for k = __________
+								fprintf('%d\n', k)
+						end
+					</program>
+					<p>
+						Loop range: <fillin answer="12:-3:3" mode="string" width="10"/>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<strcmp use-answer="yes"/>
+							<feedback><p>Correct. A step of <pf>-3</pf> counts down by 3 each iteration.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Use <pf>12:-3:3</pf> to generate 12, 9, 6, 3.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+
+			<task label="for-loop-reading-question-1m">
+				<statement>
+					<p>
+						Consider the code below. Which statement best describes what happens?
+					</p>
+					<program language="matlab">
+						stop = 6;
+						for k = 1:stop
+								stop = 2;
+						end
+						fprintf('k ended at %d\n', k)
+					</program>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement><p>The loop still runs 6 iterations (k = 1,2,3,4,5,6).</p></statement>
+						<feedback><p>The loop range <pf>1:stop</pf> is determined when the loop begins; changing <pf>stop</pf> inside does not change the remaining iterations.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The loop stops early after <pf>k = 2</pf> because <pf>stop</pf> becomes 2.</p></statement>
+						<feedback><p>Changing <pf>stop</pf> inside the loop does not change the pre-determined loop values.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The loop runs forever because <pf>stop</pf> is reassigned.</p></statement>
+						<feedback><p>A <pf>for</pf>-loop does not run forever; it iterates over a finite range of values.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>MATLAB produces an error because you cannot change <pf>stop</pf> inside the loop.</p></statement>
+						<feedback><p>MATLAB allows this assignment; it just does not affect the loop range already chosen.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="for-loop-reading-question-1n">
+				<statement>
+					<p>
+						What list of values does <pf>5:2:15</pf> produce?
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement>
+							<p>
+								<pf>[5, 7, 9, 11, 13, 15]</pf>
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								Correct! The loop starts at 5, adds 2 each time, and stops at or before 15.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								<pf>[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]</pf>
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								This would be <pf>5:15</pf> (step size defaults to 1 when omitted).
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								<pf>[5, 10, 15]</pf>
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								This would be <pf>5:5:15</pf> with a step size of 5, not 2.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								<pf>[2, 4, 6, 8, 10, 12, 14]</pf>
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								The start value is 5, not 2. This would be <pf>2:2:14</pf>.
+							</p>
+						</feedback>
+					</choice>
+				</choices>
+			</task>
+
+		</exercise>
+
+		<exercise label="for-loop-activity-code-build-a" language="octave" adaptive="yes" indentation="hide">
+			<title>16 factorial</title>
+
+			<statement>
+				<p>
+					Put the blocks in order to create a script that computes and prints <pf>16!</pf>.
+				</p>
+				<p>
+					<em>Use correct indentation to show which lines are inside the loop.</em>
+				</p>
+			</statement>
+
+			<blocks>
+				<block><cline>fact = 1;						</cline></block>
+				<block><cline>for k = 1:16				</cline></block>
+				<block><cline>	fact = fact * k;	</cline></block>
+				<block><cline>end									</cline></block>
+				<block><cline>fprintf(fact)				</cline></block>
+			</blocks>
+
+			<solution component="example-solution">
+				<program language="matlab">
+					fact = 1;
+					for k = 1:16
+						fact = fact * k;
+					end
+					fprintf(fact)
+				</program>
+			</solution>
+		</exercise>
+
+		<exercise label="for-loop-activity-code-build-b" language="octave" adaptive="yes" indentation="hide">
+			<title>Print 1 through 8</title>
+
+			<statement>
+				<p>
+					Put the blocks in order to create a script that prints the integers from 1 through 8, one per line.
+				</p>
+				<p>
+					<em>Use correct indentation to show which lines are inside the loop.</em>
+				</p>
+			</statement>
+
+			<blocks>
+				<block><cline>for k = 1:8						</cline></block>
+				<block><cline>	fprintf('%i\n', k)	</cline></block>
+				<block><cline>end										</cline></block>
+			</blocks>
+		</exercise>
+
+		<exercise label="for-loop-activity-code-build-c" language="octave" adaptive="yes" indentation="hide">
+			<title>Sum of multiples of 3</title>
+
+			<statement>
+				<p>
+					Put the blocks in order to create a script that computes the sum of all multiples of 3 from 3 through 30. 
+					Store the result in <pf>total</pf>.
+				</p>
+				<p>
+					<em>Use correct indentation to show which lines are inside the loop.</em>
+				</p>
+			</statement>
+
+			<blocks>
+				<block><cline>total = 0;						</cline></block>
+				<block><cline>for k = 3:3:30				</cline></block>
+				<block><cline>	total = total + k;	</cline></block>
+				<block><cline>end										</cline></block>
+			</blocks>
+		</exercise>
+
+		<exercise label="for-loop-activity-code-build-d" language="octave" adaptive="yes" indentation="hide">
+			<title>Fahrenheit to Celsius Table</title>
+			<statement>
+				<p>
+					Put the blocks in order to create a script that prints a Fahrenheit-to-Celsius table for <pf>F = 0, 10, 20, 30, 40, 50</pf>.
+					Use the formula <m>C = (F-32)\cdot 5/9</m>. Print one row per value of <pf>F</pf> using <pf>fprintf</pf>.
+				</p>
+				<p>
+					<em>Use correct indentation to show which lines are inside the loop.</em>
+				</p>
+			</statement>
+
+			<blocks>
+				<block><cline>for F = 0:10:50									</cline></block>
+				<block><cline>	C = (F - 32) * 5/9						</cline></block>
+				<block><cline>	fprintf('%d F = %g C\n',F,C)	</cline></block>
+				<block><cline>end															</cline></block>
+			</blocks>
+				
+		</exercise>
+
+		<exercise label="for-loop-activity-code-build-e" language="octave" adaptive="yes" indentation="hide">
+			<title>Count Multiples of 6</title>
+			<statement>
+				<p>
+					Put the blocks in order to create a script that takes a positive integer <pf>n</pf> and counts how many integers from 1 through <pf>n</pf> are divisible by 6.
+				</p>
+				<p>
+					<em>Use correct indentation to show which lines are inside the loop.</em>
+				</p>
+			</statement>
+
+			<blocks>
+				<block><cline>n = 147;								</cline>
+							<cline>count = 0;							</cline></block>
+				<block><cline>for k = 1:n							</cline></block>
+				<block><cline>	if mod(k, 6) == 0			</cline></block>
+				<block><cline>		count = count + 1;	</cline></block>
+				<block><cline>	end										</cline>
+							<cline>end											</cline></block>
+			</blocks>
+		</exercise>
+
+		<exercise label="for-loop-activity-code-build-f" language="octave" adaptive="yes" indentation="hide">
+			<title>Sum of Floors</title>
+			<statement>
+				<p>
+					Put the blocks in order to create a script that takes a positive integer <pf>n</pf> and computes the sum:
+					<md>
+						\sum_{k=1}^{n} \left\lfloor\frac{k}{2}\right\rfloor 
+						= \left\lfloor\frac12\right\rfloor 
+						+ \left\lfloor\frac22\right\rfloor 
+						+ \left\lfloor\frac32\right\rfloor 
+						+ \cdots + \left\lfloor\frac{n}{2}\right\rfloor
+					</md>
+					where <m>\lfloor x \rfloor</m> is the floor of <m>x</m> (i.e., greatest integer less than or equal to <m>x</m>). Store the result in <pf>total</pf>.
+				</p>
+				<p>
+					<em>Use correct indentation to show which lines are inside the loop.</em>
+				</p>
+			</statement>
+
+			<blocks>
+				<block>	<cline>n = 20												</cline>
+								<cline>total = 0;										</cline> </block>
+				<block>	<cline>for k = 1:n									</cline> </block>
+				<block>	<cline>	total = total + floor(k/2);	</cline> </block>
+				<block>	<cline>end													</cline> </block>
+			</blocks>
+		</exercise>
+
+	</reading-questions>
+
+	<reading-questions xml:id="for-loop-coding-practice" label="for-loop-coding-practice">
+		<title>🧑🏻‍💻 Coding Practice</title>
+
+		<introduction>
+			<p>
+				These questions and activities help you practice the concepts covered in this section. Try to answer each question on your own before checking the provided solutions.
+			</p>
+		</introduction>
+
+		<exercise xml:id="for-loop-drills" label="for-loop-drills">
+			<title><pf>for</pf> Loop Drills</title>
+
+			<task label="for-loop-drill-rewrite-1">
+				<title>Repeated Code ➡ for Loop 1</title>
+				<statement>
+					<p>
+						Rewrite the repeated code as one <pf>for</pf>-loop. 
+						When done, press <kbd>Evaluate</kbd> and confirm it prints <pf>total = 30</pf>.
+					</p> 
+					<sage language="octave">
+						<input>
+							total = 0;
+							total = total + 2;
+							total = total + 4;
+							total = total + 6;
+							total = total + 8;
+							total = total + 10;
+							fprintf('total = %i\n', total);
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						total = 0;
+						for k = 2:2:10
+							total = total + k;
+						end
+						fprintf('total = %i\n', total);
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-rewrite-2">
+				<title>Repeated Code ➡ for Loop 2</title>
+				<statement>
+					<p>
+						Rewrite the repeated code as one <pf>for</pf>-loop. 
+						When done, press <kbd>Evaluate</kbd> and confirm it prints <pf>x = -7772</pf>.
+					</p>
+					<sage language="octave">
+						<input>
+							n = 4;
+							x = 1 - 3^2;
+							x = 2 - 4^3;
+							x = 3 - 5^4;
+							x = 4 - 6^5;
+							fprintf('x = %i\n', x);
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						n = 4;
+						for k = 1:n
+							x = k - (k+2)^(k+1);
+						end
+						fprintf('x = %i\n', x);
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-rewrite-3">
+				<title>Repeated Code ➡ for Loop 3</title>
+				<statement>
+					<p>
+						Rewrite the repeated code as one <pf>for</pf>-loop. 
+						When done, press <kbd>Evaluate</kbd> and confirm it prints <pf>x = -5</pf>.
+					</p>
+					<sage language="octave">
+						<input>
+							n = 6;
+							x = 10;
+							x = 10 - 3;
+							x = 7 - 3;
+							x = 4 - 3;
+							x = 1 - 3;
+							x = -2 - 3;
+							fprintf('x = %i\n', x);
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						n = 6;
+						x = 10;
+						for k = 1:n
+							x = x - 3;
+						end
+						fprintf('x = %i\n', x);
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-rewrite-4">
+				<title>Repeated Code ➡ for Loop 4</title>
+				<statement>
+					<p>
+						Rewrite the repeated code as one <pf>for</pf>-loop. 
+						When done, press <kbd>Evaluate</kbd> and confirm it prints: 
+					</p>
+					<pre>
+						Week 1: 505.00
+						Week 2: 510.05
+						Week 3: 515.15
+						Week 4: 520.30
+					</pre>
+					<sage language="octave">
+						<input>
+							balance = 500;
+							balance = balance * 1.01;
+							fprintf('Week 1: %.2f\n', balance)
+
+							balance = balance * 1.01;
+							fprintf('Week 2: %.2f\n', balance)
+
+							balance = balance * 1.01;
+							fprintf('Week 3: %.2f\n', balance)
+
+							balance = balance * 1.01;
+							fprintf('Week 4: %.2f\n', balance)
+						</input>
+					</sage>
+				</statement>
+			</task>
+
+			<task label="for-loop-drill-rewrite-5">
+				<title>Repeated Code ➡ for Loop 5</title>
+				<statement>
+					<p>
+						Rewrite the repeated code as one <pf>for</pf>-loop. 
+						When done, press <kbd>Evaluate</kbd> and confirm it prints: 
+					</p>
+					<pre>
+						40 F is 4.4 C
+						50 F is 10.0 C
+						60 F is 15.6 C
+						70 F is 21.1 C
+					</pre>
+					<sage language="octave">
+						<input>
+							F = 40;
+							C = (F - 32) * 5/9;
+							fprintf('%d F is %.1f C\n', F, C)
+							F = 50;
+							C = (F - 32) * 5/9;
+							fprintf('%d F is %.1f C\n', F, C)
+							F = 60;
+							C = (F - 32) * 5/9;
+							fprintf('%d F is %.1f C\n', F, C)
+							F = 70;
+							C = (F - 32) * 5/9;
+							fprintf('%d F is %.1f C\n', F, C)
+						</input>
+					</sage>
+				</statement>
+			</task>
+
+			<task label="for-loop-drill-sum-1">
+				<title>For-Loop Practice 1</title>
+				<statement>
+					<p>
+						Write a <pf>for</pf>-loop to store the sum
+						<md>1 + 3 + 5 + \cdots + 99</md>
+						in a variable named <pf>total</pf>.
+					</p>
+					<p>
+						When done, press <kbd>Evaluate</kbd> and confirm <pf>total = 2500</pf>.
+					</p>
+					<sage language="octave">
+						<input>
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+							fprintf('total = %i\n', total);
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						total = 0;
+						%─── TYPE YOUR CODE HERE ───%
+						for k = 1:2:99
+							total = total + k;
+						end
+						%───────────────────────────%
+						fprintf('total = %i\n', total);
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-sum-2">
+				<title>For-Loop Practice 2</title>
+				<statement>
+					<p>
+						Write a <pf>for</pf>-loop to store the sum
+						<md>1^2 + 2^2 + 3^2 + \cdots + n^2</md>
+						in a variable named <pf>total</pf>.
+					</p>
+					<p>
+						When done, press <kbd>Evaluate</kbd> and confirm <pf>total = 385</pf> when <pf>n = 10</pf>.
+					</p>
+					<sage language="octave">
+						<input>
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+							fprintf('total = %i\n', total);
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						%─── TYPE YOUR CODE HERE ───%
+						n = 10; % Change this value to compute for different n
+						total = 0;
+						for k = 1:n
+							total = total + k^2;
+						end
+						%───────────────────────────%
+						fprintf('total = %i\n', total);
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-product-1">
+				<title>For-Loop Practice 3</title>
+				<statement>
+					<p>
+						Write a <pf>for</pf>-loop to store the product
+						<md>3 \cdot 6 \cdot 9 \cdots 21</md>
+						in a variable named <pf>result</pf>.
+					</p>
+					<p>
+						When done, press <kbd>Evaluate</kbd> and confirm <pf>result = 11022480</pf>.
+					</p>
+					<sage language="octave">
+						<input>
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+							fprintf('result = %i\n', result);
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						%─── TYPE YOUR CODE HERE ───%
+						result = 1;
+						for k = 3:3:21
+							result = result * k;
+						end
+						%───────────────────────────%
+						fprintf('result = %i\n', result);
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-print-1">
+				<title>Print with a For-Loop 1</title>
+				<statement>
+					<p>
+						Use a <pf>for</pf>-loop and <pf>fprintf</pf> to produce the exact same message. Press <kbd>Evaluate</kbd> to confirm it does.
+					</p>
+					<program language="matlab">
+						Hello!
+						Hello!
+						Hello!
+						Hello!
+						Hello!
+						Hello!
+					</program>
+					<sage language="octave">
+						<input>
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+						</input>
+					</sage>
+				</statement>
+			</task>
+
+			<task label="for-loop-drill-print-2">
+				<title>Print with a For-Loop 2</title>
+				<statement>
+					<p>
+						Use a <pf>for</pf>-loop and <pf>fprintf</pf> to produce the exact same message. Press <kbd>Evaluate</kbd> to confirm it does.
+					</p>
+					<program language="matlab">
+						3
+						6
+						9
+						12
+						15
+						18
+					</program>
+					<sage language="octave">
+						<input>
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+						</input>
+					</sage>
+				</statement>
+			</task>
+
+			<task label="for-loop-drill-print-3">
+				<title>Print with a For-Loop 3</title>
+				<statement>
+					<p>
+						Use a <pf>for</pf>-loop and <pf>fprintf</pf> to produce the exact same message. Press <kbd>Evaluate</kbd> to confirm it does.
+					</p>
+					<program language="matlab">
+						10
+						8
+						6
+						4
+						2
+					</program>
+					<sage language="octave">
+						<input>
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+						</input>
+					</sage>
+				</statement>
+			</task>
+
+			<task label="for-loop-drill-print-4">
+				<title>Print with a For-Loop 4</title>
+				<statement>
+					<p>
+						Use a <pf>for</pf>-loop and <pf>fprintf</pf> to produce the exact same message. Press <kbd>Evaluate</kbd> to confirm it does.
+					</p>
+					<program language="matlab">
+						10, 9, 8, 7, 6, 5, 4, 3, 2, 1, boom!
+					</program>
+					<sage language="octave">
+						<input>
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						for k = 10:-1:1
+							fprintf('%i, ', k);
+						end
+						fprintf('boom!\n');
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-print-5">
+				<title>Print with a For-Loop 5</title>
+				<statement>
+					<p>
+						Use a <pf>for</pf>-loop and <pf>fprintf</pf> to produce the exact same message. Press <kbd>Evaluate</kbd> to confirm it does.
+					</p>
+					<program language="matlab">
+						1-one-thousand
+						2-one-thousand
+						3-one-thousand
+						4-one-thousand
+						5-one-thousand
+					</program>
+					<sage language="octave">
+						<input>
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+						</input>
+					</sage>
+				</statement>
+			</task>
+
+			<task label="for-loop-drill-print-6">
+				<title>Print with a For-Loop 6</title>
+				<statement>
+					<p>
+						Use a <pf>for</pf>-loop and <pf>fprintf</pf> to produce the exact same message. Press <kbd>Evaluate</kbd> to confirm it does.
+					</p>
+					<program language="matlab">
+						2^1 = 2
+						2^2 = 4
+						2^3 = 8
+						2^4 = 16
+						2^5 = 32
+					</program>
+					<sage language="octave">
+						<input>
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						for n = 1:5
+							x = 2^n;
+							fprintf('2^%i = %i\n', n, x)
+						end
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-expand-1">
+				<title>Expand the loop 1</title>
+				<statement>
+					<p>
+						Expand the loop into equivalent repeated code lines. That is, write out each iteration as if there were no loop at all.
+					</p>
+					<p>
+						When done, press <kbd>Evaluate</kbd> to confirm it prints <pf>value = 13</pf>.
+					</p>
+					<sage language="octave">
+						<input>
+							value = 3;
+							for n = 1:4
+								value = value + n;
+							end
+							fprintf('%d\n', value)
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						value = 3;
+						value = value + 1; % n = 1
+						value = value + 2; % n = 2
+						value = value + 3; % n = 3
+						value = value + 4; % n = 4
+						fprintf('%d\n', value)
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-expand-2">
+				<title>Expand the loop 2</title>
+				<statement>
+					<p>
+						Expand the loop into equivalent repeated code lines. That is, write out each iteration as if there were no loop at all.
+					</p>
+					<p>
+						When done, press <kbd>Evaluate</kbd> to confirm it prints:
+					</p>
+					<pre>
+						6, 4, 2, 0,
+					</pre>
+					<sage language="octave">
+						<input>
+							for k = 6:-2:0
+								fprintf('%d, ', k)
+							end
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						fprintf('%d, ', 6)
+						fprintf('%d, ', 4)
+						fprintf('%d, ', 2)
+						fprintf('%d, ', 0)
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-expand-3">
+				<title>Expand the loop 3</title>
+				<statement>
+					<p>
+						Expand the loop into equivalent repeated code lines. That is, write out each iteration as if there were no loop at all.
+					</p>
+					<p>
+						When done, press <kbd>Evaluate</kbd> to confirm it prints <pf>s = 21</pf>.
+					</p>
+					<sage language="octave">
+						<input>
+							s = 0;
+							for k = 1:4
+								s = s + round(10/k);
+							end
+							fprintf('s = %d\n', s)
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						s = 0;
+						s = s + round(10/1); % k = 1
+						s = s + round(10/2); % k = 2
+						s = s + round(10/3); % k = 3
+						s = s + round(10/4); % k = 4
+						fprintf('s = %d\n', s)
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-expand-4">
+				<title>Expand the loop 4</title>
+				<statement>
+					<p>
+						Expand the loop into equivalent repeated code lines. That is, write out each iteration as if there were no loop at all.
+					</p>
+					<p>
+						When done, press <kbd>Evaluate</kbd> to confirm it prints:
+					</p>
+					<pre>
+						n = 20
+						n = 15
+						n = 10
+						n = 5
+					</pre>
+					<sage language="octave">
+						<input>
+							for n = 20:-5:5
+								fprintf('n = %d\n', n)
+							end
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						fprintf('n = %d\n', 20)
+						fprintf('n = %d\n', 15)
+						fprintf('n = %d\n', 10)
+						fprintf('n = %d\n', 5)
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-running-total">
+				<title>Running Total</title>
+				<statement>
+					<p>
+						Let:
+						<ul marker="square">
+							<li><pf>a</pf> be a random integer between 100 and 900, and</li>
+							<li><pf>x</pf> be a random integer between 5 and 12.</li>
+						</ul>
+						For each part, write a <pf>for</pf>-loop that computes the specified value.
+					</p>
+					<tabular valign="top">
+						<col width="30%"/>
+						<col width="70%"/>
+						<row bottom="minor">
+							<cell><p><em>Part 1</em></p></cell>
+							<cell>
+								<p>
+									Define <pf>total1</pf> as a variable that holds the sum of all integers 
+									between <pf>x</pf> and <pf>a</pf>.
+								</p>
+							</cell>
+						</row>
+						<row>
+							<cell><p><em>Part 2</em></p></cell>
+							<cell>
+								<p>
+									Define <pf>total2</pf> as a variable that holds the sum of all integers 
+									between <pf>0</pf> and <pf>a</pf> that are divisible by <pf>x</pf>.
+								</p>
+							</cell>
+						</row>
+					</tabular>
+					<sage language="octave">
+						<input>
+							a = randi([100, 900]); x = randi([5, 12]);
+							%─── TYPE YOUR PART 1 CODE HERE ───%
+
+
+							%─── TYPE YOUR PART 2 CODE HERE ───%
+
+
+							%──────────────────────────────────%
+							fprintf('total1 = %i, total2 = %i\n', total1, total2);
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						a = randi([100, 900]); x = randi([5, 12]);
+						%─── TYPE YOUR PART 1 CODE HERE ───%
+						total1 = 0;
+						for k = x:a
+							total1 = total1 + k;
+						end
+						%─── TYPE YOUR PART 2 CODE HERE ───%
+						total2 = 0;
+						for k = 0:a
+							if mod(k, x) == 0
+								total2 = total2 + k;
+							end
+						end
+						%──────────────────────────────────%
+						fprintf('total1 = %i, total2 = %i\n', total1, total2);
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-approx-pi-1">
+				<title>Approximating <m>\pi</m> #1</title>
+				<statement>
+					<p>
+						The Leibniz formula for <m>\pi</m> states that:
+						<md>\frac{\pi}{4} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \frac{1}{9} - \cdots</md>
+						This infinite series converges slowly to <m>\pi/4</m>, but we can approximate it by 
+						adding many terms. Work through the tasks below to approximate <m>\pi</m>.
+					</p>
+					<p>
+						Write a <pf>for</pf>-loop that computes the first 10 terms of the sum:
+						<md>1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \cdots</md>.
+						Store the result in a variable called <pf>approx</pf> and print its value.
+					</p>
+					<sage language="octave">
+						<input>
+							total = 0; % initialize
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+							fprintf('total = %f\n', total);
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						for k = 1:10
+							total = total + 1/k;
+						end
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-approx-pi-2">
+				<title>Approximating <m>\pi</m> #2</title>
+				<statement>
+					<p>
+						Update the <pf>for</pf>-loop so that it computes the first 10 terms of the sum:
+						<md>\frac12 + \frac14 + \frac16 + \cdots</md>.
+						Store the result in a variable called <pf>total</pf> and print its value.
+					</p>
+					<sage language="octave">
+						<input>
+							total = 0; % initialize
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+							fprintf('total = %f\n', total);
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						for k = 1:10
+							total = total + 1/(2*k);
+						end
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-approx-pi-3">
+				<title>Approximating <m>\pi</m> #3</title>
+				<statement>
+					<p>
+						Update the <pf>for</pf>-loop so that it computes the first 10 terms of the sum:
+						<md>\frac11 + \frac13 + \frac15 + \frac17 + \cdots</md>.
+						Store the result in a variable called <pf>total</pf> and print its value.
+					</p>
+
+					<sage language="octave">
+						<input>
+							total = 0; % initialize
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+							fprintf('total = %f\n', total);
+						</input>
+					</sage>
+				</statement>
+				<hint>
+					<p>
+						The denominators are odd numbers <m>(1, 3, 5, 7, ...)</m> which are just the even numbers minus 1.
+					</p>
+				</hint>
+				<solution component="example-solution">
+					<program language="matlab">
+						for k = 1:10
+							total = total + 1/(2*k - 1);
+						end
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-approx-pi-4">
+				<title>Approximating <m>\pi</m> #4</title>
+				<statement>
+					<p>
+						Update the <pf>for</pf>-loop so that it computes the first 10 terms of the sum:
+						<md>1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots</md>.
+						Store the result in a variable called <pf>total</pf>.
+					</p>
+
+					<sage language="octave">
+						<input>
+							total = 0; % initialize
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+							fprintf('total = %f\n', total);
+						</input>
+					</sage>
+
+				</statement>
+				<hint>
+					<p>
+						To get alternating signs, think about multiplying by <pf>-1</pf> to an even or odd power.
+					</p>
+				</hint>
+				<solution component="example-solution">
+					<program language="matlab">
+						for k = 1:10
+							total = total + (-1)^(k+1) * 1/(2*k - 1);
+						end
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-drill-approx-pi-5">
+				<title>Approximating <m>\pi</m> #5</title>
+				<statement>
+					<p>
+						Use the for loop in the previous task, to approximate <pf>pi</pf> using Leibniz formula:
+						<md>\frac{\pi}{4} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \frac{1}{9} - \cdots</md>.
+						Store the approximation in a variable called <pf>approx</pf>. 
+					</p>
+
+					<p>
+						Additionally, print the value of <pf>approx</pf>, <pf>pi</pf>, and <pf>abs(pi - approx)</pf>.			
+					</p>
+
+					<sage language="octave">
+						<input>
+							total = 0; % initialize
+							%─── TYPE YOUR CODE HERE ───%
+
+							% Approximate pi after the loop
+
+							%───────────────────────────%
+							fprintf('approx = %f, pi = %f\n', approx, pi);
+							fprintf('error = %f\n', abs(pi - approx));
+						</input>
+					</sage>
+
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						for k = 1:10
+							total = total + (-1)^(k+1) * 1/(2*k - 1);
+						end
+						approx = total * 4;
+					</program>
+				</solution> 
+			</task>
+		</exercise>
+
+		<exercise xml:id="for-loop-activity-functions" label="for-loop-activity-functions">
+			<title>Writing Functions with for Loops</title>
+
+			<introduction>
+				<p>
+					For each, write a function that uses a <pf>for</pf> loop.
+				</p>
+			</introduction>
+
+			<task label="for-loop-function-counting-heads-1">
+				<title>Counting Heads (pt 1)</title>
+				<statement>
+					<p>
+						Write a function, called <pf>headsCount</pf>, that uses a for loop to count the number of heads that result from flipping a coin <pf>n</pf> times. Inside the loop, simulate a single coin flip using <pf>randi([0,1])</pf>, where <pf>0</pf> represents tails and <pf>1</pf> represents heads.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						function numHeads = headsCount(n)
+							numHeads = 0;
+							for k = 1:n
+								flip = randi([0,1]);
+								if flip == 1
+									numHeads = numHeads + 1;
+								end
+							end
+						end
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-function-counting-heads-2">
+				<title>Counting Heads (pt 2)</title>
+				<statement>
+					<p>
+						Extend your function to count the number of times you get two heads in a row.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						function twoHeadsInARow = headsInARowCount(n)
+							twoHeadsInARow = 0;
+							previousFlip = 0;
+							for k = 1:n
+								currentFlip = randi([0,1]);
+								if previousFlip == 1 &amp;&amp; currentFlip == 1
+									twoHeadsInARow = twoHeadsInARow + 1;
+								else
+									twoHeadsInARow = 0; 
+								end
+								previousFlip = currentFlip;
+							end
+						end
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-function-counting-heads-3">
+				<title>Counting Heads (pt 3)</title>
+				<statement>
+					<p>
+						Finally, update your function to estimate the probability of getting two heads in a row.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						function probability = estimateTwoHeadsInARow(n)
+							twoHeadsInARow = 0;
+							previousFlip = 0;
+							for k = 1:n
+								currentFlip = randi([0,1]);
+								if previousFlip == 1 &amp;&amp; currentFlip == 1
+									twoHeadsInARow = twoHeadsInARow + 1;
+								end
+								previousFlip = currentFlip;
+							end
+							probability = twoHeadsInARow / (n-1); % n-1 pairs of flips
+						end
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-function-number-classifier-1">
+				<title>Number Classifier (pt 1)</title>
+				<statement>
+					<p>
+						A <term>proper divisor</term> of a positive integer is any positive integer less than the number itself that divides it evenly. For example, the proper divisors of 12 are 1, 2, 3, 4, and 6.
+					</p>
+
+					<p>
+						In this exercise, you will write a MATLAB function to determine whether a given positive integer is one of the following:
+						<dl width="narrow">
+							<li>
+								<title>Perfect Number</title>
+								<p>
+									equals the sum of its proper divisors. For example, 6 is perfect because <m>1 + 2 + 3 = 6</m>.
+								</p>
+							</li>
+							<li>
+								<title>Deficient Number</title>
+								<p>
+									greater than the sum of its proper divisors. For example, 8 is deficient because <m>1 + 2 + 4 = 7 &lt; 8</m>.
+								</p>
+							</li>
+							<li>
+								<title>Abundant Number</title>
+								<p>
+									less than the sum of its proper divisors. For example, 12 is abundant since <m>1 + 2 + 3 + 4 + 6 = 16 &gt; 12</m>.
+								</p>
+							</li>
+						</dl>
+					</p>
+
+					<p>
+						Write a MATLAB function, called <pf>sumProperDivisors</pf>, that computes the sum of the proper divisors of a given positive integer, <m>n</m>. Use a <pf>for</pf>-loop and the <pf>mod</pf> function.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						function sumOfDivisors = sumProperDivisors(n)
+							sumOfDivisors = 0; % initialize
+							for k = 1:n-1
+								if mod(n, k) == 0
+									sumOfDivisors = sumOfDivisors + k;
+								end
+							end
+						end
+					</program>
+				</solution>
+			</task>
+
+			<task label="for-loop-function-number-classifier-2">
+				<title>Number Classifier (pt 2)</title>
+				<statement>
+					<p>
+						Write a MATLAB function, called <pf>classifyNumber</pf>, that classifies a given positive integer as <pf>"perfect"</pf>, <pf>"abundant"</pf>, or <pf>"deficient"</pf>. Use the function from the previous task as a helper function. You should not need a loop in this function.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						function classification = classifyNumber(n)
+							sumOfDivisors = sumProperDivisors(n);
+							if sumOfDivisors == n
+								classification = "perfect";
+							elseif sumOfDivisors &lt; n
+								classification = "deficient";
+							else
+								classification = "abundant";
+							end
+						end
+					</program>
+				</solution>
+			</task>
+			
+		</exercise>
+
+	</reading-questions>
+
+</section>

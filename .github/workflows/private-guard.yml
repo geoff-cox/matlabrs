@@ -1,0 +1,27 @@
+# This repository is public.  Solutions and quizzes are kept out of its
+# source (see scripts/private_store.py); this check fails when one is in it.
+# It runs on every push and pull request, so a slip that reaches GitHub
+# shows as a red mark at once.  It needs nothing installed.  A red mark
+# means the private part is already public in that commit: taking it out
+# in a new commit does not unpublish it (rewrite or delete the branch,
+# and treat the material as seen).  It reads the last commit of a push
+# only; the commit hook in .githooks/ is what keeps a slip from being
+# committed at all.
+name: Private parts guard
+on:
+    push:
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    guard:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout source
+              uses: actions/checkout@v4
+
+            - name: check that nothing private is in the source
+              run: python3 scripts/private_store.py guard

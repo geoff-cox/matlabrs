@@ -1,0 +1,170 @@
+<!--META-DATA
+{
+tags: while, for, preallocation, vector, duplicates, unique,
+}
+-->
+
+<statement>
+	<p>
+		Returns a new list with duplicates removed. All duplicates to the right of the first occurrence are eliminated, preserving the first instance.
+	</p>
+
+	<tabular valign="top" halign="right" top="minor">
+		<col width="12%"/>
+		<col width="88%" halign="left"/>
+
+		<row bottom="minor">
+			<cell>Inputs:</cell>
+			<cell>
+			    <p><pf>list</pf> (1 x N) double vector — list of numbers</p>
+			</cell>
+		</row>
+
+		<row bottom="minor">
+			<cell>Outputs:</cell>
+			<cell>
+			    <p><pf>result</pf> (1 x K) double vector — values from <pf>list</pf> with duplicates removed (first occurrences kept)</p>
+			</cell>
+		</row>
+
+		<row>
+			<cell>Details:</cell>
+			<cell><p>▸ Use a nested loop.</p></cell>
+		</row>
+		<row bottom="minor">
+			<cell></cell>
+			<cell>
+                <p>▸ To code this, create a logical false vector (with the same length as <pf>list</pf>) that keeps track of which values are duplicates. Use one loop to get a non-duplicate in <pf>list</pf> and another loop to look for values in <pf>list</pf> that are equal to this value. When both loops are complete, use the logical vector to delete all the duplicate values.</p>
+            </cell>
+		</row>
+
+	</tabular>
+
+	<p>
+        Examples:
+		<program>
+			<code>
+				result = list_unique([4 -3 1 9 4 -8 -3])
+				% returns result = [4 -3 1 9 -8]
+			</code>
+		</program>
+		<program>
+			<code>
+				result = list_unique([1 1 1 -9 0 0 6 6 -1 6 7 1 2])
+				% returns result = [1 -9 0 6 -1 7 2]
+			</code>
+		</program>
+		<program>
+			<code>
+				newlist = list_unique([-1 2 -346])
+				% returns newlist = [-1 2 -346]
+			</code>
+		</program>
+    </p>
+</statement>
+
+
+		<task label="vectors-coding-uniqueFirsts">
+			<statement>
+				<p>
+					Write a function <pf>uniqueFirsts()</pf> that takes a vector <pf>v</pf> and returns a new vector containing the distinct values of <pf>v</pf> in the order they first appear. Use a loop. Assume you have already written <pf>vectorContains()</pf>.
+				</p>
+
+				<tabular valign="top" top="minor">
+					<col width="11%" halign="right" />
+					<col width="15%" halign="left" />
+					<col width="28%" halign="center" />
+					<col width="46%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of any length</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell>Outputs:</cell>
+						<cell><p><pf>w</pf></p></cell>
+						<cell><p>(1xm) double</p></cell>
+						<cell><p>distinct values of <pf>v</pf>, keeping first occurrences only</p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="58% 40%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							w = uniqueFirsts([4, -3, 1, 9, 4, -8, -3])
+							w = uniqueFirsts([1, 1, 1, 0, 0, 2])
+							w = uniqueFirsts([7, 8, 9])
+							w = uniqueFirsts([])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							w = [4, -3, 1, 9, -8]
+							w = [1, 0, 2]
+							w = [7, 8, 9]
+							w = []
+						</program>
+					</stack>
+				</sidebyside>
+			</statement>
+
+			<!-- private-solution: solution.1 -->
+		</task>
+
+
+		<task label="vectors-coding-valueCounter">
+			<statement>
+				<p>
+					Write a function <pf>valueCounter()</pf> that takes a vector <pf>v</pf> and returns two vectors: one containing the distinct values of <pf>v</pf> in first-appearance order, and one containing how many times each of those values occurs. Use a loop. Assume you have already written <pf>vectorContains()</pf> and <pf>countOccurrences()</pf>.
+				</p>
+
+				<tabular valign="top" top="minor">
+					<col width="11%" halign="right" />
+					<col width="15%" halign="left" />
+					<col width="28%" halign="center" />
+					<col width="46%" halign="left" />
+					<row>
+						<cell>Inputs:</cell>
+						<cell><p><pf>v</pf></p></cell>
+						<cell><p>(1xn) double</p></cell>
+						<cell><p>vector of any length</p></cell>
+					</row>
+					<row>
+						<cell>Outputs:</cell>
+						<cell><p><pf>values</pf></p></cell>
+						<cell><p>(1xm) double</p></cell>
+						<cell><p>distinct values of <pf>v</pf> in first-appearance order</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell></cell>
+						<cell><p><pf>counts</pf></p></cell>
+						<cell><p>(1xm) double</p></cell>
+						<cell><p>number of times each value in <pf>values</pf> appears in <pf>v</pf></p></cell>
+					</row>
+				</tabular>
+
+				<sidebyside widths="60% 38%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							[values, counts] = valueCounter([2, 2, 3, 3, 3, 5, 2])
+							[values, counts] = valueCounter([10, 10, 10, 10])
+							[values, counts] = valueCounter([7, 8, 9])
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<program language="matlab">
+							values = [2, 3, 5], counts = [3, 3, 1]
+							values = [10],      counts = [4]
+							values = [7, 8, 9], counts = [1, 1, 1]
+						</program>
+					</stack>
+				</sidebyside>
+			</statement>
+
+			<!-- private-solution: solution.2 -->
+		</task>

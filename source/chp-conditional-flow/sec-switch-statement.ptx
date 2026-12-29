@@ -1,0 +1,872 @@
+<section xml:id="sec-switch-statement" label="sec-switch-statement">
+	<title>Switch Statement</title>
+
+	<subsection xml:id="switch-statement-description">
+		<title>The switch Statement</title>
+
+		<p>
+			The <pf>switch</pf> statement is another option for controlling conditional flow in MATLAB. It is best when you are
+			comparing one value to a list of exact matches.
+		</p>
+
+		<assemblage xml:id="switch-statement">
+			<title>The switch Statement</title>
+
+			<p>
+				The general structure of a <pf>switch</pf> statement is:
+			</p>
+
+			<program language="matlab">
+				switch myVar
+					case val1
+						blockA	% ⬅ runs if myVar's value equals val1
+					case {val2, val3}
+						blockB	% ⬅ runs if myVar's value equals val2 OR val3
+					case val4
+						blockC	% ⬅ runs if myVar's value equals val4
+					otherwise
+						blockD	% ⬅ runs if no cases match (default)
+				end
+			</program>
+
+			<p>
+				where
+				<ul marker="square">
+					<li>Case values are checked in order from top to bottom.</li>
+					<li>The <pf>otherwise</pf> block runs only when no cases match.</li>
+					<li>The <pf>otherwise</pf> block is optional.</li>
+					<li>When there is only one case value, curly braces <pf>{ }</pf> are optional.</li>
+					<li>Case values can be numbers, strings, or other data types that support equality comparisons.</li>
+					<li>Case values are case-sensitive when comparing strings.</li>
+					<li>Case values must be unique; duplicate case values will cause an error.</li>
+					<li>You may use as many case blocks as you like.</li>
+				</ul>
+			</p>
+
+			<p>
+				Limitations:
+				<ul marker="square">
+					<li>Case values cannot use logical operators (e.g., <pf>&lt;</pf>, <pf>&gt;</pf>, <pf>==</pf>, <pf>&amp;</pf>, <pf>|</pf>).</li>
+					<li>Switch statements are not suitable for range-based conditions (e.g., checking if a value is between two numbers).</li>
+				</ul>
+			</p>
+
+		</assemblage>
+
+		<p>
+			The <pf>switch</pf> statement is similar to the 
+			<xref ref="sec-if-statement" text="custom"><pf>if</pf> statement</xref>, 
+			but offers a few advantages.	First, it is easier to read; second, 
+			it is better when comparing strings (of possibly different lengths).
+		</p>
+
+		<p>
+			As an example, let's check whether a cadet is in their first two years at VMI.
+		</p>
+
+		<sage language="octave">
+			<input>
+				year = 'second class';
+
+				switch year
+					case{'fourth class', 'third class'}
+						fprintf("You are in the first two years.\n");
+					case{'second class', 'first class'}
+						fprintf("You are in the last two years.\n");
+					otherwise
+						fprintf("You must be a fifth year.\n");
+				end
+			</input>
+		</sage>
+
+		<p>
+			The cases are grouped by curly brackets so that a case will be satisfied if the value of Year is any of the values in a specific case. Once this code is executed, the switch command will attempt to match value of Year.
+		</p>
+
+		<exercise label="ckpt-switch-statement">
+
+			<task label="ckpt-switch-statement-a">
+				<title>Switch keywords and roles</title>
+				<statement>
+					<p>
+						Match each <pf>switch</pf> keyword to its role.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						A <pf>switch</pf> block tests one expression, each <pf>case</pf> provides a value to match, and
+						<pf>otherwise</pf> provides the default path before <pf>end</pf> closes the block.
+					</p>
+				</feedback>
+				<cardsort>
+					<match>
+						<premise><pf>switch</pf></premise>
+						<response>Starts the block and names the expression to compare.</response>
+					</match>
+					<match>
+						<premise><pf>case</pf></premise>
+						<response>Runs when the expression matches a listed value.</response>
+					</match>
+					<match>
+						<premise><pf>otherwise</pf></premise>
+						<response>Runs when no <pf>case</pf> matches.</response>
+					</match>
+					<match>
+						<premise><pf>end</pf></premise>
+						<response>Closes the <pf>switch</pf> statement.</response>
+					</match>
+				</cardsort>
+			</task>
+
+			<task label="ckpt-switch-statement-b">
+				<title>Switch vs if-elseif for exact matches</title>
+				<statement>
+					<p>
+						When is a <pf>switch</pf> statement more suitable than an <pf>if-elseif-else</pf> chain? Select all that apply.
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement>
+							<p>
+								When comparing a single variable to multiple exact values.
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								The <pf>switch</pf> statement is designed for testing one variable against a list of specific values.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								When you need to test ranges like <pf>x &gt; 10</pf>.
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								Switch statements cannot use logical operators or ranges; use <pf>if-elseif</pf> for range-based conditions.
+							</p>
+						</feedback>
+					</choice>
+					<choice correct="yes">
+						<statement>
+							<p>
+								When comparing string values of different lengths.
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								Switch statements handle string comparisons cleanly, especially when strings have different lengths.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>
+								When the case values need to be computed at runtime.
+							</p>
+						</statement>
+						<feedback>
+							<p>
+								Case values must be hard-coded constants, not variables or expressions.
+							</p>
+						</feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="ckpt-switch-statement-c">
+				<title>Otherwise block is optional in switch</title>
+				<statement correct="yes">
+					<p>
+						The <pf>otherwise</pf> block in a <pf>switch</pf> statement is optional.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						While the <pf>otherwise</pf> block is optional, including it provides a default action when no cases match, which can help prevent unintended behavior.
+					</p>
+				</feedback>
+			</task>
+
+		</exercise>
+        <exercise label="chk-switch-end">
+            <statement><p>Every <pf>switch</pf> block in MATLAB must be closed with which keyword?</p></statement>
+            <choices>
+                <choice correct="yes"><statement><p><pf>end</pf></p></statement><feedback><p>Correct. All MATLAB control structures close with <pf>end</pf>.</p></feedback></choice>
+                <choice><statement><p><pf>endswitch</pf></p></statement><feedback><p>MATLAB uses <pf>end</pf>, not <pf>endswitch</pf>.</p></feedback></choice>
+                <choice><statement><p><pf>break</pf></p></statement><feedback><p><pf>break</pf> exits loops, not switch blocks.</p></feedback></choice>
+                <choice><statement><p><pf>return</pf></p></statement><feedback><p><pf>return</pf> exits a function, not a switch block.</p></feedback></choice>
+            </choices>
+        </exercise>
+
+        <exercise label="chk-switch-otherwise">
+            <statement correct="no"><p>The <pf>otherwise</pf> clause in a switch statement is required.</p></statement>
+            <feedback><p>False. <pf>otherwise</pf> is optional. If omitted and no case matches, nothing executes.</p></feedback>
+        </exercise>
+
+        <exercise label="chk-switch-fallthrough">
+            <statement correct="no"><p>In MATLAB, if one case matches, execution continues into the next case automatically.</p></statement>
+            <feedback><p>False. MATLAB switch statements do not fall through. Only the first matching case executes.</p></feedback>
+        </exercise>
+
+        <exercise label="chk-switch-multi">
+            <statement><p>To match a switch expression against either 2 or 4, you would write:</p></statement>
+            <choices>
+                <choice correct="yes"><statement><p><pf>case {2, 4}</pf></p></statement><feedback><p>Correct. A cell array groups multiple match values in one case.</p></feedback></choice>
+                <choice><statement><p><pf>case 2 || 4</pf></p></statement><feedback><p>Logical OR is not used inside a case statement.</p></feedback></choice>
+                <choice><statement><p><pf>case 2 or 4</pf></p></statement><feedback><p><pf>or</pf> is not valid syntax inside a case clause.</p></feedback></choice>
+                <choice><statement><p><pf>case 2, 4</pf></p></statement><feedback><p>The values must be wrapped in a cell array <pf>{}</pf>.</p></feedback></choice>
+            </choices>
+        </exercise>
+
+        <example xml:id="ex-switch-day">
+            <title>Day Name from Number</title>
+            <statement>
+                <p>Display the name of the day corresponding to a day number.</p>
+                <program language="matlab">
+day = 3;
+switch day
+    case 1
+        disp('Monday')
+    case 2
+        disp('Tuesday')
+    case 3
+        disp('Wednesday')
+    case 4
+        disp('Thursday')
+    case 5
+        disp('Friday')
+    otherwise
+        disp('Weekend')
+end
+                </program>
+                <p>Output: <c>Wednesday</c></p>
+            </statement>
+        </example>
+
+        <example xml:id="ex-switch-string">
+            <title>Switch on a String</title>
+            <statement>
+                <p>Switch statements work on strings as well as numbers.</p>
+                <program language="matlab">
+color = 'red';
+switch color
+    case 'red'
+        disp('Stop')
+    case 'yellow'
+        disp('Caution')
+    case 'green'
+        disp('Go')
+    otherwise
+        disp('Unknown color')
+end
+                </program>
+                <p>Output: <c>Stop</c></p>
+            </statement>
+        </example>
+
+        <example xml:id="ex-switch-cell">
+            <title>Grouping Cases with a Cell Array</title>
+            <statement>
+                <p>Classify a month number as belonging to a season.</p>
+                <program language="matlab">
+month = 4;
+switch month
+    case {12, 1, 2}
+        disp('Winter')
+    case {3, 4, 5}
+        disp('Spring')
+    case {6, 7, 8}
+        disp('Summer')
+    case {9, 10, 11}
+        disp('Fall')
+end
+                </program>
+                <p>Output: <c>Spring</c></p>
+            </statement>
+        </example>
+
+        <exercise label="ex-switch-practice-1">
+            <statement><p>What does the following code print when <pf>x = 7</pf>?</p>
+            <program language="matlab">
+x = 7;
+switch x
+    case {1, 3, 5, 7, 9}
+        disp('odd')
+    case {2, 4, 6, 8, 10}
+        disp('even')
+    otherwise
+        disp('out of range')
+end
+            </program></statement>
+            <choices>
+                <choice correct="yes"><statement><p><c>odd</c></p></statement><feedback><p>Correct. 7 is in the first case list.</p></feedback></choice>
+                <choice><statement><p><c>even</c></p></statement><feedback><p>7 is not in the even list.</p></feedback></choice>
+                <choice><statement><p><c>out of range</c></p></statement><feedback><p>7 matches the first case, so otherwise does not run.</p></feedback></choice>
+                <choice><statement><p>Nothing is printed.</p></statement><feedback><p>The first case matches, so it executes.</p></feedback></choice>
+            </choices>
+        </exercise>
+
+	</subsection>
+
+	<reading-questions xml:id="switch-statement-quiz" label="switch-statement-quiz">
+		<title>📖 Reading Quiz</title>
+		<exercise label="concepts-switch-statement">
+
+			<task label="cqs-switch-statement-switch-values">
+				<title>Switch Case Values</title>
+				<statement>
+					<p>
+						Which of the following statements about <pf>switch</pf> case values are true? Select all that apply.
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement>
+							<p>The <pf>otherwise</pf> block is optional.</p>
+						</statement>
+						<feedback>
+							<p>
+								In a <pf>switch</pf> statement the <pf>otherwise</pf> block is optional.
+							</p>
+						</feedback>
+					</choice>
+					<choice correct="yes">
+						<statement>
+							<p>Case values can be numbers.</p>
+						</statement>
+						<feedback>
+							<p>
+								Correct! Switch cases can match numeric values.
+							</p>
+						</feedback>
+					</choice>
+					<choice correct="yes">
+						<statement>
+							<p>Case values can be strings.</p>
+						</statement>
+						<feedback>
+							<p>
+								Correct! Switch cases work well with string comparisons.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>Case values can use relational operators like <pf>&gt;</pf> or <pf>&lt;</pf>.</p>
+						</statement>
+						<feedback>
+							<p>
+								Incorrect. Switch statements only test for equality. Use <pf>if-elseif</pf> 
+								for range-based conditions.
+							</p>
+						</feedback>
+					</choice>
+					<choice correct="yes">
+						<statement>
+							<p>Multiple case values can be grouped using curly braces <pf>{ }</pf>.</p>
+						</statement>
+						<feedback>
+							<p>
+								Correct! You can use <pf>case {val1, val2, val3}</pf> to match multiple values.
+							</p>
+						</feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="cqs-switch-statement-otherwise">
+				<title>Otherwise Block Behavior</title>
+				<statement correct="yes">
+					<p>
+						In a <pf>switch</pf> statement, the <pf>otherwise</pf> block only runs when none 
+						of the <pf>case</pf> values match.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						Correct! The <pf>otherwise</pf> block is similar to the <pf>else</pf> in an 
+						<pf>if</pf> statement<mdash/>it provides a default action when no cases match.
+					</p>
+				</feedback>
+			</task>
+
+			<task label="cqs-switch-statement-case-sensitive">
+				<title>Switch Case Sensitivity</title>
+				<statement>
+					<p>
+						Consider this code:
+					</p>
+					<program language="matlab">
+						status = 'active';
+						switch status
+							case 'Active'
+								disp('User is active')
+							case 'active'
+								disp('User is online')
+							otherwise
+								disp('Unknown status')
+						end
+					</program>
+					<p>
+						What will be displayed?
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice>
+						<statement>
+							<p><pf>User is active</pf></p>
+						</statement>
+						<feedback>
+							<p>
+								Incorrect. Case values are case-sensitive, so <pf>'Active'</pf> does not match <pf>'active'</pf>.
+							</p>
+						</feedback>
+					</choice>
+					<choice correct="yes">
+						<statement>
+							<p><pf>User is online</pf></p>
+						</statement>
+						<feedback>
+							<p>
+								Correct! The string <pf>'active'</pf> exactly matches the second case. 
+								Switch comparisons are case-sensitive.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p><pf>Unknown status</pf></p>
+						</statement>
+						<feedback>
+							<p>
+								Incorrect. There is a case that matches: the second case <pf>'active'</pf>.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>An error will occur.</p>
+						</statement>
+						<feedback>
+							<p>
+								Incorrect. This is valid code; the second case matches and executes.
+							</p>
+						</feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="cqs-switch-statement-when-to-use-switch">
+				<title>When to Use Switch vs If</title>
+				<statement>
+					<p>
+						Which scenario is best suited for a <pf>switch</pf> statement rather than an <pf>if-elseif</pf> chain?
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice correct="yes">
+						<statement>
+							<p>Comparing a variable to a list of specific string values.</p>
+						</statement>
+						<feedback>
+							<p>
+								Correct! Switch statements are ideal for testing exact matches against 
+								discrete values, especially strings.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>Checking if a number falls within different ranges (e.g., 0-10, 10-20).</p>
+						</statement>
+						<feedback>
+							<p>
+								Incorrect. Range-based conditions require relational operators like <pf>&gt;</pf> 
+								or <pf>&lt;=</pf>, which switch statements cannot handle. Use <pf>if-elseif</pf> instead.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>Testing multiple logical conditions that use AND (<pf>&amp;</pf>) or OR (<pf>|</pf>).</p>
+						</statement>
+						<feedback>
+							<p>
+								Incorrect. Switch statements only test for equality. Use <pf>if-elseif</pf> 
+								for complex logical conditions.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>Checking if a value is greater than a threshold.</p>
+						</statement>
+						<feedback>
+							<p>
+								Incorrect. This requires a relational operator (<pf>&gt;</pf>), which 
+								switch statements cannot use. Use an <pf>if</pf> statement.
+							</p>
+						</feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="cqs-switch-statement-switch-duplicate">
+				<title>Duplicate Case Values</title>
+				<statement>
+					<p>
+						What happens if a <pf>switch</pf> statement contains duplicate case values?
+					</p>
+				</statement>
+				<choices randomize="no">
+					<choice>
+						<statement>
+							<p>MATLAB runs both matching cases.</p>
+						</statement>
+						<feedback>
+							<p>
+								Incorrect. MATLAB will actually report an error if you try to use duplicate case values.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>MATLAB runs the first matching case and ignores the duplicate.</p>
+						</statement>
+						<feedback>
+							<p>
+								Incorrect. MATLAB doesn't allow duplicate case values at all.
+							</p>
+						</feedback>
+					</choice>
+					<choice>
+						<statement>
+							<p>MATLAB uses the last duplicate case value.</p>
+						</statement>
+						<feedback>
+							<p>
+								Incorrect. MATLAB won't allow duplicate case values at all.
+							</p>
+						</feedback>
+					</choice>
+					<choice correct="yes">
+						<statement>
+							<p>MATLAB produces an error.</p>
+						</statement>
+						<feedback>
+							<p>
+								Correct! Duplicate case values are not allowed in MATLAB switch statements 
+								and will cause an error.
+							</p>
+						</feedback>
+					</choice>
+				</choices>
+			</task>
+
+		</exercise>
+
+        <exercise label="rq-switch-trace-1">
+            <statement><p>What does this code print?</p>
+            <program language="matlab">n = 2;
+switch n
+    case 1
+        disp('one')
+    case 2
+        disp('two')
+    case 3
+        disp('three')
+end</program></statement>
+            <choices>
+                <choice correct="yes"><statement><p><c>two</c></p></statement><feedback><p>Correct. <pf>n = 2</pf> matches the second case.</p></feedback></choice>
+                <choice><statement><p><c>one</c></p></statement><feedback><p><pf>n</pf> is 2, not 1.</p></feedback></choice>
+                <choice><statement><p><c>two</c> and <c>three</c></p></statement><feedback><p>No fall-through; only the matching case runs.</p></feedback></choice>
+                <choice><statement><p>Nothing is printed.</p></statement><feedback><p>Case 2 matches.</p></feedback></choice>
+            </choices>
+        </exercise>
+
+        <exercise label="rq-switch-no-match">
+            <statement correct="no"><p>If no case matches and there is no <pf>otherwise</pf>, MATLAB throws an error.</p></statement>
+            <feedback><p>False. The switch block is simply skipped with no error.</p></feedback>
+        </exercise>
+
+        <exercise label="rq-switch-string">
+            <statement><p>Which data types can be used as the switch expression?</p></statement>
+            <choices>
+                <choice correct="yes"><statement><p>Numbers and strings.</p></statement><feedback><p>Correct. MATLAB switch works with both.</p></feedback></choice>
+                <choice><statement><p>Numbers only.</p></statement><feedback><p>Strings are also valid switch expressions.</p></feedback></choice>
+                <choice><statement><p>Strings only.</p></statement><feedback><p>Numbers are also valid.</p></feedback></choice>
+                <choice><statement><p>Logical values only.</p></statement><feedback><p>Logical values work (as 0 or 1), but numbers and strings are the primary types.</p></feedback></choice>
+            </choices>
+        </exercise>
+
+        <exercise label="rq-switch-cell-array">
+            <statement><p>To match a switch expression against either <pf>'cat'</pf> or <pf>'dog'</pf>, you write:</p></statement>
+            <choices>
+                <choice correct="yes"><statement><p><pf>case {'cat', 'dog'}</pf></p></statement><feedback><p>Correct. A cell array groups multiple values in one case.</p></feedback></choice>
+                <choice><statement><p><pf>case 'cat' || 'dog'</pf></p></statement><feedback><p>Logical OR is not used in case clauses.</p></feedback></choice>
+                <choice><statement><p><pf>case 'cat', 'dog'</pf></p></statement><feedback><p>Values must be wrapped in <pf>{}</pf>.</p></feedback></choice>
+                <choice><statement><p><pf>case ('cat', 'dog')</pf></p></statement><feedback><p>Parentheses do not create a match list; use <pf>{}</pf>.</p></feedback></choice>
+            </choices>
+        </exercise>
+
+        <exercise label="rq-switch-fill">
+            <statement><p>To handle all unmatched values in a switch, use the keyword <fillin answer="otherwise" mode="string" width="12"/>.</p></statement>
+        </exercise>
+
+        <exercise label="rq-switch-trace-2">
+            <statement><p>What is printed when <pf>x = 15</pf>?</p>
+            <program language="matlab">x = 15;
+switch x
+    case {1, 3, 5}
+        disp('small odd')
+    case {2, 4, 6}
+        disp('small even')
+    otherwise
+        disp('large')
+end</program></statement>
+            <choices>
+                <choice correct="yes"><statement><p><c>large</c></p></statement><feedback><p>Correct. 15 does not match either case list, so otherwise runs.</p></feedback></choice>
+                <choice><statement><p><c>small odd</c></p></statement><feedback><p>15 is not in <pf>{1, 3, 5}</pf>.</p></feedback></choice>
+                <choice><statement><p><c>small even</c></p></statement><feedback><p>15 is not in <pf>{2, 4, 6}</pf>.</p></feedback></choice>
+                <choice><statement><p>Nothing is printed.</p></statement><feedback><p>The <pf>otherwise</pf> clause catches unmatched values.</p></feedback></choice>
+            </choices>
+        </exercise>
+	</reading-questions>
+
+	<reading-questions xml:id="switch-statement-coding-practice" label="switch-statement-coding-practice">
+		<title>🧑🏻‍💻 Coding Practice</title>
+
+		<exercise label="switch-statement-practice-functions">
+			<title>Writing Functions with switch Statements</title>
+
+			<introduction>
+				<p>
+					These coding activities focus on writing short MATLAB functions that use <pf>switch</pf> statements.
+				</p>
+			</introduction>
+
+			<task xml:id="switch-statement-practice-functions-shipping-mode-pt-1" label="switch-statement-practice-functions-shipping-mode-pt-1">
+				<title>Shipping Mode Switch (part 1)</title>
+				<statement>
+					<p>
+						Create a function named <pf>shipping_cost</pf> that takes a <pf>mode</pf> input (<pf>'S'</pf>,
+						<pf>'E'</pf>, or <pf>'O'</pf>) and returns a scalar <pf>cost</pf> of 5, 12, or 20.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						function cost = shipping_cost(mode)
+							switch mode
+								case 'S'
+									cost = 5;
+								case 'E'
+									cost = 12;
+								case 'O'
+									cost = 20;
+								otherwise
+									cost = NaN;
+							end
+						end
+					</program>
+				</solution> 
+			</task>
+
+			<task xml:id="switch-statement-practice-functions-shipping-mode-pt-2" label="switch-statement-practice-functions-shipping-mode-pt-2">
+				<title>Shipping Mode Switch (part 2)</title>
+				<statement>
+					<p>
+						Extend the function so it also accepts full words (<pf>'standard'</pf>, <pf>'express'</pf>,
+						and <pf>'overnight'</pf>) in addition to the single-letter codes.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						function cost = shipping_cost(mode)
+							switch mode
+								case {'S', 'standard'}
+									cost = 5;
+								case {'E', 'express'}
+									cost = 12;
+								case {'O', 'overnight'}
+									cost = 20;
+								otherwise
+									cost = NaN;
+							end
+						end
+					</program>
+				</solution> 
+			</task>
+
+			<task xml:id="switch-statement-practice-functions-shipping-mode-pt-3" label="switch-statement-practice-functions-shipping-mode-pt-3">
+				<title>Shipping Mode Switch (part 3)</title>
+				<statement>
+					<p>
+						Concept check: what happens when <pf>mode = 'e'</pf> (lowercase), and why?
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<p>
+						The <pf>otherwise</pf> block runs and returns <pf>NaN</pf> because <pf>switch</pf> comparisons are
+						case-sensitive, so <pf>'e'</pf> does not match <pf>'E'</pf>.
+					</p>
+				</solution> 
+			</task>
+
+			<task xml:id="switch-statement-practice-functions-day-type-pt-1" label="switch-statement-practice-functions-day-type-pt-1">
+				<title>Day Type Switch (part 1)</title>
+				<statement>
+					<p>
+						Write a function named <pf>day_type</pf> that takes an integer <pf>dayNum</pf>
+						(1 = Monday, 7 = Sunday). Return <pf>'weekday'</pf> for 1--5 and <pf>'weekend'</pf> for 6--7.
+					</p>
+				</statement>
+				<!-- private-solution: switch-statement-practice-functions-day-type-pt-1.1 -->
+			</task>
+
+			<task xml:id="switch-statement-practice-functions-day-type-pt-2" label="switch-statement-practice-functions-day-type-pt-2">
+				<title>Day Type Switch (part 2)</title>
+				<statement>
+					<p>
+						Update the function to return a second output named <pf>isWeekend</pf> that is <pf>true</pf> or
+						<pf>false</pf> for valid days.
+					</p>
+				</statement>
+				<!-- private-solution: switch-statement-practice-functions-day-type-pt-2.1 -->
+			</task>
+
+			<task xml:id="switch-statement-practice-functions-day-type-pt-3" label="switch-statement-practice-functions-day-type-pt-3">
+				<title>Day Type Switch (part 3)</title>
+				<statement>
+					<p>
+						Concept check: what should the function return for <pf>dayNum = 0</pf>, and which block handles it?
+					</p>
+				</statement>
+				<!-- private-solution: switch-statement-practice-functions-day-type-pt-3.1 -->
+			</task>
+
+			<task xml:id="switch-statement-practice-functions-thermostat-mode-pt-1" label="switch-statement-practice-functions-thermostat-mode-pt-1">
+				<title>Thermostat Mode Switch (part 1)</title>
+				<statement>
+					<p>
+						Create a function named <pf>thermostat_mode</pf> that takes a numeric code:
+						<pf>0</pf> for off, <pf>1</pf> for heat, and <pf>2</pf> for cool.
+						Return the string <pf>'off'</pf>, <pf>'heat'</pf>, or <pf>'cool'</pf>.
+					</p>
+				</statement>
+				<!-- private-solution: switch-statement-practice-functions-thermostat-mode-pt-1.1 -->
+			</task>
+
+			<task xml:id="switch-statement-practice-functions-thermostat-mode-pt-2" label="switch-statement-practice-functions-thermostat-mode-pt-2">
+				<title>Thermostat Mode Switch (part 2)</title>
+				<statement>
+					<p>
+						Extend the function to return a second output <pf>setPoint</pf>.
+						Use <pf>68</pf> for heat, <pf>74</pf> for cool, and <pf>NaN</pf> for off or invalid codes.
+					</p>
+				</statement>
+				<!-- private-solution: switch-statement-practice-functions-thermostat-mode-pt-2.1 -->
+			</task>
+
+		</exercise>
+
+        <exercise label="pa-switch-season">
+            <title>Season Classifier</title>
+            <statement>
+                <p>Write a switch statement that prints the season for <pf>month = 7</pf> (1=Jan, ..., 12=Dec). Group months into seasons using cell arrays. Confirm it prints <c>Summer</c>.</p>
+                <sage language="octave">
+                    <input>
+month = 7;
+% ==== Type your code here ====
+
+                    </input>
+                </sage>
+            </statement>
+            <solution component="example-solution">
+                <program language="matlab">
+month = 7;
+switch month
+    case {12, 1, 2}
+        disp('Winter')
+    case {3, 4, 5}
+        disp('Spring')
+    case {6, 7, 8}
+        disp('Summer')
+    case {9, 10, 11}
+        disp('Fall')
+    otherwise
+        disp('Invalid month')
+end
+                </program>
+            </solution>
+        </exercise>
+
+        <exercise label="pa-switch-grade">
+            <title>Grade to GPA Points</title>
+            <statement>
+                <p>Write a switch statement that assigns GPA points for a letter grade: A→4, B→3, C→2, D→1, F→0. Use <pf>grade = 'B'</pf>. Print the points.</p>
+                <sage language="octave">
+                    <input>
+grade = 'B';
+% ==== Type your code here ====
+
+                    </input>
+                </sage>
+            </statement>
+            <solution component="example-solution">
+                <program language="matlab">
+grade = 'B';
+switch grade
+    case 'A'
+        points = 4;
+    case 'B'
+        points = 3;
+    case 'C'
+        points = 2;
+    case 'D'
+        points = 1;
+    case 'F'
+        points = 0;
+    otherwise
+        points = -1;
+end
+fprintf('GPA points: %d\n', points)
+                </program>
+            </solution>
+        </exercise>
+
+        <exercise label="pa-switch-traffic">
+            <title>Traffic Light</title>
+            <statement>
+                <p>Write a switch statement for <pf>light = 'yellow'</pf> that prints <c>Slow down</c> for yellow, <c>Stop</c> for red, <c>Go</c> for green, and <c>Unknown</c> otherwise.</p>
+                <sage language="octave">
+                    <input>
+light = 'yellow';
+% ==== Type your code here ====
+
+                    </input>
+                </sage>
+            </statement>
+            <solution component="example-solution">
+                <program language="matlab">
+light = 'yellow';
+switch light
+    case 'red'
+        disp('Stop')
+    case 'yellow'
+        disp('Slow down')
+    case 'green'
+        disp('Go')
+    otherwise
+        disp('Unknown')
+end
+                </program>
+            </solution>
+        </exercise>
+
+	</reading-questions>
+
+</section>
