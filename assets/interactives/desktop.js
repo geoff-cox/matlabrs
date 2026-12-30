@@ -33,11 +33,14 @@ var Desktop = (function () {
   // plain-language help for MATLAB's messages
   function explain(error) {
     var name = /^Unrecognized function or variable '(.+)'/.exec(error.message);
-    if (name) { return 'MATLAB found nothing named `' + name[1] + '`. Check the spelling and the capital letters, or run the line that creates it first.'; }
+    if (name) {
+      return 'MATLAB found nothing named `' + name[1] + '`. ' + (error.words ? 'A name cannot contain a space.' :
+        'Check the spelling and the capital letters, or run the line that creates it first.');
+    }
     if (/reserved keyword/.test(error.message)) { return 'That word is a keyword. MATLAB keeps it for its own use, so it cannot be a variable name.'; }
     if (/^Incorrect use of '='/.test(error.message)) { return 'The left side of `=` must be one variable name and nothing else.'; }
     if (/^Invalid text character/.test(error.message)) { return 'That line holds a symbol that MATLAB does not use there.'; }
-    if (/mismatched delimiters/.test(error.message)) { return 'Count the parentheses: each `(` needs its own `)`.'; }
+    if (/mismatched delimiters/.test(error.message)) { return 'Count the parentheses: each `(` needs its own `)`. If the count is right, look for a missing comma or a missing sign inside them.'; }
     if (/^Invalid expression/.test(error.message)) { return 'Something is missing or in the wrong place. A common cause is a missing `*`: type `2*x`, not `2x`.'; }
     return 'Read the last line of the message first. It says what went wrong.';
   }

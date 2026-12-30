@@ -76,7 +76,7 @@ var Tracer = (function () {
           }
           sub = substitute(line, st.tree, before);
           var reads = names(st.tree, []).map(function (n) { return n.name; });
-          var plain = st.tree.k === 'num';
+          var plain = st.tree.k === 'num' || st.tree.k === 'words';
           if (!plain) { moment({ line: i, phase: 'read', st: st, sub: sub, reads: reads }); }
           value = M.evaluate(st.tree, session.vars);
           if (!plain) { moment({ line: i, phase: 'compute', st: st, sub: sub, reads: [], value: value }); }
@@ -106,7 +106,7 @@ var Tracer = (function () {
       if (/store|command|error/.test(m.phase)) { parts[m.line] = (parts[m.line] || 0) + 1; }
     });
     moments.forEach(function (m) {
-      if (m.phase === 'store' && m.st.kind === 'assign' && m.event.old !== undefined && parts[m.line] === 1) {
+      if (m.phase === 'store' && m.st.kind === 'assign' && m.event.old !== undefined && m.event.old !== m.event.value && parts[m.line] === 1) {
         ask = {};
         ask[m.line + 1] = { changes: true, value: m.event.name };
       }

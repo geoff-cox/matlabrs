@@ -9,8 +9,7 @@ var Names = (function () {
   var M = MiniMatlab, el = Viz.el;
 
   // legal names that would hide something a beginner needs
-  var BUILT_IN = Object.keys(M.FUNCTIONS).concat('pi', 'ans', 'eps', 'Inf', 'NaN', 'i', 'j', 'true', 'false', 'sum', 'prod', 'max', 'min',
-    'mean', 'length', 'size', 'disp', 'input', 'plot', 'zeros', 'ones', 'clear', 'clc', 'format', 'whos', 'help', 'doc', 'iskeyword');
+  var BUILT_IN = Object.keys(M.FUNCTIONS).concat(M.LEFT_OUT, M.COMMANDS, 'pi', 'ans', 'eps', 'Inf', 'NaN');
 
   function check(name) {
     var odd = name.replace(/[A-Za-z0-9_]/g, '').split('').filter(function (c, i, all) { return all.indexOf(c) === i; });
@@ -73,7 +72,7 @@ var Names = (function () {
     }
 
     function decide(said) {
-      var name = input.value, c = check(name), is = legal(c), text;
+      var name = input.value.trim(), c = check(name), is = legal(c), text;
       if (!name) { input.focus(); return; }
       Object.keys(rules).forEach(function (k) {
         rules[k].className = c[k] ? 'pass' : 'fail';

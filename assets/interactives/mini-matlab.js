@@ -67,10 +67,12 @@ var MiniMatlab = (function () {
   };
 
   // MATLAB has these too, but this interpreter does not
-  var LEFT_OUT = ('acos acosd area asin asind atan atan2 atand cd char class close cosd cosh cot csc cumsum date datetime dir ' +
-    'disp doc edit exit false figure fprintf gcd height help hypot i input iskeyword isprime j lcm length linspace load log2 ' +
-    'max mean median min mode nchoosek nthroot num2str numel ones open pause plot primes prod pwd quit rand randi rng run save ' +
-    'sec sind sinh size sort std string sum tand tanh tic toc true type var ver version which width zeros').split(' ');
+  var LEFT_OUT = ('acos acosd acosh acot area asin asind asinh atan atan2 atand atanh cd char class clearvars clf close cosd cosh ' +
+    'cot csc cumsum date datetime deg2rad delete diary dir disp doc double echo edit exit factor false figure fprintf ' +
+    'gamma gcd grid height help hold hypot i input isempty iskeyword isprime j lcm legend length linspace load log2 ' +
+    'max mean median min mode more nchoosek now nthroot num2str numel ones open pause perms plot power primes print ' +
+    'prod pwd quit rad2deg rand randi realmax realmin rng run save sec sind single sinh size sort std string sum tand ' +
+    'tanh tic title toc true type var ver version which width zeros').split(' ');
 
   /* ---------- errors ---------- */
 
@@ -100,6 +102,7 @@ var MiniMatlab = (function () {
 
   function tokenize(src) {
     var out = [], i = 0, m;
+    if (/^\s*>/.test(src)) { throw new Unsupported('MATLAB prints the `>>` for you. Type only what comes after it.'); }
     while (i < src.length) {
       var rest = src.slice(i), c = src[i];
       if (/\s/.test(c)) { i++; continue; }
@@ -232,6 +235,12 @@ var MiniMatlab = (function () {
     switch (node.k) {
       case 'num': return node.v;
       case 'paren': return evaluate(node.x, vars);
+      case 'words':
+        if (has(vars, node.name) || has(CONSTANTS, node.name)) { throw new MatlabError(MSG.invalid, 'Error:', node.s); }
+        if (has(FUNCTIONS, node.name)) { throw new Unsupported('Put the input of `' + node.name + '` in parentheses. Without them, MATLAB reads it as text, not as a number.'); }
+        var error = unknown(node.name, true);
+        error.words = true;
+        throw error;
       case 'sign':
         var x = evaluate(node.x, vars);
         return node.op === '-' ? -x : x;
@@ -281,7 +290,7 @@ var MiniMatlab = (function () {
   // blank lines), with numbers indented the way MATLAB does it
   function displayLines(name, x, format) {
     var text = formatNumber(x, format);
-    var width = /[.e]/.test(text) ? (text.length > 10 ? text.length + 3 : 10) : Math.max(6, text.length + 3);
+    var width = /[.e]/.test(text) ? (text.length >= 10 ? text.length + (x < 0 ? 2 : 3) : 10) : Math.max(6, text.length + 3);
     while (text.length < width) { text = ' ' + text; }
     return [name + ' =', text];
   }
@@ -307,14 +316,24 @@ var MiniMatlab = (function () {
     return out;
   }
 
+  var COMMANDS = ['clear', 'clc', 'format', 'who', 'whos'];
+
   // what a statement is: a command, an assignment, or an expression
   function classify(st) {
     var t = st.tokens, first = t[0];
     if (first.t === 'name' && (t.length === 1 || (t[1].t === 'name' && t[1].s > first.e))) {
-      if (['clear', 'clc', 'format', 'who', 'whos'].indexOf(first.text) >= 0) {
+      if (COMMANDS.indexOf(first.text) >= 0) {
         return { kind: 'command', name: first.text, args: t.slice(1).map(function (a) { return a.text; }), quiet: st.quiet, s: st.s, e: st.e };
       }
       if (t.length > 1 && LEFT_OUT.indexOf(first.text) >= 0) { throw unknown(first.text, true); }
+    }
+    if (first.t === 'name' && COMMANDS.indexOf(first.text) >= 0 && t[1] && t[1].t === '(') {
+      if (t.length === 3 && t[2].t === ')') { return { kind: 'command', name: first.text, args: [], quiet: st.quiet, s: st.s, e: st.e }; }
+      throw new Unsupported('Type `' + first.text + '` without parentheses.');
+    }
+    // "total cost = 5" and "sqrt 16": MATLAB takes the first word as a command and the rest as text
+    if (first.t === 'name' && KEYWORDS.concat(COMMANDS).indexOf(first.text) < 0 && t[1] && /^(name|num)$/.test(t[1].t) && t[1].s > first.e) {
+      return { kind: 'expression', tree: { k: 'words', name: first.text, s: first.s, e: st.e }, quiet: st.quiet, s: st.s, e: st.e };
     }
     if (first.t === 'name' && KEYWORDS.indexOf(first.text) >= 0) {
       if (['end', 'else', 'elseif'].indexOf(first.text) >= 0) { throw new MatlabError('Illegal use of reserved keyword "' + first.text + '".', 'Error:', first.s); }
@@ -409,7 +428,7 @@ var MiniMatlab = (function () {
   }
 
   return {
-    KEYWORDS: KEYWORDS, CONSTANTS: CONSTANTS, FUNCTIONS: FUNCTIONS,
+    KEYWORDS: KEYWORDS, COMMANDS: COMMANDS, LEFT_OUT: LEFT_OUT, CONSTANTS: CONSTANTS, FUNCTIONS: FUNCTIONS,
     MatlabError: MatlabError, Unsupported: Unsupported,
     tokenize: tokenize, parse: parse, evaluate: evaluate, apply: apply, call: call,
     statements: statements, classify: classify, has: has, byName: byName,

@@ -45,7 +45,7 @@ same(lastError('area = depth * 2').message, "Unrecognized function or variable '
   assert(lastError(code), code + ' must be an error');
 });
 
-['help round', 'iskeyword', 'max(3, 4)', 'round(3.14159, 2)', 'triangle.m', 'x = 2; x(3)', 'f(2) = 5'].forEach(code => {
+['help round', 'iskeyword', 'max(3, 4)', 'round(3.14159, 2)', 'triangle.m', 'x = 2; x(3)', 'f(2) = 5', 'sqrt 16', '>> x = 5', 'clear(x)'].forEach(code => {
   checks++;
   assert(lastError(code) instanceof M.Unsupported, code + ' must not be reported as an error text of MATLAB');
 });
@@ -58,9 +58,14 @@ same(session.run('clc').events[0].type, 'clc');
 same(session.vars, { x: 5 }, 'clc keeps the variables');
 session.run('clear');
 same(session.vars, {}, 'clear removes the variables');
+same(session.run('clc()').events[0].type, 'clc');
+same(lastError('total cost = 5').message, "Unrecognized function or variable 'total'.");
+same(session.run('1234.5678').events[0].lines[1], '   1.2346e+03');
+same(session.run('-1234.5678').events[0].lines[1], '  -1.2346e+03');
 
 const typed = code => Object.keys(Tracer.lastChange(Tracer.record(code.split('\n'))));
 same(typed('n = 7;\nn = n + 1'), ['2'], 'a typed program gets a question');
+same(typed('x = 4;\ny = 7;\nx = y;\ny = x;'), ['3'], 'the question is about the last line that changes a value');
 same(typed('x = 5\nx = 6, y = 7'), [], 'a line with two commands gets no question');
 
 /* ---------- 2. the stepper ---------- */
