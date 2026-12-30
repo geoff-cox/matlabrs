@@ -1,0 +1,401 @@
+/* mini-matlab.js
+ *
+ * A very small MATLAB-like interpreter for the book's interactives. It knows
+ * numbers, variables, arithmetic, a few functions, and a few commands: what
+ * Chapter 1 teaches, and nothing else. When it does not know something it says
+ * so, instead of guessing.
+ *
+ * Every piece of an expression remembers where it stands in the source text,
+ * so that an interactive can highlight it.
+ *
+ * Tests: node scripts/test_interactives.js
+ */
+var MiniMatlab = (function () {
+  'use strict';
+
+  /* ---------- names ---------- */
+
+  // the 20 words that `iskeyword` lists
+  var KEYWORDS = ['break', 'case', 'catch', 'classdef', 'continue', 'else',
+    'elseif', 'end', 'for', 'function', 'global', 'if', 'otherwise', 'parfor',
+    'persistent', 'return', 'spmd', 'switch', 'try', 'while'];
+
+  var CONSTANTS = { pi: Math.PI, Inf: Infinity, inf: Infinity, NaN: NaN, nan: NaN, eps: Math.pow(2, -52) };
+
+  function real(name, f) {
+    // a function whose value is not real for some inputs
+    return function (x) {
+      var y = f(x);
+      if (isNaN(y) && !isNaN(x)) {
+        throw new Unsupported(name + ' of ' + formatNumber(x, 'short') +
+          ' is a complex number. MATLAB can show it, but this practice window cannot.');
+      }
+      return y;
+    };
+  }
+  function whole(name, f) {
+    return function (n) {
+      if (n < 0 || n !== Math.floor(n)) {
+        throw new MatlabError('N must be an array of real non-negative integers.', 'Error using ' + name);
+      }
+      return f(n);
+    };
+  }
+
+  // name -> [function, number of inputs]
+  var FUNCTIONS = {
+    sqrt: [real('sqrt', Math.sqrt), 1],
+    abs: [Math.abs, 1],
+    exp: [Math.exp, 1],
+    log: [real('log', Math.log), 1],
+    log10: [real('log10', Math.log10), 1],
+    sin: [Math.sin, 1],
+    cos: [Math.cos, 1],
+    tan: [Math.tan, 1],
+    floor: [Math.floor, 1],
+    ceil: [Math.ceil, 1],
+    fix: [Math.trunc, 1],
+    round: [function (x) { return x < 0 ? -Math.round(-x) : Math.round(x); }, 1],
+    sign: [Math.sign, 1],
+    factorial: [whole('factorial', function (n) {
+      var p = 1;
+      for (var k = 2; k <= n; k++) { p *= k; }
+      return p;
+    }), 1],
+    mod: [function (a, b) { return b === 0 ? a : a - Math.floor(a / b) * b; }, 2],
+    rem: [function (a, b) { return b === 0 ? NaN : a - Math.trunc(a / b) * b; }, 2]
+  };
+
+  /* ---------- errors ---------- */
+
+  // What MATLAB itself would report. `heading` is the line MATLAB prints first.
+  function MatlabError(message, heading, at) {
+    this.message = message;
+    this.heading = heading || '';
+    this.at = at === undefined ? -1 : at;
+  }
+  // Real MATLAB, but beyond this interpreter.
+  function Unsupported(message) { this.message = message; }
+
+  var MSG = {
+    invalid: 'Invalid expression. Check for missing multiplication operator, missing or unbalanced delimiters, or other syntax error. To construct matrices, use brackets instead of parentheses.',
+    delimiter: 'Invalid expression. When calling a function or indexing a variable, use parentheses. Otherwise, check for mismatched delimiters.',
+    equals: "Incorrect use of '=' operator. Assign a value to a variable using '=' and compare values for equality using '=='.",
+    character: 'Invalid text character. Check for unsupported symbol, invisible character, or pasting of non-ASCII characters.'
+  };
+
+  /* ---------- tokens ---------- */
+
+  function tokenize(src) {
+    var out = [], i = 0, m;
+    while (i < src.length) {
+      var rest = src.slice(i), c = src[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (c === '%') { break; }
+      if ((m = /^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(rest))) {
+        out.push({ t: 'num', text: m[0], v: parseFloat(m[0]), s: i, e: i + m[0].length });
+      } else if ((m = /^[A-Za-z][A-Za-z0-9_]*/.exec(rest))) {
+        out.push({ t: 'name', text: m[0], s: i, e: i + m[0].length });
+      } else if ((m = /^(==|~=|<=|>=|&&|\|\||\.\*|\.\/|\.\^|<|>|&|\||~|\[|\]|\{|\}|:|'|"|!|@|\.\.\.)/.exec(rest))) {
+        throw new Unsupported('This practice window does not know "' + m[0] + '". Try that one in MATLAB.');
+      } else if ('+-*/^(),;='.indexOf(c) >= 0) {
+        m = [c];
+        out.push({ t: c, text: c, s: i, e: i + 1 });
+      } else {
+        throw new MatlabError(MSG.character, 'Error:', i);
+      }
+      i += m[0].length;
+    }
+    return out;
+  }
+
+  /* ---------- expressions ----------
+   * Lowest to highest: + -, then * /, then a sign in front, then ^.
+   * Operators of the same level go left to right, ^ included.
+   */
+
+  function parse(tokens) {
+    var p = 0;
+    function peek() { return tokens[p]; }
+    function is(t) { return p < tokens.length && tokens[p].t === t; }
+
+    function sum() {
+      var left = product();
+      while (is('+') || is('-')) { left = binary(left, product); }
+      return left;
+    }
+    function product() {
+      var left = signed();
+      while (is('*') || is('/')) { left = binary(left, signed); }
+      return left;
+    }
+    function binary(left, next) {
+      var op = tokens[p++], right = next();
+      return { k: 'bin', op: op.t, l: left, r: right, s: left.s, e: right.e, opS: op.s, opE: op.e };
+    }
+    function signed() {
+      if (is('+') || is('-')) {
+        var op = tokens[p++], x = signed();
+        return { k: 'sign', op: op.t, x: x, s: op.s, e: x.e, opS: op.s, opE: op.e };
+      }
+      return power();
+    }
+    function power() {
+      var left = atom();
+      while (is('^')) { left = binary(left, exponent); }
+      return left;
+    }
+    function exponent() {          // 2^-1 needs no parentheses
+      if (is('+') || is('-')) {
+        var op = tokens[p++], x = exponent();
+        return { k: 'sign', op: op.t, x: x, s: op.s, e: x.e, opS: op.s, opE: op.e };
+      }
+      return atom();
+    }
+    function atom() {
+      var t = peek(), x;
+      if (!t) {
+        throw new MatlabError(MSG.invalid, 'Error:', tokens.length ? tokens[tokens.length - 1].e : 0);
+      }
+      if (t.t === 'num') {
+        p++;
+        return { k: 'num', v: t.v, text: t.text, s: t.s, e: t.e };
+      }
+      if (t.t === 'name') {
+        p++;
+        if (!is('(') || tokens[p].s < t.e) { return { k: 'name', name: t.text, s: t.s, e: t.e }; }
+        var open = tokens[p++], args = [];
+        if (!is(')')) {
+          args.push(sum());
+          while (is(',')) { p++; args.push(sum()); }
+        }
+        if (!is(')')) { throw new MatlabError(MSG.delimiter, 'Error:', open.s); }
+        var close = tokens[p++];
+        return { k: 'call', name: t.text, args: args, s: t.s, e: close.e, opS: t.s, opE: t.e };
+      }
+      if (t.t === '(') {
+        p++;
+        x = sum();
+        if (!is(')')) { throw new MatlabError(MSG.delimiter, 'Error:', t.s); }
+        var end = tokens[p++];
+        return { k: 'paren', x: x, s: t.s, e: end.e };
+      }
+      if (t.t === '=') { throw new MatlabError(MSG.equals, 'Error:', t.s); }
+      throw new MatlabError(MSG.invalid, 'Error:', t.s);
+    }
+
+    var tree = sum();
+    if (p < tokens.length) {
+      if (is('=')) { throw new MatlabError(MSG.equals, 'Error:', peek().s); }
+      throw new MatlabError(is(')') ? MSG.delimiter : MSG.invalid, 'Error:', peek().s);
+    }
+    return tree;
+  }
+
+  function apply(op, a, b) {
+    switch (op) {
+      case '+': return a + b;
+      case '-': return a - b;
+      case '*': return a * b;
+      case '/': return a / b;
+      case '^':
+        if (a < 0 && isFinite(b) && b !== Math.floor(b)) {
+          throw new Unsupported('A negative number to a fractional power is a complex number. MATLAB can show it, but this practice window cannot.');
+        }
+        return Math.pow(a, b);
+    }
+  }
+
+  function call(name, args) {
+    var f = FUNCTIONS[name];
+    if (args.length < f[1]) { throw new MatlabError('Not enough input arguments.', 'Error using ' + name); }
+    if (args.length > f[1]) { throw new MatlabError('Too many input arguments.', 'Error using ' + name); }
+    return f[0].apply(null, args);
+  }
+
+  function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+
+  function evaluate(node, vars) {
+    switch (node.k) {
+      case 'num': return node.v;
+      case 'paren': return evaluate(node.x, vars);
+      case 'sign':
+        var x = evaluate(node.x, vars);
+        return node.op === '-' ? -x : x;
+      case 'bin':
+        var a = evaluate(node.l, vars);
+        return apply(node.op, a, evaluate(node.r, vars));
+      case 'name':
+        if (has(vars, node.name)) { return vars[node.name]; }
+        if (has(CONSTANTS, node.name)) { return CONSTANTS[node.name]; }
+        if (has(FUNCTIONS, node.name)) { return call(node.name, []); }
+        throw new MatlabError("Unrecognized function or variable '" + node.name + "'.");
+      case 'call':
+        if (has(vars, node.name)) {
+          throw new Unsupported(node.name + ' is a variable now, so MATLAB reads the parentheses as a request for one of its stored elements. Type clear ' + node.name + ' to get the function back.');
+        }
+        if (!has(FUNCTIONS, node.name)) {
+          throw new MatlabError("Unrecognized function or variable '" + node.name + "'.");
+        }
+        return call(node.name, node.args.map(function (arg) { return evaluate(arg, vars); }));
+    }
+  }
+
+  /* ---------- how MATLAB displays one number ---------- */
+
+  function exponential(x, digits) {
+    return x.toExponential(digits).replace(/e([+-])(\d)$/, 'e$10$2');
+  }
+
+  function formatNumber(x, format) {
+    if (isNaN(x)) { return 'NaN'; }
+    if (!isFinite(x)) { return x > 0 ? 'Inf' : '-Inf'; }
+    if (x === 0) { return '0'; }
+    var size = Math.abs(x), long = format === 'long';
+    if (x === Math.floor(x) && size < 1e9) { return String(x); }
+    if (long) {
+      return size > 0.001 && size < 100 ? x.toFixed(15) : exponential(x, 15);
+    }
+    return size > 0.001 && parseFloat(size.toFixed(4)) < 1000 ? x.toFixed(4) : exponential(x, 4);
+  }
+
+  // the lines MATLAB prints for a result (`format compact`: without the
+  // blank lines), with numbers indented the way MATLAB does it
+  // does the display leave digits out?
+  function rounded(x) {
+    return isFinite(x) && Math.abs(Number(formatNumber(x, 'short')) - x) > 1e-9 * Math.abs(x);
+  }
+
+  function displayLines(name, x, format) {
+    var text = formatNumber(x, format);
+    var width = /[.e]/.test(text) ? (text.length > 10 ? text.length + 3 : 10) : Math.max(6, text.length + 3);
+    while (text.length < width) { text = ' ' + text; }
+    return [name + ' =', text];
+  }
+
+  /* ---------- lines and statements ---------- */
+
+  // cut "a = 1; b = 2" into its statements; a comment is dropped
+  function statements(line) {
+    var tokens = tokenize(line), out = [], from = 0, depth = 0;
+    function add(to, quiet) {
+      if (to > from) {
+        var part = tokens.slice(from, to);
+        out.push({ tokens: part, quiet: quiet, s: part[0].s, e: part[part.length - 1].e });
+      }
+      from = to + 1;
+    }
+    tokens.forEach(function (t, i) {
+      if (t.t === '(') { depth++; }
+      if (t.t === ')') { depth--; }
+      if (t.t === ';' || (t.t === ',' && depth <= 0)) { add(i, t.t === ';'); }
+    });
+    add(tokens.length, false);
+    return out;
+  }
+
+  // what a statement is: a command, an assignment, or an expression
+  function classify(st) {
+    var t = st.tokens, first = t[0];
+    if (first.t === 'name' && (t.length === 1 || (t[1].t === 'name' && t[1].s > first.e))) {
+      if (['clear', 'clc', 'format', 'who', 'whos'].indexOf(first.text) >= 0) {
+        return { kind: 'command', name: first.text, args: t.slice(1).map(function (a) { return a.text; }), quiet: st.quiet, s: st.s, e: st.e };
+      }
+    }
+    if (first.t === 'name' && KEYWORDS.indexOf(first.text) >= 0) {
+      if (t[1] && t[1].t === '=') { throw new MatlabError(MSG.equals, 'Error:', t[1].s); }
+      throw new Unsupported(first.text + ' is a MATLAB keyword that comes later in the book.');
+    }
+    if (t.length > 1 && t[1].t === '=') {
+      if (first.t !== 'name') { throw new MatlabError(MSG.equals, 'Error:', t[1].s); }
+      return { kind: 'assign', target: first.text, tree: parse(t.slice(2)), quiet: st.quiet, s: st.s, e: st.e, eqS: t[1].s };
+    }
+    return { kind: 'expression', tree: parse(t), quiet: st.quiet, s: st.s, e: st.e };
+  }
+
+  /* ---------- a session: a workspace, a format, and lines to run ---------- */
+
+  function Session() {
+    this.vars = {};
+    this.format = 'short';
+  }
+
+  // Runs one line. Returns { events, error }. An event is one of
+  //   { type: 'store', name, value, old, print }   old is undefined for a new name
+  //   { type: 'show', name, value }                a variable's name typed alone
+  //   { type: 'clear', names }   { type: 'clc' }   { type: 'format', value }
+  //   { type: 'text', lines }
+  // with `lines`, what is printed, on every event that prints.
+  Session.prototype.run = function (line) {
+    var events = [], self = this;
+    try {
+      statements(line).map(classify).forEach(function (st) { self.step(st, events); });
+    } catch (err) {
+      if (!(err instanceof MatlabError) && !(err instanceof Unsupported)) { throw err; }
+      return { events: events, error: err };
+    }
+    return { events: events, error: null };
+  };
+
+  Session.prototype.step = function (st, events) {
+    var vars = this.vars, names = Object.keys(vars).sort(byName), value, name;
+    if (st.kind === 'command') {
+      if (st.name === 'clear') {
+        var gone = st.args.length && st.args[0] !== 'all' ?
+          st.args.filter(function (n) { return has(vars, n); }) : names;
+        gone.forEach(function (n) { delete vars[n]; });
+        events.push({ type: 'clear', names: gone });
+      } else if (st.name === 'clc') {
+        events.push({ type: 'clc' });
+      } else if (st.name === 'format') {
+        value = st.args[0] || 'short';
+        if (value !== 'short' && value !== 'long') {
+          throw new Unsupported('This practice window knows format short and format long.');
+        }
+        this.format = value;
+        events.push({ type: 'format', value: value });
+      } else if (names.length) {
+        events.push({ type: 'text', lines: st.name === 'who' ? who(names) : whos(names) });
+      } else {
+        events.push({ type: 'text', lines: [] });
+      }
+      return;
+    }
+    value = evaluate(st.tree, vars);
+    if (st.kind === 'expression' && st.tree.k === 'name' && has(vars, st.tree.name)) {
+      name = st.tree.name;      // a variable alone is shown; ans does not change
+      events.push({ type: 'show', name: name, value: value, lines: st.quiet ? [] : displayLines(name, value, this.format) });
+      return;
+    }
+    name = st.kind === 'assign' ? st.target : 'ans';
+    events.push({
+      type: 'store', name: name, value: value, old: has(vars, name) ? vars[name] : undefined,
+      lines: st.quiet ? [] : displayLines(name, value, this.format)
+    });
+    vars[name] = value;
+  };
+
+  // The Workspace panel sorts A to Z without regard to case
+  function byName(a, b) {
+    var x = a.toLowerCase(), y = b.toLowerCase();
+    return x < y ? -1 : x > y ? 1 : a < b ? -1 : 1;
+  }
+  function pad(text, width) { while (text.length < width) { text += ' '; } return text; }
+  function who(names) { return ['Your variables are:', names.join('  ')]; }
+  function whos(names) {
+    var w = Math.max.apply(null, names.map(function (n) { return n.length; }).concat(4)) + 6;
+    return ['  ' + pad('Name', w) + 'Size    Bytes  Class'].concat(names.map(function (n) {
+      return '  ' + pad(n, w) + '1x1         8  double';
+    }));
+  }
+
+  return {
+    KEYWORDS: KEYWORDS, CONSTANTS: CONSTANTS, FUNCTIONS: FUNCTIONS,
+    MatlabError: MatlabError, Unsupported: Unsupported,
+    tokenize: tokenize, parse: parse, evaluate: evaluate, apply: apply, call: call,
+    statements: statements, classify: classify, has: has, byName: byName,
+    formatNumber: formatNumber, rounded: rounded, displayLines: displayLines, Session: Session
+  };
+})();
+
+if (typeof module !== 'undefined') { module.exports = MiniMatlab; }

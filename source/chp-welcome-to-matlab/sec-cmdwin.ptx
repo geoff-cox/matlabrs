@@ -5,59 +5,36 @@
 		<title>Using the Command Window</title>
 
 		<p>
-			Software applications require a way for users to interact with them. This interaction occurs through a <term>User Interface</term> (UI), which is typically either a command-line or graphical interface:
-			<dl>
-				<li>
-					<title>Command Line Interface (CLI)</title>
-					<p>
-						Users type commands at a prompt to control the application. MATLAB calls this the Command Window.
-					</p>
-				</li>
-				<li>
-					<title>Graphical User Interface (GUI)</title>
-					<p>
-						Users interact through visual elements such as buttons, menus, and windows.
-					</p>
-				</li>
-			</dl>
-		</p>
-
-		<p>
-			MATLAB is unusual in that it provides a CLI directly inside its GUI. This embedded CLI is the <xref ref="cmdwin-structure" text="custom">Command Window</xref>. You type commands at the <pf>&gt;&gt;</pf> prompt and press <kbd>Enter</kbd> to evaluate them.
+			Suppose you want to leave a 15 percent tip on a bill of 48.50 dollars. Type <pf>0.15 * 48.50</pf> after the <pf>&gt;&gt;</pf> prompt in the Command Window, press <kbd>Enter</kbd>, and MATLAB answers <c>ans = 7.2750</c>.
 		</p>
 
 		<assemblage xml:id="cmdwin-structure">
-			<title>Using the Command Window</title>
-
-			<p>
-				The basic pattern for using the Command Window is:
-			</p>
-
-			<program language="matlab">
-				>> expression_or_command
-			</program>
+			<title>Command Window Basics</title>
 
 			<p>
 				Key rules:
 				<ul marker="square">
-					<li>Type a mathematical expression or command at the <pf>&gt;&gt;</pf> prompt and press <kbd>Enter</kbd>.</li>
-					<li>If you do not assign the result to a variable, MATLAB stores it in the special variable <pf>ans</pf>.</li>
-					<li>End a command with a <term>semicolon</term> <pf>;</pf> to suppress output display; the result is still computed and stored.</li>
-					<li>MATLAB includes built-in constants such as <pf>pi</pf>, and functions such as <pf>sin(x)</pf>, <pf>exp(x)</pf>, <pf>sqrt(x)</pf>, and <pf>abs(x)</pf>.</li>
+					<li>Type an expression or a command after the <pf>&gt;&gt;</pf> prompt and press <kbd>Enter</kbd>. MATLAB prints the <pf>&gt;&gt;</pf> for you. Do not type it.</li>
+					<li>Type <pf>*</pf> every time you multiply. In math, <m>2x</m> means 2 times <m>x</m>. MATLAB does not understand <pf>2x</pf>.</li>
+					<li>If you do not give the result of a calculation a name, MATLAB stores it in the variable <pf>ans</pf>.</li>
+					<li>To keep a result, give it a name. The command <pf>total = 2 + 3</pf> stores 5 in the variable <pf>total</pf>.</li>
+					<li>End a command with a <term>semicolon</term> <pf>;</pf> to hide its output. MATLAB still computes and stores the result.</li>
+					<li>Everything after a percent sign <pf>%</pf> is a <term>comment</term>. It is a note for people, and MATLAB skips it.</li>
 				</ul>
 			</p>
 
 			<p>
-				Session management commands:
+				Commands for keeping things tidy:
 				<ul marker="square">
-					<li><pf>clear</pf>; removes all variables from the workspace.</li>
-					<li><pf>clc</pf>; clears the Command Window display (does not delete variables).</li>
-					<li><pf>format</pf>; controls how numerical output is displayed.</li>
+					<li><pf>clear</pf> removes all variables from the workspace.</li>
+					<li><pf>clc</pf> clears the text in the Command Window. It does not remove variables.</li>
+					<li><pf>format</pf> controls how many digits MATLAB shows.</li>
 				</ul>
 			</p>
 		</assemblage>
 
 		<exercise label="cmdwin-reading-ckpt-1">
+			<title><pf>ans</pf>, <pf>clear</pf>, and Semicolons</title>
 
 			<task label="cmdwin-reading-ckpt-1a">
 				<statement>
@@ -68,7 +45,7 @@
 				<choices randomize="yes">
 					<choice correct="yes">
 						<statement><p>It stores the result in the special variable <pf>ans</pf>.</p></statement>
-						<feedback><p>Correct. MATLAB always stores the last unassigned result in <pf>ans</pf>, which appears in the Workspace.</p></feedback>
+						<feedback><p>Correct. The result of a calculation without a name goes into <pf>ans</pf>, which appears in the Workspace.</p></feedback>
 					</choice>
 					<choice>
 						<statement><p>It permanently saves the result to a file.</p></statement>
@@ -76,7 +53,7 @@
 					</choice>
 					<choice>
 						<statement><p>It discards the result immediately.</p></statement>
-						<feedback><p>MATLAB always stores the result; unassigned results go into <pf>ans</pf>.</p></feedback>
+						<feedback><p>MATLAB keeps the result. A result without a name goes into <pf>ans</pf>.</p></feedback>
 					</choice>
 					<choice>
 						<statement><p>It replaces the entire contents of the workspace.</p></statement>
@@ -119,23 +96,19 @@
 				</statement>
 				<feedback>
 					<p>
-						Incorrect. A semicolon only suppresses the output display in the Command Window. The variable is still created and stored in the workspace.
+						False. A semicolon only hides the output in the Command Window. The variable is still created and stored in the workspace.
 					</p>
 				</feedback>
 			</task>
 
 		</exercise>
 
-		<p>
-			Here are concrete examples of using the Command Window as an interactive calculator.
-		</p>
-
 		<example xml:id="ex-cmdwin-arithmetic">
 			<title>Arithmetic in the Command Window</title>
 
 			<statement>
 				<p>
-					You can use the Command Window like a scientific calculator. MATLAB evaluates the expression and displays the result:
+					You can use the Command Window like a calculator. The symbols are <pf>+</pf>, <pf>-</pf>, <pf>*</pf> for multiply, <pf>/</pf> for divide, and <pf>^</pf> for a power:
 				</p>
 
 				<sidebyside widths="48% 48%">
@@ -151,33 +124,153 @@
 					<stack>
 						<p>Output ⤵︎</p>
 						<pre>
-	ans =
-			5
-
-	ans =
-		2.5000
-
-	ans =
-		256
-
-	ans =
-		12
+						ans = 5
+						ans = 2.5000
+						ans = 256
+						ans = 12
 						</pre>
 					</stack>
 				</sidebyside>
 
 				<p>
-					Each result is stored in <pf>ans</pf> and displayed. Notice that <pf>ans</pf> is overwritten each time a new unassigned expression is evaluated.
+					Your screen will look a little different, because MATLAB prints <c>ans =</c> on one line and the value below it.
+				</p>
+
+				<p>
+					Each result goes into <pf>ans</pf> and replaces the one before it. After these four commands, <pf>ans</pf> holds 12. Give a result its own name if you want to keep it.
 				</p>
 			</statement>
 		</example>
+
+		<p>
+			You can also run code here in the book. Change the lines in this box, then press the button below it.
+		</p>
+
+		<sage language="octave">
+			<input>
+				15 / 2
+				3^4
+			</input>
+		</sage>
+
+		<p>
+			The code cells in this book run Octave, a free program that understands the commands in this chapter. It often shows fewer digits than MATLAB, and it words its error messages differently.
+		</p>
+
+		<paragraphs xml:id="cmdwin-order-of-operations">
+			<title>Order of Operations</title>
+
+			<p>
+				What is <pf>7 - 2 * 3</pf>? MATLAB does not simply work through the line from left to right. It does the operations in this order, called <term>operator precedence</term>:
+			</p>
+
+			<tabular halign="left" top="minor" bottom="minor">
+				<row header="yes" bottom="minor">
+					<cell>Order</cell>
+					<cell>Operation</cell>
+					<cell>Example</cell>
+				</row>
+				<row>
+					<cell>1</cell>
+					<cell>anything in parentheses</cell>
+					<cell><pf>(7 - 2) * 3</pf> is 15</cell>
+				</row>
+				<row>
+					<cell>2</cell>
+					<cell>powers <pf>^</pf></cell>
+					<cell><pf>2 * 5^2</pf> is 50</cell>
+				</row>
+				<row>
+					<cell>3</cell>
+					<cell>a minus sign in front of a number</cell>
+					<cell><pf>-3^2</pf> is -9</cell>
+				</row>
+				<row>
+					<cell>4</cell>
+					<cell><pf>*</pf> and <pf>/</pf></cell>
+					<cell><pf>7 - 2 * 3</pf> is 1</cell>
+				</row>
+				<row>
+					<cell>5</cell>
+					<cell><pf>+</pf> and <pf>-</pf></cell>
+					<cell><pf>10 - 4 + 3</pf> is 9</cell>
+				</row>
+			</tabular>
+
+			<p>
+				Operations on the same level go from left to right. Multiplication does not come before division, so <pf>20 / 2 * 5</pf> is 50.
+			</p>
+
+			<p>
+				In each expression below, click the operation that MATLAB does first. Then click the next one, until one number is left.
+			</p>
+
+			<interactive xml:id="viz-order-of-operations" label="viz-order-of-operations" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/precedence.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+				<shortdescription>Work out an expression one operation at a time by choosing which operation goes first.</shortdescription>
+				<slate xml:id="viz-order-of-operations-slate" surface="div"/>
+				<script>
+					Precedence.mount('viz-order-of-operations-slate', {
+					  expressions: ['7 - 2 * 3', '20 / 2 * 5', '10 - 4 + 3', '2 * 5^2', '-3^2', '(6 + 4) / (3 + 2)'],
+					  traps: {
+					    '7 - 2 * 3': 'Working from left to right would give 15.',
+					    '20 / 2 * 5': 'Multiplying first would give 2.',
+					    '10 - 4 + 3': 'Adding first would give 3.',
+					    '2 * 5^2': 'Working from left to right would give 100.',
+					    '-3^2': 'To square the number -3, type `(-3)^2`.',
+					    '(6 + 4) / (3 + 2)': 'Without the parentheses, MATLAB would show 9.3333.'
+					  },
+					  goal: { top: '8 + 4', bottom: '5 - 2', answer: 4, misses: [6.8, 0.4, 9.3333] }
+					});
+				</script>
+			</interactive>
+
+			<p>
+				If you are not sure of the order, add parentheses. Extra parentheses do no harm.
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="cmdwin-math-to-matlab">
+			<title>From Math to MATLAB</title>
+
+			<p>
+				Math leaves out multiplication signs, and its fraction bar groups everything above it and everything below it. In MATLAB you type both yourself. In this table, each letter stands for a number.
+			</p>
+
+			<tabular halign="left" top="minor" bottom="minor">
+				<row header="yes" bottom="minor">
+					<cell>Math</cell>
+					<cell>Type this</cell>
+					<cell>Not this</cell>
+				</row>
+				<row>
+					<cell><m>2x</m></cell>
+					<cell><pf>2 * x</pf></cell>
+					<cell><pf>2x</pf></cell>
+				</row>
+				<row>
+					<cell><m>a(b + c)</m></cell>
+					<cell><pf>a * (b + c)</pf></cell>
+					<cell><pf>a(b + c)</pf></cell>
+				</row>
+				<row>
+					<cell><m>\dfrac{a + b}{c + d}</m></cell>
+					<cell><pf>(a + b) / (c + d)</pf></cell>
+					<cell><pf>a + b / c + d</pf></cell>
+				</row>
+				<row>
+					<cell><m>\dfrac{a}{2b}</m></cell>
+					<cell><pf>a / (2 * b)</pf></cell>
+					<cell><pf>a / 2 * b</pf></cell>
+				</row>
+			</tabular>
+		</paragraphs>
 
 		<example xml:id="ex-cmdwin-builtin">
 			<title>Built-in Constants and Functions</title>
 
 			<statement>
 				<p>
-					MATLAB includes many built-in mathematical constants and functions. Here are some common ones:
+					MATLAB knows the value of <m>\pi</m> and many functions from your math classes. Type the name of the function, then its input in parentheses:
 				</p>
 
 				<sidebyside widths="48% 48%">
@@ -193,69 +286,251 @@
 					<stack>
 						<p>Output ⤵︎</p>
 						<pre>
-	ans =
-		3.1416
-
-	ans =
-		0.5000
-
-	ans =
-		7.5000
-
-	ans =
-			4
+						ans = 3.1416
+						ans = 0.5000
+						ans = 7.5000
+						ans = 4
 						</pre>
 					</stack>
 				</sidebyside>
 
 				<p>
-					MATLAB displays <pf>pi</pf> rounded to 4 decimal places by default, but internally stores the full double-precision value.
+					The input of <pf>sin</pf> is an angle in radians. For 30 degrees, type <pf>sin(30 * pi/180)</pf>. If you type <pf>sin(30)</pf>, the answer is <c>-0.9880</c>.
+				</p>
+
+				<p>
+					Here are the functions you will use most in this chapter:
+				</p>
+
+				<tabular halign="left" top="minor" bottom="minor">
+					<row header="yes" bottom="minor">
+						<cell>Math</cell>
+						<cell>MATLAB</cell>
+						<cell>Note</cell>
+					</row>
+					<row>
+						<cell><m>\sqrt{x}</m></cell>
+						<cell><pf>sqrt(x)</pf></cell>
+						<cell/>
+					</row>
+					<row>
+						<cell><m>|x|</m></cell>
+						<cell><pf>abs(x)</pf></cell>
+						<cell/>
+					</row>
+					<row>
+						<cell><m>e^x</m></cell>
+						<cell><pf>exp(x)</pf></cell>
+						<cell><pf>exp(1)</pf> is <m>e</m></cell>
+					</row>
+					<row>
+						<cell><m>\sin x</m></cell>
+						<cell><pf>sin(x)</pf></cell>
+						<cell><m>x</m> in radians</cell>
+					</row>
+					<row>
+						<cell>nearest whole number</cell>
+						<cell><pf>round(x)</pf></cell>
+						<cell/>
+					</row>
+					<row>
+						<cell>round down, round up</cell>
+						<cell><pf>floor(x)</pf>, <pf>ceil(x)</pf></cell>
+						<cell/>
+					</row>
+					<row>
+						<cell>remainder of <m>a \div b</m></cell>
+						<cell><pf>mod(a, b)</pf></cell>
+						<cell><pf>mod(17, 5)</pf> is 2</cell>
+					</row>
+				</tabular>
+
+				<p>
+					The <xref ref="appdx-matlab-functions" text="custom">function reference</xref> describes more of them.
 				</p>
 			</statement>
 		</example>
+	</subsection>
+
+	<subsection xml:id="subsec-cmdwin-screen">
+		<title>What the Screen Shows</title>
+
+		<p>
+			MATLAB remembers more than it prints. The screen may show 4 decimal places of a number that is stored with many more, and it may show nothing at all about a variable that exists.
+		</p>
+
+		<paragraphs xml:id="cmdwin-stored-and-shown">
+			<title>Stored and Displayed Numbers</title>
+
+			<p>
+				MATLAB stores about 16 digits of every number and usually shows 4 decimal places. The command <pf>format long</pf> shows about 15 decimal places, and <pf>format short</pf> goes back to 4. The setting stays on until you change it or close MATLAB. It never changes the stored number.
+			</p>
+
+			<p>
+				When a number with a decimal part is 1000 or larger, or smaller than 0.001, MATLAB switches to <term>scientific notation</term>. It displays <pf>1234.5678</pf> as <c>1.2346e+03</c>, which means <m>1.2346 \times 10^{3}</m>. The letter <c>e</c> stands for <q>times ten to the power</q>. A code cell may show <c>1234.6</c> instead. The number is the same.
+			</p>
+
+			<p>
+				Choose a number below, and switch between the two formats.
+			</p>
+
+			<interactive xml:id="viz-stored-and-shown" label="viz-stored-and-shown" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/display.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="4:3" dark-mode-enabled="yes">
+				<shortdescription>Compare the number MATLAB stores with the number it displays.</shortdescription>
+				<slate xml:id="viz-stored-and-shown-slate" surface="div"/>
+				<script>
+					Display.mount('viz-stored-and-shown-slate', {
+					  numbers: ['pi', '2/3', '1234.5678', '0.00012', '12', '3.00001'],
+					  ask: { '2/3': { question: 'You type `2/3`, and MATLAB shows 0.6667. Then you type `ans * 3`. What does MATLAB show?',
+					    answers: ['2', '2.0001'], right: 0,
+					    because: ['MATLAB multiplies the number in memory, not the one on the screen.', 'That is 0.6667 times 3. MATLAB multiplies the number in memory, not the one on the screen, and gets 2.'] } }
+					});
+				</script>
+			</interactive>
+
+			<p>
+				<ol>
+					<li>Which of the numbers looks the same in both formats? Why?</li>
+					<li>What does <c>1.2000e-04</c> mean without the <c>e</c>?</li>
+				</ol>
+			</p>
+
+			<p>
+				Do not retype a number that you read off the screen, because the hidden digits are lost. Use <pf>ans</pf> or a variable instead.
+			</p>
+		</paragraphs>
 
 		<example xml:id="ex-cmdwin-session-mgmt">
-			<title>Managing Your Session</title>
+			<title>The Screen and the Workspace</title>
 
 			<statement>
 				<p>
-					As you work, the Command Window fills up with output and the Workspace accumulates variables. Use these commands to stay organized:
+					The Command Window is a record of what was printed. The workspace is what MATLAB remembers. Follow both through these commands:
 				</p>
 
-				<sidebyside widths="36% 60%">
-					<stack>
-						<p>Commands ⤵︎</p>
-						<program language="matlab" line-numbers="yes">
-							x = 5;
-							y = 10;
-							clear
-							clc
-							format short
-							sqrt(2)
-							format long
-							pi
-						</program>
-					</stack>
-					<stack>
-						<p>What happens ⤵︎</p>
-						<program line-numbers="yes">
-							x created silently (semicolon)
-							y created silently (semicolon)
-							workspace cleared: x, y removed
-							Command Window display cleared
-							sets short display format
-							ans = 1.4142
-							sets long display format
-							ans = 3.141592653589793
-						</program>
-					</stack>
-				</sidebyside>
+				<tabular halign="left" top="minor" bottom="minor">
+					<col width="22%"/>
+					<col width="42%"/>
+					<col width="36%"/>
+					<row header="yes" bottom="minor">
+						<cell>Command</cell>
+						<cell><p>Command Window</p></cell>
+						<cell><p>Workspace after the command</p></cell>
+					</row>
+					<row>
+						<cell><pf>x = 5</pf></cell>
+						<cell><p>prints <c>x = 5</c></p></cell>
+						<cell><p><pf>x</pf> is 5</p></cell>
+					</row>
+					<row>
+						<cell><pf>y = 10;</pf></cell>
+						<cell><p>prints nothing</p></cell>
+						<cell><p><pf>x</pf> is 5, <pf>y</pf> is 10</p></cell>
+					</row>
+					<row>
+						<cell><pf>clc</pf></cell>
+						<cell><p>all text disappears</p></cell>
+						<cell><p><pf>x</pf> is 5, <pf>y</pf> is 10</p></cell>
+					</row>
+					<row>
+						<cell><pf>x</pf></cell>
+						<cell><p>prints <c>x = 5</c></p></cell>
+						<cell><p><pf>x</pf> is 5, <pf>y</pf> is 10</p></cell>
+					</row>
+					<row>
+						<cell><pf>clear</pf></cell>
+						<cell><p>prints nothing</p></cell>
+						<cell><p>empty</p></cell>
+					</row>
+					<row>
+						<cell><pf>x</pf></cell>
+						<cell><p>prints an error message</p></cell>
+						<cell><p>empty</p></cell>
+					</row>
+				</tabular>
 
 				<p>
-					Note that <pf>clc</pf> only clears the display; it does not remove variables. And <pf>clear</pf> removes variables but does not clear the display.
+					The last command fails because <pf>clear</pf> removed <pf>x</pf>. MATLAB answers <c>Unrecognized function or variable 'x'.</c>
+				</p>
+
+				<p>
+					Typing the name of a variable shows its value. It does not store anything, so it leaves <pf>ans</pf> alone. To remove one variable and keep the rest, type its name after <pf>clear</pf>, as in <pf>clear x</pf>.
 				</p>
 			</statement>
 		</example>
+
+		<paragraphs xml:id="cmdwin-practice-session">
+			<title>Predict, Then Run</title>
+
+			<p>
+				Run the commands below from left to right. Before each one, say whether MATLAB will print a result and whether the Workspace will change. You can also type commands of your own.
+			</p>
+
+			<interactive xml:id="viz-screen-and-workspace" label="viz-screen-and-workspace" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/desktop.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+				<shortdescription>A Command Window and a Workspace panel. Predict what each command changes, then run it.</shortdescription>
+				<slate xml:id="viz-screen-and-workspace-slate" surface="div"/>
+				<script>
+					Desktop.mount('viz-screen-and-workspace-slate', {
+					  commands: ['x = 10', 'y = 3;', 'x + 2', 'clc', 'x + y', 'clear', 'x + 2'],
+					  goals: ['quiet', 'screen', 'all', 'error']
+					});
+				</script>
+			</interactive>
+
+			<p>
+				<ol>
+					<li>The last command is the same as the third. Why does it fail the second time?</li>
+					<li>What is the difference between an empty Command Window and an empty Workspace?</li>
+				</ol>
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="cmdwin-error-messages">
+			<title>When MATLAB Shows an Error</title>
+
+			<p>
+				Everyone gets error messages, many times a day. An error means that MATLAB could not carry out the command, and nothing is damaged. Read the message, fix the command, and run it again.
+			</p>
+
+			<p>
+				<dl width="narrow">
+					<li>
+						<title><pf>Sqrt(9)</pf></title>
+						<p>
+							MATLAB answers <c>Unrecognized function or variable 'Sqrt'.</c> It knows no such name, so check the spelling and the capital letters. The function is <pf>sqrt</pf>.
+						</p>
+					</li>
+					<li>
+						<title><pf>2pi</pf></title>
+						<p>
+							MATLAB answers <c>Invalid expression.</c> and tells you to check for a missing multiplication operator. Type the <pf>*</pf>, as in <pf>2*pi</pf>.
+						</p>
+					</li>
+					<li>
+						<title><pf>sqrt(16</pf></title>
+						<p>
+							MATLAB answers <c>Invalid expression.</c> and mentions mismatched delimiters. Delimiters are symbols that come in pairs, such as parentheses. Close the parenthesis: <pf>sqrt(16)</pf>.
+						</p>
+					</li>
+				</dl>
+			</p>
+
+			<p>
+				Sometimes MATLAB adds a line that starts with <c>Did you mean:</c> and suggests a correction. Read it before you accept it.
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="cmdwin-faster">
+			<title>Working Faster at the Prompt</title>
+
+			<p>
+				You do not have to retype a long command to change one part of it.
+				<ul marker="square">
+					<li>Press the up arrow key to bring back your last command. Press it again for the one before. Edit the line and press <kbd>Enter</kbd>.</li>
+					<li>Type the first letters of a name and press <kbd>Tab</kbd>. MATLAB completes the name or lists the names that fit.</li>
+					<li>Type <pf>help round</pf> to read a short description of <pf>round</pf>. This works for every built-in function.</li>
+				</ul>
+			</p>
+		</paragraphs>
 	</subsection>
 
 	<reading-questions xml:id="cmdwin-reading-quiz" label="cmdwin-reading-quiz">
@@ -266,40 +541,69 @@
 			<task label="rq-cmdwin-1">
 				<statement>
 					<p>
-						What happens when you type an expression in the Command Window without assigning it to a variable?
+						Work out each value by hand. Enter the number that MATLAB stores in <pf>ans</pf>.
+						<ul>
+							<li><pf>12 / 2 * 3</pf> gives <fillin mode="number" answer="18"/></li>
+							<li><pf>-4^2</pf> gives <fillin mode="number" answer="-16"/></li>
+						</ul>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. Division and multiplication are on the same level, so MATLAB works from left to right: <pf>12 / 2</pf> is 6, then <pf>6 * 3</pf> is 18.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="2"/>
+							<feedback><p>You multiplied first, as in <pf>12 / (2 * 3)</pf>. Without parentheses, MATLAB takes <pf>/</pf> and <pf>*</pf> from left to right.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Do one operation at a time, starting at the left. What is <pf>12 / 2</pf>?</p></feedback>
+						</test>
+					</evaluate>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The power comes first: <pf>4^2</pf> is 16. Then the minus sign is applied.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="16"/>
+							<feedback><p>That is <pf>(-4)^2</pf>. Without parentheses, MATLAB squares 4 before it applies the minus sign.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Do the power <pf>4^2</pf> first, then apply the minus sign.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+
+			<task label="rq-cmdwin-2">
+				<statement>
+					<p>
+						Which command computes <m>\dfrac{12 + 6}{3 \cdot 2}</m>?
 					</p>
 				</statement>
 				<choices randomize="yes">
 					<choice correct="yes">
-						<statement><p>The result is stored in the variable <pf>ans</pf> and displayed.</p></statement>
-						<feedback><p>Correct. MATLAB uses <pf>ans</pf> as a temporary storage for unassigned expressions, and displays the result.</p></feedback>
+						<statement><p><pf>(12 + 6) / (3 * 2)</pf></p></statement>
+						<feedback><p>Correct. The fraction bar groups the whole top and the whole bottom, so each one needs parentheses. The result is 3.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>The result is discarded.</p></statement>
-						<feedback><p>The result is not discarded; it is stored in <pf>ans</pf>.</p></feedback>
+						<statement><p><pf>12 + 6 / 3 * 2</pf></p></statement>
+						<feedback><p>This gives 16. MATLAB divides and multiplies before it adds, so only the 6 is divided by 3.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>MATLAB displays an error because no variable was specified.</p></statement>
-						<feedback><p>MATLAB does not require you to assign every result. Unassigned results go into <pf>ans</pf>.</p></feedback>
+						<statement><p><pf>(12 + 6) / 3 * 2</pf></p></statement>
+						<feedback><p>This gives 12. MATLAB divides 18 by 3 and then multiplies by 2. The 2 belongs in the denominator, so group it with the 3.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>The result is automatically saved to a file.</p></statement>
-						<feedback><p>Results are stored in memory as <pf>ans</pf>, not automatically saved to a file.</p></feedback>
+						<statement><p><pf>12 + 6 / (3 * 2)</pf></p></statement>
+						<feedback><p>This gives 13. The denominator is right, but the 12 is added after the division. Group the numerator too.</p></feedback>
 					</choice>
 				</choices>
-			</task>
-
-			<task label="rq-cmdwin-2">
-				<statement correct="no">
-					<p>
-						Adding a semicolon to the end of a MATLAB command prevents the variable from being stored in the workspace.
-					</p>
-				</statement>
-				<feedback>
-					<p>
-						Incorrect. A semicolon suppresses the display in the Command Window, but the variable is still created and stored in the workspace.
-					</p>
-				</feedback>
 			</task>
 
 			<task label="rq-cmdwin-3">
@@ -336,7 +640,7 @@
 				</statement>
 				<feedback>
 					<p>
-						Correct. <pf>format</pf> is purely a display setting. The full double-precision value is always stored; only the number of digits shown changes.
+						True. <pf>format</pf> is only a display setting. MATLAB stores about 16 digits either way.
 					</p>
 				</feedback>
 			</task>
@@ -369,7 +673,7 @@
 					</choice>
 					<choice>
 						<statement><p>An error, because <pf>ans</pf> was not explicitly assigned.</p></statement>
-						<feedback><p>MATLAB automatically updates <pf>ans</pf> after every unassigned expression, so this is valid.</p></feedback>
+						<feedback><p>MATLAB stored 7 in <pf>ans</pf> after the first command, so the second command can use it.</p></feedback>
 					</choice>
 				</choices>
 			</task>
@@ -382,59 +686,135 @@
 				</statement>
 				<choices randomize="yes">
 					<choice correct="yes">
-						<statement><p>MATLAB displays the value of the built-in constant <pf>pi</pf> and stores it in <pf>ans</pf>.</p></statement>
-						<feedback><p>Correct. <pf>pi</pf> is a built-in constant. Typing it returns its numeric value and stores it in <pf>ans</pf>.</p></feedback>
+						<statement><p>MATLAB shows 3.1416 and stores the full value in <pf>ans</pf>.</p></statement>
+						<feedback><p>Correct. <pf>pi</pf> is a built-in constant. MATLAB shows a rounded value and stores about 16 digits in <pf>ans</pf>.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>MATLAB creates a new variable called <pf>pi</pf> with value 0.</p></statement>
-						<feedback><p>MATLAB does not create a new variable. It reads the built-in constant and stores the result in <pf>ans</pf>.</p></feedback>
+						<statement><p>MATLAB shows 3.1416 and stores exactly 3.1416 in <pf>ans</pf>.</p></statement>
+						<feedback><p>Only the display is rounded. Run <pf>format long</pf> and then <pf>ans</pf> to see more digits.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>MATLAB displays the letter <q>pi</q> as text.</p></statement>
-						<feedback><p>MATLAB evaluates <pf>pi</pf> as a numeric constant, not as text.</p></feedback>
+						<statement><p>MATLAB displays the letters <q>pi</q> as text.</p></statement>
+						<feedback><p>MATLAB treats <pf>pi</pf> as a number, not as text.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>MATLAB returns an error because <pf>pi</pf> is not defined.</p></statement>
-						<feedback><p><pf>pi</pf> is a built-in constant in MATLAB. No error occurs.</p></feedback>
+						<statement><p>MATLAB shows an error because <pf>pi</pf> has no value yet.</p></statement>
+						<feedback><p><pf>pi</pf> is a built-in constant. No error occurs.</p></feedback>
 					</choice>
 				</choices>
 			</task>
 
 			<task label="rq-cmdwin-7">
-				<statement correct="no">
+				<statement>
 					<p>
-						Running <pf>clc</pf> in the Command Window also removes all variables from the workspace.
+						A student has stored <pf>x = 4</pf> and types <pf>y = 2x + 1</pf>. MATLAB shows an error. What fixes it?
 					</p>
 				</statement>
-				<feedback>
-					<p>
-						Incorrect. <pf>clc</pf> only clears the Command Window display. Variables remain in the workspace. Use <pf>clear</pf> to remove variables.
-					</p>
-				</feedback>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>Write <pf>2 * x</pf> in place of <pf>2x</pf>.</p></statement>
+						<feedback><p>Correct. In algebra <m>2x</m> means 2 times <m>x</m>, but MATLAB needs the <pf>*</pf>. The result is <c>y = 9</c>.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Put parentheses around it: <pf>(2x) + 1</pf>.</p></statement>
+						<feedback><p>The error is inside the parentheses. MATLAB still does not know what <pf>2x</pf> means.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Add a semicolon at the end of the line.</p></statement>
+						<feedback><p>A semicolon only hides the output. It does not repair an expression that MATLAB cannot read.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Put a space between the 2 and the <pf>x</pf>: <pf>2 x + 1</pf>.</p></statement>
+						<feedback><p>A space does not mean multiplication. MATLAB still needs the <pf>*</pf>.</p></feedback>
+					</choice>
+				</choices>
 			</task>
 
 			<task label="rq-cmdwin-10">
 				<statement>
 					<p>
-						After running <pf>format long</pf>, what changes about how MATLAB displays numbers?
+						You type <pf>1 / 7</pf> and MATLAB shows <c>ans = 0.1429</c>. Then you type <pf>ans * 7</pf>. What does MATLAB show?
 					</p>
 				</statement>
 				<choices randomize="yes">
 					<choice correct="yes">
-						<statement><p>Numbers are displayed with more decimal places, but the stored values remain the same.</p></statement>
-						<feedback><p>Correct. <pf>format long</pf> increases display precision to 15 significant digits, but the underlying stored value is unchanged.</p></feedback>
+						<statement><p><c>ans = 1</c></p></statement>
+						<feedback><p>Correct. MATLAB shows 0.1429 but stores about 16 digits, and it computes with the stored value.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>Numbers are stored with more precision.</p></statement>
-						<feedback><p>MATLAB always stores doubles at full precision. <pf>format</pf> only changes the display, not the stored value.</p></feedback>
+						<statement><p><c>ans = 1.0003</c></p></statement>
+						<feedback><p>That is 0.1429 times 7. MATLAB rounds only what it shows. It computes with the stored value.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>All variables are rounded to more decimal places.</p></statement>
-						<feedback><p>No rounding occurs. <pf>format long</pf> only changes how many digits are shown on screen.</p></feedback>
+						<statement><p><c>ans = 0.9996</c></p></statement>
+						<feedback><p>That is 0.1428 times 7. MATLAB does not cut off the digits it hides. They are still stored in <pf>ans</pf>.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>MATLAB switches to a different number type such as integers.</p></statement>
-						<feedback><p><pf>format</pf> does not change number types, only the display format.</p></feedback>
+						<statement><p><c>ans = 0.1429</c></p></statement>
+						<feedback><p>This is the old value. The second command computes something new and stores it in <pf>ans</pf>.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="rq-cmdwin-8">
+				<statement>
+					<p>
+						MATLAB shows <c>ans = 1.6093e+03</c>. Which number does the screen show? Write it without the <c>e</c>.
+					</p>
+					<p><fillin mode="number" answer="1609.3"/></p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. <c>e+03</c> means times <m>10^3</m>, so the decimal point moves three places to the right.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="1.6093"/>
+							<feedback><p>The <c>e+03</c> at the end is part of the number. It means times <m>10^3</m>.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="0.0016093"/>
+							<feedback><p>You moved the decimal point to the left. That would be <c>e-03</c>. A plus sign means a larger number.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Read <c>e+03</c> as times <m>10^3</m>, which is times 1000.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+
+			<task label="rq-cmdwin-9">
+				<statement>
+					<p>
+						A student runs these commands one at a time:
+					</p>
+					<program language="matlab">
+						x = 5;
+						clc
+						x + 1
+					</program>
+					<p>
+						What happens after the last command?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>MATLAB shows <c>ans = 6</c>.</p></statement>
+						<feedback><p>Correct. <pf>clc</pf> clears the text on the screen. The variable <pf>x</pf> is still in the workspace.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>MATLAB shows an error, because <pf>clc</pf> removed <pf>x</pf>.</p></statement>
+						<feedback><p><pf>clc</pf> clears only the text on the screen. The command that removes variables is <pf>clear</pf>.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>MATLAB shows an error, because the semicolon kept <pf>x</pf> from being stored.</p></statement>
+						<feedback><p>The semicolon hides the output. The value 5 is still stored in <pf>x</pf>.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>MATLAB shows nothing, because the output is hidden.</p></statement>
+						<feedback><p>A semicolon hides the output of its own line only. The last line has no semicolon.</p></feedback>
 					</choice>
 				</choices>
 			</task>
@@ -443,102 +823,162 @@
 
 	<exercises xml:id="cmdwin-coding-practice" label="cmdwin-coding-practice">
 		<title>🧑🏻‍💻 Coding Practice</title>
+		<introduction>
+			<p>
+				Do these tasks in MATLAB, or in the code cells on this page. The cells run Octave, and they may show fewer digits than MATLAB, for example <c>153.94</c> in place of <c>153.9380</c>. The expected results are the ones MATLAB shows.
+			</p>
+			<p>
+				Treat each cell as a fresh start, and type everything a cell needs in that same cell.
+			</p>
+		</introduction>
 		<exercise label="cmdwin-practice">
 			<title>Working in the Command Window</title>
+			<introduction>
+				<p>
+					In tasks (a) to (d), enter your prediction first. Then run the commands in this cell to check.
+				</p>
+				<sage language="octave">
+					<input>
+						%─── TYPE YOUR CODE HERE ───%
+
+						%───────────────────────────%
+					</input>
+				</sage>
+			</introduction>
+
 			<task label="cmdwin-activity-evaluate-a">
+				<title>Which Operation Comes First?</title>
 				<statement>
-					<p>
-						What will MATLAB display after running:
-					</p>
 					<program language="matlab">
 						2 + 3 * 4
 					</program>
 					<p>
-						Press <kbd>Evaluate</kbd> to see the result. Does it match your prediction?
+						What value does MATLAB show? <fillin mode="number" answer="14"/>
 					</p>
-					<sage language="octave">
-						<input>
-							2 + 3 * 4
-						</input>
-					</sage>
 				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. MATLAB multiplies before it adds.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="20"/>
+							<feedback><p>You added first. MATLAB multiplies before it adds: 3 times 4 is 12, then 2 plus 12 is 14.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Which operation comes first, <pf>+</pf> or <pf>*</pf>?</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
 				<solution component="example-solution">
 					<p>
-						<c>ans = 14</c>. Multiplication is performed before addition: <m>3 \times 4 = 12</m>, then <m>2 + 12 = 14</m>.
+						<c>ans = 14</c>. Multiplication comes before addition: <m>3 \times 4 = 12</m>, then <m>2 + 12 = 14</m>.
 					</p>
 				</solution>
 			</task>
 
 			<task label="cmdwin-activity-evaluate-b">
+				<title>Adding Parentheses</title>
 				<statement>
-					<p>
-						What will MATLAB display after running:
-					</p>
 					<program language="matlab">
 						(2 + 3) * 4
 					</program>
 					<p>
-						Press <kbd>Evaluate</kbd> to see the result. Does it match your prediction?
+						What value does MATLAB show? <fillin mode="number" answer="20"/>
 					</p>
-					<sage language="octave">
-						<input>
-							(2 + 3) * 4
-						</input>
-					</sage>
 				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The parentheses make the addition go first.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="14"/>
+							<feedback><p>The parentheses come first: 2 plus 3 is 5, then 5 times 4 is 20.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Work out what is inside the parentheses first.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
 				<solution component="example-solution">
 					<p>
-						<c>ans = 20</c>. Parentheses force addition first: <m>2 + 3 = 5</m>, then <m>5 \times 4 = 20</m>.
+						<c>ans = 20</c>. The parentheses make the addition go first: <m>2 + 3 = 5</m>, then <m>5 \times 4 = 20</m>.
 					</p>
 				</solution>
 			</task>
 
 			<task label="cmdwin-activity-evaluate-c">
+				<title>Powers</title>
 				<statement>
-					<p>
-						What will MATLAB display after running:
-					</p>
 					<program language="matlab">
 						3^2 + 4^2
 					</program>
 					<p>
-						Press <kbd>Evaluate</kbd> to see the result. Does it match your prediction?
+						What value does MATLAB show? <fillin mode="number" answer="25"/>
 					</p>
-					<sage language="octave">
-						<input>
-							3^2 + 4^2
-						</input>
-					</sage>
 				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. MATLAB does both powers before it adds.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="49"/>
+							<feedback><p>You added 3 and 4 before squaring. MATLAB does each power first: 9 plus 16.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="14"/>
+							<feedback><p><pf>3^2</pf> means 3 times 3, not 3 times 2.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Do the two powers first, then add the results.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
 				<solution component="example-solution">
 					<p>
-						<c>ans = 25</c>. Exponentiation first: <m>3^2 = 9</m> and <m>4^2 = 16</m>, then <m>9 + 16 = 25</m>.
+						<c>ans = 25</c>. The powers come first: <m>3^2 = 9</m> and <m>4^2 = 16</m>, then <m>9 + 16 = 25</m>.
 					</p>
 				</solution>
 			</task>
 
 			<task label="cmdwin-examples-practice-b">
+				<title>Using <pf>ans</pf> Again</title>
 				<statement>
-					<p>
-						What will MATLAB display after running these two lines in sequence?
-					</p>
 					<program language="matlab">
 						5 + 3
 						ans * 2
 					</program>
 					<p>
-						Press <kbd>Evaluate</kbd> to see the result. Does it match your prediction?
+						What value does MATLAB show after the second line? <fillin mode="number" answer="16"/>
 					</p>
-					<sage language="octave">
-						<input>
-							5 + 3
-							ans * 2
-						</input>
-					</sage>
 				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The second line reads the 8 in <pf>ans</pf> and doubles it.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="8"/>
+							<feedback><p>8 is the result of the first line. The second line doubles it and stores the new result in <pf>ans</pf>.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>What does <pf>ans</pf> hold after the first line?</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
 				<solution component="example-solution">
 					<p>
-						The first line produces <c>ans = 8</c>. The second line uses <pf>ans</pf> (which is <c>8</c>) and multiplies by 2, producing <c>ans = 16</c>.
+						The first line gives <c>ans = 8</c>. The second line multiplies that 8 by 2 and gives <c>ans = 16</c>.
 					</p>
 				</solution>
 			</task>
@@ -548,7 +988,7 @@
 
 				<introduction>
 					<p>
-						Practice using <pf>clear</pf>, <pf>clc</pf>, and <pf>format</pf> to manage your MATLAB session.
+						These two tasks use <pf>clear</pf> and <pf>format</pf>.
 					</p>
 				</introduction>
 
@@ -575,12 +1015,12 @@
 							</input>
 						</sage>
 						<p>
-							Uncomment the last line (remove the <pf>%</pf>) and re-evaluate. Observe the error message.
+							Remove the <pf>%</pf> in front of the last <pf>x</pf>, so that the line is no longer a comment, and run the cell again. Read the error message.
 						</p>
 					</statement>
 					<solution component="example-solution">
 						<p>
-							After <pf>clear x</pf>, trying to use <pf>x</pf> produces an error: <c>error: 'x' undefined</c>. The variable no longer exists in the workspace. However, <pf>y</pf> is unaffected by <pf>clear x</pf>.
+							After <pf>clear x</pf>, using <pf>x</pf> is an error. The cell on this page says <c>error: 'x' undefined</c>. MATLAB says <c>Unrecognized function or variable 'x'.</c> Both mean that no variable has that name now. The variable <pf>y</pf> is not affected.
 						</p>
 					</solution>
 				</task>
@@ -592,21 +1032,20 @@
 						</p>
 						<sage language="octave">
 							<input>
-								%─── TYPE YOUR CODE HERE ───%
-								format short
+								format long
 								pi
 
-								format long
+								format short
 								pi
 							</input>
 						</sage>
 						<p>
-							Observe how the number of decimal places changes, but the stored value does not change.
+							How many decimal places does each format show? Does the stored number change? The last <pf>format</pf> command stays in effect, so end with <pf>format short</pf>.
 						</p>
 					</statement>
 					<solution component="example-solution">
 						<p>
-							<pf>format short</pf> displays <c>ans = 3.1416</c> (4 decimal places). <pf>format long</pf> displays <c>ans = 3.141592653589793</c> (15 digits). The internal value of <pf>pi</pf> is the same in both cases.
+							<pf>format long</pf> shows <c>ans = 3.141592653589793</c> (15 decimal places), and <pf>format short</pf> shows <c>ans = 3.1416</c> (4 decimal places). Both change only the view. The stored value of <pf>pi</pf> is the same.
 						</p>
 					</solution>
 				</task>
@@ -618,47 +1057,56 @@
 
 				<introduction>
 					<p>
-						Use the Sage cell to evaluate each built-in function. Confirm the result matches the expected output.
+						Write down your prediction for each command before you run it.
 					</p>
 				</introduction>
 
 				<task label="cmdwin-activity-builtin-a">
+					<title>Three Ways to Round</title>
 					<statement>
+						<p>
+							<pf>floor</pf> always goes down to a whole number, and <pf>ceil</pf> always goes up. <pf>round</pf> goes to the nearest whole number. A number exactly halfway, such as 7.5, goes away from zero.
+						</p>
+						<program language="matlab">
+							floor(7.9)
+							ceil(7.1)
+							round(7.5)
+							floor(-7.9)
+							ceil(-7.1)
+						</program>
 						<sage language="octave">
 							<input>
 								%─── TYPE YOUR CODE HERE ───%
-								% Evaluate: floor(7.9), ceil(7.1), round(7.5)
+
+								%───────────────────────────%
 							</input>
 						</sage>
-						<p>
-							Confirm: <c>floor(7.9) = 7</c>, <c>ceil(7.1) = 8</c>, <c>round(7.5) = 8</c>.
-						</p>
 					</statement>
 					<solution component="example-solution">
-						<program language="matlab">
-							floor(7.9)  % ans = 7
-							ceil(7.1)   % ans = 8
-							round(7.5)  % ans = 8
-						</program>
+						<p>
+							The results are 7, 8, 8, -8, and -7. Down from <m>-7.9</m> is <m>-8</m>, because <m>-8</m> is the smaller number.
+						</p>
 					</solution>
 				</task>
 
 				<task label="cmdwin-activity-builtin-b">
+					<title>Full Boxes and Leftovers</title>
 					<statement>
+						<p>
+							You have 17 eggs and boxes that hold 5. The command <pf>floor(17 / 5)</pf> counts the full boxes, and <pf>mod(17, 5)</pf> gives the number of eggs left over. Predict both values, then run the commands. Then change 17 to 20 and predict again.
+						</p>
 						<sage language="octave">
 							<input>
 								%─── TYPE YOUR CODE HERE ───%
-								% Evaluate: mod(17, 5)
+
+								%───────────────────────────%
 							</input>
 						</sage>
-						<p>
-							Confirm: <c>ans = 2</c>. (<pf>mod</pf> returns the remainder after division.)
-						</p>
 					</statement>
 					<solution component="example-solution">
-						<program language="matlab">
-							mod(17, 5)  % ans = 2, because 17 = 3*5 + 2
-						</program>
+						<p>
+							There are 3 full boxes and 2 eggs left over, because <m>17 = 3 \cdot 5 + 2</m>. With 20 eggs there are 4 full boxes and 0 left over.
+						</p>
 					</solution>
 				</task>
 
@@ -669,204 +1117,111 @@
 
 				<introduction>
 					<p>
-						Use the Command Window to evaluate the following expressions. Write your MATLAB code and confirm the expected result.
+						Write each formula as one expression, with the numbers in place of the letters. If your result differs from the expected one, check your parentheses first.
 					</p>
 				</introduction>
 
 				<task label="cmdwin-ex-basic-a">
+					<title>Area of a Circle</title>
 					<statement>
 						<p>
-							Compute the area of a circle with radius <m>r = 7</m> using the formula <m>A = \pi r^2</m>.
+							Compute the area of a circle with radius <m>r = 7</m>, using <m>A = \pi r^2</m>.
 						</p>
-						<tabular valign="top" top="minor">
-							<col width="11%" halign="right" />
-							<col width="15%" halign="left" />
-							<col width="28%" halign="center" />
-							<col width="46%" halign="left"/>
-							<row>
-								<cell>Inputs:</cell>
-								<cell><p><pf>r</pf></p></cell>
-								<cell><p>(1x1) double</p></cell>
-								<cell><p>radius of the circle</p></cell>
-							</row>
-							<row bottom="minor">
-								<cell>Outputs:</cell>
-								<cell><p><pf>A</pf></p></cell>
-								<cell><p>(1x1) double</p></cell>
-								<cell><p>area of the circle</p></cell>
-							</row>
-						</tabular>
+						<sage language="octave">
+							<input>
+								%─── TYPE YOUR CODE HERE ───%
 
-						<sidebyside widths="48% 50%">
-							<stack>
-								<p>Test Cases ⤵︎</p>
-								<program language="matlab">
-									r = 7;
-									A = pi * r^2
-								</program>
-							</stack>
-							<stack>
-								<p>Expected ⤵︎</p>
-								<program language="matlab">
-									A = 153.9380
-								</program>
-							</stack>
-						</sidebyside>
+								%───────────────────────────%
+							</input>
+						</sage>
+						<p>
+							Expected: <c>ans = 153.9380</c>
+						</p>
 					</statement>
 					<solution component="example-solution">
 						<program language="matlab">
-							r = 7;
-							A = pi * r^2
-							% A = 153.9380
+							pi * 7^2
 						</program>
 					</solution>
 				</task>
 
 				<task label="cmdwin-ex-basic-b">
+					<title>Hypotenuse</title>
 					<statement>
 						<p>
-							Compute the hypotenuse of a right triangle with legs <m>a = 5</m> and <m>b = 12</m> using <m>c = \sqrt{a^2 + b^2}</m>.
+							Compute the hypotenuse of a right triangle with legs <m>a = 5</m> and <m>b = 12</m>, using <m>c = \sqrt{a^2 + b^2}</m>.
 						</p>
+						<sage language="octave">
+							<input>
+								%─── TYPE YOUR CODE HERE ───%
 
-						<sidebyside widths="48% 50%">
-							<stack>
-								<p>Test Cases ⤵︎</p>
-								<program language="matlab">
-									a = 5; b = 12;
-									c = sqrt(a^2 + b^2)
-								</program>
-							</stack>
-							<stack>
-								<p>Expected ⤵︎</p>
-								<program language="matlab">
-									c = 13
-								</program>
-							</stack>
-						</sidebyside>
+								%───────────────────────────%
+							</input>
+						</sage>
+						<p>
+							Expected: <c>ans = 13</c>
+						</p>
 					</statement>
 					<solution component="example-solution">
 						<program language="matlab">
-							a = 5;
-							b = 12;
-							c = sqrt(a^2 + b^2)
-							% c = 13
+							sqrt(5^2 + 12^2)
 						</program>
 					</solution>
 				</task>
 
 				<task label="cmdwin-ex-basic-c">
+					<title>Fahrenheit to Celsius</title>
 					<statement>
 						<p>
-							Convert a temperature of <m>F = 98.6</m> degrees Fahrenheit to Celsius using <m>C = (F - 32) \cdot 5/9</m>.
+							Convert 98.6 degrees Fahrenheit to Celsius, using <m>C = (F - 32) \cdot \dfrac{5}{9}</m>.
 						</p>
+						<sage language="octave">
+							<input>
+								%─── TYPE YOUR CODE HERE ───%
 
-						<sidebyside widths="48% 50%">
-							<stack>
-								<p>Test Cases ⤵︎</p>
-								<program language="matlab">
-									F = 98.6;
-									C = (F - 32) * 5/9
-								</program>
-							</stack>
-							<stack>
-								<p>Expected ⤵︎</p>
-								<program language="matlab">
-									C = 37
-								</program>
-							</stack>
-						</sidebyside>
+								%───────────────────────────%
+							</input>
+						</sage>
+						<p>
+							Expected: <c>ans = 37</c>
+						</p>
 					</statement>
 					<solution component="example-solution">
 						<program language="matlab">
-							F = 98.6;
-							C = (F - 32) * 5/9
-							% C = 37
+							(98.6 - 32) * 5/9
 						</program>
 					</solution>
 				</task>
 
 			</task>
 
-			<task label="cmdwin-ex-workflow-a">
-				<statement>
-					<p>
-						Write a sequence of Command Window commands that:
-						<ol>
-							<li>Creates a variable <pf>radius</pf> with value <c>5</c> (suppress output with semicolon).</li>
-							<li>Creates a variable <pf>area</pf> equal to <m>\pi r^2</m> (suppress output).</li>
-							<li>Creates a variable <pf>circumference</pf> equal to <m>2\pi r</m> (suppress output).</li>
-							<li>Displays <pf>area</pf> and <pf>circumference</pf> without semicolons.</li>
-						</ol>
-					</p>
-
-					<sidebyside widths="48% 50%">
-						<stack>
-							<p>Test Cases ⤵︎</p>
-							<program language="matlab">
-								radius = 5;
-								area = pi * radius^2;
-								circumference = 2 * pi * radius;
-								area
-								circumference
-							</program>
-						</stack>
-						<stack>
-							<p>Expected ⤵︎</p>
-							<program language="matlab">
-								area = 78.5398
-								circumference = 31.4159
-							</program>
-						</stack>
-					</sidebyside>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						radius = 5;
-						area = pi * radius^2;
-						circumference = 2 * pi * radius;
-						area
-						circumference
-					</program>
-				</solution>
-			</task>
-
 			<task label="cmdwin-ex-workflow-b">
+				<title>Choosing People</title>
 				<statement>
 					<p>
-						Starting from a fresh workspace (run <pf>clear</pf> first), write commands to:
-						<ol>
-							<li>Compute <m>5!</m> (5 factorial = <m>1 \cdot 2 \cdot 3 \cdot 4 \cdot 5</m>) using MATLAB's built-in <pf>factorial</pf> function.</li>
-							<li>Display the result.</li>
-							<li>Verify the result using manual multiplication.</li>
-						</ol>
+						The factorial of a whole number is the product of all whole numbers from 1 up to it, for example <m>5! = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5</m>. MATLAB computes it with <pf>factorial(5)</pf>.
 					</p>
+					<p>
+						The number of ways to choose 3 people from 8 is <m>\dfrac{8!}{5! \cdot 3!}</m>. Compute it in one expression.
+					</p>
+					<sage language="octave">
+						<input>
+							%─── TYPE YOUR CODE HERE ───%
 
-					<sidebyside widths="48% 50%">
-						<stack>
-							<p>Test Cases ⤵︎</p>
-							<program language="matlab">
-								clear
-								result = factorial(5)
-								check = 1 * 2 * 3 * 4 * 5
-							</program>
-						</stack>
-						<stack>
-							<p>Expected ⤵︎</p>
-							<program language="matlab">
-								result = 120
-								check = 120
-							</program>
-						</stack>
-					</sidebyside>
+							%───────────────────────────%
+						</input>
+					</sage>
+					<p>
+						Expected: <c>ans = 56</c>
+					</p>
 				</statement>
 				<solution component="example-solution">
 					<program language="matlab">
-						clear
-						result = factorial(5)
-						% result = 120
-						check = 1 * 2 * 3 * 4 * 5
-						% check = 120
+						factorial(8) / (factorial(5) * factorial(3))
 					</program>
+					<p>
+						Without the inner parentheses the result is 2016, because MATLAB divides by <m>5!</m> and then multiplies by <m>3!</m>.
+					</p>
 				</solution>
 			</task>
 		</exercise>

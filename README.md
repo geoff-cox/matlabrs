@@ -31,13 +31,13 @@ The appendices are a quick reference to MATLAB functions and a guide to useful b
 | `source/chp-*/` | One folder per chapter: the chapter file, its sections, and its exercises |
 | `source/bookends/` | Book information, front matter, back matter, and appendices |
 | `source/drafts/` | Unfinished material for future chapters; not part of the book |
-| `assets/` | Images and styles; published with the site |
+| `assets/` | Images, styles, and interactives; published with the site |
 | `publication/` | Publication settings for each build target |
 | `project.ptx` | Build targets |
-| `scripts/` | `private_store.py`, which keeps solutions and quizzes out of this public source |
+| `scripts/` | `private_store.py`, which keeps solutions and quizzes out of this public source, and `test_interactives.js` |
 | `.githooks/` | A commit hook that runs its check |
 | `LICENSE` | The Creative Commons license of the book |
-| `docs/` | Notes for authors: computer setup and question templates |
+| `docs/` | Notes for authors: computer setup, question templates, and interactives |
 | `.github/` | Workflows and instructions for AI assistants |
 
 ## Building
