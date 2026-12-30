@@ -88,6 +88,9 @@ var Tracer = (function () {
         });
       } catch (err) {
         if (!(err instanceof M.MatlabError) && !(err instanceof M.Unsupported)) { throw err; }
+        if (err instanceof M.MatlabError) {
+          output = output.concat(err.heading === 'Error:' ? 'Error: ' + err.message : [err.heading, err.message].filter(Boolean));
+        }
         stopped = moment({ line: i, phase: 'error', error: err });
         return true;
       }
@@ -98,9 +101,12 @@ var Tracer = (function () {
 
   // the question for a typed program: its last line that changes an old name
   function lastChange(moments) {
-    var ask = {};
+    var ask = {}, parts = {};      // a line with two commands is not asked about
     moments.forEach(function (m) {
-      if (m.phase === 'store' && m.st.kind === 'assign' && m.event.old !== undefined) {
+      if (/store|command|error/.test(m.phase)) { parts[m.line] = (parts[m.line] || 0) + 1; }
+    });
+    moments.forEach(function (m) {
+      if (m.phase === 'store' && m.st.kind === 'assign' && m.event.old !== undefined && parts[m.line] === 1) {
         ask = {};
         ask[m.line + 1] = { changes: true, value: m.event.name };
       }
@@ -180,7 +186,7 @@ var Tracer = (function () {
 
       drawWorkspace(m);
 
-      var step = { read: 0, compute: 1, store: 2 }[m.phase];
+      var step = m.phase === 'store' && m.event.type === 'show' ? 1 : { read: 0, compute: 1, store: 2 }[m.phase];
       phases.forEach(function (p, i) {
         p.box.className = 'tr-phase' + (i === step ? ' on' : i < step && !m.plain ? ' done' : '');
         p.text.textContent = '\u00a0';
@@ -191,6 +197,7 @@ var Tracer = (function () {
       }
       if (step >= 1 && !m.plain) { phases[1].text.textContent = show(m.value); }
       if (step >= 2) { phases[2].text.textContent = show(m.value) + '  →  ' + m.event.name; }
+      phases[0].box.firstChild.textContent = '1. ' + (st && st.kind === 'expression' ? 'Read the line' : 'Read the right side');
 
       say.className = 'viz-say' + (m.phase === 'error' ? ' stop' : '');
       Viz.fill(say, Viz.rich(describe(m)));
@@ -236,13 +243,15 @@ var Tracer = (function () {
           return e.type === 'clear' ? (e.names.length ? 'MATLAB removed ' + e.names.map(function (n) { return '`' + n + '`'; }).join(', ') + ' from the workspace.' : 'There was nothing to remove.') :
             'This command does not change any variable.';
         case 'error':
+          if (m.error instanceof M.Unsupported) { return 'Line ' + (m.line + 1) + ' cannot run here. ' + m.error.message; }
           return 'MATLAB stops at line ' + (m.line + 1) + ': ' + m.error.message + ' The lines below it do not run.';
         case 'read':
-          return m.reads.length ? 'MATLAB starts on the right of `=`. It looks up the value that each name has right now.' : 'MATLAB starts on the right of `=`. There is no name to look up here.';
-        case 'compute': return 'The right side becomes one number. Nothing in the workspace has changed yet.' + digits(m.value);
+          return (st.kind === 'assign' ? 'MATLAB starts on the right of `=`.' : 'This line has no `=`, so MATLAB works out all of it.') +
+            (m.reads.length ? ' It looks up the value that each name has right now.' : ' There is no name to look up here.');
+        case 'compute': return (st.kind === 'assign' ? 'The right side' : 'The line') + ' becomes one number. Nothing in the workspace has changed yet.' + digits(m.value);
         case 'store':
           if (e.type === 'show') { return 'The line only shows `' + e.name + '`. Nothing is stored.'; }
-          text = (m.plain ? 'The right side is already one number. ' : '') + (e.old === undefined ? 'MATLAB makes a new variable `' + e.name + '` and stores ' + show(e.value) + ' in it.' :
+          text = (m.plain ? (st.kind === 'assign' ? 'The right side' : 'The line') + ' is already one number. ' : '') + (e.old === undefined ? 'MATLAB makes a new variable `' + e.name + '` and stores ' + show(e.value) + ' in it.' :
             e.old === e.value ? '`' + e.name + '` already held ' + show(e.value) + ', so nothing looks different.' :
               '`' + e.name + '` now holds ' + show(e.value) + '. The old value, ' + show(e.old) + ', is gone.');
           return text + (st.kind === 'assign' && Object.keys(m.vars).length > 1 ? ' No other variable changes.' : '') + digits(e.value);
@@ -277,7 +286,7 @@ var Tracer = (function () {
         return tick;
       });
       var input = q.ask.value ? el('input', { type: 'text', autocomplete: 'off', size: '8' }) : null;
-      var missing = el('span');
+      var missing = el('span', { role: 'status' });
 
       function check(e) {
         e.preventDefault();

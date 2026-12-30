@@ -49,10 +49,6 @@
 			</p>
 		</assemblage>
 
-		<p>
-			End an assignment with a semicolon to hide the output. The variable is still created.
-		</p>
-
 		<example xml:id="example-variables-basic-assignment">
 			<title>Basic Variable Assignment</title>
 			<statement>
@@ -139,7 +135,7 @@
 		</exercise>
 
 		<p>
-			The names <pf>pi</pf> and <pf>iskeyword</pf> follow the rules, but do not use them. After <pf>pi = 3</pf>, MATLAB uses 3 for <pf>pi</pf> until you type <pf>clear pi</pf>. The same happens to a function if you use its name, such as <pf>sqrt</pf>, for a variable.
+			The names <pf>pi</pf> and <pf>iskeyword</pf> follow the rules, but do not use them. MATLAB already uses <pf>pi</pf> for the number <m>\pi</m> and <pf>iskeyword</pf> for the command that lists the keywords. After <pf>pi = 3</pf>, MATLAB uses 3 for <pf>pi</pf> until you type <pf>clear pi</pf>. The same happens to a function if you use its name, such as <pf>sqrt</pf>, for a variable. MATLAB also has functions named <pf>area</pf>, <pf>height</pf>, and <pf>width</pf>. This book does not need them, so it uses the names for variables.
 		</p>
 
 		<p>
@@ -178,14 +174,14 @@
 		</example>
 
 		<paragraphs xml:id="variables-check-a-name">
-			<title>Is This Name Legal?</title>
+			<title>Is This Name Valid?</title>
 
 			<p>
 				Decide first, then see which rules the name passes. You can also type names of your own.
 			</p>
 
 			<interactive xml:id="viz-variable-names" label="viz-variable-names" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/names.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="2:1" dark-mode-enabled="yes">
-				<shortdescription>Type a variable name, decide if it is legal, and see which naming rules it passes.</shortdescription>
+				<shortdescription>Type a variable name, decide if it is valid, and see which naming rules it passes.</shortdescription>
 				<slate xml:id="viz-variable-names-slate" surface="div"/>
 				<script>
 					Names.mount('viz-variable-names-slate', {
@@ -196,8 +192,8 @@
 
 			<p>
 				<ol>
-					<li>Repair <pf>2ndScore</pf> in two different ways. Are both of your names legal?</li>
-					<li>Find a name that is legal but that you should not use.</li>
+					<li>Repair <pf>2ndScore</pf> in two different ways. Are both of your names valid?</li>
+					<li>Find a name that is valid but that you should not use.</li>
 				</ol>
 			</p>
 		</paragraphs>
@@ -270,7 +266,7 @@
 					      code: 'n = 7;\nn = n + 1',
 					      ask: { 2: { value: 'n' } },
 					      traps: { n: { 7: 'MATLAB reads the old value, 7, adds 1, and stores the result in the same variable.' } },
-					      after: 'In algebra, n = n + 1 has no solution. In MATLAB it is an instruction: read `n`, add 1, store the result in `n`.' },
+					      after: 'Each time line 2 runs, `n` grows by 1. If the same line ran once more, `n` would hold 9.' },
 					    { title: 'Copy',
 					      code: 'a = 3;\nb = a;\na = 8;',
 					      ask: { 3: { changes: true, value: 'b' } },
@@ -293,7 +289,7 @@
 			<p>
 				Use the other programs to answer these questions:
 				<ol>
-					<li>In <em>Copy</em>, why does <pf>b</pf> not follow <pf>a</pf>? Click <q>Write your own</q>, and change line 2 so that <pf>b</pf> ends with the value 8.</li>
+					<li>In <em>Copy</em>, why does <pf>b</pf> not follow <pf>a</pf>? Click <q>Write your own</q>, and move one line so that <pf>b</pf> ends with the value 8. Then click <q>Use this program</q> and run it.</li>
 					<li>In <em>Swap attempt</em>, on which line is the value 2 lost?</li>
 					<li>In <em>Too early</em>, move one line so that the program runs to the end.</li>
 				</ol>
@@ -424,7 +420,7 @@
 								<code>base = 10;</code>
 							</program>
 							<p>
-								What is the new value of <pf>area</pf>?
+								What happens to the value of <pf>area</pf>?
 							</p>
 					</statement>
 					<choices randomize="yes">
@@ -984,6 +980,19 @@
 		<exercise label="vars-practice">
 			<title>Working With Variables</title>
 
+			<introduction>
+				<p>
+					In task (b), enter your predictions first. Then type the lines in this cell and run them to check. The other tasks have their own cells.
+				</p>
+				<sage language="octave">
+					<input>
+						%─── TYPE YOUR CODE HERE ───%
+
+						%───────────────────────────%
+					</input>
+				</sage>
+			</introduction>
+
 			<task label="vars-practice-1">
 				<title>Assigning and Displaying Variables</title>
 				<statement>
@@ -1019,7 +1028,7 @@ z = x + y
 				<title>Reassigning a Variable</title>
 				<statement>
 					<p>
-						Enter the value of <pf>n</pf> after each of these lines runs. Then run the lines in the cell to check.
+						Enter the value of <pf>n</pf> after each of these lines runs.
 					</p>
 					<program language="matlab">
 						n = 10
@@ -1033,13 +1042,6 @@ z = x + y
 							<li>Third line: <fillin mode="number" answer="30"/></li>
 						</ul>
 					</p>
-					<sage language="octave">
-						<input>
-							%─── TYPE YOUR CODE HERE ───%
-
-							%───────────────────────────%
-						</input>
-					</sage>
 				</statement>
 				<evaluation>
 					<evaluate>
@@ -1190,31 +1192,31 @@ z = x + y
 					</p>
 				</solution>
 			</task>
+		</exercise>
 
-			<task label="vars-practice-4" language="octave" indentation="hide">
-				<title>Swap Two Variables</title>
-				<statement>
-					<p>
-						You have <pf>a = 3</pf> and <pf>b = 7</pf> and want to swap the two values. The lines <pf>a = b;</pf> and <pf>b = a;</pf> leave both variables at 7, because the first one replaces the 3. Put the blocks in order so that <pf>a</pf> ends up as 7 and <pf>b</pf> as 3. One block is not needed.
-					</p>
-				</statement>
-				<blocks>
-					<block><cline>temp = a;</cline></block>
-					<block><cline>a = b;</cline></block>
-					<block><cline>b = temp;</cline></block>
-					<block correct="no"><cline>b = a;</cline></block>
-				</blocks>
-				<solution component="example-solution">
-					<program language="matlab">
-						temp = a;
-						a = b;
-						b = temp;
-					</program>
-					<p>
-						The variable <pf>temp</pf> keeps a copy of the 3 before <pf>a = b;</pf> replaces it.
-					</p>
-				</solution>
-			</task>
+		<exercise label="vars-practice-4" language="octave" indentation="hide">
+			<title>Swap Two Variables</title>
+			<statement>
+				<p>
+					You have <pf>a = 3</pf> and <pf>b = 7</pf> and want to swap the two values. The lines <pf>a = b;</pf> and <pf>b = a;</pf> leave both variables at 7, because the first one replaces the 3. Put the blocks in order so that <pf>a</pf> ends up as 7 and <pf>b</pf> as 3. One block is not needed.
+				</p>
+			</statement>
+			<blocks>
+				<block><cline>temp = a;</cline></block>
+				<block><cline>a = b;</cline></block>
+				<block><cline>b = temp;</cline></block>
+				<block correct="no"><cline>b = a;</cline></block>
+			</blocks>
+			<solution component="example-solution">
+				<program language="matlab">
+					temp = a;
+					a = b;
+					b = temp;
+				</program>
+				<p>
+					The variable <pf>temp</pf> keeps a copy of the 3 before <pf>a = b;</pf> replaces it.
+				</p>
+			</solution>
 		</exercise>
 
 	</exercises>

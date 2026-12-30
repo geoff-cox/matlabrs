@@ -73,7 +73,9 @@ var Display = (function () {
         text += ' Read `' + e.tail + '` as “times 10 to the power ' + (e.right ? '' : 'minus ') + e.power + '”. Move the point ' + e.power +
           (e.power === 1 ? ' place' : ' places') + ' to the ' + (e.right ? 'right' : 'left') + ', and you get ' + e.plain + '.';
       }
-      tell('', text);
+      // the note would answer the question below it
+      var waiting = !formatOnly && options.ask && options.ask[expression] && !asked[expression];
+      tell('', waiting ? '' : text);
       before = { mem: mem, screen: screen };
       question();
     }

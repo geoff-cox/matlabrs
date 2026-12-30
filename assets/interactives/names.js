@@ -1,4 +1,4 @@
-/* names.js: is this a legal variable name, and if not, why not?
+/* names.js: is this a valid variable name, and if not, why not?
  *
  *   Names.mount('viz-id', { names: ['2ndScore', 'tank_capacity', 'end'] });
  *
@@ -68,7 +68,7 @@ var Names = (function () {
 
     function wait() {
       Object.keys(rules).forEach(function (k) { rules[k].className = ''; marks[k].textContent = ''; });
-      Viz.fill(verdict, input.value ? 'Check the three rules. Is this name legal?' : 'Pick a name above, or type one.');
+      Viz.fill(verdict, input.value ? 'Check the three rules. Is this name valid?' : 'Pick a name above, or type one.');
       fix.hidden = true;
     }
 
@@ -79,18 +79,18 @@ var Names = (function () {
         rules[k].className = c[k] ? 'pass' : 'fail';
         marks[k].textContent = c[k] ? ' (yes)' : ' (no)';
       });
-      text = is ? 'It is legal' + (c.builtIn ? ', but MATLAB already uses `' + name + '`. Your variable would hide the built-in one until you run `clear ' + name + '`.' : '.') :
-        'It is not legal. ' + reason(name, c);
+      text = is ? 'It is valid' + (c.builtIn ? ', but MATLAB already uses `' + name + '`. Your variable would hide the built-in one until you run `clear ' + name + '`.' : '.') :
+        'It is not valid. ' + reason(name, c);
       Viz.fill(verdict, el('b', null, said === is ? '✓ You are right. ' : '✗ Look again. '), Viz.rich(text));
-      fix.hidden = is;
+      fix.hidden = is || options.names.indexOf(name) < 0;   // only for the prepared names
     }
 
     Viz.mount(id, function (root) {
       Viz.add(root, [
         chooser,
         el('div.nm-row', null, input,
-          Viz.button('Legal', function () { decide(true); }, { 'class': 'main' }),
-          Viz.button('Not legal', function () { decide(false); }, { 'class': 'main' })),
+          Viz.button('Valid', function () { decide(true); }, { 'class': 'main' }),
+          Viz.button('Not valid', function () { decide(false); }, { 'class': 'main' })),
         el('ul.nm-rules', null, rules.start, rules.characters, rules.keyword),
         verdict, el('div.viz-bar', null, fix)
       ]);

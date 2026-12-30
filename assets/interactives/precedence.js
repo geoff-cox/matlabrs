@@ -23,7 +23,7 @@ var Precedence = (function () {
   var SPOKEN = { '^': 'to the power', '*': 'times', '/': 'divided by', '+': 'plus', '-': 'minus', '(': 'an opening parenthesis', ')': 'a closing parenthesis', ',': 'a comma' };
 
   function symbol(node) { return node.k === 'call' ? node.name : node.op; }
-  function work(node) { return node.k === 'call' ? '`' + node.name + '`' : node.k === 'sign' ? 'the minus sign in front' : WORK[node.op]; }
+  function work(node) { return node.k === 'call' ? '`' + node.name + '`' : node.k === 'sign' ? 'the ' + (node.op === '-' ? 'minus' : 'plus') + ' sign in front' : WORK[node.op]; }
 
   // Turn text into tokens and settle what needs no choice: pi, a signed
   // number such as the -2 in 5 * -2, and parentheses around a plain number.
@@ -117,7 +117,7 @@ var Precedence = (function () {
   // why a clicked operation has to wait
   function whyNot(node) {
     var blocker = inputs(node).filter(function (x) { return x.k !== 'num'; })[0];
-    if (node.k === 'call') { return 'Not yet. `' + node.name + '` needs one number, so the work inside its parentheses comes first.'; }
+    if (node.k === 'call') { return 'Not yet. `' + node.name + '` needs ' + (M.FUNCTIONS[node.name][1] === 1 ? 'one number' : 'two numbers') + ', so the work inside its parentheses comes first.'; }
     if (blocker.k === 'paren') { return 'Not yet. The work inside the parentheses comes first.'; }
     if (rank(blocker) === rank(node)) {
       return 'Not yet. ' + (blocker.op === node.op ? 'Both operations' : '`' + blocker.op + '` and `' + node.op + '`') + ' are on the same level, so MATLAB works from left to right.';
@@ -138,7 +138,7 @@ var Precedence = (function () {
 
   // "2(3 + 4)" and "2x" are how it is written in algebra
   function missingTimes(typed) {
-    var m = /(\d|\))\s*(\(|[A-Za-df-z])/.exec(typed.replace(/[A-Za-z_]\w*/g, function (w) { return w.replace(/\d/g, 'q'); })) || /(\))\s*(\d)/.exec(typed);
+    var m = /(\d|\))\s*(\(|[A-DF-Za-df-z])/.exec(typed.replace(/[A-Za-z_]\w*/g, function (w) { return w.replace(/\d/g, 'q'); })) || /(\))\s*(\d)/.exec(typed);
     return m && 'There is no sign between `' + m[1] + '` and `' + m[2] + '`. In algebra that means multiply, but MATLAB needs the `*`.';
   }
 
@@ -230,7 +230,7 @@ var Precedence = (function () {
 
     function useOwn(e) {
       e.preventDefault();
-      var typed = own.value.trim();
+      var typed = own.value.replace(/[;\s]+$/, '').trim();
       if (!typed) { own.focus(); return; }
       if (missingTimes(typed)) { tell('bad', missingTimes(typed)); return; }
       try {

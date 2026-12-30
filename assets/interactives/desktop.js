@@ -34,6 +34,7 @@ var Desktop = (function () {
   function explain(error) {
     var name = /^Unrecognized function or variable '(.+)'/.exec(error.message);
     if (name) { return 'MATLAB found nothing named `' + name[1] + '`. Check the spelling and the capital letters, or run the line that creates it first.'; }
+    if (/reserved keyword/.test(error.message)) { return 'That word is a keyword. MATLAB keeps it for its own use, so it cannot be a variable name.'; }
     if (/^Incorrect use of '='/.test(error.message)) { return 'The left side of `=` must be one variable name and nothing else.'; }
     if (/^Invalid text character/.test(error.message)) { return 'That line holds a symbol that MATLAB does not use there.'; }
     if (/mismatched delimiters/.test(error.message)) { return 'Count the parentheses: each `(` needs its own `)`.'; }
@@ -146,6 +147,7 @@ var Desktop = (function () {
       var events = out.events, printed = events.some(function (e) { return (e.lines || []).length; });
       var stored = of(events, 'store'), gone = [].concat.apply([], of(events, 'clear').map(function (e) { return e.names; }));
       var cw = [], ws = [], changed = [];
+      var moved = gone.length > 0 || stored.some(function (e) { return e.old !== e.value; });
 
       if (of(events, 'clc').length) { cw.push('the text is gone.'); }
       if (out.error instanceof M.MatlabError) { cw.push('an error message. ' + explain(out.error)); }
@@ -164,18 +166,18 @@ var Desktop = (function () {
           e.old === e.value ? '`' + e.name + '` was stored again with the same value, ' + now + '.' :
             '`' + e.name + '` changed from ' + M.formatNumber(e.old, 'short') + ' to ' + now + '.');
       });
-      if (of(events, 'clear').length && !out.error) { cw.push('The earlier text stays.'); }
+      if (of(events, 'clear').length && !of(events, 'clc').length && !out.error) { cw.push('The earlier text stays.'); }
       if (gone.length) { ws.push(gone.map(function (n) { return '`' + n + '`'; }).join(', ') + (gone.length > 1 ? ' are' : ' is') + ' gone.'); }
 
       if (printed || out.error instanceof M.MatlabError || of(events, 'clc').length) { changed.push(commandWindow); }
-      if (ws.length) { changed.push(workspace); }
+      if (moved) { changed.push(workspace); }
 
       var lines = out.error instanceof M.Unsupported ? [out.error.message] :
         [mark('print', printed) + '**Command Window:** ' + cw.join(' '),
-          mark('store', ws.length > 0) + '**Workspace:** ' + (ws.length ? ws.join(' ') : 'no change.' + (of(events, 'clc').length ? ' `clc` wipes the screen, not the memory.' : ''))];
+          mark('store', moved) + '**Workspace:** ' + (ws.length ? ws.join(' ') : 'no change.' + (of(events, 'clc').length ? ' `clc` wipes the screen, not the memory.' : ''))];
       guess = null;
       tell(line, lines);
-      drawWorkspace(stored.map(function (e) { return e.name; }));
+      drawWorkspace(stored.filter(function (e) { return e.old !== e.value; }).map(function (e) { return e.name; }));
       flag(changed);
       goals.forEach(function (g) {
         if (!g.done && g.test(events, session.vars, line, ran, out.error)) {
@@ -223,6 +225,7 @@ var Desktop = (function () {
     function reset() {
       session = new M.Session();
       log.textContent = '';
+      input.value = '';
       open = null;
       drawWorkspace([]);
       if (files) { drawEditor(); }
@@ -249,5 +252,7 @@ var Desktop = (function () {
     });
   }
 
-  return { mount: mount };
+  return { mount: mount, GOALS: GOALS };
 })();
+
+if (typeof module !== 'undefined') { module.exports = Desktop; }

@@ -14,7 +14,7 @@ global.window = {};
 global.Viz = { el() {} };
 const load = name => require(path.join(folder, name + '.js'));
 const M = global.MiniMatlab = load('mini-matlab');
-const Precedence = load('precedence'), Tracer = load('tracer'), Names = load('names'), Display = load('display');
+const Precedence = load('precedence'), Tracer = load('tracer'), Names = load('names'), Display = load('display'), Desktop = load('desktop');
 
 const value = text => M.evaluate(M.parse(M.tokenize(text)), {});
 let checks = 0;
@@ -39,11 +39,29 @@ function lastError(code) {
   const moments = Tracer.record(code.split('\n'));
   return moments[moments.length - 1].error;
 }
-same(lastError('area = width * depth').message, "Unrecognized function or variable 'width'.");
+same(lastError('area = depth * 2').message, "Unrecognized function or variable 'depth'.");
 ['2x', '2pi', 'sqrt(16', 'x + 2 = 7', '5 = x', '2ndScore = 1'].forEach(code => {
   checks++;
   assert(lastError(code), code + ' must be an error');
 });
+
+['help round', 'iskeyword', 'max(3, 4)', 'round(3.14159, 2)', 'triangle.m', 'x = 2; x(3)', 'f(2) = 5'].forEach(code => {
+  checks++;
+  assert(lastError(code) instanceof M.Unsupported, code + ' must not be reported as an error text of MATLAB');
+});
+same(value('factorial(1/0)'), Infinity, 'a factorial must not run forever');
+
+const session = new M.Session();
+same(session.run('x = 5;').events[0].lines, [], 'a semicolon hides the output');
+same(session.run('x').events[0].lines, ['x =', '     5']);
+same(session.run('clc').events[0].type, 'clc');
+same(session.vars, { x: 5 }, 'clc keeps the variables');
+session.run('clear');
+same(session.vars, {}, 'clear removes the variables');
+
+const typed = code => Object.keys(Tracer.lastChange(Tracer.record(code.split('\n'))));
+same(typed('n = 7;\nn = n + 1'), ['2'], 'a typed program gets a question');
+same(typed('x = 5\nx = 6, y = 7'), [], 'a line with two commands gets no question');
 
 /* ---------- 2. the stepper ---------- */
 
@@ -97,18 +115,40 @@ const TESTS = {
       const wantsError = Object.values(p.ask || {}).some(a => /error/i.test((a.answers || [])[a.right] || ''));
       assert.strictEqual(Boolean(end.error), wantsError, where + ', ' + p.title);
       Object.keys(p.ask || {}).forEach(line => { checks++; assert(p.code.split('\n')[line - 1], where + ' asks about a line that is not there'); });
+      Object.entries(p.ask || {}).filter(([, a]) => a.value).forEach(([line, a]) => {
+        const vars = moments.filter(m => m.line === line - 1).pop().vars;
+        checks += 2;
+        assert(M.has(vars, a.value), where + ', ' + p.title + ' asks about ' + a.value);
+        assert(!M.has((p.traps || {})[a.value] || {}, vars[a.value]), where + ', ' + p.title + ' calls the right answer wrong');
+      });
     });
   },
   Precedence(o, where) {
     o.expressions.forEach(text => { checks++; assert(close(stepThrough(text, Precedence.best), value(text)), where + ', ' + text); });
+    Object.keys(o.traps || {}).forEach(text => { checks++; assert(o.expressions.includes(text), where + ' has no expression ' + text); });
     if (o.goal) { same(value(`(${o.goal.top}) / (${o.goal.bottom})`), o.goal.answer, where + ', goal'); }
   },
   Desktop(o, where) {
     Object.values(o.files || {}).forEach(code => { checks++; assert(!lastError(code), where + ', a file has an error'); });
+    (o.goals || []).forEach(name => { checks++; assert(M.has(Desktop.GOALS, name), where + ' has no goal ' + name); });
+    const session = new M.Session(), failing = o.commands.filter(line => session.run(line).error);
+    same(failing, FAILING[where] || [], where + ', commands that fail when they run from left to right');
   },
   Names() {},
-  Display(o) { o.numbers.forEach(text => { checks++; assert(isFinite(value(text)), text); }); }
+  Display(o, where) {
+    o.numbers.forEach(text => { checks++; assert(isFinite(value(text)), text); });
+    Object.entries(o.ask || {}).forEach(([text, q]) => {
+      const session = new M.Session(), next = /Then you type `([^`]+)`/.exec(q.question)[1];
+      checks++;
+      assert(o.numbers.includes(text), where + ' has no number ' + text);
+      session.run(text);
+      session.run(next);
+      same(M.formatNumber(session.vars.ans, 'short'), q.answers[q.right], where + ', ' + text);
+    });
+  }
 };
+// the prepared commands that are meant to fail
+const FAILING = { 'viz-screen-and-workspace-slate': ['x + 2'] };
 let found = 0;
 sources(path.join(root, 'source')).forEach(file => {
   const text = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');

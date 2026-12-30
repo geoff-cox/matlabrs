@@ -8,7 +8,7 @@ The book's interactives are small programs in `assets/interactives/`. They run i
 | `precedence.js` | Chooses which operation goes first | Using the Command Window |
 | `display.js` | Compares the stored number with the displayed one | What the Screen Shows |
 | `desktop.js` | Runs commands and predicts what the Workspace and the screen do | MATLAB Desktop, What the Screen Shows |
-| `names.js` | Decides whether a variable name is legal | Creating and Using Variables |
+| `names.js` | Decides whether a variable name is valid | Creating and Using Variables |
 
 All of them use `mini-matlab.js`, a small interpreter, and `viz.js` and `viz.css`, which hold the shared parts. The interpreter knows what Chapter 1 teaches: numbers, variables, arithmetic, a few functions, `clear`, `clc`, and `format`. It has no arrays, strings, comparisons, or loops. Later chapters need it to grow first.
 

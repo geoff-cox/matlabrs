@@ -14,7 +14,7 @@
 			<p>
 				Key rules:
 				<ul marker="square">
-					<li>Type an expression or a command after the <pf>&gt;&gt;</pf> prompt and press <kbd>Enter</kbd>. MATLAB prints the <pf>&gt;&gt;</pf> for you. Do not type it.</li>
+					<li>An <term>expression</term> is a calculation that gives a value, such as <pf>2 + 3</pf>. Type an expression or a command after the <pf>&gt;&gt;</pf> prompt and press <kbd>Enter</kbd>. MATLAB prints the <pf>&gt;&gt;</pf> for you. Do not type it.</li>
 					<li>Type <pf>*</pf> every time you multiply. In math, <m>2x</m> means 2 times <m>x</m>. MATLAB does not understand <pf>2x</pf>.</li>
 					<li>If you do not give the result of a calculation a name, MATLAB stores it in the variable <pf>ans</pf>.</li>
 					<li>To keep a result, give it a name. The command <pf>total = 2 + 3</pf> stores 5 in the variable <pf>total</pf>.</li>
@@ -39,7 +39,7 @@
 			<task label="cmdwin-reading-ckpt-1a">
 				<statement>
 					<p>
-						When you enter an expression in the Command Window without assigning it to a variable, how does MATLAB store the result?
+						You type an expression in the Command Window and do not give its result a name. What does MATLAB do with the result?
 					</p>
 				</statement>
 				<choices randomize="yes">
@@ -108,7 +108,7 @@
 
 			<statement>
 				<p>
-					You can use the Command Window like a calculator. The symbols are <pf>+</pf>, <pf>-</pf>, <pf>*</pf> for multiply, <pf>/</pf> for divide, and <pf>^</pf> for a power:
+					You can use the Command Window like a calculator. The symbols are <pf>+</pf>, <pf>-</pf>, <pf>*</pf> for multiply, <pf>/</pf> for divide, and <pf>^</pf> for a power. To take the square root of a number, type <pf>sqrt</pf> and put the number in parentheses:
 				</p>
 
 				<sidebyside widths="48% 48%">
@@ -202,7 +202,7 @@
 			</p>
 
 			<p>
-				In each expression below, click the operation that MATLAB does first. Then click the next one, until one number is left.
+				In each expression below, click the operation that MATLAB does first. Then click the next one, until one number is left. At the bottom of the box, type the fraction on one line, press <q>Use it</q>, and work it out the same way.
 			</p>
 
 			<interactive xml:id="viz-order-of-operations" label="viz-order-of-operations" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/precedence.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
@@ -367,7 +367,7 @@
 			</p>
 
 			<p>
-				When a number with a decimal part is 1000 or larger, or smaller than 0.001, MATLAB switches to <term>scientific notation</term>. It displays <pf>1234.5678</pf> as <c>1.2346e+03</c>, which means <m>1.2346 \times 10^{3}</m>. The letter <c>e</c> stands for <q>times ten to the power</q>. A code cell may show <c>1234.6</c> instead. The number is the same.
+				When a number with a decimal part is 1000 or larger, or 0.001 or smaller, MATLAB switches to <term>scientific notation</term>. A minus sign makes no difference, so <pf>-2.5</pf> is still shown as <c>-2.5000</c>. MATLAB displays <pf>1234.5678</pf> as <c>1.2346e+03</c>, which means <m>1.2346 \times 10^{3}</m>. The letter <c>e</c> stands for <q>times ten to the power</q>. A code cell may show <c>1234.6</c> instead. The number is the same.
 			</p>
 
 			<p>
@@ -380,7 +380,7 @@
 				<script>
 					Display.mount('viz-stored-and-shown-slate', {
 					  numbers: ['pi', '2/3', '1234.5678', '0.00012', '12', '3.00001'],
-					  ask: { '2/3': { question: 'You type `2/3`, and MATLAB shows 0.6667. Then you type `ans * 3`. What does MATLAB show?',
+					  ask: { '2/3': { question: 'In `format short`, you type `2/3` and MATLAB shows 0.6667. Then you type `ans * 3`. What does MATLAB show?',
 					    answers: ['2', '2.0001'], right: 0,
 					    because: ['MATLAB multiplies the number in memory, not the one on the screen.', 'That is 0.6667 times 3. MATLAB multiplies the number in memory, not the one on the screen, and gets 2.'] } }
 					});
@@ -470,7 +470,7 @@
 				<slate xml:id="viz-screen-and-workspace-slate" surface="div"/>
 				<script>
 					Desktop.mount('viz-screen-and-workspace-slate', {
-					  commands: ['x = 10', 'y = 3;', 'x + 2', 'clc', 'x + y', 'clear', 'x + 2'],
+					  commands: ['x = 8', 'y = 3;', 'x + 2', 'clc', 'x + y', 'clear', 'x + 2'],
 					  goals: ['quiet', 'screen', 'all', 'error']
 					});
 				</script>
@@ -665,7 +665,7 @@
 					</choice>
 					<choice>
 						<statement><p><c>ans = 14</c></p></statement>
-						<feedback><p>This would be <m>(3+4)+7</m> = 14, but the second command uses <pf>ans</pf> (which is 7) and adds 10, giving 17.</p></feedback>
+						<feedback><p>That is 4 + 10. The variable <pf>ans</pf> holds the result of the whole first line, which is 7, not the last number you typed.</p></feedback>
 					</choice>
 					<choice>
 						<statement><p><c>ans = 10</c></p></statement>
@@ -835,7 +835,7 @@
 			<title>Working in the Command Window</title>
 			<introduction>
 				<p>
-					In tasks (a) to (d), enter your prediction first. Then run the commands in this cell to check.
+					In tasks (a) to (d), enter your prediction first. Then type the commands in this cell and run them to check.
 				</p>
 				<sage language="octave">
 					<input>
@@ -1093,7 +1093,7 @@
 					<title>Full Boxes and Leftovers</title>
 					<statement>
 						<p>
-							You have 17 eggs and boxes that hold 5. The command <pf>floor(17 / 5)</pf> counts the full boxes, and <pf>mod(17, 5)</pf> gives the number of eggs left over. Predict both values, then run the commands. Then change 17 to 20 and predict again.
+							You have 23 eggs and boxes that hold 6. The command <pf>floor(23 / 6)</pf> counts the full boxes, and <pf>mod(23, 6)</pf> gives the number of eggs left over. Predict both values, then run the commands. Then change 23 to 24 and predict again.
 						</p>
 						<sage language="octave">
 							<input>
@@ -1105,7 +1105,7 @@
 					</statement>
 					<solution component="example-solution">
 						<p>
-							There are 3 full boxes and 2 eggs left over, because <m>17 = 3 \cdot 5 + 2</m>. With 20 eggs there are 4 full boxes and 0 left over.
+							There are 3 full boxes and 5 eggs left over, because <m>23 = 3 \cdot 6 + 5</m>. With 24 eggs there are 4 full boxes and 0 left over.
 						</p>
 					</solution>
 				</task>

@@ -59,12 +59,18 @@ var MiniMatlab = (function () {
     sign: [Math.sign, 1],
     factorial: [whole('factorial', function (n) {
       var p = 1;
-      for (var k = 2; k <= n; k++) { p *= k; }
+      for (var k = 2; k <= n && p < Infinity; k++) { p *= k; }
       return p;
     }), 1],
     mod: [function (a, b) { return b === 0 ? a : a - Math.floor(a / b) * b; }, 2],
     rem: [function (a, b) { return b === 0 ? NaN : a - Math.trunc(a / b) * b; }, 2]
   };
+
+  // MATLAB has these too, but this interpreter does not
+  var LEFT_OUT = ('acos acosd area asin asind atan atan2 atand cd char class close cosd cosh cot csc cumsum date datetime dir ' +
+    'disp doc edit exit false figure fprintf gcd height help hypot i input iskeyword isprime j lcm length linspace load log2 ' +
+    'max mean median min mode nchoosek nthroot num2str numel ones open pause plot primes prod pwd quit rand randi rng run save ' +
+    'sec sind sinh size sort std string sum tand tanh tic toc true type var ver version which width zeros').split(' ');
 
   /* ---------- errors ---------- */
 
@@ -76,6 +82,12 @@ var MiniMatlab = (function () {
   }
   // Real MATLAB, but beyond this interpreter.
   function Unsupported(message) { this.message = message; }
+
+  function unknown(name, asCommand) {
+    return LEFT_OUT.indexOf(name) < 0 ? new MatlabError("Unrecognized function or variable '" + name + "'.") :
+      new Unsupported('MATLAB has its own `' + name + '`, but this practice window does not. Try it in MATLAB.' +
+        (asCommand ? '' : ' If you meant a variable, store a value in it first.'));
+  }
 
   var MSG = {
     invalid: 'Invalid expression. Check for missing multiplication operator, missing or unbalanced delimiters, or other syntax error. To construct matrices, use brackets instead of parentheses.',
@@ -96,8 +108,8 @@ var MiniMatlab = (function () {
         out.push({ t: 'num', text: m[0], v: parseFloat(m[0]), s: i, e: i + m[0].length });
       } else if ((m = /^[A-Za-z][A-Za-z0-9_]*/.exec(rest))) {
         out.push({ t: 'name', text: m[0], s: i, e: i + m[0].length });
-      } else if ((m = /^(==|~=|<=|>=|&&|\|\||\.\*|\.\/|\.\^|<|>|&|\||~|\[|\]|\{|\}|:|'|"|!|@|\.\.\.)/.exec(rest))) {
-        throw new Unsupported('This practice window does not know "' + m[0] + '". Try that one in MATLAB.');
+      } else if ((m = /^(==|~=|<=|>=|&&|\|\||\.\*|\.\/|\.\^|<|>|&|\||~|\[|\]|\{|\}|:|'|"|!|@|\\|\.\.\.|\.)/.exec(rest))) {
+        throw new Unsupported('This practice window does not know `' + m[0] + '`. Try that one in MATLAB.');
       } else if ('+-*/^(),;='.indexOf(c) >= 0) {
         m = [c];
         out.push({ t: c, text: c, s: i, e: i + 1 });
@@ -209,6 +221,7 @@ var MiniMatlab = (function () {
   function call(name, args) {
     var f = FUNCTIONS[name];
     if (args.length < f[1]) { throw new MatlabError('Not enough input arguments.', 'Error using ' + name); }
+    if (name === 'round' && args.length === 2) { throw new Unsupported('This practice window knows `round` with one input only. Try that one in MATLAB.'); }
     if (args.length > f[1]) { throw new MatlabError('Too many input arguments.', 'Error using ' + name); }
     return f[0].apply(null, args);
   }
@@ -229,14 +242,14 @@ var MiniMatlab = (function () {
         if (has(vars, node.name)) { return vars[node.name]; }
         if (has(CONSTANTS, node.name)) { return CONSTANTS[node.name]; }
         if (has(FUNCTIONS, node.name)) { return call(node.name, []); }
-        throw new MatlabError("Unrecognized function or variable '" + node.name + "'.");
+        throw unknown(node.name);
       case 'call':
-        if (has(vars, node.name)) {
-          throw new Unsupported(node.name + ' is a variable now, so MATLAB reads the parentheses as a request for one of its stored elements. Type clear ' + node.name + ' to get the function back.');
+        if (has(vars, node.name) || has(CONSTANTS, node.name)) {
+          throw new Unsupported(has(FUNCTIONS, node.name) || LEFT_OUT.indexOf(node.name) >= 0 ?
+            '`' + node.name + '` is a variable now, and it hides the function. Type `clear ' + node.name + '` to get the function back.' :
+            'There is no sign between `' + node.name + '` and the parenthesis. In algebra that means multiply, but MATLAB needs the `*`.');
         }
-        if (!has(FUNCTIONS, node.name)) {
-          throw new MatlabError("Unrecognized function or variable '" + node.name + "'.");
-        }
+        if (!has(FUNCTIONS, node.name)) { throw unknown(node.name); }
         return call(node.name, node.args.map(function (arg) { return evaluate(arg, vars); }));
     }
   }
@@ -259,13 +272,13 @@ var MiniMatlab = (function () {
     return size > 0.001 && parseFloat(size.toFixed(4)) < 1000 ? x.toFixed(4) : exponential(x, 4);
   }
 
-  // the lines MATLAB prints for a result (`format compact`: without the
-  // blank lines), with numbers indented the way MATLAB does it
   // does the display leave digits out?
   function rounded(x) {
     return isFinite(x) && Math.abs(Number(formatNumber(x, 'short')) - x) > 1e-9 * Math.abs(x);
   }
 
+  // the lines MATLAB prints for a result (`format compact`: without the
+  // blank lines), with numbers indented the way MATLAB does it
   function displayLines(name, x, format) {
     var text = formatNumber(x, format);
     var width = /[.e]/.test(text) ? (text.length > 10 ? text.length + 3 : 10) : Math.max(6, text.length + 3);
@@ -301,14 +314,20 @@ var MiniMatlab = (function () {
       if (['clear', 'clc', 'format', 'who', 'whos'].indexOf(first.text) >= 0) {
         return { kind: 'command', name: first.text, args: t.slice(1).map(function (a) { return a.text; }), quiet: st.quiet, s: st.s, e: st.e };
       }
+      if (t.length > 1 && LEFT_OUT.indexOf(first.text) >= 0) { throw unknown(first.text, true); }
     }
     if (first.t === 'name' && KEYWORDS.indexOf(first.text) >= 0) {
-      if (t[1] && t[1].t === '=') { throw new MatlabError(MSG.equals, 'Error:', t[1].s); }
-      throw new Unsupported(first.text + ' is a MATLAB keyword that comes later in the book.');
+      if (['end', 'else', 'elseif'].indexOf(first.text) >= 0) { throw new MatlabError('Illegal use of reserved keyword "' + first.text + '".', 'Error:', first.s); }
+      if (t[1] && t[1].t === '=') { throw new Unsupported('`' + first.text + '` is a keyword, so it cannot be a variable name. MATLAB shows an error.'); }
+      throw new Unsupported('`' + first.text + '` is a MATLAB keyword that comes later in the book.');
     }
     if (t.length > 1 && t[1].t === '=') {
       if (first.t !== 'name') { throw new MatlabError(MSG.equals, 'Error:', t[1].s); }
       return { kind: 'assign', target: first.text, tree: parse(t.slice(2)), quiet: st.quiet, s: st.s, e: st.e, eqS: t[1].s };
+    }
+    // f(x) = 2 is allowed in MATLAB, but it does not define a function
+    if (/^name\([^()=]*\)=/.test(t.map(function (x) { return x.t; }).join(''))) {
+      throw new Unsupported('This practice window needs one name and nothing else to the left of `=`.');
     }
     return { kind: 'expression', tree: parse(t), quiet: st.quiet, s: st.s, e: st.e };
   }
