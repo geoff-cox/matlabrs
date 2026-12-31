@@ -114,7 +114,6 @@ var Viz = (function () {
     new MutationObserver(copy).observe(page, { attributes: true, attributeFilter: ['class', 'style'] });
   }
 
-  // Build an interactive in its slate, and keep the frame as tall as needed.
   // PreTeXt puts a small "Open in new tab" link below the frame.  Show the
   // same link in the top right corner of the box, and hide PreTeXt's own.
   // Where there is none (the page it opens), or if anything here fails,
@@ -136,6 +135,7 @@ var Viz = (function () {
     try { window.parent.document.addEventListener('DOMContentLoaded', move); } catch (e) { /* another site's page */ }
   }
 
+  // Build an interactive in its slate, and keep the frame as tall as needed.
   function mount(id, build) {
     var slate = document.getElementById(id), root = el('div.viz');
     slate.appendChild(root);
