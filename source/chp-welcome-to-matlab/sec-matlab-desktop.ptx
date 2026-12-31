@@ -29,13 +29,13 @@
 					<li xml:id="matlab-desktop-command-window">
 						<title>Command Window</title>
 						<p>
-							The <term>Command Window</term> is where you type commands at the prompt <pf>&gt;&gt;</pf>. MATLAB runs a command when you press <kbd>Enter</kbd> and shows the result below it. You will use this panel for most of this chapter.
+							The <term>Command Window</term> is where you type commands at the prompt <pf>&gt;&gt;</pf>. MATLAB runs a command when you press <kbd>Enter</kbd> and shows the result below it. The command <pf>clc</pf> clears the text in this panel. You will use this panel for most of this chapter.
 						</p>
 					</li>
 					<li>
 						<title>Workspace</title>
 						<p>
-							A <term>variable</term> is a name for a stored value. The <term>workspace</term> is the set of variables that MATLAB holds in memory, and this panel lists them with their names, sizes, and values. If you type <pf>x = 5</pf> in the Command Window, the name <pf>x</pf> appears here with the value 5.
+							A <term>variable</term> is a name for a stored value. The <term>workspace</term> is the set of variables that MATLAB holds in memory, and this panel lists them with their names, sizes, and values. If you type <pf>x = 5</pf> in the Command Window, the name <pf>x</pf> appears here with the value 5. The command <pf>clear</pf> removes the variables.
 						</p>
 					</li>
 					<li>
@@ -123,24 +123,26 @@
 
 			<introduction>
 				<p>
-					The model below has the same four panels. Follow its five steps. The number of the current step also marks the place where you press or type. Before a command runs, predict what it will change. To <term>print</term> a result means to show it in the Command Window. In the file <c>triangle.m</c>, a semicolon at the end of a line hides the result of that line.
+					The model below has the same four panels. Follow its seven steps. The number of the current step also marks the place where you press or type. Before a command runs, predict what it will do. To <term>print</term> a result means to show it in the Command Window. In the file <c>triangle.m</c>, a semicolon at the end of a line hides the result of that line.
 				</p>
 
 				<interactive xml:id="matlab-desktop-viz-panels" label="matlab-desktop-viz-panels" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/desktop.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="5:6" dark-mode-enabled="yes">
-					<shortdescription>A practice MATLAB desktop. Five numbered steps run commands and a file, and show which panels change.</shortdescription>
+					<shortdescription>A practice MATLAB desktop. Seven numbered steps run commands and a file, clear the screen, and remove the variables. After each step, the model shows which panels changed.</shortdescription>
 					<slate xml:id="matlab-desktop-viz-panels-slate" surface="div"/>
 					<script>
 						Desktop.mount('matlab-desktop-viz-panels-slate', {
-						  commands: ['x = 8', '2 + 3'],
+						  commands: ['x = 8', '2 + 3', 'clc', 'clear'],
 						  files: { 'triangle.m': 'base = 4;\nheight = 10;\narea = 0.5 * base * height' },
 						  steps: [
 						    { name: 'Run x = 8', say: 'Press `x = 8`. Then predict what it will change.', press: 'x = 8' },
 						    { name: 'Run 2 + 3', say: 'Press `2 + 3` and predict again.', press: '2 + 3' },
+						    { name: 'Run clc', say: 'Press `clc`. Which panel will change?', press: 'clc' },
 						    { name: 'Open a file', say: 'In the Files panel, press `triangle.m`.', open: 'triangle.m' },
 						    { name: 'Run the file', say: 'In the Editor, press Run triangle.m.', run: 'triangle.m' },
-						    { name: 'Type area', say: 'After `>>`, type `area` and press Enter.', type: 'area' }
+						    { name: 'Type area', say: 'After `>>`, type `area` and press Enter.', type: 'area' },
+						    { name: 'Run clear', say: 'Press `clear`. Which panel will change now?', press: 'clear' }
 						  ],
-						  finish: 'Now answer the questions below, or try commands of your own.'
+						  finish: 'Now answer the questions below. To see a step again, press Start over.'
 						});
 					</script>
 				</interactive>
@@ -159,15 +161,15 @@
 					</choice>
 					<choice>
 						<statement><p><pf>x</pf></p></statement>
-						<feedback><p>Look at <pf>x</pf> in the Workspace. It still holds the 8 from step 1.</p></feedback>
+						<feedback><p>The Workspace listed <pf>x</pf> with the 8 from step 1, and step 2 did not change it.</p></feedback>
 					</choice>
 					<choice>
 						<statement><p><pf>2 + 3</pf></p></statement>
-						<feedback><p>The Workspace lists names, not calculations. Look for the row that holds 5.</p></feedback>
+						<feedback><p>The Workspace lists names, not calculations. The 5 needs a name.</p></feedback>
 					</choice>
 					<choice>
 						<statement><p>It is not listed.</p></statement>
-						<feedback><p>Look at the Workspace again after step 2. It has a new row that holds 5.</p></feedback>
+						<feedback><p>Step 2 added a row that holds 5. Press <q>Start over</q> and look at the Workspace after step 2.</p></feedback>
 					</choice>
 				</choices>
 			</task>
@@ -175,7 +177,7 @@
 			<task label="matlab-desktop-ckpt-which-panel-b">
 				<statement>
 					<p>
-						In step 3, you opened <c>triangle.m</c>. Which panel changed?
+						In step 4, you opened <c>triangle.m</c>. Which panel changed?
 					</p>
 				</statement>
 				<choices randomize="yes">
@@ -193,7 +195,7 @@
 					</choice>
 					<choice>
 						<statement><p>All four panels</p></statement>
-						<feedback><p>Opening a file only shows its text. Press <q>Start over</q> and look for the word <q>changed</q> after step 3.</p></feedback>
+						<feedback><p>Opening a file only shows its text. Press <q>Start over</q> and look for the word <q>changed</q> after step 4.</p></feedback>
 					</choice>
 				</choices>
 			</task>
@@ -201,7 +203,7 @@
 			<task label="matlab-desktop-ckpt-which-panel-c">
 				<statement>
 					<p>
-						In step 4, the file stored three variables but printed only <pf>area</pf>. Why?
+						In step 5, the file stored three variables but printed only <pf>area</pf>. Why?
 					</p>
 				</statement>
 				<choices randomize="yes">
@@ -215,11 +217,11 @@
 					</choice>
 					<choice>
 						<statement><p>The first two lines did not run.</p></statement>
-						<feedback><p>The Workspace lists <pf>base</pf> and <pf>height</pf>, so both lines ran.</p></feedback>
+						<feedback><p>After step 5, the Workspace listed <pf>base</pf> and <pf>height</pf>, so both lines ran.</p></feedback>
 					</choice>
 					<choice>
 						<statement><p>The Command Window has room for one result only.</p></statement>
-						<feedback><p>The Command Window keeps everything that is printed, and you can scroll in it. Compare the three lines in the Editor.</p></feedback>
+						<feedback><p>The Command Window can show many results, and you can scroll in it. Compare the three lines in the Editor.</p></feedback>
 					</choice>
 				</choices>
 			</task>
@@ -227,7 +229,7 @@
 			<task label="matlab-desktop-ckpt-which-panel-d">
 				<statement>
 					<p>
-						In step 5, you typed <pf>area</pf>. What did that change?
+						In step 6, you typed <pf>area</pf>. What did that change?
 					</p>
 				</statement>
 				<choices randomize="yes">
@@ -237,7 +239,7 @@
 					</choice>
 					<choice>
 						<statement><p>Only the Workspace</p></statement>
-						<feedback><p>The value of <pf>area</pf> was printed, and the Workspace lists the same variables as before.</p></feedback>
+						<feedback><p>The value of <pf>area</pf> was printed, and the Workspace listed the same variables as before.</p></feedback>
 					</choice>
 					<choice>
 						<statement><p>The Command Window and the Workspace</p></statement>
@@ -245,11 +247,75 @@
 					</choice>
 					<choice>
 						<statement><p>Neither of them</p></statement>
-						<feedback><p>Look at the last lines in the Command Window. They show the value of <pf>area</pf>.</p></feedback>
+						<feedback><p>The Command Window printed the value of <pf>area</pf>. Its last lines still show it.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="matlab-desktop-ckpt-which-panel-e">
+				<statement>
+					<p>
+						You stored 8 in <pf>x</pf> in step 1. After step 7, you type <pf>x</pf> and press <kbd>Enter</kbd>. What happens? Decide first, then try it in the model.
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>MATLAB shows an error message.</p></statement>
+						<feedback><p>Correct. The variable <pf>x</pf> stayed when you ran <pf>clc</pf> in step 3, but <pf>clear</pf> removed it in step 7.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>MATLAB prints 8.</p></statement>
+						<feedback><p>That was true until step 7. Look at the Workspace now. It is empty.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>MATLAB prints 0.</p></statement>
+						<feedback><p><pf>clear</pf> does not set a variable to 0. It removes the variable, name and value.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Nothing happens.</p></statement>
+						<feedback><p>MATLAB prints something after this command. Try it in the model and read the message.</p></feedback>
 					</choice>
 				</choices>
 			</task>
 		</exercise>
+
+		<paragraphs xml:id="matlab-desktop-clc-and-clear">
+			<title>Two Commands That Clear</title>
+
+			<p>
+				The Command Window is a record of what was printed. The workspace is what MATLAB remembers. Each has its own command:
+			</p>
+
+			<tabular halign="left" top="minor" bottom="minor">
+				<col width="20%"/>
+				<col width="38%"/>
+				<col width="42%"/>
+				<row header="yes" bottom="minor">
+					<cell>Command</cell>
+					<cell><p>Command Window</p></cell>
+					<cell><p>Workspace</p></cell>
+				</row>
+				<row>
+					<cell><pf>clc</pf></cell>
+					<cell><p>all text disappears</p></cell>
+					<cell><p>no change</p></cell>
+				</row>
+				<row>
+					<cell><pf>clear</pf></cell>
+					<cell><p>the text stays</p></cell>
+					<cell><p>all variables are removed</p></cell>
+				</row>
+				<row>
+					<cell><pf>clear x</pf></cell>
+					<cell><p>the text stays</p></cell>
+					<cell><p>only <pf>x</pf> is removed</p></cell>
+				</row>
+			</tabular>
+
+			<p>
+				If you use a variable after you remove it, MATLAB answers <c>Unrecognized function or variable 'x'.</c> None of these commands deletes a file.
+			</p>
+		</paragraphs>
 
 		<example xml:id="matlab-desktop-ex-layout">
 			<title>Customizing the Layout</title>
@@ -491,6 +557,32 @@
 			</task>
 
 			<task label="matlab-desktop-rq-11">
+				<statement>
+					<p>
+						What is the difference between <pf>clear</pf> and <pf>clc</pf>?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p><pf>clear</pf> removes variables from the workspace; <pf>clc</pf> clears the Command Window display.</p></statement>
+						<feedback><p>Correct. These are two different cleanup operations. <pf>clear</pf> affects memory; <pf>clc</pf> affects the screen.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>clc</pf> removes variables from the workspace; <pf>clear</pf> clears the Command Window display.</p></statement>
+						<feedback><p>These are reversed. <pf>clear</pf> removes variables; <pf>clc</pf> clears the display.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Both commands do the same thing: they remove all variables from memory.</p></statement>
+						<feedback><p>They are not the same. <pf>clear</pf> removes variables; <pf>clc</pf> only clears the visual display.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Both commands clear the Command Window display without affecting variables.</p></statement>
+						<feedback><p>Only <pf>clc</pf> clears the display. <pf>clear</pf> removes variables from memory.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="matlab-desktop-rq-12">
 				<title>Match the Panel to Its Purpose</title>
 
 				<statement>
@@ -575,6 +667,19 @@
 				<solution component="example-solution">
 					<p>
 						In the folder whose name you wrote down. It is the current working directory, and the Files panel lists its contents.
+					</p>
+				</solution>
+			</task>
+
+			<task label="matlab-desktop-cp-explore-panels-d">
+				<statement>
+					<p>
+						Type <pf>clear depth</pf> and press <kbd>Enter</kbd>. Then type <pf>depth</pf> and press <kbd>Enter</kbd>. Read the message. Which variables are still in the Workspace? Now type <pf>clc</pf>. Are they still there?
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<p>
+						MATLAB answers <c>Unrecognized function or variable 'depth'.</c> No variable has that name now. The others, <pf>ans</pf> and <pf>width</pf>, are still there. They are also there after <pf>clc</pf>, because it clears only the text.
 					</p>
 				</solution>
 			</task>

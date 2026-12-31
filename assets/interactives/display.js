@@ -5,7 +5,8 @@
  *     ask: { '2/3': { question: '...', answers: ['2', '2.0001'], right: 0, because: ['...', '...'] } }
  *   });
  *
- * `ask` stops at a number with a question about it.
+ * `ask` stops at a number with a question about it.  With `formats: false`
+ * the reader compares only memory and screen, and `format` is not mentioned.
  */
 var Display = (function () {
   'use strict';
@@ -55,7 +56,7 @@ var Display = (function () {
       var screen = M.formatNumber(value, format), mem = memory(value), e = unpack(screen), text, same = before.screen === screen;
       stored.textContent = mem;
       shown.textContent = screen;
-      command.textContent = 'after format ' + format;
+      command.textContent = options.formats === false ? (Number(screen) === value ? 'the same number' : 'rounded for the screen') : 'after format ' + format;
       storedCard.className = 'ds-card' + (formatOnly || before.mem === mem ? '' : ' changed');
       shownCard.className = 'ds-card' + (same ? '' : ' changed');
       if (formatOnly) {
@@ -96,7 +97,7 @@ var Display = (function () {
     }
 
     Viz.mount(id, function (root) {
-      Viz.add(root, [numbers, formats, el('div.ds-rows', null, storedCard, shownCard), say, ask]);
+      Viz.add(root, [numbers, options.formats === false ? null : formats, el('div.ds-rows', null, storedCard, shownCard), say, ask]);
       formats.mark(0);
       numbers.pick(0);
     });

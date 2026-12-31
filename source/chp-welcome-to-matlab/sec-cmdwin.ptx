@@ -22,21 +22,12 @@
 					<li>Everything after a percent sign <pf>%</pf> is a <term>comment</term>. It is a note for people, and MATLAB skips it.</li>
 				</ul>
 			</p>
-
-			<p>
-				Commands for keeping things tidy:
-				<ul marker="square">
-					<li><pf>clear</pf> removes all variables from the workspace.</li>
-					<li><pf>clc</pf> clears the text in the Command Window. It does not remove variables.</li>
-					<li><pf>format</pf> controls how many digits MATLAB shows.</li>
-				</ul>
-			</p>
 		</assemblage>
 
-		<exercise label="cmdwin-ckpt-ans-clear-semicolons">
-			<title><pf>ans</pf>, <pf>clear</pf>, and Semicolons</title>
+		<exercise label="cmdwin-ckpt-ans-semicolons">
+			<title><pf>ans</pf> and Semicolons</title>
 
-			<task label="cmdwin-ckpt-ans-clear-semicolons-a">
+			<task label="cmdwin-ckpt-ans-semicolons-a">
 				<statement>
 					<p>
 						You type an expression in the Command Window and do not give its result a name. What does MATLAB do with the result?
@@ -62,33 +53,7 @@
 				</choices>
 			</task>
 
-			<task label="cmdwin-ckpt-ans-clear-semicolons-b">
-				<statement>
-					<p>
-						Which command clears variables from memory without closing MATLAB?
-					</p>
-				</statement>
-				<choices randomize="yes">
-					<choice correct="yes">
-						<statement><p><pf>clear</pf></p></statement>
-						<feedback><p>Correct. <pf>clear</pf> removes all variables from the workspace without closing MATLAB or clearing the Command Window display.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>clc</pf></p></statement>
-						<feedback><p><pf>clc</pf> clears the Command Window display but does not remove variables from memory.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>format</pf></p></statement>
-						<feedback><p><pf>format</pf> controls how numbers are displayed, not memory management.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>exit</pf></p></statement>
-						<feedback><p><pf>exit</pf> closes MATLAB entirely. To clear just variables, use <pf>clear</pf>.</p></feedback>
-					</choice>
-				</choices>
-			</task>
-
-			<task label="cmdwin-ckpt-ans-clear-semicolons-c">
+			<task label="cmdwin-ckpt-ans-semicolons-b">
 				<statement correct="no">
 					<p>
 						Adding a semicolon at the end of a MATLAB command prevents the variable from being created.
@@ -363,7 +328,7 @@
 			<title>Stored and Displayed Numbers</title>
 
 			<p>
-				MATLAB stores about 16 digits of every number and usually shows 4 decimal places. The command <pf>format long</pf> shows about 15 decimal places, and <pf>format short</pf> goes back to 4. The setting stays on until you change it or close MATLAB. It never changes the stored number.
+				MATLAB stores about 16 digits of every number and usually shows 4 decimal places. The rounding is only on the screen. MATLAB calculates with the stored number.
 			</p>
 
 			<p>
@@ -371,7 +336,7 @@
 			</p>
 
 			<p>
-				Choose a number below, and switch between the two formats.
+				Choose a number below, and compare the two boxes.
 			</p>
 
 			<interactive xml:id="cmdwin-viz-stored-and-shown" label="cmdwin-viz-stored-and-shown" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/display.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="4:3" dark-mode-enabled="yes">
@@ -379,8 +344,9 @@
 				<slate xml:id="cmdwin-viz-stored-and-shown-slate" surface="div"/>
 				<script>
 					Display.mount('cmdwin-viz-stored-and-shown-slate', {
+					  formats: false,
 					  numbers: ['pi', '2/3', '1234.5678', '0.00012', '12', '3.00001'],
-					  ask: { '2/3': { question: 'In `format short`, you type `2/3` and MATLAB shows 0.6667. Then you type `ans * 3`. What does MATLAB show?',
+					  ask: { '2/3': { question: 'You type `2/3` and MATLAB shows 0.6667. Then you type `ans * 3`. What does MATLAB show?',
 					    answers: ['2', '2.0001'], right: 0,
 					    because: ['MATLAB multiplies the number in memory, not the one on the screen.', 'That is 0.6667 times 3. MATLAB multiplies the number in memory, not the one on the screen, and gets 2.'] } }
 					});
@@ -389,13 +355,13 @@
 
 			<p>
 				<ol>
-					<li>Which of the numbers looks the same in both formats? Why?</li>
+					<li>MATLAB shows one number as <c>12</c> and another as <c>3.0000</c>. What does the decimal point tell you?</li>
 					<li>What does <c>1.2000e-04</c> mean without the <c>e</c>?</li>
 				</ol>
 			</p>
 
 			<p>
-				Do not retype a number that you read off the screen, because the hidden digits are lost. Use <pf>ans</pf> or a variable instead.
+				Do not retype a number that you read off the screen, because the hidden digits are lost. Use <pf>ans</pf> or a variable instead. If you ever want to see more digits, read <xref ref="subsec-format" text="custom">The <pf>format</pf> command</xref> in the back of the book.
 			</p>
 		</paragraphs>
 
@@ -404,7 +370,7 @@
 
 			<statement>
 				<p>
-					The Command Window is a record of what was printed. The workspace is what MATLAB remembers. Follow both through these commands:
+					Follow the Command Window and the workspace through these commands:
 				</p>
 
 				<tabular halign="left" top="minor" bottom="minor">
@@ -427,33 +393,28 @@
 						<cell><p><pf>x</pf> is 5, <pf>y</pf> is 10</p></cell>
 					</row>
 					<row>
-						<cell><pf>clc</pf></cell>
-						<cell><p>all text disappears</p></cell>
-						<cell><p><pf>x</pf> is 5, <pf>y</pf> is 10</p></cell>
+						<cell><pf>x + y</pf></cell>
+						<cell><p>prints <c>ans = 15</c></p></cell>
+						<cell><p><pf>ans</pf> is 15, and <pf>x</pf> and <pf>y</pf> as before</p></cell>
 					</row>
 					<row>
 						<cell><pf>x</pf></cell>
 						<cell><p>prints <c>x = 5</c></p></cell>
-						<cell><p><pf>x</pf> is 5, <pf>y</pf> is 10</p></cell>
+						<cell><p>no change</p></cell>
 					</row>
 					<row>
-						<cell><pf>clear</pf></cell>
+						<cell><pf>x * y;</pf></cell>
 						<cell><p>prints nothing</p></cell>
-						<cell><p>empty</p></cell>
-					</row>
-					<row>
-						<cell><pf>x</pf></cell>
-						<cell><p>prints an error message</p></cell>
-						<cell><p>empty</p></cell>
+						<cell><p><pf>ans</pf> is now 50</p></cell>
 					</row>
 				</tabular>
 
 				<p>
-					The last command fails because <pf>clear</pf> removed <pf>x</pf>. MATLAB answers <c>Unrecognized function or variable 'x'.</c>
+					The semicolon in the last command hides the 50. MATLAB still computed it and stored it in <pf>ans</pf>.
 				</p>
 
 				<p>
-					Typing the name of a variable shows its value. It does not store anything, so it leaves <pf>ans</pf> alone. To remove one variable and keep the rest, type its name after <pf>clear</pf>, as in <pf>clear x</pf>.
+					Typing the name of a variable shows its value. It does not store anything, so it leaves <pf>ans</pf> alone.
 				</p>
 			</statement>
 		</example>
@@ -470,16 +431,16 @@
 				<slate xml:id="cmdwin-viz-screen-and-workspace-slate" surface="div"/>
 				<script>
 					Desktop.mount('cmdwin-viz-screen-and-workspace-slate', {
-					  commands: ['x = 8', 'y = 3;', 'x + 2', 'clc', 'x + y', 'clear', 'x + 2'],
-					  goals: ['quiet', 'screen', 'all', 'error']
+					  commands: ['x = 8', 'y = 3;', 'x + y', 'ans * 2', 'total = x + y;', 'total'],
+					  goals: ['quiet', 'one', 'error']
 					});
 				</script>
 			</interactive>
 
 			<p>
 				<ol>
-					<li>The last command is the same as the third. Why does it fail the second time?</li>
-					<li>What is the difference between an empty Command Window and an empty Workspace?</li>
+					<li>Two of the commands print nothing. What did MATLAB do when you ran them?</li>
+					<li>The last command prints a value, but the Workspace stays the same. Why?</li>
 				</ol>
 			</p>
 		</paragraphs>
@@ -609,45 +570,6 @@
 			<task label="cmdwin-rq-3">
 				<statement>
 					<p>
-						What is the difference between <pf>clear</pf> and <pf>clc</pf>?
-					</p>
-				</statement>
-				<choices randomize="yes">
-					<choice correct="yes">
-						<statement><p><pf>clear</pf> removes variables from the workspace; <pf>clc</pf> clears the Command Window display.</p></statement>
-						<feedback><p>Correct. These are two different cleanup operations. <pf>clear</pf> affects memory; <pf>clc</pf> affects the screen.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>clc</pf> removes variables from the workspace; <pf>clear</pf> clears the Command Window display.</p></statement>
-						<feedback><p>These are reversed. <pf>clear</pf> removes variables; <pf>clc</pf> clears the display.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p>Both commands do the same thing: they remove all variables from memory.</p></statement>
-						<feedback><p>They are not the same. <pf>clear</pf> removes variables; <pf>clc</pf> only clears the visual display.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p>Both commands clear the Command Window display without affecting variables.</p></statement>
-						<feedback><p>Only <pf>clc</pf> clears the display. <pf>clear</pf> removes variables from memory.</p></feedback>
-					</choice>
-				</choices>
-			</task>
-
-			<task label="cmdwin-rq-4">
-				<statement correct="yes">
-					<p>
-						The <pf>format</pf> command changes how numbers are displayed but does not change how they are stored internally.
-					</p>
-				</statement>
-				<feedback>
-					<p>
-						True. <pf>format</pf> is only a display setting. MATLAB stores about 16 digits either way.
-					</p>
-				</feedback>
-			</task>
-
-			<task label="cmdwin-rq-5">
-				<statement>
-					<p>
 						A student runs the following commands:
 					</p>
 					<program language="matlab">
@@ -678,7 +600,7 @@
 				</choices>
 			</task>
 
-			<task label="cmdwin-rq-6">
+			<task label="cmdwin-rq-4">
 				<statement>
 					<p>
 						Which of the following correctly describes what happens when you type <pf>pi</pf> in the Command Window?
@@ -691,7 +613,7 @@
 					</choice>
 					<choice>
 						<statement><p>MATLAB shows 3.1416 and stores exactly 3.1416 in <pf>ans</pf>.</p></statement>
-						<feedback><p>Only the display is rounded. Run <pf>format long</pf> and then <pf>ans</pf> to see more digits.</p></feedback>
+						<feedback><p>Only the display is rounded. The number in <pf>ans</pf> has many more digits.</p></feedback>
 					</choice>
 					<choice>
 						<statement><p>MATLAB displays the letters <q>pi</q> as text.</p></statement>
@@ -704,7 +626,7 @@
 				</choices>
 			</task>
 
-			<task label="cmdwin-rq-7">
+			<task label="cmdwin-rq-5">
 				<statement>
 					<p>
 						A student has stored <pf>x = 4</pf> and types <pf>y = 2x + 1</pf>. MATLAB shows an error. What fixes it?
@@ -730,7 +652,7 @@
 				</choices>
 			</task>
 
-			<task label="cmdwin-rq-8">
+			<task label="cmdwin-rq-6">
 				<statement>
 					<p>
 						You type <pf>1 / 7</pf> and MATLAB shows <c>ans = 0.1429</c>. Then you type <pf>ans * 7</pf>. What does MATLAB show?
@@ -756,7 +678,7 @@
 				</choices>
 			</task>
 
-			<task label="cmdwin-rq-9">
+			<task label="cmdwin-rq-7">
 				<statement>
 					<p>
 						MATLAB shows <c>ans = 1.6093e+03</c>. Which number does the screen show? Write it without the <c>e</c>.
@@ -785,7 +707,7 @@
 				</evaluation>
 			</task>
 
-			<task label="cmdwin-rq-10">
+			<task label="cmdwin-rq-8">
 				<statement>
 					<p>
 						A student runs these commands one at a time:
@@ -980,75 +902,6 @@
 						The first line gives <c>ans = 8</c>. The second line multiplies that 8 by 2 and gives <c>ans = 16</c>.
 					</p>
 				</solution>
-			</task>
-
-			<task label="cmdwin-cp-session-commands">
-				<title>Session Management Commands</title>
-
-				<introduction>
-					<p>
-						These two tasks use <pf>clear</pf> and <pf>format</pf>.
-					</p>
-				</introduction>
-
-				<task label="cmdwin-cp-session-commands-a">
-					<statement>
-						<p>
-							Run the following commands and observe what happens after each one:
-						</p>
-						<sage language="octave">
-							<input>
-								% Step 1: Create some variables
-								x = 42;
-								y = 3.14159;
-
-								% Step 2: Display them
-								x
-								y
-
-								% Step 3: Try clearing x only
-								clear x
-
-								% Step 4: Try to display x (should cause an error)
-								% x
-							</input>
-						</sage>
-						<p>
-							Remove the <pf>%</pf> in front of the last <pf>x</pf>, so that the line is no longer a comment, and run the cell again. Read the error message.
-						</p>
-					</statement>
-					<solution component="example-solution">
-						<p>
-							After <pf>clear x</pf>, using <pf>x</pf> is an error. The cell on this page says <c>error: 'x' undefined</c>. MATLAB says <c>Unrecognized function or variable 'x'.</c> Both mean that no variable has that name now. The variable <pf>y</pf> is not affected.
-						</p>
-					</solution>
-				</task>
-
-				<task label="cmdwin-cp-session-commands-b">
-					<statement>
-						<p>
-							Compare the display of <pf>pi</pf> under different <pf>format</pf> settings:
-						</p>
-						<sage language="octave">
-							<input>
-								format long
-								pi
-
-								format short
-								pi
-							</input>
-						</sage>
-						<p>
-							How many decimal places does each format show? Does the stored number change? The last <pf>format</pf> command stays in effect, so end with <pf>format short</pf>.
-						</p>
-					</statement>
-					<solution component="example-solution">
-						<p>
-							<pf>format long</pf> shows <c>ans = 3.141592653589793</c> (15 decimal places), and <pf>format short</pf> shows <c>ans = 3.1416</c> (4 decimal places). Both change only the view. The stored value of <pf>pi</pf> is the same.
-						</p>
-					</solution>
-				</task>
-
 			</task>
 
 			<task label="cmdwin-cp-built-in-functions">

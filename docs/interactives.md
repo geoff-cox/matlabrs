@@ -6,7 +6,7 @@ The book's interactives are small programs in `assets/interactives/`. They run i
 |---|---|---|
 | `tracer.js` | Steps through a program line by line and predicts what changes | Changing a Variable |
 | `precedence.js` | Chooses which operation goes first | Using the Command Window |
-| `display.js` | Compares the stored number with the displayed one | What the Screen Shows |
+| `display.js` | Compares the stored number with the displayed one | What the Screen Shows, The format command (appendix) |
 | `desktop.js` | Runs commands, or a script that can be changed, and predicts what the Workspace and the screen do | MATLAB Desktop, What the Screen Shows, Order, Clear, and Errors |
 | `names.js` | Decides whether a variable name is valid | Creating and Using Variables |
 | `printer.js` | Predicts the exact text that an `fprintf` command prints | Reporting with fprintf |

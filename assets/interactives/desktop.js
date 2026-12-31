@@ -8,7 +8,8 @@
  *
  * A prepared command, and a file, wait for two predictions: will a result be
  * printed, and will the Workspace change?  After every command the box above
- * the panels says what changed.
+ * the panels says what changed.  For `clc` and `clear` there is one question
+ * instead: which panel will change?
  *
  * With `steps` the reader follows a fixed sequence.  A progress tracker shows
  * the steps, and the number of the current step marks the place to press or
@@ -96,7 +97,7 @@ var Desktop = (function () {
       return box;
     }
 
-    var log = el('div.dt-body.dt-log', { tabindex: '0', role: 'group', 'aria-label': 'Command Window text' });
+    var log = el('div.dt-body.dt-log' + (options.steps ? '.tall' : ''), { tabindex: '0', role: 'group', 'aria-label': 'Command Window text' });
     var input = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Type a command, then press Enter' });
     var enterButton = el('button', { type: 'submit' }, 'Enter');
     var form = el('form.dt-line', { onsubmit: function (e) { e.preventDefault(); guess = null; enter(input.value); } },
@@ -198,9 +199,13 @@ var Desktop = (function () {
         });
         return row;
       }
+      var clears = !ran && /^(clc|clear)\b/.test(line);
       Viz.fill(what, el('p', null, el('b', null, 'Predict. '), ran ? 'You are about to run ' : 'At the prompt: ', el('code', null, ran || line)),
-        pair('print', 'Will MATLAB print a result?'),
-        pair('store', 'Will the Workspace change?'));
+        clears ? el('div.dt-one', null, Viz.choices('What will change?', ['Only the Command Window', 'Only the Workspace', 'Both', 'Neither'], function (i) {
+          guess = { print: i === 0 || i === 2, store: i === 1 || i === 2, change: true };
+          enter(line);
+          what.focus({ preventScroll: true });
+        })) : [pair('print', 'Will MATLAB print a result?'), pair('store', 'Will the Workspace change?')]);
       var step = steps[at] || {};
       asking = ran ? step.run === ran : step.press === line;       // not when the reader repeats an earlier step
       showStep();
@@ -282,7 +287,7 @@ var Desktop = (function () {
       if (moved) { changed.push(workspace); }
 
       var lines = out.error instanceof M.Unsupported ? [out.error.message] :
-        [mark('print', printed) + '**Command Window:** ' + cw.join(' '),
+        [mark('print', printed || of(events, 'clc').length > 0) + '**Command Window:** ' + cw.join(' '),
           mark('store', moved) + '**Workspace:** ' + (ws.length ? ws.join(' ') : 'no change.' + (of(events, 'clc').length ? ' `clc` wipes the screen, not the memory.' : ''))];
       guess = null;
       tell(line, lines);
@@ -300,7 +305,8 @@ var Desktop = (function () {
 
     // was the prediction right?
     function mark(key, happened) {
-      return !guess ? '' : guess[key] === happened ? '✓ You predicted this. ' : '✗ You predicted ' + (guess[key] ? 'yes' : 'no') + '. ';
+      if (!guess) { return ''; }
+      return guess[key] === happened ? '✓ You predicted this. ' : '✗ You predicted ' + (guess.change ? (guess[key] ? 'a change' : 'no change') : guess[key] ? 'yes' : 'no') + '. ';
     }
 
     function tell(line, lines) {
