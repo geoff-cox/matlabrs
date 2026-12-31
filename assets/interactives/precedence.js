@@ -17,13 +17,16 @@ var Precedence = (function () {
 
   // higher does first
   function rank(node) {
-    return node.k === 'call' ? 5 : node.k === 'sign' ? 3 : node.op === '^' ? 4 : /[*\/]/.test(node.op) ? 2 : 1;
+    return node.k === 'call' ? 9 : node.op === '^' ? 8 : node.k === 'sign' ? 7 : /[*\/]/.test(node.op) ? 6 : /[-+]/.test(node.op) ? 5 :
+      /[<>=]/.test(node.op) ? 4 : { '&': 3, '|': 2, '&&': 1, '||': 0 }[node.op];
   }
-  var WORK = { '^': 'the power', '*': 'multiplication', '/': 'division', '+': 'addition', '-': 'subtraction' };
-  var SPOKEN = { '^': 'to the power', '*': 'times', '/': 'divided by', '+': 'plus', '-': 'minus', '(': 'an opening parenthesis', ')': 'a closing parenthesis', ',': 'a comma' };
+  var WORK = { '^': 'the power', '*': 'multiplication', '/': 'division', '+': 'addition', '-': 'subtraction', '&': 'AND', '|': 'OR', '&&': 'AND', '||': 'OR' };
+  var SPOKEN = { '^': 'to the power', '*': 'times', '/': 'divided by', '+': 'plus', '-': 'minus', '==': 'equal to', '~=': 'not equal to', '<': 'less than', '<=': 'less than or equal to', '>': 'greater than', '>=': 'greater than or equal to', '&': 'and', '|': 'or', '&&': 'and and', '||': 'or or', '~': 'not', '(': 'an opening parenthesis', ')': 'a closing parenthesis', ',': 'a comma' };
 
   function symbol(node) { return node.k === 'call' ? node.name : node.op; }
-  function work(node) { return node.k === 'call' ? '`' + node.name + '`' : node.k === 'sign' ? 'the ' + (node.op === '-' ? 'minus' : 'plus') + ' sign in front' : WORK[node.op]; }
+  function work(node) { return node.k === 'call' ? '`' + node.name + '`' : node.k === 'sign' ? (node.op === '~' ? 'NOT' : 'the ' + (node.op === '-' ? 'minus' : 'plus') + ' sign in front') : WORK[node.op] || 'the comparison'; }
+  // the pieces that an operand can stand behind
+  var OPERATOR = /^([-+*\/^(,~&|]|&&|\|\||[=~<>]=|[<>])$/;
 
   // Turn text into tokens and settle what needs no choice: pi, a signed
   // number such as the -2 in 5 * -2, and parentheses around a plain number.
@@ -60,7 +63,7 @@ var Precedence = (function () {
   function ready(node) { return inputs(node).every(function (x) { return x.k === 'num'; }); }
   function result(node) {
     var v = inputs(node).map(function (x) { return x.v; });
-    return node.k === 'bin' ? M.apply(node.op, v[0], v[1]) : node.k === 'sign' ? (node.op === '-' ? -v[0] : v[0]) : M.call(node.name, v);
+    return node.k === 'bin' ? M.apply(node.op, v[0], v[1]) : node.k === 'sign' ? M.before(node.op, v[0]) : M.call(node.name, v);
   }
 
   function replace(tokens, node, value) {
@@ -78,7 +81,7 @@ var Precedence = (function () {
         if (a.t === '(' && b && b.t === 'num' && c && c.t === ')' && !(before && before.t === 'name')) {
           tokens = tokens.slice(0, i).concat(b, tokens.slice(i + 3));
           changed = true;
-        } else if (a.t === '-' && b && b.t === 'num' && !(c && c.t === '^') && (!before || /^[-+*\/^(,]$/.test(before.t))) {
+        } else if (a.t === '-' && b && b.t === 'num' && !(c && c.t === '^') && (!before || OPERATOR.test(before.t)) && typeof b.v === 'number') {
           tokens = tokens.slice(0, i).concat({ t: 'num', v: -b.v, text: b.text[0] === '-' ? b.text.slice(1) : '-' + b.text, fresh: b.fresh, negated: true, literal: !b.fresh }, tokens.slice(i + 2));
           changed = true;
         }
@@ -97,14 +100,14 @@ var Precedence = (function () {
   // a negative number next to an operator needs parentheses to be read right
   function text(tokens, i) {
     var t = tokens[i], before = tokens[i - 1], after = tokens[i + 1];
-    var wrap = t.t === 'num' && t.v < 0 && ((after && after.t === '^') || (!t.literal && before && /^[-+*\/^]$/.test(before.t)));
+    var wrap = t.t === 'num' && typeof t.v === 'number' && t.v < 0 && ((after && after.t === '^') || (!t.literal && before && /^[-+*\/^]$/.test(before.t)));
     return wrap ? '(' + t.text + ')' : t.text;
   }
   function gap(tokens, i) {      // is there a space before token i?
     var t = tokens[i].t, before = tokens[i - 1];
     if (!before || t === ')' || t === ',' || t === '^' || before.t === '(' || before.t === '^' || before.t === 'name') { return false; }
     if (t === '(' && before.t === 'name') { return false; }
-    var sign = /^[-+]$/.test(before.t) && (!tokens[i - 2] || /^[-+*\/^(,]$/.test(tokens[i - 2].t));
+    var sign = before.t === '~' || /^[-+]$/.test(before.t) && (!tokens[i - 2] || OPERATOR.test(tokens[i - 2].t));
     return !sign;
   }
 
@@ -120,6 +123,7 @@ var Precedence = (function () {
     if (node.k === 'call') { return 'Not yet. `' + node.name + '` needs ' + (M.FUNCTIONS[node.name][1] === 1 ? 'one number' : 'two numbers') + ', so the work inside its parentheses comes first.'; }
     if (blocker.k === 'paren') { return 'Not yet. The work inside the parentheses comes first.'; }
     if (rank(blocker) === rank(node)) {
+      if (rank(node) === 4) { return 'Not yet. Comparisons are on the same level, so MATLAB works from left to right.'; }
       return 'Not yet. ' + (blocker.op === node.op ? 'Both operations' : '`' + blocker.op + '` and `' + node.op + '`') + ' are on the same level, so MATLAB works from left to right.';
     }
     return 'Not yet. ' + cap(work(blocker)) + ' comes before ' + work(node) + '.';
@@ -132,7 +136,7 @@ var Precedence = (function () {
     function say(t) { return t ? SPOKEN[t.text] || t.text : 'nothing'; }
     var t = tokens[i];
     if (t.t === 'name') { return t.text; }
-    if (!tokens[i - 1] || /^[-+*\/^(,]$/.test(tokens[i - 1].t)) { return SPOKEN[t.text] + ' sign, in front of ' + say(tokens[i + 1]); }
+    if (!tokens[i - 1] || OPERATOR.test(tokens[i - 1].t)) { return SPOKEN[t.text] + (t.t === '~' ? '' : ' sign') + ', in front of ' + say(tokens[i + 1]); }
     return SPOKEN[t.text] + ', between ' + say(tokens[i - 1]) + ' and ' + say(tokens[i + 1]);
   }
 
@@ -198,8 +202,8 @@ var Precedence = (function () {
       if (signed) { note = ' The minus sign in front then makes it ' + show(signed.v) + '.' + note; }
       done = tokens.length === 1;
       var missed = done && missedGoal(tokens[0].v);
-      tell(missed ? '' : 'good', '`' + line + '` becomes ' + show(value) + '.' + note + (done ?
-        ' MATLAB shows `ans = ' + show(tokens[0].v) + '`. ' + (missed || options.traps && options.traps[source] || '') : ' What is next?'));
+      tell(missed ? '' : 'good', '`' + line + '` becomes ' + show(value) + (typeof value === 'boolean' ? value ? ', which means true' : ', which means false' : '') + '.' + note + (done ?
+        ' MATLAB shows `ans = ' + (typeof tokens[0].v === 'boolean' ? 'logical ' : '') + show(tokens[0].v) + '`. ' + (missed || options.traps && options.traps[source] || '') : ' What is next?'));
       draw();
       var target = now.querySelector('button') || over;
       target.focus({ preventScroll: true });

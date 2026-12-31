@@ -1,8 +1,9 @@
-/* machine.js: runs scripts and functions for the interactives of Chapter 2.
+/* machine.js: runs scripts and functions for the interactives.
  *
- * It adds to mini-matlab.js what Chapter 2 teaches: text in quotes, fprintf
- * and disp, scripts that share one workspace, and functions that have their
- * own.  There are still no arrays, comparisons, or loops.
+ * It adds to mini-matlab.js what Chapters 2 and 3 teach: text in quotes,
+ * fprintf and disp, scripts that share one workspace, functions that have
+ * their own, and `if` and `switch` in a file.  There are still no arrays or
+ * loops.
  *
  *   var run = Machine.run({
  *     code: 'h = to_hours(90)',             // the commands to run
@@ -29,6 +30,10 @@
  *   show     a line showed a variable                    name
  *   print    fprintf or disp printed                     text
  *   command  clear, clc, ...                             event
+ *   test     if or elseif looked at its condition         arm, truth, value
+ *   switch   the value to compare was worked out         value
+ *   case     a case compared its values with it          arm, truth, values
+ *   else     no condition or case above was true         arm
  *   return   the function is done, its outputs are ready fn, outputs: [{ name, value }]
  *   error    MATLAB stopped                              error
  *   end      the last line is done
@@ -91,6 +96,7 @@ var Machine = (function () {
 
   // one value in one placeholder, as MATLAB prints it
   function put(slot, value) {
+    if (typeof value === 'boolean') { value = Number(value); }
     var text, digits = slot.digits === null ? 6 : slot.digits, type = slot.type;
     if (M.isText(value)) {
       if (type !== 's') { throw new M.Unsupported('`' + slot.src + '` prints a number, and `' + M.formatNumber(value) + '` is text. Use `%s` for text.'); }
@@ -188,33 +194,106 @@ var Machine = (function () {
     return one;
   }
 
+  /* An `if` or a `switch` is one statement with arms:
+   *   { kind: 'if', arms: [{ word, line, test, body }] }       test is null for else
+   *   { kind: 'switch', on, arms: [{ word, line, values, body }] }     values is null for otherwise
+   * `end` is the line of its `end`.
+   */
+  var WORDS = ['if', 'elseif', 'else', 'switch', 'case', 'otherwise', 'end'];
+  function illegal(first) { return new M.MatlabError('Illegal use of reserved keyword "' + first.text + '".', 'Error:', first.s); }
+
+  // the values of a case: one, or several in curly braces
+  function values(tokens) {
+    var list = [], part = [], depth = 0, last = tokens[tokens.length - 1];
+    if (!tokens.length || tokens[0].t !== '{') { return [M.parse(tokens)]; }
+    if (last.t !== '}') { throw new M.MatlabError('Invalid expression. When calling a function or indexing a variable, use parentheses. Otherwise, check for mismatched delimiters.', 'Error:', tokens[0].s); }
+    tokens.slice(1, -1).forEach(function (t) {
+      if (t.t === '(') { depth++; }
+      if (t.t === ')') { depth--; }
+      if (t.t === ',' && !depth) { list.push(M.parse(part)); part = []; } else { part.push(t); }
+    });
+    return list.concat(M.parse(part));
+  }
+
   // Read a whole file before any of it runs, as MATLAB does.  `from` is for
   // the prompt, where the code is one command further down.
   function load(code, name, from) {
-    var file = { name: name, lines: code.replace(/\s+$/, '').split('\n'), body: [], functions: {}, first: null }, inside = null, line = 0;
+    var file = { name: name, lines: code.replace(/\s+$/, '').split('\n'), body: [], functions: {}, first: null }, inside = null, line = 0, open = [];
+
+    // if, elseif, else, switch, case, otherwise, and the `end` of a block
+    function block(st, i) {
+      var word = st.tokens[0].text, rest = st.tokens.slice(1), top = open[open.length - 1], arm, made;
+      if (word === 'if' || word === 'switch') {
+        made = { kind: word, arms: [], s: st.s, e: st.e, at: st.s, from: i };
+        if (word === 'if') {
+          made.arms.push({ word: word, line: i, test: M.parse(rest), body: [] });
+        } else {
+          made.on = M.parse(rest);
+        }
+        body().push({ line: i, st: made });
+        open.push(made);
+        return;
+      }
+      if (word === 'end') {
+        if (!top || rest.length) { throw illegal(st.tokens[0]); }
+        top.end = i;
+        open.pop();
+        return;
+      }
+      if (!top || (top.kind === 'if') !== /^else/.test(word)) { throw illegal(st.tokens[0]); }
+      if (top.arms.some(function (a) { return a.word === 'else' || a.word === 'otherwise'; })) { throw illegal(st.tokens[0]); }
+      arm = { word: word, line: i, body: [] };
+      if (word === 'elseif') { arm.test = M.parse(rest); }
+      if (word === 'else') { arm.test = null; }
+      if (word === 'case') { arm.values = values(rest); }
+      if (word === 'otherwise') { arm.values = null; }
+      top.arms.push(arm);
+      if (rest.length && (word === 'else' || word === 'otherwise')) {      // `else if` is an else with a new if inside
+        read({ tokens: rest, quiet: st.quiet, s: rest[0].s, e: st.e }, i);
+      }
+    }
+    // where the next statement goes
+    function body() {
+      var top = open[open.length - 1];
+      if (!top) { return (inside || file).body; }
+      if (!top.arms.length) { throw helpful('Between `switch` and the first `case` stands no command.'); }
+      return top.arms[top.arms.length - 1].body;
+    }
+    function closed() {
+      if (!open.length) { return; }
+      line = open[0].from;
+      throw new M.MatlabError('At least one END is missing: the statement may begin here.', 'Error:', open[0].at);
+    }
+    function read(st, i) {
+      var first = st.tokens[0], word = first.t === 'name' ? first.text : '';
+      if (!name && first.text === 'function') { throw helpful('Write the function in its file, not at the prompt.'); }
+      if (!name && /^(if|switch)$/.test(word)) { throw helpful('Write the `' + word + '` in a file here, not at the prompt.'); }
+      if (word === 'function') {
+        closed();
+        inside = header(st.tokens);
+        inside.line = i;
+        inside.file = file;
+        inside.body = [];
+        inside.closed = false;
+        file.functions[inside.name] = inside;
+        file.first = file.first || inside;
+      } else if (inside && !open.length && word === 'end' && st.tokens.length === 1) {
+        inside.closed = true;
+        inside.end = i;
+        inside = null;
+      } else if (WORDS.indexOf(word) >= 0 && !(st.tokens[1] && st.tokens[1].t === '=')) {
+        block(st, i);
+      } else {
+        body().push({ line: line, st: classify(st) });
+      }
+    }
+
     try {
       file.lines.forEach(function (text, i) {
         line = i + (from || 0);
-        M.statements(text, true).forEach(function (st) {
-          var first = st.tokens[0];
-          if (!name && first.text === 'function') { throw helpful('Write the function in its file, not at the prompt.'); }
-          if (first.t === 'name' && first.text === 'function') {
-            inside = header(st.tokens);
-            inside.line = i;
-            inside.file = file;
-            inside.body = [];
-            inside.closed = false;
-            file.functions[inside.name] = inside;
-            file.first = file.first || inside;
-          } else if (inside && first.text === 'end' && st.tokens.length === 1) {
-            inside.closed = true;
-            inside.end = i;
-            inside = null;
-          } else {
-            (inside || file).body.push({ line: line, st: classify(st) });
-          }
-        });
+        M.statements(text, true).forEach(function (st) { read(st, i); });
       });
+      closed();
     } catch (err) {
       if (!(err instanceof M.MatlabError) && !(err instanceof M.Unsupported)) { throw err; }
       err.line = line;
@@ -288,10 +367,43 @@ var Machine = (function () {
       return outputs;
     }
 
+    // run the first arm that fits, and no other
+    function choose(frame, st) {
+      var on, same = function (v) { return M.isText(v) === M.isText(on) && (M.isText(v) ? M.textOf(v) === M.textOf(on) : Number(v) === Number(on)); };
+      if (st.kind === 'switch') {
+        on = value(frame, st.on);
+        moment({ phase: 'switch', st: st, value: on });
+      }
+      st.arms.some(function (arm, i) {
+        var found, fits;
+        frame.line = arm.line;
+        frame.reads = [];
+        if (arm.test) {
+          found = value(frame, arm.test);
+          fits = M.truth(found);
+          moment({ phase: 'test', st: st, arm: i, truth: fits, value: found, reads: frame.reads });
+        } else if (arm.values) {
+          found = arm.values.map(function (v) { return value(frame, v); });
+          fits = found.some(same);
+          moment({ phase: 'case', st: st, arm: i, truth: fits, values: found, value: on });
+        } else {
+          fits = true;
+          moment({ phase: 'else', st: st, arm: i });
+        }
+        if (fits) { arm.body.forEach(function (part) { step(frame, part); }); }
+        return fits;
+      });
+      frame.line = st.end;
+    }
+
     function step(frame, part) {
       var st = part.st, stores = [], values, events = [], session;
       frame.line = part.line;
       frame.reads = [];
+      if (st.kind === 'if' || st.kind === 'switch') {
+        choose(frame, st);
+        return;
+      }
       if (st.kind === 'command') {
         if (/^whos?$/.test(st.name) && Object.keys(frame.vars).some(function (n) { return M.isText(frame.vars[n]); })) { throw helpful('This practice window can list numbers with `' + st.name + '`, but not text. Look at the Workspace panel.'); }
         session = new M.Session();
@@ -308,7 +420,7 @@ var Machine = (function () {
         var printed;
         if (st.name === 'disp') {
           if (values.length !== 1) { throw helpful('`disp` shows one value.'); }
-          printed = { text: (M.isText(values[0]) ? M.textOf(values[0]) : M.displayLines('', values[0], 'short')[1]) + '\n' };
+          printed = { text: (M.isText(values[0]) ? M.textOf(values[0]) : M.displayLines('', values[0], 'short').pop()) + '\n' };
         } else {
           if (!M.isText(values[0])) { throw helpful('Start with the text to print, in quotes: `fprintf(\'text\', value)`.'); }
           printed = print(M.textOf(values[0]), values.slice(1));

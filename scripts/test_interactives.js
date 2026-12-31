@@ -17,7 +17,7 @@ const load = name => require(path.join(folder, name + '.js'));
 const M = global.MiniMatlab = load('mini-matlab');
 const Machine = global.Machine = load('machine');
 const Precedence = load('precedence'), Tracer = load('tracer'), Names = load('names'), Display = load('display'), Desktop = load('desktop');
-const Calls = load('calls'), Printer = load('printer');
+const Calls = load('calls'), Printer = load('printer'), NumberLine = load('numberline'), Paths = load('paths');
 
 const value = text => M.evaluate(M.parse(M.tokenize(text)), {});
 let checks = 0;
@@ -121,6 +121,34 @@ same(Printer.compare('Row 7, seat 12', 'Row 7, seat 12\n'), null);
 checks++;
 assert(Printer.compare('Row 12, seat 7', 'Row 7, seat 12\n'));
 
+// comparisons, logical values, if, and switch; every value was checked in Octave
+Object.entries({
+  '4 > 3': true, '4 == 3': false, '4 ~= 3': true, '3 <= 3': true, '5 < 50 < 10': true, '~50 > 5': false, '~(50 > 5)': false, '1 | 0 & 0': true,
+  '(1 | 0) & 0': false, '3 > 2 == 1': true, '2 + 3 > 4 & 1': true, '-2^2 < 0': true, '~3 == 0': true, 'true + true': 2, '0.1 + 0.2 == 0.3': false,
+  '3 == 1 | 2': true, 'mod(12, 5) == 2': true, '0 && 1': false, '1 || 0': true, '~~5': true, '-(3 > 2)': -1
+}).forEach(([text, want]) => same(value(text), want, text));
+same(printed('full = 80 >= 80'), 'full =\n  logical\n   1\n');
+same(printed('disp(3 > 4)'), '   0\n');
+same(printed("fprintf('%i\\n', 3 > 2)"), '1\n');
+const script = (code, more) => Machine.run(Object.assign({ code, name: 'demo' }, more));
+Object.entries({
+  "x = 7;\nif x > 9\n  disp('a')\nelseif x > 5\n  disp('b')\nelseif x > 3\n  disp('c')\nelse\n  disp('d')\nend\ndisp('e')": 'b\ne\n',
+  "x = 1;\nif x > 9\n  disp('a')\nend\ndisp('e')": 'e\n',
+  "x = 1;\nif x > 9, disp('a'), else, disp('b'), end": 'b\n',
+  "x = 1;\nif x > 9\n  disp('a')\nelse if x > 0\n  disp('b')\nend\nend": 'b\n',
+  "d = 'Sun';\nswitch d\n  case {'Sat', 'Sun'}\n    disp('rest')\n  case 'Sun'\n    disp('no')\n  otherwise\n    disp('work')\nend": 'rest\n',
+  "d = 'sun';\nswitch d\n  case 'Sun'\n    disp('rest')\n  otherwise\n    disp('work')\nend": 'work\n',
+  "n = 4;\nswitch n\n  case 2 + 2\n    disp('four')\nend": 'four\n'
+}).forEach(([code, want]) => same(script(code).screen, want, code));
+same(script('x = 5;\nif x = 5\n  disp(1)\nend').message, "Error: File: demo.m Line: 2 Column: 6\nIncorrect use of '=' operator. Assign a value to a variable using '=' and compare values for equality using '=='.\n");
+same(script('if 1\n  disp(1)').message, 'Error: File: demo.m Line: 1 Column: 1\nAt least one END is missing: the statement may begin here.\n');
+same(script('if 1\n  disp(1)\nend\nend').error.message, 'Illegal use of reserved keyword "end".');
+[script("if 'a' == 'b'\nend"), run('if 1, disp(1), end'), script('for k = 1\nend')].forEach(out => {
+  checks++;
+  assert(out.error instanceof M.Unsupported);
+});
+same(run('y = f(3)', { files: { 'f.m': 'function y = f(x)\n  if x > 5\n    y = 1;\n  end\nend' } }).error.message.slice(0, 19), 'Output argument "y"');
+
 /* ---------- 2. the stepper ---------- */
 
 let seed = 5;
@@ -143,9 +171,14 @@ const anyReady = tokens => {
   const ready = Precedence.operations(Precedence.tree(tokens), 0, []).filter(o => Precedence.ready(o.node));
   return ready[pick(ready.length)].node;
 };
-const close = (a, b) => a === b || (isNaN(a) && isNaN(b)) || Math.abs(a - b) <= 1e-9 * Math.abs(b);
-for (let i = 0; i < 1000; i++) {
-  const text = random(4);
+const close = (a, b) => Number(a) === Number(b) || (isNaN(a) && isNaN(b)) || Math.abs(a - b) <= 1e-9 * Math.abs(b);
+function condition(depth) {
+  if (depth <= 0 || pick(4) === 0) { return random(1) + [' < ', ' <= ', ' > ', ' >= ', ' == ', ' ~= '][pick(6)] + random(1); }
+  const a = () => condition(depth - 1);
+  return [() => a() + ' & ' + a(), () => a() + ' | ' + a(), () => '~(' + a() + ')', () => '(' + a() + ')'][pick(4)]();
+}
+for (let i = 0; i < 2000; i++) {
+  const text = i % 2 ? condition(3) : random(4);
   checks += 2;
   assert(close(stepThrough(text, Precedence.best), value(text)), text);
   assert(close(stepThrough(text, anyReady), value(text)), text);
@@ -191,6 +224,10 @@ const TESTS = {
     (o.goals || []).forEach(goal => { checks++; assert(goal.vars || M.has(Desktop.GOALS, goal), where + ' has no goal ' + goal); });
     if (o.edit) {                // press the buttons from left to right
       const name = o.edit.replace(/\.m$/, '');
+      (o.steps || []).forEach((step, i) => {
+        checks++;
+        assert(step.name && step.say && (step.fix || step.run === o.edit || o.edits.some(e => e.label === step.change)), where + ', step ' + (i + 1));
+      });
       let vars = run(o.files[o.edit], { name }).vars;
       o.edits.forEach(e => {
         const out = run(e.code, { name, vars });
@@ -241,6 +278,25 @@ const TESTS = {
     });
     o.goals.forEach(name => { checks++; assert(M.has(Printer.GOALS, name), where + ' has no goal ' + name); });
   },
+  NumberLine(o, where) {
+    const xs = NumberLine.list(o.from, o.to);
+    o.steps.forEach((s, i) => {
+      const text = s.mark || s.write, tree = NumberLine.read(text), here = where + ', step ' + (i + 1);
+      same(NumberLine.solve(tree, xs), s.cells, here);
+      xs.forEach(x => { checks++; assert(NumberLine.why(text, tree, x).length, here); });
+      checks++;
+      assert(s.name && NumberLine.parts(tree).length <= 7, here);
+    });
+  },
+  Paths(o, where) {
+    o.steps.forEach((s, i) => {
+      const made = Paths.walk(s.code, o.name), here = where + ', step ' + (i + 1);
+      same([Paths.answer(made).map(k => k + 1), made.run.screen], [s.runs, s.screen], here);
+      Paths.choices(made).forEach(k => { checks++; assert(Paths.why(made, k).length, here); });
+      checks++;
+      assert(s.name && s.code.split('\n').length <= 16 && s.code.split('\n').every(l => l.length <= 34), here + ' is too long for a phone');
+    });
+  },
   Names() {},
   Display(o, where) {
     o.numbers.forEach(text => { checks++; assert(isFinite(value(text)), text); });
@@ -271,7 +327,7 @@ sources(path.join(root, 'source')).forEach(file => {
     const slate = /<slate[^>]*xml:id="([^"]+)"/.exec(xml)[1];
     files.split(/\s+/).concat(/css="([^"]+)"/.exec(xml)[1]).forEach(f => { checks++; assert(fs.existsSync(path.join(root, 'assets', f)), f); });
     checks++;
-    assert(!/\/(calls|printer)\.js/.test(files) && !/\bedit:/.test(xml) || /mini-matlab\.js interactives\/machine\.js interactives\/viz\.js/.test(files), slate + ' needs machine.js before viz.js');
+    assert(!/\/(calls|printer|paths)\.js/.test(files) && !/\bedit:/.test(xml) || /mini-matlab\.js interactives\/machine\.js interactives\/viz\.js/.test(files), slate + ' needs machine.js before viz.js');
     const mount = name => ({ mount(id, options) { same(id, slate, file); TESTS[name](options, slate); } });
     const kinds = Object.keys(TESTS);
     new Function(...kinds, plain(/<script>([\s\S]*?)<\/script>/.exec(xml)[1]))(...kinds.map(mount));

@@ -82,6 +82,37 @@ var Viz = (function () {
       })));
   }
 
+  // A row of numbered steps.  tracker.at(i) marks step i as the current one and
+  // the steps before it as done.
+  function tracker(names) {
+    var items = names.map(function (name, i) {
+      return el('li', null, el('span.step-dot', { 'aria-hidden': 'true' }, i + 1), el('span.step-name', null, name), el('span.viz-hidden', null, ''));
+    });
+    var row = el('ol.steps' + (names.length > 7 ? '.many' : ''), { 'aria-label': 'Steps' }, items);
+    row.at = function (now) {
+      items.forEach(function (item, i) {
+        item.className = i < now ? 'done' : i === now ? 'now' : '';
+        item.firstChild.textContent = i < now ? '✓' : i + 1;
+        item.lastChild.textContent = i < now ? ' (done)' : '';
+        if (i === now) { item.setAttribute('aria-current', 'step'); } else { item.removeAttribute('aria-current'); }
+      });
+    };
+    return row;
+  }
+  // The number of the current step, for the place on the page where it happens.
+  // point(null, all) takes it away.
+  function point(here, all, number) {
+    all.forEach(function (node) {
+      if (!node) { return; }
+      node.classList.remove('step-here');
+      [].slice.call(node.children).forEach(function (child) { if (child.className === 'step-tag') { node.removeChild(child); } });
+    });
+    if (here) {
+      here.classList.add('step-here');
+      here.appendChild(el('span.step-tag', { 'aria-hidden': 'true' }, number));
+    }
+  }
+
   // A field for code.  Phones type curly quotes, and MATLAB needs straight ones.
   function code(input) {
     ['autocomplete', 'autocorrect', 'autocapitalize'].forEach(function (key) { input.setAttribute(key, 'off'); });
@@ -157,5 +188,5 @@ var Viz = (function () {
     return root;
   }
 
-  return { el: el, add: add, fill: fill, button: button, rich: rich, choices: choices, quiz: quiz, code: code, mount: mount };
+  return { el: el, add: add, fill: fill, button: button, rich: rich, choices: choices, quiz: quiz, tracker: tracker, point: point, code: code, mount: mount };
 })();
