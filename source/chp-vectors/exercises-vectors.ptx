@@ -2,6 +2,84 @@
 <exercises xml:id="vectors-coding-exercises" label="vectors-coding-exercises">
 	<title>💻 Coding Exercises</title>
 
+	<introduction>
+		<assemblage xml:id="takeaways-vectors">
+			<title>🗝️ Key Takeaways</title>
+			<p>
+				<dl width="narrow">
+					<li>
+						<title>Vectors</title>
+						<p>An ordered collection of numbers stored under a single variable name.</p>
+						<p>Also called one-dimensional arrays, lists, or arrays in other languages.</p>
+					</li>
+					<li>
+						<title>Vectors</title>
+						<p>
+							A vector is an ordered collection of numbers stored under a single name. Other languages call the same idea a <q>list</q> or an <q>array.</q>
+						</p>
+						<p>
+							Row vectors use commas or spaces (<pf>[1, 2, 3]</pf>); column vectors use semicolons (<pf>[1; 2; 3]</pf>); the transpose operator <pf>'</pf> flips between the two.
+						</p>
+					</li>
+					<li>
+						<title>Building Vectors</title>
+						<p>
+							<ul marker="square">
+								<li>Bracket literals; <pf>[88, 92, 75]</pf>; when you know the values.</li>
+								<li>Colon notation; <pf>start:step:stop</pf>; when the values follow a regular pattern.</li>
+								<li><pf>zeros(1, n)</pf> and <pf>ones(1, n)</pf>; when you need a placeholder of known size.</li>
+							</ul>
+						</p>
+					</li>
+					<li>
+						<title>Indexing</title>
+						<p>
+							Use <pf>v(i)</pf> to access the value at position <pf>i</pf>. MATLAB indexes from <pf>1</pf>, not <pf>0</pf>. The keyword <pf>end</pf> always refers to the last position, and you can do arithmetic on it (<pf>v(end - 1)</pf>).
+						</p>
+						<p>
+							An index can itself be a vector: <pf>v(2:4)</pf> and <pf>v([1, 4, 7])</pf> both return slices.
+						</p>
+					</li>
+					<li>
+						<title>Modifying Vectors</title>
+						<p>
+							<ul marker="square">
+								<li><pf>v(i) = newval</pf>; change a value.</li>
+								<li><pf>v(end + 1) = newval</pf>; grow the vector by one.</li>
+								<li><pf>v(i) = []</pf>; delete an element; later positions shift down.</li>
+							</ul>
+						</p>
+					</li>
+					<li>
+						<title>Vectorization</title>
+						<p>
+							Most operators and built-in functions work on whole vectors at once, applying the operation to every element without a loop.
+							<ul marker="square">
+								<li><pf>+</pf> and <pf>-</pf> work element-wise without a dot.</li>
+								<li><pf>.*</pf>, <pf>./</pf>, and <pf>.^</pf> need the dot; plain <pf>*</pf>, <pf>/</pf>, and <pf>^</pf> are reserved for matrix operations.</li>
+								<li>Functions like <pf>sqrt</pf>, <pf>sin</pf>, <pf>abs</pf>, and <pf>round</pf> apply to every element automatically.</li>
+								<li>Aggregate functions like <pf>sum</pf>, <pf>prod</pf>, <pf>max</pf>, <pf>min</pf>, and <pf>mean</pf> reduce a whole vector to a single number.</li>
+							</ul>
+						</p>
+					</li>
+					<li>
+						<title>Vectors and Loops</title>
+						<p>
+							Two ways to loop over a vector:
+							<ul marker="square">
+								<li><pf>for i = 1:length(v)</pf>; by index, when you need the position.</li>
+								<li><pf>for x = v</pf>; by value, when you only need the element.</li>
+							</ul>
+						</p>
+						<p>
+							To build a result vector inside a loop, preallocate it with <pf>zeros</pf> first, then fill in <pf>result(i) = ...</pf> one element at a time. Preallocation avoids the cost of resizing the vector on every iteration, and the same advice applies in most other languages.
+						</p>
+					</li>
+				</dl>
+			</p>
+		</assemblage>
+	</introduction>
+
 	<exercise label="vectors-coding-exercise-1">
 		<title>Creating and Indexing Vectors</title>
 

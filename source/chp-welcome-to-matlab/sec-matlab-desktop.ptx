@@ -118,33 +118,138 @@
 
 		</exercise>
 
-		<paragraphs xml:id="desktop-which-panel">
+		<exercise xml:id="desktop-which-panel" label="desktop-which-panel">
 			<title>Which Panel Changes?</title>
 
-			<p>
-				The model below has the same four panels, and you can type in its Command Window. Choose a command and predict what will change before it runs. To <term>print</term> a result means to show it in the Command Window. In the file <c>triangle.m</c>, a semicolon at the end of a line hides the result of that line.
-			</p>
+			<introduction>
+				<p>
+					The model below has the same four panels. Follow its five steps. The number of the current step also marks the place where you press or type. Before a command runs, predict what it will change. To <term>print</term> a result means to show it in the Command Window. In the file <c>triangle.m</c>, a semicolon at the end of a line hides the result of that line.
+				</p>
 
-			<interactive xml:id="viz-desktop-panels" label="viz-desktop-panels" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/desktop.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="5:6" dark-mode-enabled="yes">
-				<shortdescription>A practice MATLAB desktop. Run a command and see which panels change.</shortdescription>
-				<slate xml:id="viz-desktop-panels-slate" surface="div"/>
-				<script>
-					Desktop.mount('viz-desktop-panels-slate', {
-					  commands: ['x = 8', '2 + 3'],
-					  files: { 'triangle.m': 'base = 4;\nheight = 10;\narea = 0.5 * base * height' },
-					  goals: ['make', 'run']
-					});
-				</script>
-			</interactive>
+				<interactive xml:id="viz-desktop-panels" label="viz-desktop-panels" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/desktop.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="5:6" dark-mode-enabled="yes">
+					<shortdescription>A practice MATLAB desktop. Five numbered steps run commands and a file, and show which panels change.</shortdescription>
+					<slate xml:id="viz-desktop-panels-slate" surface="div"/>
+					<script>
+						Desktop.mount('viz-desktop-panels-slate', {
+						  commands: ['x = 8', '2 + 3'],
+						  files: { 'triangle.m': 'base = 4;\nheight = 10;\narea = 0.5 * base * height' },
+						  steps: [
+						    { name: 'Run x = 8', say: 'Press `x = 8`. Then predict what it will change.', press: 'x = 8' },
+						    { name: 'Run 2 + 3', say: 'Press `2 + 3` and predict again.', press: '2 + 3' },
+						    { name: 'Open a file', say: 'In the Files panel, press `triangle.m`.', open: 'triangle.m' },
+						    { name: 'Run the file', say: 'In the Editor, press Run triangle.m.', run: 'triangle.m' },
+						    { name: 'Type area', say: 'After `>>`, type `area` and press Enter.', type: 'area' }
+						  ],
+						  finish: 'Now answer the questions below, or try commands of your own.'
+						});
+					</script>
+				</interactive>
+			</introduction>
 
-			<p>
-				Use the model to answer these questions:
-				<ol>
-					<li>The command <pf>2 + 3</pf> does not give its result a name. Under what name does the Workspace list it?</li>
-					<li>Open <c>triangle.m</c> from the Files panel. Does opening a file change the Workspace? What changes when you run it?</li>
-				</ol>
-			</p>
-		</paragraphs>
+			<task label="desktop-which-panel-a">
+				<statement>
+					<p>
+						In step 2, the command <pf>2 + 3</pf> did not give its result a name. Under what name does the Workspace list the 5?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p><pf>ans</pf></p></statement>
+						<feedback><p>Correct. MATLAB stores a result without a name in <pf>ans</pf>, short for <q>answer</q>.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>x</pf></p></statement>
+						<feedback><p>Look at <pf>x</pf> in the Workspace. It still holds the 8 from step 1.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>2 + 3</pf></p></statement>
+						<feedback><p>The Workspace lists names, not calculations. Look for the row that holds 5.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It is not listed.</p></statement>
+						<feedback><p>Look at the Workspace again after step 2. It has a new row that holds 5.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="desktop-which-panel-b">
+				<statement>
+					<p>
+						In step 3, you opened <c>triangle.m</c>. Which panel changed?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>Editor</p></statement>
+						<feedback><p>Correct. The Editor shows the commands in the file. None of them has run yet.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Workspace</p></statement>
+						<feedback><p>Opening a file does not run it, so no variable is stored.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Command Window</p></statement>
+						<feedback><p>Opening a file does not run it, so nothing is printed.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>All four panels</p></statement>
+						<feedback><p>Opening a file only shows its text. Press <q>Start over</q> and look for the word <q>changed</q> after step 3.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="desktop-which-panel-c">
+				<statement>
+					<p>
+						In step 4, the file stored three variables but printed only <pf>area</pf>. Why?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>The first two lines end with a semicolon.</p></statement>
+						<feedback><p>Correct. A semicolon hides the result of its line. The variable is still stored.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>MATLAB prints only the last line of a file.</p></statement>
+						<feedback><p>MATLAB prints the result of every line that has no semicolon at its end. Compare the three lines in the Editor.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The first two lines did not run.</p></statement>
+						<feedback><p>The Workspace lists <pf>base</pf> and <pf>height</pf>, so both lines ran.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The Command Window has room for one result only.</p></statement>
+						<feedback><p>The Command Window keeps everything that is printed, and you can scroll in it. Compare the three lines in the Editor.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="desktop-which-panel-d">
+				<statement>
+					<p>
+						In step 5, you typed <pf>area</pf>. What did that change?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>Only the Command Window</p></statement>
+						<feedback><p>Correct. Typing a name prints its value. It does not store anything.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Only the Workspace</p></statement>
+						<feedback><p>The value of <pf>area</pf> was printed, and the Workspace lists the same variables as before.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The Command Window and the Workspace</p></statement>
+						<feedback><p>The value was printed. Nothing was stored, because <pf>area</pf> already had that value.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Neither of them</p></statement>
+						<feedback><p>Look at the last lines in the Command Window. They show the value of <pf>area</pf>.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+		</exercise>
 
 		<example xml:id="ex-desktop-customization">
 			<title>Customizing the Layout</title>

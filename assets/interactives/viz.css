@@ -73,6 +73,7 @@ body.ptx-content > div > div { aspect-ratio: auto !important; }
   outline: 3px solid var(--viz-now);
   outline-offset: 1px;
 }
+.viz input[type=text]:disabled { opacity: .5; }
 .viz input[type=text], .viz textarea {
   min-height: 34px;
   padding: 4px 8px;
@@ -159,9 +160,9 @@ body.ptx-content > div > div { aspect-ratio: auto !important; }
 .dt { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px; align-items: stretch; }
 .dt-side, .dt-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .dt-side > :last-child, .dt-main > :last-child { flex: 1 1 auto; }
-.dt-panel { display: flex; flex-direction: column; min-width: 0; border: 2px solid var(--knowl-border-color); border-radius: 6px; overflow: hidden; background: var(--code-background); }
+.dt-panel { display: flex; flex-direction: column; min-width: 0; border: 2px solid var(--knowl-border-color); border-radius: 6px; background: var(--code-background); }
 .dt-panel.changed { border-color: var(--viz-now); }
-.dt-head { display: flex; justify-content: space-between; gap: 6px; padding: 3px 8px; background: var(--knowl-background); font-size: .87em; font-weight: 700; }
+.dt-head { display: flex; justify-content: space-between; gap: 6px; padding: 3px 8px; border-radius: 4px 4px 0 0; background: var(--knowl-background); font-size: .87em; font-weight: 700; }
 .dt-head .flag { visibility: hidden; color: var(--viz-now); }
 .dt-panel.changed .flag { visibility: visible; }
 .dt-body { flex: 1 1 auto; padding: 6px 8px; min-height: 56px; }
@@ -182,6 +183,25 @@ body.ptx-content > div > div { aspect-ratio: auto !important; }
 .goals li { padding: 3px 0 3px 26px; position: relative; }
 .goals li::before { content: "☐"; position: absolute; left: 4px; }
 .goals li.done::before { content: "☑"; color: var(--viz-good); font-weight: 700; }
+
+/* the top row: the commands, and Start over at its right end */
+.dt-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px 12px; }
+.dt-top > button { flex: none; min-height: 30px; padding: 2px 10px; font-size: .93em; }
+
+/* a fixed sequence: the tracker, and the mark on the place to press or type */
+.viz .steps { display: flex; margin: 2px 0 8px; }
+.viz .steps li { position: relative; flex: 1 1 0; min-width: 0; padding: 0 3px; font-size: .84em; line-height: 1.25; text-align: center; }
+.viz .steps li + li::before { content: ""; position: absolute; top: 12px; right: calc(50% + 15px); left: calc(-50% + 15px); border-top: 2px solid var(--knowl-border-color); }
+.viz .steps li.done + li::before { border-top-color: var(--viz-good); }
+.step-dot, .step-tag { display: flex; align-items: center; justify-content: center; border-radius: 50%; font-family: "Open Sans", Arial, sans-serif; font-weight: 700; line-height: 1; }
+.step-dot { width: 26px; height: 26px; margin: 0 auto 3px; border: 2px solid var(--knowl-border-color); background: var(--content-background); }
+.steps .done .step-dot { border-color: var(--viz-good); color: var(--viz-good); }
+.steps .now .step-dot, .step-tag { border-color: var(--primary-color); background: var(--primary-color); color: #fff; }
+.dark-mode .steps .now .step-dot, .dark-mode .step-tag { color: #111; }
+.steps .now .step-name { font-weight: 700; }
+.viz .step-say { min-height: 1.45em; margin: 0 0 10px; }
+.viz .step-here { position: relative; opacity: 1; outline: 3px solid var(--primary-color); outline-offset: 2px; border-radius: 5px; }
+.step-tag { position: absolute; z-index: 1; top: -13px; left: -11px; width: 21px; height: 21px; font-size: 13px; }
 
 /* a file that the reader can change */
 .dt-what .viz-ask { margin: 0; padding: 0; border: 0; }
@@ -266,6 +286,9 @@ body.ptx-content > div > div { aspect-ratio: auto !important; }
   .cl-code { grid-template-columns: minmax(0, 1fr); }
   .cl-spaces { gap: 6px; }
   .viz .cl-log { min-height: 0; }
+
+  /* a phone has no room for the names, and the line below the tracker says the step */
+  .viz .steps .step-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   .dt, .dt-side, .dt-main { display: flex; flex-direction: column; gap: 8px; }
   .dt-side, .dt-main { display: contents; }

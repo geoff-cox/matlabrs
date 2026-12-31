@@ -10,6 +10,17 @@
  * printed, and will the Workspace change?  After every command the box above
  * the panels says what changed.
  *
+ * With `steps` the reader follows a fixed sequence.  A progress tracker shows
+ * the steps, and the number of the current step marks the place to press or
+ * type.  What belongs to a later step waits until then.  After the last step
+ * everything is free to use.
+ *
+ *   steps: [{ name: 'Run x = 8', say: 'Press `x = 8`.', press: 'x = 8' },       // a button of `commands`
+ *           { name: 'Open the file', say: '...', open: 'triangle.m' },          // a file in the Files panel
+ *           { name: 'Run the file', say: '...', run: 'triangle.m' },            // the Run button in the Editor
+ *           { name: 'Type a command', say: '...', type: 'area' }],              // exactly this, at the prompt
+ *   finish: 'Now try commands of your own.'
+ *
  * With `edit` the Editor holds one file that the reader can change, and there
  * is no Files panel.  This needs machine.js.
  *
@@ -63,6 +74,13 @@ var Desktop = (function () {
     var goals = (options.goals || []).map(function (goal) {
       return typeof goal === 'string' ? { test: GOALS[goal][1], item: el('li', null, GOALS[goal][0]) } : { vars: goal.vars, item: el('li', null, Viz.rich(goal.text)) };
     });
+    var steps = options.steps || [], at = 0, asking = false;       // the current step; is the reader predicting?
+    var stepItems = steps.map(function (s, i) {
+      return el('li', null, el('span.step-dot', { 'aria-hidden': 'true' }, i + 1), el('span.step-name', null, s.name), el('span.viz-hidden', null, ''));
+    });
+    var stepSay = el('p.step-say', { 'aria-live': 'polite' });
+    var commandButtons = {}, fileButtons = {}, runButton = null;
+
     function reached(goal) {
       if (goal.done) { return; }
       goal.done = true;
@@ -80,8 +98,9 @@ var Desktop = (function () {
 
     var log = el('div.dt-body.dt-log', { tabindex: '0', role: 'group', 'aria-label': 'Command Window text' });
     var input = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Type a command, then press Enter' });
+    var enterButton = el('button', { type: 'submit' }, 'Enter');
     var form = el('form.dt-line', { onsubmit: function (e) { e.preventDefault(); guess = null; enter(input.value); } },
-      el('span.mono', { 'aria-hidden': 'true' }, '>>'), input, el('button', { type: 'submit' }, 'Enter'));
+      el('span.mono', { 'aria-hidden': 'true' }, '>>'), input, enterButton);
     var commandWindow = panel('Command Window', el('div', null, log, form));
     var table = el('div.dt-body');
     var workspace = panel('Workspace', table);
@@ -98,6 +117,53 @@ var Desktop = (function () {
       recall = Math.max(0, Math.min(history.length, recall + (e.key === 'ArrowUp' ? -1 : 1)));
       input.value = history[recall] || '';
     });
+
+    /* ---------- the fixed sequence ---------- */
+
+    // the part of the desktop that a step uses
+    function place(step) {
+      return step.press ? commandButtons[step.press] : step.open ? fileButtons[step.open] : step.run ? runButton : form;
+    }
+
+    // Show where the reader is: in the tracker, and on the desktop itself.
+    function showStep() {
+      if (!steps.length) { return; }
+      var over = at >= steps.length;
+      stepItems.forEach(function (item, i) {
+        item.className = i < at ? 'done' : i === at ? 'now' : '';
+        item.firstChild.textContent = i < at ? '✓' : i + 1;
+        item.lastChild.textContent = i < at ? ' (done)' : '';
+        if (i === at) { item.setAttribute('aria-current', 'step'); } else { item.removeAttribute('aria-current'); }
+      });
+      Viz.fill(stepSay, el('b', null, over ? 'All steps done. ' : 'Step ' + (at + 1) + '. '), Viz.rich(over ? options.finish || '' : steps[at].say));
+
+      function ready(node, test) {         // open for use once its own step has come
+        if (node) { node.disabled = !over && !steps.some(function (s, i) { return i <= at && test(s); }); }
+      }
+      Object.keys(commandButtons).forEach(function (c) { ready(commandButtons[c], function (s) { return s.press === c; }); });
+      Object.keys(fileButtons).forEach(function (f) { ready(fileButtons[f], function (s) { return s.open === f; }); });
+      ready(runButton, function (s) { return s.run === open; });
+      [input, enterButton].forEach(function (n) { ready(n, function (s) { return s.type; }); });
+
+      [].concat(panels, what, form, runButton, Object.keys(commandButtons).map(function (c) { return commandButtons[c]; }),
+        Object.keys(fileButtons).map(function (f) { return fileButtons[f]; })).forEach(function (node) {
+        if (!node) { return; }
+        node.classList.remove('step-here');
+        [].slice.call(node.children).forEach(function (child) { if (child.className === 'step-tag') { node.removeChild(child); } });
+      });
+      var here = over ? null : asking ? what : place(steps[at]);
+      if (here) {
+        here.classList.add('step-here');
+        here.appendChild(el('span.step-tag', { 'aria-hidden': 'true' }, at + 1));
+      }
+    }
+
+    // Something was done: is it the current step?
+    function did(kind, name) {
+      asking = false;
+      if (at < steps.length && steps[at][kind] === name) { at += 1; }
+      showStep();
+    }
 
     function flag(changed) { panels.forEach(function (p) { p.flag(changed.indexOf(p) >= 0); }); }
 
@@ -132,6 +198,8 @@ var Desktop = (function () {
       Viz.fill(what, el('p', null, el('b', null, 'Predict. '), ran ? 'You are about to run ' : 'At the prompt: ', el('code', null, ran || line)),
         pair('print', 'Will MATLAB print a result?'),
         pair('store', 'Will the Workspace change?'));
+      asking = true;
+      showStep();
       what.querySelector('button').focus({ preventScroll: true });
     }
 
@@ -219,6 +287,10 @@ var Desktop = (function () {
       goals.forEach(function (g) {
         if (g.test && g.test(events, session.vars, line, ran, out.error)) { reached(g); }
       });
+      if (steps.length) {
+        var step = steps[at] || {}, typed = line.trim();
+        did(ran ? 'run' : step.type ? 'type' : 'press', ran ? typed + '.m' : out.error ? '' : typed);
+      }
       log.scrollTop = log.scrollHeight;
     }
 
@@ -329,6 +401,7 @@ var Desktop = (function () {
       drawEditor();
       flag([editor]);
       tell('', ['**Editor:** it now shows the commands saved in `' + name + '`.', '**Command Window** and **Workspace:** no change. Opening a file does not run it.'.replace(/\*\* and \*\*/, ' and ')]);
+      did('open', name);
     }
 
     var field = options.edit ? Viz.code(el('textarea', { rows: 6, 'aria-label': 'The file ' + options.edit, oninput: function () { files[options.edit] = field.value; } })) : null;
@@ -340,7 +413,8 @@ var Desktop = (function () {
         Viz.fill(editorBody, field, el('div.viz-bar', null, Viz.button('Run ' + options.edit, function () { runFile(null); }, { 'class': 'main' }), Viz.button('Restart MATLAB', restart)));
         return;
       }
-      Viz.fill(editorBody, open ? [el('pre', null, files[open]), el('div.viz-bar', null, Viz.button('Run ' + open, function () { predict(open.replace(/\.m$/, ''), open); }, { 'class': 'main' }))] :
+      runButton = open ? Viz.button('Run ' + open, function () { predict(open.replace(/\.m$/, ''), open); }, { 'class': 'main' }) : null;
+      Viz.fill(editorBody, open ? [el('pre', null, files[open]), el('div.viz-bar', null, runButton)] :
         el('span.ws-empty', null, 'No file is open. Choose one in the Files panel.'));
     }
 
@@ -353,25 +427,29 @@ var Desktop = (function () {
       if (files) { drawEditor(); }
       flag([]);
       tell('', field ? ['Press Run ' + options.edit + '. This box then tells you what changed.', 'You can change the file, and you can type commands after `>>`.'] :
-        ['Press one of the buttons, or type a command after `>>` and press Enter.', 'This box then tells you what changed.']);
+        steps.length ? ['After each step, this box tells you what changed.'] :
+          ['Press one of the buttons, or type a command after `>>` and press Enter.', 'This box then tells you what changed.']);
+      at = 0;
+      asking = false;
+      showStep();
     }
 
     Viz.mount(id, function (root) {
       var typed = options.commands ? el('div.viz-choices', { role: 'group', 'aria-label': 'Commands to try' }, el('span.viz-choices-label', null, 'Commands:'),
-        options.commands.map(function (c) { return el('button.mono', { type: 'button', onclick: function () { predict(c); } }, c); })) :
+        options.commands.map(function (c) { return (commandButtons[c] = el('button.mono', { type: 'button', onclick: function () { predict(c); } }, c)); })) :
         el('div.viz-choices', { role: 'group', 'aria-label': 'Change the file' }, el('span.viz-choices-label', null, 'Change the file:'),
           options.edits.map(function (e) { return Viz.button(e.label, function () { change(e); }); }));
       if (files) {
-        Viz.fill(fileList, Object.keys(files).map(function (name) { return el('button.mono', { type: 'button', onclick: function () { openFile(name); } }, name); }));
+        Viz.fill(fileList, Object.keys(files).map(function (name) { return (fileButtons[name] = el('button.mono', { type: 'button', onclick: function () { openFile(name); } }, name)); }));
       }
       Viz.add(root, [
-        typed,
+        el('div.dt-top', null, typed, Viz.button('Start over', reset)),
+        steps.length ? [el('ol.steps', { 'aria-label': 'Steps' }, stepItems), stepSay] : null,
         what,
         el('div.dt', null,
           el('div.dt-side', null, files && !field ? filePanel : null, workspace),
           el('div.dt-main', null, files ? editor : null, commandWindow)),
-        goals.length ? [el('p.viz-label', { style: 'margin-top:12px' }, 'Can you do these?'), el('ul.goals', null, goals.map(function (g) { return g.item; }))] : null,
-        el('div.viz-bar', null, Viz.button('Start over', reset))
+        goals.length ? [el('p.viz-label', { style: 'margin-top:12px' }, 'Can you do these?'), el('ul.goals', null, goals.map(function (g) { return g.item; }))] : null
       ]);
       reset();
     });

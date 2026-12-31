@@ -202,6 +202,20 @@ const TESTS = {
       });
       return;
     }
+    if (o.steps) {               // the reader can do every step in order, and none stops with an error
+      const walk = new M.Session();
+      let opened = '';
+      o.steps.forEach((step, i) => {
+        const here = where + ', step ' + (i + 1), kinds = ['press', 'open', 'run', 'type'].filter(k => step[k]);
+        same(kinds.length, 1, here + ' needs one of press, open, run, type');
+        checks += 2;
+        assert(step.name && step.say, here + ' needs a name and a sentence');
+        assert(step.press ? o.commands.includes(step.press) : step.type || M.has(o.files, step.open || step.run), here + ' uses something that is not there');
+        if (step.open) { opened = step.open; }
+        if (step.run) { same(opened, step.run, here + ' runs a file that is not open'); }
+        (step.run ? o.files[step.run].split('\n') : [step.press || step.type || '']).forEach(line => same(walk.run(line).error, null, here));
+      });
+    }
     const session = new M.Session(), failing = o.commands.filter(line => session.run(line).error);
     same(failing, FAILING[where] || [], where + ', commands that fail when they run from left to right');
   },
