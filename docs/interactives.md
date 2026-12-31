@@ -35,6 +35,7 @@ All of them use `mini-matlab.js`, a small interpreter, and `viz.js` and `viz.css
 - Keep the order of the files in `source`: `mini-matlab.js`, then `machine.js` if it is needed, then `viz.js`, then the one you want.
 - `printer.js` and `calls.js` always need `machine.js`. `desktop.js` needs it when the reader can change the file.
 - Write `&lt;` and `&amp;` inside `<script>`.
+- `viz.js` moves PreTeXt's "Open in new tab" link from below the frame to the top right corner of the box.
 - The comment at the top of each file lists its settings.
 - Put the interactive in a `<paragraphs>` block, tell the reader what to look for before it, and ask one or two questions after it. It then takes no number.
 - Or make it an `<exercise>`, with each question as a `<task>` that the book can check. The interactive goes in the `<introduction>` of the exercise, above the tasks: PreTeXt does not allow a `<statement>` and `<task>`s in one exercise. "Which Panel Changes?" in `sec-matlab-desktop.ptx` is the model.

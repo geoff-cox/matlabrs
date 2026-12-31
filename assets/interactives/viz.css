@@ -54,6 +54,22 @@ body.ptx-content > div > div { aspect-ratio: auto !important; }
 
 /* ---------- controls ---------- */
 
+/* Open in new tab: in the corner, beside the first row */
+.viz-open {
+  float: right;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: -4px -6px 4px 8px;
+  border-radius: 5px;
+  color: var(--body-text-color);
+}
+.viz-open:hover { background: var(--button-hover-background); color: var(--button-hover-text-color); }
+.viz-open:focus-visible { outline: 3px solid var(--viz-now); outline-offset: 1px; }
+.viz-open svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; }
+
 .viz button {
   min-height: 34px;
   padding: 4px 12px;
@@ -273,6 +289,9 @@ body.ptx-content > div > div { aspect-ratio: auto !important; }
   /* tracer: the buttons stay next to the program */
   .viz.tr { display: flex; flex-direction: column; }
   .tr-cols { display: contents; }
+  .viz.tr { position: relative; }
+  .viz.tr > .viz-open { position: absolute; top: 6px; right: 4px; margin: 0; }
+  .viz.tr > .viz-open + .viz-choices { padding-right: 34px; }
   .tr-left { order: 1; margin-bottom: 8px; }
   .tr-phases { order: 2; grid-template-columns: minmax(0, 1fr); margin-top: 0; }
   .tr-phase { min-height: 0; }

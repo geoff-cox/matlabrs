@@ -115,11 +115,33 @@ var Viz = (function () {
   }
 
   // Build an interactive in its slate, and keep the frame as tall as needed.
+  // PreTeXt puts a small "Open in new tab" link below the frame.  Show the
+  // same link in the top right corner of the box, and hide PreTeXt's own.
+  // Where there is none (the page it opens), or if anything here fails,
+  // nothing changes.
+  function moveOpener(root) {
+    function move() {
+      try {
+        var box = window.frameElement.closest('.interactive-iframe-container').nextElementSibling;
+        var link = box && box.matches('.interactive-iframe-container__opener') && box.querySelector('a[href]');
+        if (!link || root.querySelector('.viz-open')) { return; }
+        var ours = el('a.viz-open', { href: link.href, target: '_blank', title: link.title, 'aria-label': link.getAttribute('aria-label') });
+        ours.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7M20 4l-9 9M9 5H4v15h15v-5"/></svg>';
+        root.insertBefore(ours, root.firstChild);
+        box.style.display = 'none';
+      } catch (e) { /* PreTeXt's link stays */ }
+    }
+    move();
+    window.addEventListener('load', move);
+    try { window.parent.document.addEventListener('DOMContentLoaded', move); } catch (e) { /* another site's page */ }
+  }
+
   function mount(id, build) {
     var slate = document.getElementById(id), root = el('div.viz');
     slate.appendChild(root);
     followPage();
     build(root);
+    moveOpener(root);
     var last = 0;
     function fit() {
       var height = Math.ceil(root.getBoundingClientRect().height) + 4;
