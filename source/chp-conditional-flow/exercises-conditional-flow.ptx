@@ -32,7 +32,7 @@
     </assemblage>
 
     <p>
-      Do these exercises in MATLAB. Save each function in a file of its own, and check it with the test cases.
+      Do these exercises in MATLAB. Save each function in a file of its own, and check it with the test cases. For true and false, the expected results show only 1 or 0. MATLAB prints the word <c>logical</c> as well.
     </p>
   </introduction>
 
@@ -140,6 +140,7 @@
             <program language="matlab">
               is_in_range(5, 1, 10)
               is_in_range(1, 1, 10)
+              is_in_range(10, 1, 10)
               is_in_range(0, 1, 10)
               is_in_range(11, 1, 10)
             </program>
@@ -147,6 +148,7 @@
           <stack>
             <p>Expected ⤵︎</p>
             <program language="matlab">
+              ans = 1
               ans = 1
               ans = 1
               ans = 0
@@ -223,9 +225,9 @@
 
         <tabular valign="top" top="minor">
           <col width="11%" halign="right" />
-          <col width="15%" halign="left" />
+          <col width="22%" halign="left" />
           <col width="28%" halign="center" />
-          <col width="46%" halign="left"/>
+          <col width="39%" halign="left"/>
           <row>
             <cell>Inputs:</cell>
             <cell><p><pf>val</pf></p></cell>
@@ -246,7 +248,7 @@
           </row>
         </tabular>
 
-        <sidebyside widths="48% 50%">
+        <sidebyside widths="56% 42%">
           <stack>
             <p>Test Cases ⤵︎</p>
             <program language="matlab">
@@ -274,7 +276,7 @@
     <title>Flag Classifier</title>
     <statement>
       <p>
-        Write a function named <pf>describe_flag</pf> that takes a single <pf>logical</pf> input <pf>flag</pf> and returns a string <pf>label</pf> that is <pf>'on'</pf> when <pf>flag</pf> is <pf>true</pf> and <pf>'off'</pf> when <pf>flag</pf> is <pf>false</pf>.
+        Write a function named <pf>describe_flag</pf> that takes a single <pf>logical</pf> input <pf>flag</pf> and returns <pf>label</pf>, which is <pf>'on'</pf> when <pf>flag</pf> is <pf>true</pf> and <pf>'off'</pf> when <pf>flag</pf> is <pf>false</pf>.
       </p>
 
       <tabular valign="top" top="minor">
@@ -291,7 +293,7 @@
         <row bottom="minor">
           <cell>Outputs:</cell>
           <cell><p><pf>label</pf></p></cell>
-          <cell><p>(1x1) string</p></cell>
+          <cell><p>char</p></cell>
           <cell><p><pf>'on'</pf> or <pf>'off'</pf></p></cell>
         </row>
       </tabular>
@@ -364,16 +366,20 @@
               find_tax_rate(60000)
               find_tax_rate(100000)
               find_tax_rate(40000)
+              find_tax_rate(10000)
+              find_tax_rate(85000)
             </program>
           </stack>
           <stack>
             <p>Expected ⤵︎</p>
             <program language="matlab">
               ans = 0
-              ans = 0.10
-              ans = 0.15
-              ans = 0.20
-              ans = 0.10
+              ans = 0.1000
+              ans = 0.1500
+              ans = 0.2000
+              ans = 0.1000
+              ans = 0
+              ans = 0.1500
             </program>
           </stack>
         </sidebyside>
@@ -412,7 +418,7 @@
           <row bottom="minor">
             <cell>Outputs:</cell>
             <cell>
-              <p><pf>phase</pf> (1x1) string <mdash/> "ice", "liquid", or "steam"</p>
+              <p><pf>phase</pf> char <mdash/> 'ice', 'liquid', or 'steam'</p>
             </cell>
           </row>
         </tabular>
@@ -431,11 +437,11 @@
           <stack>
             <p>Expected ⤵︎</p>
             <program language="matlab">
-              ans = "ice"
-              ans = "liquid"
-              ans = "liquid"
-              ans = "liquid"
-              ans = "steam"
+              ans = 'ice'
+              ans = 'liquid'
+              ans = 'liquid'
+              ans = 'liquid'
+              ans = 'steam'
             </program>
           </stack>
         </sidebyside>
@@ -460,10 +466,10 @@
         <p>
           Categories:
           <ul marker="square">
-            <li><p>BMI &lt; 18.5: "Underweight"</p></li>
-            <li><p>BMI 18.5 to 24.9: "Normal weight"</p></li>
-            <li><p>BMI 25 to 29.9: "Overweight"</p></li>
-            <li><p>BMI ≥ 30: "Obese"</p></li>
+            <li><p>BMI &lt; 18.5: 'Underweight'</p></li>
+            <li><p>BMI of 18.5 or more, but less than 25: 'Normal weight'</p></li>
+            <li><p>BMI of 25 or more, but less than 30: 'Overweight'</p></li>
+            <li><p>BMI ≥ 30: 'Obese'</p></li>
           </ul>
         </p>
 
@@ -485,7 +491,7 @@
           <row bottom="minor">
             <cell>Outputs:</cell>
             <cell>
-              <p><pf>category</pf> (1x1) string <mdash/> the BMI category</p>
+              <p><pf>category</pf> char <mdash/> the BMI category</p>
             </cell>
           </row>
         </tabular>
@@ -499,16 +505,18 @@
               bmi_category(85, 1.75)
               bmi_category(100, 1.75)
               bmi_category(75.5, 1.75)
+              bmi_category(76.4, 1.75)
             </program>
           </stack>
           <stack>
             <p>Expected ⤵︎</p>
             <program language="matlab">
-              ans = "Underweight"
-              ans = "Normal weight"
-              ans = "Overweight"
-              ans = "Obese"
-              ans = "Normal weight"
+              ans = 'Underweight'
+              ans = 'Normal weight'
+              ans = 'Overweight'
+              ans = 'Obese'
+              ans = 'Normal weight'
+              ans = 'Normal weight'
             </program>
           </stack>
         </sidebyside>
@@ -595,12 +603,12 @@
         <p>
           Categories (based on sustained wind speed in mph):
           <ul marker="square">
-            <li><p>&lt; 74: "Tropical Storm"</p></li>
-            <li><p>74-95: "Category 1"</p></li>
-            <li><p>96-110: "Category 2"</p></li>
-            <li><p>111-129: "Category 3"</p></li>
-            <li><p>130-156: "Category 4"</p></li>
-            <li><p>≥ 157: "Category 5"</p></li>
+            <li><p>&lt; 74: 'Tropical Storm'</p></li>
+            <li><p>74-95: 'Category 1'</p></li>
+            <li><p>96-110: 'Category 2'</p></li>
+            <li><p>111-129: 'Category 3'</p></li>
+            <li><p>130-156: 'Category 4'</p></li>
+            <li><p>≥ 157: 'Category 5'</p></li>
           </ul>
         </p>
 
@@ -616,7 +624,7 @@
           <row bottom="minor">
             <cell>Outputs:</cell>
             <cell>
-              <p><pf>category</pf> (1x1) string <mdash/> the hurricane category</p>
+              <p><pf>category</pf> char <mdash/> the hurricane category</p>
             </cell>
           </row>
         </tabular>
@@ -630,16 +638,20 @@
               hurricane_category(120)
               hurricane_category(160)
               hurricane_category(74)
+              hurricane_category(96)
+              hurricane_category(130)
             </program>
           </stack>
           <stack>
             <p>Expected ⤵︎</p>
             <program language="matlab">
-              ans = "Tropical Storm"
-              ans = "Category 1"
-              ans = "Category 3"
-              ans = "Category 5"
-              ans = "Category 1"
+              ans = 'Tropical Storm'
+              ans = 'Category 1'
+              ans = 'Category 3'
+              ans = 'Category 5'
+              ans = 'Category 1'
+              ans = 'Category 2'
+              ans = 'Category 4'
             </program>
           </stack>
         </sidebyside>
@@ -728,7 +740,7 @@
             <li><p>No solutions (set <pf>x1 = NaN</pf> and <pf>x2 = NaN</pf>), or</p></li>
             <li><p>Infinitely many solutions (set <pf>x1 = Inf</pf> and <pf>x2 = NaN</pf>).</p></li>
           </ul>
-          Before you write code, list the cases on paper, and decide what the function computes or returns in each one.
+          When there are two solutions, <pf>x1</pf> is the one with the plus sign in front of the square root. Before you write code, list the cases on paper, and decide what the function computes or returns in each one.
         </p>
 
         <tabular valign="top" halign="right" top="minor">
@@ -758,6 +770,9 @@
               [x1, x2] = quadratic_solver(1, -3, 2)
               [x1, x2] = quadratic_solver(1, 2, 1)
               [x1, x2] = quadratic_solver(1, 0, 4)
+              [x1, x2] = quadratic_solver(0, 2, -6)
+              [x1, x2] = quadratic_solver(0, 0, 5)
+              [x1, x2] = quadratic_solver(0, 0, 0)
             </program>
           </stack>
           <stack>
@@ -766,6 +781,9 @@
               x1 = 2  x2 = 1
               x1 = -1  x2 = -1
               x1 = 2i  x2 = -2i
+              x1 = 3  x2 = NaN
+              x1 = NaN  x2 = NaN
+              x1 = Inf  x2 = NaN
             </program>
           </stack>
         </sidebyside>
@@ -814,7 +832,7 @@
           <row bottom="minor">
             <cell>Outputs:</cell>
             <cell>
-              <p><pf>location</pf> (1x1) string <mdash/> "Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV", "Origin", "X-axis", or "Y-axis"</p>
+              <p><pf>location</pf> char <mdash/> 'Quadrant I', 'Quadrant II', 'Quadrant III', 'Quadrant IV', 'Origin', 'X-axis', or 'Y-axis'</p>
             </cell>
           </row>
         </tabular>
@@ -828,16 +846,20 @@
               find_quadrant(0, 0)
               find_quadrant(7, 0)
               find_quadrant(-3, -8)
+              find_quadrant(2, -6)
+              find_quadrant(0, 5)
             </program>
           </stack>
           <stack>
             <p>Expected ⤵︎</p>
             <program language="matlab">
-              ans = "Quadrant I"
-              ans = "Quadrant II"
-              ans = "Origin"
-              ans = "X-axis"
-              ans = "Quadrant III"
+              ans = 'Quadrant I'
+              ans = 'Quadrant II'
+              ans = 'Origin'
+              ans = 'X-axis'
+              ans = 'Quadrant III'
+              ans = 'Quadrant IV'
+              ans = 'Y-axis'
             </program>
           </stack>
         </sidebyside>
@@ -885,6 +907,8 @@
               is_valid_triangle(3, 4, 5)
               is_valid_triangle(1, 2, 10)
               is_valid_triangle(7, 10, 7)
+              is_valid_triangle(1, 2, 3)
+              is_valid_triangle(0, 4, 4)
             </program>
           </stack>
           <stack>
@@ -895,6 +919,8 @@
               ans = 1
               ans = 0
               ans = 1
+              ans = 0
+              ans = 0
             </program>
           </stack>
         </sidebyside>
@@ -939,7 +965,7 @@
           <row bottom="minor">
             <cell>Outputs:</cell>
             <cell>
-              <p><pf>type</pf> (1x1) string <mdash/> "Equilateral", "Isosceles", "Scalene", or "Invalid"</p>
+              <p><pf>type</pf> char <mdash/> 'Equilateral', 'Isosceles', 'Scalene', or 'Invalid'</p>
             </cell>
           </row>
         </tabular>
@@ -953,16 +979,18 @@
               classify_triangle(3, 4, 5)
               classify_triangle(1, 2, 10)
               classify_triangle(7, 10, 7)
+              classify_triangle(1, 2, 3)
             </program>
           </stack>
           <stack>
             <p>Expected ⤵︎</p>
             <program language="matlab">
-              ans = "Equilateral"
-              ans = "Isosceles"
-              ans = "Scalene"
-              ans = "Invalid"
-              ans = "Isosceles"
+              ans = 'Equilateral'
+              ans = 'Isosceles'
+              ans = 'Scalene'
+              ans = 'Invalid'
+              ans = 'Isosceles'
+              ans = 'Invalid'
             </program>
           </stack>
         </sidebyside>
@@ -1006,7 +1034,7 @@
     <task label="conditional-flow-ce-letter-grade">
       <title>Grade Classifier</title>
       <statement>
-        <p>Write a function <pf>letterGrade</pf> that returns a letter grade string for a numeric score: A (≥90), B (≥80), C (≥70), D (≥60), F (otherwise).</p>
+        <p>Write a function <pf>letterGrade</pf> that returns a letter grade for a numeric score: A (≥90), B (≥80), C (≥70), D (≥60), F (otherwise).</p>
         <tabular valign="top" top="minor">
           <col width="11%" halign="right" /><col width="15%" halign="left" />
           <col width="28%" halign="center" /><col width="46%" halign="left"/>
@@ -1020,6 +1048,9 @@
               letterGrade(95)
               letterGrade(83)
               letterGrade(55)
+              letterGrade(90)
+              letterGrade(70)
+              letterGrade(60)
             </program>
           </stack>
           <stack>
@@ -1028,6 +1059,9 @@
               ans = 'A'
               ans = 'B'
               ans = 'F'
+              ans = 'A'
+              ans = 'C'
+              ans = 'D'
             </program>
           </stack>
         </sidebyside>
@@ -1071,19 +1105,21 @@
     <task label="conditional-flow-ce-bmi-category-2">
       <title>BMI Category</title>
       <statement>
-        <p>Write a function <pf>bmiCategory</pf> that classifies a BMI value: <c>Underweight</c> (BMI &lt; 18.5), <c>Normal</c> (18.5<ndash/>24.9), <c>Overweight</c> (25<ndash/>29.9), <c>Obese</c> (≥30).</p>
+        <p>Write a function <pf>bmiCategory</pf> that classifies a BMI value: <c>Underweight</c> (BMI &lt; 18.5), <c>Normal</c> (18.5 or more, but less than 25), <c>Overweight</c> (25 or more, but less than 30), <c>Obese</c> (≥30).</p>
         <tabular valign="top" top="minor">
-          <col width="11%" halign="right" /><col width="15%" halign="left" />
-          <col width="28%" halign="center" /><col width="46%" halign="left"/>
+          <col width="11%" halign="right" /><col width="22%" halign="left" />
+          <col width="28%" halign="center" /><col width="39%" halign="left"/>
           <row><cell>Inputs:</cell><cell><p><pf>bmi</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>BMI value</p></cell></row>
-          <row bottom="minor"><cell>Outputs:</cell><cell><p><pf>category</pf></p></cell><cell><p>char</p></cell><cell><p>BMI category string</p></cell></row>
+          <row bottom="minor"><cell>Outputs:</cell><cell><p><pf>category</pf></p></cell><cell><p>char</p></cell><cell><p>BMI category</p></cell></row>
         </tabular>
-        <sidebyside widths="48% 50%">
+        <sidebyside widths="56% 42%">
           <stack>
             <p>Test Cases ⤵︎</p>
             <program language="matlab">
               bmiCategory(17)
               bmiCategory(22)
+              bmiCategory(24.95)
+              bmiCategory(25)
               bmiCategory(32)
             </program>
           </stack>
@@ -1092,6 +1128,8 @@
             <program language="matlab">
               ans = 'Underweight'
               ans = 'Normal'
+              ans = 'Normal'
+              ans = 'Overweight'
               ans = 'Obese'
             </program>
           </stack>
@@ -1146,7 +1184,7 @@
           <row bottom="minor">
             <cell>Outputs:</cell>
             <cell>
-              <p><pf>result</pf> (1x1) string <mdash/> "Player 1", "Player 2", or "Tie"</p>
+              <p><pf>result</pf> char <mdash/> 'Player 1', 'Player 2', or 'Tie'</p>
             </cell>
           </row>
         </tabular>
@@ -1165,11 +1203,11 @@
           <stack>
             <p>Expected ⤵︎</p>
             <program language="matlab">
-              ans = "Player 1"
-              ans = "Player 2"
-              ans = "Player 1"
-              ans = "Tie"
-              ans = "Player 2"
+              ans = 'Player 1'
+              ans = 'Player 2'
+              ans = 'Player 1'
+              ans = 'Tie'
+              ans = 'Player 2'
             </program>
           </stack>
         </sidebyside>
@@ -1222,7 +1260,7 @@
           <row bottom="minor">
             <cell>Outputs:</cell>
             <cell>
-              <p><pf>sign</pf> (1x1) string <mdash/> zodiac sign name</p>
+              <p><pf>sign</pf> char <mdash/> zodiac sign name</p>
             </cell>
           </row>
         </tabular>
@@ -1241,11 +1279,11 @@
           <stack>
             <p>Expected ⤵︎</p>
             <program language="matlab">
-              ans = "Capricorn"
-              ans = "Aquarius"
-              ans = "Leo"
-              ans = "Taurus"
-              ans = "Capricorn"
+              ans = 'Capricorn'
+              ans = 'Aquarius'
+              ans = 'Leo'
+              ans = 'Taurus'
+              ans = 'Capricorn'
             </program>
           </stack>
         </sidebyside>
@@ -1272,11 +1310,15 @@
                 <program language="matlab">
                   dayType(3)
                   dayType(6)
+                  dayType(5)
+                  dayType(7)
                 </program>
               </stack>
               <stack>
                 <p>Expected ⤵︎</p>
                 <program language="matlab">
+                  ans = 'Weekday'
+                  ans = 'Weekend'
                   ans = 'Weekday'
                   ans = 'Weekend'
                 </program>

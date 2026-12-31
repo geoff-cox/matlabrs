@@ -93,7 +93,7 @@
 					</stack>
 				</sidebyside>
 				<p>
-					The last answer is wrong, because there is no month 15. The <pf>otherwise</pf> body takes every value that is left over, also the ones that make no sense. To catch them, list the other seven months in a <pf>case</pf> of their own, and let <pf>otherwise</pf> store <pf>NaN</pf>.
+					The last answer is wrong, because there is no month 15. The <pf>otherwise</pf> body takes every value that is left over, also the ones that make no sense. To catch them, list the other seven months in a <pf>case</pf> of their own, and let <pf>otherwise</pf> store <pf>NaN</pf>. This value means <q>not a number</q>. Use it when there is no sensible answer.
 				</p>
 			</statement>
 		</example>
@@ -145,8 +145,18 @@
 			<task label="switch-statement-ckpt-switch-b">
 				<statement>
 					<p>
-						In the same code, <pf>zone</pf> is 9. What does <pf>cost</pf> hold at the end?
+						Now <pf>zone</pf> is 9. What does <pf>cost</pf> hold at the end?
 					</p>
+					<program language="matlab">
+						zone = 9;
+						cost = 2;
+						switch zone
+						    case 1
+						        cost = 5;
+						    case {2, 3}
+						        cost = cost + 6;
+						end
+					</program>
 				</statement>
 				<choices randomize="yes">
 					<choice correct="yes">
@@ -212,7 +222,7 @@
 		<paragraphs xml:id="switch-statement-compare-text">
 			<title>Text in an if</title>
 			<p>
-				Do not compare text with <pf>==</pf>. That works only for two texts of the same length, and it gives one answer for each letter. Use the function <pf>strcmp</pf>, short for <q>string compare</q>:
+				Do not compare text with <pf>==</pf>. It compares letter by letter and gives one answer for each letter. For <pf>'dime'</pf> and <pf>'penny'</pf>, which differ in length, MATLAB stops with an error. Use the function <pf>strcmp</pf>, short for <q>string compare</q>. String is another word for text. The function gives true when the two texts are exactly the same, and false when they are not:
 			</p>
 			<program language="matlab">
 				if strcmp(coin, 'dime')
@@ -680,7 +690,7 @@
 
 		<introduction>
 			<p>
-				Do these exercises in MATLAB, or in the code cells on this page. The expected results are the ones MATLAB shows. The cells run Octave, which shows text without the quotes.
+				Do these exercises in MATLAB, or in the code cells on this page. The expected results are the ones MATLAB shows. The cells run Octave, which shows text without the quotes. For true and false, the expected results show only 1 or 0. MATLAB prints the word <c>logical</c> as well.
 			</p>
 			<p>
 				In a cell that holds a function, keep <pf>clear;</pf> on the first line. Type the function below it, and the calls below the function.

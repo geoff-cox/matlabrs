@@ -23,7 +23,7 @@
 		</program>
 
 		<p>
-			The logical expression after <pf>if</pf> is called the <term>condition</term>. The lines between <pf>if</pf> and <pf>end</pf> are the <term>body</term>.
+			The logical expression after <pf>if</pf> is its condition. The lines between <pf>if</pf> and <pf>end</pf> are the <term>body</term>.
 		</p>
 
 		<table xml:id="if-statement-tab-if-runs">
@@ -112,25 +112,21 @@
 			<p>
 				Two mistakes stop a file before its first line runs:
 			</p>
-			<table xml:id="if-statement-tab-errors">
-				<title>Messages about an <pf>if</pf></title>
-				<tabular halign="left" top="minor" bottom="minor">
-					<col width="44%"/>
-					<col width="56%"/>
-					<row header="yes" bottom="minor">
-						<cell>What you typed</cell>
-						<cell>What MATLAB says</cell>
-					</row>
-					<row bottom="minor">
-						<cell><p><pf>if battery = 20</pf>, with one equal sign</p></cell>
-						<cell><p><c>Incorrect use of '=' operator. Assign a value to a variable using '=' and compare values for equality using '=='.</c></p></cell>
-					</row>
-					<row>
-						<cell><p>An <pf>if</pf> without its <pf>end</pf></p></cell>
-						<cell><p><c>At least one END is missing: the statement may begin here.</c></p></cell>
-					</row>
-				</tabular>
-			</table>
+			<p>
+				With one equal sign, as in <pf>if battery = 20</pf>, MATLAB prints:
+			</p>
+			<pre>
+			Incorrect use of '=' operator. Assign a value to a
+			variable using '=' and compare values for equality
+			using '=='.
+			</pre>
+			<p>
+				Without the <pf>end</pf>, it prints:
+			</p>
+			<pre>
+			At least one END is missing: the statement may begin
+			here.
+			</pre>
 			<p>
 				The code cells in this book run Octave, not MATLAB. Octave lets the first mistake pass and stores 20 in <pf>battery</pf>.
 			</p>
@@ -292,13 +288,15 @@
 		<paragraphs xml:id="if-statement-every-path">
 			<title>An Output Needs a Value in Every Case</title>
 			<p>
-				In a function, both bodies have to store a value in the output. Without the <pf>else</pf> part, <pf>weekly_pay(30)</pf> would still work, because the first body runs. But <pf>weekly_pay(45)</pf> would stop with this message:
+				In a function, both bodies have to store a value in the output. Without the <pf>else</pf> part, <pf>p = weekly_pay(30)</pf> would still work, because the first body runs. But <pf>p = weekly_pay(45)</pf> would stop with this message:
 			</p>
 			<pre>
-			Output argument "pay" (and possibly others) not assigned a value in the execution with "weekly_pay" function.
+			Output argument "pay" (and possibly others) not
+			assigned a value in the execution with "weekly_pay"
+			function.
 			</pre>
 			<p>
-				You see the mistake only when you test an input that makes the condition false.
+				If you type only <pf>weekly_pay(45)</pf>, MATLAB prints no message and no answer. You see the mistake only when you test an input that makes the condition false.
 			</p>
 		</paragraphs>
 
@@ -599,7 +597,7 @@
 		</p>
 
 		<p>
-			Do not nest without a reason. If both questions lead to the same body, join them with <pf>&amp;</pf>:
+			Do not nest without a reason. The cinema script needs the nested form, because it has a message for each case. To print only <c>Come in</c>, and nothing in the other cases, one <pf>if</pf> is enough. Join the two questions with <pf>&amp;</pf>:
 		</p>
 
 		<program language="matlab">
@@ -981,7 +979,7 @@
 			<task label="if-statement-rq-12">
 				<statement>
 					<p>
-						When does a call of this function stop with an error?
+						When does the line <pf>cost = price_of(kg)</pf> stop with an error?
 					</p>
 					<program language="matlab">
 						function p = price_of(kg)
@@ -998,11 +996,11 @@
 					</choice>
 					<choice>
 						<statement><p>Never</p></statement>
-						<feedback><p>Try <pf>price_of(1)</pf>. The output gets no value.</p></feedback>
+						<feedback><p>Try <pf>cost = price_of(1)</pf>. No line stores a value in <pf>p</pf>, so there is nothing to store in <pf>cost</pf>.</p></feedback>
 					</choice>
 					<choice>
 						<statement><p>Always</p></statement>
-						<feedback><p>For <pf>price_of(3)</pf>, the body runs and stores 12.</p></feedback>
+						<feedback><p>For <pf>cost = price_of(3)</pf>, the body runs and stores 12.</p></feedback>
 					</choice>
 					<choice>
 						<statement><p>When <pf>kg</pf> is greater than 2</p></statement>
@@ -1017,7 +1015,7 @@
 
 		<introduction>
 			<p>
-				Do these exercises in MATLAB, or in the code cells on this page. The expected results are the ones MATLAB shows. The cells run Octave, which shows text without the quotes.
+				Do these exercises in MATLAB, or in the code cells on this page. The expected results are the ones MATLAB shows. The cells run Octave, which shows text without the quotes. For true and false, the expected results show only 1 or 0. MATLAB prints the word <c>logical</c> as well. When an <pf>if</pf> has <pf>&amp;</pf> or <pf>|</pf>, a cell may also print a warning about a short-circuit operation. Your code is fine. MATLAB does not print it.
 			</p>
 			<p>
 				In a cell that holds a function, keep <pf>clear;</pf> on the first line. Type the function below it, and the calls below the function.
