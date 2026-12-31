@@ -12,6 +12,8 @@ Everything inside starts with its place (the <section> or <chapter> above),
 then its kind, then a name of its own:
 
     <section>-ckpt-<name>    question in the text        <section>-ex-<name>     example
+    <section>-rq             the exercise that holds the reading quiz questions
+                             (a second one: <section>-rq-<name>)
     <section>-rq-<number>    reading quiz question       <section>-tab-<name>    table
     <section>-cp-<name>      exercise of the section     <section>-box-<name>    assemblage
     <chapter>-ce-<name>      exercise of the chapter     <section>-viz-<name>    interactive
@@ -33,8 +35,9 @@ from pathlib import Path
 from lxml import etree
 
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
-KINDS = {"example": "ex", "table": "tab", "assemblage": "box", "interactive": "viz", "slate": "viz", "video": "video"}
+KINDS = {"example": "ex", "table": "tab", "assemblage": "box", "interactive": "viz", "video": "video"}
 NEEDS_LABEL = {"exercise", "task", "interactive", "video"}
+NEEDS_ID = {"chapter", "section", "subsection", "reading-questions", "exercises", "slate"}
 
 
 def zone(element):
@@ -61,7 +64,11 @@ def pattern(element, chapter, section):
         return place + "-takeaways"
     if tag in ("exercise", "task", "exercisegroup"):
         kind = zone(element)
-        return place + ("-rq(-[a-z0-9-]+)?" if kind == "rq" else f"-{kind}-[a-z0-9-]+")
+        if kind == "rq":
+            return place + ("-rq(-[a-z][a-z0-9-]*)?" if element.find("task") is not None else "-rq-[0-9]+")
+        return place + f"-{kind}-[a-z0-9-]+"
+    if tag == "slate":
+        return re.escape(element.getparent().get(XML_ID) or "") + "-slate"
     kind = KINDS.get(tag)
     return place + (f"-{kind}" if kind else "") + r"-[a-z0-9-]+"
 
@@ -72,7 +79,7 @@ def main():
     for path in files:
         root, name = etree.parse(str(path)).getroot(), path.relative_to(book).as_posix()
         chapter = re.match(r"source/chp-([^/]+)/", name)
-        section = re.search(r"/sec-([^/]+)\.ptx$", name)
+        section = re.search(r"/(?:sec-|builtin-functions/)([^/]+)\.ptx$", name)
         for e in root.iter(etree.Element):
             xml_id, label, where = e.get(XML_ID), e.get("label"), f"{name}:{e.sourceline}: <{e.tag}>"
             refs += [(r, where) for a in ("ref", "first", "last") if e.tag == "xref" for r in (e.get(a) or "").replace(",", " ").split()]
@@ -80,6 +87,8 @@ def main():
                 ids.add(xml_id)
             if e.tag in NEEDS_LABEL and not label:
                 wrong.append(f"{where} has no label")
+            if e.tag in NEEDS_ID and not xml_id and (chapter or section):
+                wrong.append(f"{where} has no xml:id")
             if xml_id and label and xml_id != label:
                 wrong.append(f'{where} has two names, "{xml_id}" and "{label}"')
             value = label or xml_id
@@ -88,8 +97,8 @@ def main():
             if value in seen:
                 wrong.append(f'{where} "{value}" is also the name at {seen[value]}')
             seen[value] = where
-            if chapter:
-                want = pattern(e, chapter[1], section and section[1])
+            if chapter or section:
+                want = pattern(e, chapter and chapter[1], section and section[1])
                 if not re.fullmatch(want, value):
                     wrong.append(f'{where} "{value}" does not fit {want}')
     wrong += [f'{where} points to "{r}", which is not there' for r, where in refs if r not in ids]

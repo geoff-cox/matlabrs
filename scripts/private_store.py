@@ -15,7 +15,9 @@ Each solution taken out leaves a one-line comment in its place,
     <!-- private-solution: KEY -->
 
 where KEY is the xml:id of the nearest element around the solution that has
-one (usually its exercises division) and a counter.  The text around it can
+one (usually its exercises division) and a counter.  A KEY keeps the xml:id of
+the day it was made: do not change it when the element gets a new name, or the
+store can no longer find the solution.  The text around it can
 be edited freely; keep the comment, and keep it directly in front of its
 solution while the solutions are restored.  In the store, the solutions of
 source/x/y.ptx are in solutions/source/x/y.ptx.txt, each after a line

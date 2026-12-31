@@ -29,7 +29,9 @@ A name says the place first, then the kind, then what it is. The place is the sl
 |------|---------|---------|
 | Question in the text (checkpoint) | `<section>-ckpt-<name>` | `for-loop-ckpt-structure` |
 | Reading quiz | `<section>-reading-quiz` | `for-loop-reading-quiz` |
-| Its questions | `<section>-rq-<number>` | `for-loop-rq-3` |
+| The exercise that holds its questions | `<section>-rq` | `for-loop-rq` |
+| A second one | `<section>-rq-<name>` | `early-stopping-control-rq-trace` |
+| The questions | `<section>-rq-<number>` | `for-loop-rq-3` |
 | Exercises of a section | `<section>-sec-exercises` | `for-loop-sec-exercises` |
 | One of them (coding practice) | `<section>-cp-<name>` | `for-loop-cp-running-total` |
 | Exercises of a chapter | `<chapter>-chp-exercises` | `vectors-chp-exercises` |
@@ -44,9 +46,10 @@ A name says the place first, then the kind, then what it is. The place is the sl
 
 - Use lowercase words with hyphens. The parts of one exercise add a letter: `scripts-cp-piggy-bank-a`. Several exercises of one kind add a number: `for-loop-cp-expand-2`.
 - Name the content, not the position or the difficulty, so the name stays true when the exercise moves.
+- A `<!-- private-solution: KEY -->` comment keeps its KEY when the element around it gets a new name.
 - An element with both an `xml:id` and a `label` has the same name in both.
 - Runestone saves a student's answers under these names. After students have used the book, never change one, and give a new reading quiz question the next free number, wherever it stands in the quiz.
-- `python3 scripts/check_ids.py` checks all of this, and every `<xref>`. Run it before each commit.
+- `python3 scripts/check_ids.py` checks the pattern, that no name is missing or used twice, and that every `<xref>` leads somewhere. Run it before each commit.
 
 ---
 
@@ -118,7 +121,7 @@ The Key Takeaways open the chapter's exercises, in `exercises-TOPIC.ptx`:
 Two rules keep every version of the book building and every contents link working:
 
 - A section with `<reading-questions>` or `<exercises>` needs at least one `<subsection>`. Without one, PreTeXt lists the quiz in the table of contents but never makes its page, so the link is a 404.
-- Every `<exercise>` and `<task>` needs a unique `label`. The `runestone` build fails if a label is repeated, or if an interactive question has neither a `label` nor an `xml:id`. It does not catch every missing label, so check for them yourself.
+- Every `<exercise>` and `<task>` needs a unique `label`. The `runestone` build fails if a label is repeated, or if an interactive question has neither a `label` nor an `xml:id`. It does not catch every missing label, so run `python3 scripts/check_ids.py`.
 
 ---
 

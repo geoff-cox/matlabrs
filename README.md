@@ -34,7 +34,7 @@ The appendices are a quick reference to MATLAB functions and a guide to useful b
 | `assets/` | Images, styles, and interactives; published with the site |
 | `publication/` | Publication settings for each build target |
 | `project.ptx` | Build targets |
-| `scripts/` | `private_store.py`, which keeps solutions and quizzes out of this public source, and `test_interactives.js` |
+| `scripts/` | `private_store.py`, which keeps solutions and quizzes out of this public source, `check_ids.py`, which checks names and references, and `test_interactives.js` |
 | `.githooks/` | A commit hook that runs its check |
 | `LICENSE` | The Creative Commons license of the book |
 | `docs/` | Notes for authors: computer setup, question templates, and interactives |

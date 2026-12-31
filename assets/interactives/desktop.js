@@ -135,7 +135,10 @@ var Desktop = (function () {
         item.lastChild.textContent = i < at ? ' (done)' : '';
         if (i === at) { item.setAttribute('aria-current', 'step'); } else { item.removeAttribute('aria-current'); }
       });
-      Viz.fill(stepSay, el('b', null, over ? 'All steps done. ' : 'Step ' + (at + 1) + '. '), Viz.rich(over ? options.finish || '' : steps[at].say));
+      if (stepSay.step !== at) {           // a screen reader reads it again whenever it is filled
+        stepSay.step = at;
+        Viz.fill(stepSay, el('b', null, over ? 'All steps done. ' : 'Step ' + (at + 1) + '. '), Viz.rich(over ? options.finish || '' : steps[at].say));
+      }
 
       function ready(node, test) {         // open for use once its own step has come
         if (node) { node.disabled = !over && !steps.some(function (s, i) { return i <= at && test(s); }); }
@@ -198,7 +201,8 @@ var Desktop = (function () {
       Viz.fill(what, el('p', null, el('b', null, 'Predict. '), ran ? 'You are about to run ' : 'At the prompt: ', el('code', null, ran || line)),
         pair('print', 'Will MATLAB print a result?'),
         pair('store', 'Will the Workspace change?'));
-      asking = true;
+      var step = steps[at] || {};
+      asking = ran ? step.run === ran : step.press === line;       // not when the reader repeats an earlier step
       showStep();
       what.querySelector('button').focus({ preventScroll: true });
     }
@@ -398,6 +402,7 @@ var Desktop = (function () {
 
     function openFile(name) {
       open = name;
+      input.value = '';
       drawEditor();
       flag([editor]);
       tell('', ['**Editor:** it now shows the commands saved in `' + name + '`.', '**Command Window** and **Workspace:** no change. Opening a file does not run it.'.replace(/\*\* and \*\*/, ' and ')]);
@@ -430,6 +435,7 @@ var Desktop = (function () {
         steps.length ? ['After each step, this box tells you what changed.'] :
           ['Press one of the buttons, or type a command after `>>` and press Enter.', 'This box then tells you what changed.']);
       at = 0;
+      stepSay.step = null;
       asking = false;
       showStep();
     }
