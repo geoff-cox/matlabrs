@@ -82,7 +82,7 @@
 			</p>
 		</paragraphs>
 
-		<example xml:id="ex-scripts-basic">
+		<example xml:id="scripts-ex-basic">
 			<title>What a Script Leaves Behind</title>
 			<statement>
 				<p>
@@ -119,10 +119,10 @@
 			</statement>
 		</example>
 
-		<exercise label="scripts-quiz">
+		<exercise label="scripts-ckpt-run-and-name">
 			<title>Script Quiz</title>
 
-			<task label="scripts-quiz-run">
+			<task label="scripts-ckpt-run-and-name-a">
 				<statement><p>How do you run a script named <c>myScript.m</c> from the Command Window?</p></statement>
 				<choices randomize="yes">
 					<choice correct="yes"><statement><p>Type <pf>myScript</pf> and press <kbd>Enter</kbd>.</p></statement><feedback><p>Correct. Type the name without the <c>.m</c>.</p></feedback></choice>
@@ -132,12 +132,12 @@
 				</choices>
 			</task>
 
-			<task label="scripts-quiz-workspace">
+			<task label="scripts-ckpt-run-and-name-b">
 				<statement correct="yes"><p>The variables that a script creates are still in the Workspace after the script ends.</p></statement>
 				<feedback><p>True. A script uses the same Workspace as the Command Window, so its variables stay there.</p></feedback>
 			</task>
 
-			<task label="scripts-quiz-naming">
+			<task label="scripts-ckpt-run-and-name-c">
 				<statement><p>Which of these is a valid name for a script file?</p></statement>
 				<choices randomize="yes">
 					<choice><statement><p><c>my script.m</c></p></statement><feedback><p>A name cannot contain a space.</p></feedback></choice>
@@ -214,11 +214,11 @@
 				The practice window below holds a script named <c>party.m</c>. Run it once. Then press the two buttons at the top, <q>Rename packs on line 1</q> first. Each button changes the file and asks what the next run will do.
 			</p>
 
-			<interactive xml:id="viz-run-a-script" label="viz-run-a-script" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/desktop.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+			<interactive xml:id="scripts-viz-run-a-script" label="scripts-viz-run-a-script" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/desktop.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
 				<shortdescription>A script that you can change and run, with a Command Window and a Workspace panel.</shortdescription>
-				<slate xml:id="viz-run-a-script-slate" surface="div"/>
+				<slate xml:id="scripts-viz-run-a-script-slate" surface="div"/>
 				<script>
-					Desktop.mount('viz-run-a-script-slate', {
+					Desktop.mount('scripts-viz-run-a-script-slate', {
 					  files: { 'party.m': 'packs = 6;\nperPack = 8;\nrolls = packs * perPack' },
 					  edit: 'party.m',
 					  edits: [
@@ -277,7 +277,7 @@
 		</paragraphs>
 	</subsection>
 
-	<subsection xml:id="scripts-fprintf">
+	<subsection xml:id="subsec-scripts-fprintf">
 		<title>Reporting with fprintf</title>
 
 		<p>
@@ -312,7 +312,7 @@
 			</ul>
 		</p>
 
-		<table xml:id="tab-fprintf-placeholders">
+		<table xml:id="scripts-tab-fprintf-placeholders">
 			<title>Placeholders for <pf>fprintf</pf></title>
 			<tabular halign="left" top="minor" bottom="minor">
 				<col width="17%"/>
@@ -378,18 +378,18 @@
 			The command only prints. It stores nothing, and it does not round the value of <pf>cost</pf> in the Workspace. A semicolon at the end of the command does not hide the text, so you can leave it off.
 		</p>
 
-		<paragraphs xml:id="fprintf-predict">
+		<paragraphs xml:id="scripts-fprintf-predict">
 			<title>Predict What It Prints</title>
 
 			<p>
 				For each example below, type exactly what the command prints, and say where the next prompt will stand. The result shows which value went into which placeholder. In the last three examples, the values do not fit the placeholders. Guess what MATLAB does, and then check.
 			</p>
 
-			<interactive xml:id="viz-fprintf" label="viz-fprintf" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/printer.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+			<interactive xml:id="scripts-viz-fprintf" label="scripts-viz-fprintf" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/printer.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
 				<shortdescription>Predict the text that an fprintf command prints, then see it piece by piece.</shortdescription>
-				<slate xml:id="viz-fprintf-slate" surface="div"/>
+				<slate xml:id="scripts-viz-fprintf-slate" surface="div"/>
 				<script>
-					Printer.mount('viz-fprintf-slate', {
+					Printer.mount('scripts-viz-fprintf-slate', {
 					  examples: [
 					    { title: 'Two values', command: "fprintf('Row %i, seat %i\\n', 7, 12)",
 					      traps: { 'Row 12, seat 7': 'The first value goes into the first placeholder.' },
@@ -424,14 +424,14 @@
 			</p>
 		</paragraphs>
 
-		<paragraphs xml:id="fprintf-problems">
+		<paragraphs xml:id="scripts-fprintf-problems">
 			<title>When the Output Looks Wrong</title>
 
 			<p>
 				Find what you see in the first column:
 			</p>
 
-			<table xml:id="tab-fprintf-problems">
+			<table xml:id="scripts-tab-fprintf-problems">
 				<title>What went wrong with <pf>fprintf</pf></title>
 				<tabular halign="left" top="minor" bottom="minor">
 					<col width="36%"/>
@@ -464,7 +464,7 @@
 			</table>
 		</paragraphs>
 
-		<example xml:id="ex-scripts-multiple">
+		<example xml:id="scripts-ex-several-results">
 			<title>Several Results in One Line</title>
 			<statement>
 				<p>
@@ -495,7 +495,7 @@
 			</statement>
 		</example>
 
-		<example xml:id="ex-scripts-comments">
+		<example xml:id="scripts-ex-comments">
 			<title>A Script That Others Can Read</title>
 			<statement>
 				<p>
@@ -538,7 +538,7 @@
 			</statement>
 		</example>
 
-		<paragraphs xml:id="fprintf-try">
+		<paragraphs xml:id="scripts-fprintf-try">
 			<title>Try It</title>
 
 			<p>
@@ -558,7 +558,7 @@
 			</p>
 		</paragraphs>
 
-		<paragraphs xml:id="fprintf-width">
+		<paragraphs xml:id="scripts-fprintf-width">
 			<title>Lining Up Numbers</title>
 			<p>
 				A number in front of the point sets the width. The placeholder <pf>%8.2f</pf> uses 8 characters and puts the number at the right end of them. The commands
@@ -579,10 +579,10 @@
 
 	<reading-questions xml:id="scripts-reading-quiz" label="scripts-reading-quiz">
 		<title>📖 Reading Quiz</title>
-		<exercise label="scripts-quiz-questions">
+		<exercise label="scripts-rq">
 			<title>Scripts and fprintf</title>
 
-			<task label="rq-scripts-run-method">
+			<task label="scripts-rq-1">
 				<statement>
 					<p>
 						Yesterday this script printed <c>Burns for 16.0 hours</c>. Today, after you restart MATLAB, it stops with <c>Unrecognized function or variable 'burnRate'.</c> Nobody changed the file. Why?
@@ -601,7 +601,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-scripts-vs-function">
+			<task label="scripts-rq-2">
 				<statement>
 					<p>
 						This script works out how much rice to cook for 4 people:
@@ -623,12 +623,12 @@
 				</choices>
 			</task>
 
-			<task label="rq-scripts-order">
+			<task label="scripts-rq-3">
 				<statement correct="no"><p>Line 3 of a script computes <pf>hours</pf> from <pf>burnRate</pf>, and line 4 stores a new value in <pf>burnRate</pf>. When line 4 runs, <pf>hours</pf> changes too.</p></statement>
 				<feedback><p>False. Line 3 computed a number and stored it in <pf>hours</pf>. MATLAB does not go back to that line.</p></feedback>
 			</task>
 
-			<task label="rq-scripts-clear">
+			<task label="scripts-rq-4">
 				<statement>
 					<p>
 						What happens when this script runs?
@@ -648,7 +648,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-scripts-workspace">
+			<task label="scripts-rq-5">
 				<statement>
 					<p>
 						You type <pf>nails = 9;</pf> in the Command Window and then run this script. Which variables are in the Workspace afterward?
@@ -668,7 +668,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-scripts-name-rule">
+			<task label="scripts-rq-6">
 				<statement>
 					<p>
 						You save these two lines as <c>wingspan.m</c>:
@@ -689,7 +689,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-scripts-clc">
+			<task label="scripts-rq-7">
 				<statement><p>A script prints a report. You add <pf>clc</pf> as its last line. What do you see after it runs?</p></statement>
 				<choices randomize="yes">
 					<choice correct="yes"><statement><p>An empty Command Window</p></statement><feedback><p>Correct. The report was there for a moment, and then <pf>clc</pf> removed it. Put <pf>clc</pf> at the top.</p></feedback></choice>
@@ -699,7 +699,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-scripts-suppress">
+			<task label="scripts-rq-8">
 				<statement>
 					<p>
 						What does this script print?
@@ -719,7 +719,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-scripts-placeholder">
+			<task label="scripts-rq-9">
 				<statement><p>The variable <pf>price</pf> holds 7.5. Which command prints <c>Price: 7.50</c>?</p></statement>
 				<choices randomize="yes">
 					<choice correct="yes"><statement><p><pf>fprintf('Price: %.2f\n', price)</pf></p></statement><feedback><p>Correct. The <pf>.2</pf> asks for two digits after the point.</p></feedback></choice>
@@ -729,7 +729,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-scripts-comment">
+			<task label="scripts-rq-10">
 				<statement><p>Which comment tells the reader something that the command does not?</p></statement>
 				<choices randomize="yes">
 					<choice correct="yes"><statement><p><pf>depth = 1.8;   % meters, at the deep end</pf></p></statement><feedback><p>Correct. The command alone does not give the unit or the place.</p></feedback></choice>
@@ -739,14 +739,14 @@
 				</choices>
 			</task>
 
-			<task label="rq-scripts-extension">
+			<task label="scripts-rq-11">
 				<statement correct="yes"><p>A script is saved in a file whose name ends in <c>.m</c>.</p></statement>
 				<feedback><p>True. MATLAB recognizes its code files by the <c>.m</c>.</p></feedback>
 			</task>
 		</exercise>
 	</reading-questions>
 
-	<exercises xml:id="scripts-coding-practice" label="scripts-coding-practice">
+	<exercises xml:id="scripts-sec-exercises" label="scripts-sec-exercises">
 
 		<introduction>
 			<p>
@@ -757,7 +757,7 @@
 			</p>
 		</introduction>
 
-		<exercise label="scripts-practice-parsons-paint" language="octave" indentation="hide">
+		<exercise label="scripts-cp-paint-for-a-wall" language="octave" indentation="hide">
 			<title>Paint for a Wall</title>
 			<statement>
 				<p>
@@ -790,10 +790,10 @@
 			</solution>
 		</exercise>
 
-		<exercise xml:id="script-drills" label="script-drills">
+		<exercise xml:id="scripts-cp-short-scripts" label="scripts-cp-short-scripts">
 			<title>Short Scripts</title>
 
-			<task label="pa-scripts-cylinder">
+			<task label="scripts-cp-wheel-turns">
 				<title>Wheel Turns</title>
 				<statement>
 					<p>
@@ -823,7 +823,7 @@
 				</solution>
 			</task>
 
-			<task label="pa-scripts-speed">
+			<task label="scripts-cp-water-for-tomatoes">
 				<title>Water for Tomatoes</title>
 				<statement>
 					<p>
@@ -859,7 +859,7 @@
 				</solution>
 			</task>
 
-			<task label="pa-scripts-bmi">
+			<task label="scripts-cp-feet-and-inches">
 				<title>Feet and Inches</title>
 				<statement>
 					<p>
@@ -884,7 +884,7 @@
 				</solution>
 			</task>
 
-			<task label="ex-scripts-practice-1">
+			<task label="scripts-cp-ladder-against-a-wall">
 				<title>Ladder Against a Wall</title>
 				<statement>
 					<p>
@@ -910,10 +910,10 @@
 			</task>
 		</exercise>
 
-		<exercise label="fprintf-practice">
+		<exercise label="scripts-cp-printing-with-fprintf">
 			<title>Printing With fprintf</title>
 
-			<task label="writing-scripts-circle-1">
+			<task label="scripts-cp-four-placeholders">
 				<title>Four Placeholders</title>
 				<statement>
 					<p>
@@ -977,7 +977,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-circle-2">
+			<task label="scripts-cp-one-line-too-few">
 				<title>One Line Too Few</title>
 				<statement>
 					<p>
@@ -1001,7 +1001,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-circle-3">
+			<task label="scripts-cp-a-fast-reader">
 				<title>A Fast Reader</title>
 				<statement>
 					<p>
@@ -1025,7 +1025,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-circle-4">
+			<task label="scripts-cp-line-up-the-prices">
 				<title>Line Up the Prices</title>
 				<statement>
 					<p>
@@ -1060,7 +1060,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-circle-5">
+			<task label="scripts-cp-weather-report">
 				<title>Weather Report</title>
 				<statement>
 					<p>
@@ -1085,7 +1085,7 @@
 			</task>
 		</exercise>
 
-		<exercise label="script-repairs">
+		<exercise label="scripts-cp-scripts-that-misbehave">
 			<title>Scripts That Misbehave</title>
 			<introduction>
 				<p>
@@ -1093,7 +1093,7 @@
 				</p>
 			</introduction>
 
-			<task label="writing-scripts-temperature-1">
+			<task label="scripts-cp-a-total-that-grows">
 				<title>A Total That Grows</title>
 				<statement>
 					<p>
@@ -1120,7 +1120,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-temperature-2">
+			<task label="scripts-cp-beads-on-strings">
 				<title>Beads on Strings</title>
 				<statement>
 					<p>
@@ -1152,7 +1152,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-temperature-3">
+			<task label="scripts-cp-two-lines-instead-of-one">
 				<title>Two Lines Instead of One</title>
 				<statement>
 					<p>
@@ -1176,7 +1176,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-temperature-4">
+			<task label="scripts-cp-rainy-days">
 				<title>Rainy Days</title>
 				<statement>
 					<p>
@@ -1202,7 +1202,7 @@
 			</task>
 		</exercise>
 
-		<exercise label="projectile-script">
+		<exercise label="scripts-cp-height-of-a-ball">
 			<title>Height of a Ball</title>
 			<introduction>
 				<p>
@@ -1223,7 +1223,7 @@
 				</sage>
 			</introduction>
 
-			<task label="writing-scripts-projectile-1">
+			<task label="scripts-cp-height-of-a-ball-a">
 				<title>Store the Values</title>
 				<statement>
 					<p>
@@ -1243,7 +1243,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-projectile-2">
+			<task label="scripts-cp-height-of-a-ball-b">
 				<title>Height at One Time</title>
 				<statement>
 					<p>
@@ -1259,7 +1259,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-projectile-3">
+			<task label="scripts-cp-height-of-a-ball-c">
 				<title>Print the Height</title>
 				<statement>
 					<p>
@@ -1274,7 +1274,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-projectile-4">
+			<task label="scripts-cp-height-of-a-ball-d">
 				<title>The Highest Point</title>
 				<statement>
 					<p>
@@ -1290,7 +1290,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-projectile-5">
+			<task label="scripts-cp-height-of-a-ball-e">
 				<title>The Whole Report</title>
 				<statement>
 					<p>
@@ -1326,7 +1326,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-projectile-6">
+			<task label="scripts-cp-height-of-a-ball-f">
 				<title>Too Early</title>
 				<statement>
 					<p>
@@ -1345,7 +1345,7 @@
 			</task>
 		</exercise>
 
-		<exercise xml:id="writing-scripts" label="writing-scripts">
+		<exercise xml:id="scripts-cp-piggy-bank" label="scripts-cp-piggy-bank">
 			<title>Piggy Bank</title>
 			<introduction>
 				<p>
@@ -1364,7 +1364,7 @@
 				</sage>
 			</introduction>
 
-			<task label="writing-scripts-piggy-bank-1">
+			<task label="scripts-cp-piggy-bank-a">
 				<title>Store the Coins</title>
 				<statement>
 					<p>
@@ -1385,7 +1385,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-piggy-bank-2">
+			<task label="scripts-cp-piggy-bank-b">
 				<title>Value in Cents</title>
 				<statement>
 					<p>
@@ -1400,7 +1400,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-piggy-bank-3">
+			<task label="scripts-cp-piggy-bank-c">
 				<title>Print the Total</title>
 				<statement>
 					<p>
@@ -1414,7 +1414,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-piggy-bank-4">
+			<task label="scripts-cp-piggy-bank-d">
 				<title>Dollars and Cents</title>
 				<statement>
 					<p>
@@ -1443,7 +1443,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-piggy-bank-5">
+			<task label="scripts-cp-piggy-bank-e">
 				<title>Fewer Quarters</title>
 				<statement>
 					<p>
@@ -1457,7 +1457,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-piggy-bank-6">
+			<task label="scripts-cp-piggy-bank-f">
 				<title>Half Dollars</title>
 				<statement>
 					<p>
@@ -1472,7 +1472,7 @@
 			</task>
 		</exercise>
 
-		<exercise label="quadratic-script">
+		<exercise label="scripts-cp-quadratic-equation">
 			<title>Quadratic Equation</title>
 			<introduction>
 				<p>
@@ -1496,7 +1496,7 @@
 				</sage>
 			</introduction>
 
-			<task label="writing-scripts-quadratic-1">
+			<task label="scripts-cp-quadratic-equation-a">
 				<title>Store the Coefficients</title>
 				<statement>
 					<p>
@@ -1516,7 +1516,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-quadratic-2">
+			<task label="scripts-cp-quadratic-equation-b">
 				<title>The Discriminant</title>
 				<statement>
 					<p>
@@ -1530,7 +1530,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-quadratic-3">
+			<task label="scripts-cp-quadratic-equation-c">
 				<title>The Two Solutions</title>
 				<statement>
 					<p>
@@ -1548,7 +1548,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-quadratic-4">
+			<task label="scripts-cp-quadratic-equation-d">
 				<title>Print the Solutions</title>
 				<statement>
 					<p>
@@ -1570,7 +1570,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-quadratic-5">
+			<task label="scripts-cp-quadratic-equation-e">
 				<title>Check the Solutions</title>
 				<statement>
 					<p>
@@ -1601,7 +1601,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-quadratic-6">
+			<task label="scripts-cp-quadratic-equation-f">
 				<title>Another Equation</title>
 				<statement>
 					<p>
@@ -1621,7 +1621,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-quadratic-7">
+			<task label="scripts-cp-quadratic-equation-g">
 				<title>One Solution</title>
 				<statement>
 					<p>
@@ -1635,7 +1635,7 @@
 				</solution>
 			</task>
 
-			<task label="writing-scripts-quadratic-8">
+			<task label="scripts-cp-quadratic-equation-h">
 				<title>An Equation That Does Not Fit</title>
 				<statement>
 					<p>

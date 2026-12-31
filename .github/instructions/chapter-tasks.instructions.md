@@ -16,7 +16,7 @@ Writing a brand-new section from scratch for an existing or new chapter.
 
 ### Steps
 1. Ask scoping questions: What's included? What's deferred? What prerequisites exist?
-2. Propose a subsection plan (Structure → Examples → Practice Activities → Reading Questions → Coding Exercises) with 3–6 flagged decisions.
+2. Propose a subsection plan (Structure → Examples → Reading Questions → Section Exercises) with 3–6 flagged decisions.
 3. After approval, draft one subsection at a time per the workflow in `drafting.instructions.md`.
 4. Flag 2–4 judgment calls after each subsection.
 
@@ -40,7 +40,7 @@ Bringing an existing section up to the quality and structure of the canonical te
 1. Read the target section and the template section. Identify which subsections exist vs. which are missing.
 2. Inventory existing exercises: label, title, difficulty, current location.
 3. Triage each exercise: keep as-is, revise, move, or remove (with reasons).
-4. Draft one subsection at a time in this order: Practice Activities → Coding Exercises → Reading Questions.
+4. Draft one subsection at a time in this order: Section Exercises → Reading Questions.
 5. Get approval before moving to the next subsection.
 
 ### Constraints
@@ -106,7 +106,7 @@ Creating a new exercise set or improving an existing one.
 ## Task 5: Write Chapter Bookends
 
 ### When to use
-Writing the introduction and Key Takeaways conclusion for a chapter after all sections are drafted.
+Writing the introduction and Key Takeaways of a chapter after all sections are drafted.
 
 ### Inputs
 - All section files for the chapter
@@ -117,8 +117,9 @@ Writing the introduction and Key Takeaways conclusion for a chapter after all se
 - Use a brief `<dl>` if there are 2–3 major concepts to preview.
 - State what students will be able to do by the end.
 
-### Key Takeaways conclusion
-- An `<assemblage>` titled "🗝️ Key Takeaways" holding a list with 4–6 `<li>` items. The title goes on the `<assemblage>`; PreTeXt drops one on the `<conclusion>`.
+### Key Takeaways
+- They open the chapter's exercises: the `<introduction>` of `exercises-<slug>.ptx`, not a `<conclusion>` of the chapter.
+- An `<assemblage>` titled "🗝️ Key Takeaways" holding a list with 4–6 `<li>` items.
 - Each takeaway is a single declarative sentence capturing one essential concept.
 - Actionable: "Use a for-loop when the number of iterations is known in advance" — not "Understand loops."
 
@@ -158,5 +159,5 @@ Before delivering any task output, verify:
 - [ ] Sage cells include starter code with clear markers
 - [ ] I/O tables use standard column widths
 - [ ] Test cases cover edge cases
-- [ ] Labels are unique and follow naming conventions
+- [ ] Labels are unique and follow the naming conventions (`python3 scripts/check_ids.py`)
 - [ ] No duplicate problems across subsections

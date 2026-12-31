@@ -260,7 +260,7 @@ function question(q, where) {
   q.because.forEach((text, i) => { checks++; assert.strictEqual(/^Right\b/.test(text), i === q.right, where + ', the reply to answer ' + (i + 1) + ' does not fit `right`'); });
 }
 // the prepared commands that are meant to fail
-const FAILING = { 'viz-screen-and-workspace-slate': ['x + 2'] };
+const FAILING = { 'cmdwin-viz-screen-and-workspace-slate': ['x + 2'] };
 let found = 0;
 sources(path.join(root, 'source')).forEach(file => {
   const text = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');

@@ -17,14 +17,14 @@ All of them use `mini-matlab.js`, a small interpreter, and `viz.js` and `viz.css
 ## Putting one in a page
 
 ```xml
-<interactive xml:id="viz-assignment" label="viz-assignment" platform="javascript"
+<interactive xml:id="variables-viz-assignment" label="variables-viz-assignment" platform="javascript"
              source="interactives/mini-matlab.js interactives/viz.js interactives/tracer.js"
              css="interactives/viz.css" resize-behavior="responsive"
              design-width="600" aspect="6:5" dark-mode-enabled="yes">
   <shortdescription>Steps through a short program one line at a time.</shortdescription>
-  <slate xml:id="viz-assignment-slate" surface="div"/>
+  <slate xml:id="variables-viz-assignment-slate" surface="div"/>
   <script>
-    Tracer.mount('viz-assignment-slate', {
+    Tracer.mount('variables-viz-assignment-slate', {
       programs: [{ title: 'Copy', code: 'a = 3;\nb = a;\na = 8;', ask: { 3: { changes: true, value: 'b' } } }]
     });
   </script>
@@ -36,8 +36,24 @@ All of them use `mini-matlab.js`, a small interpreter, and `viz.js` and `viz.css
 - `printer.js` and `calls.js` always need `machine.js`. `desktop.js` needs it when the reader can change the file.
 - Write `&lt;` and `&amp;` inside `<script>`.
 - The comment at the top of each file lists its settings.
-- Put the interactive in a `<paragraphs>` block. It then takes no number, so the numbers of figures and examples do not change.
-- Tell the reader what to look for before the interactive, and ask one or two questions after it.
+- Put the interactive in a `<paragraphs>` block, tell the reader what to look for before it, and ask one or two questions after it. It then takes no number.
+- Or make it an `<exercise>`, with each question as a `<task>` that the book can check. The interactive goes in the `<introduction>` of the exercise, above the tasks: PreTeXt does not allow a `<statement>` and `<task>`s in one exercise. "Which Panel Changes?" in `sec-matlab-desktop.ptx` is the model.
+
+## A practice desktop with fixed steps
+
+With `steps`, `desktop.js` leads the reader through a fixed sequence. A progress tracker shows the steps. A box and a number mark the place to press or type, and what belongs to a later step does not work yet. After the last step everything works.
+
+```js
+steps: [
+  { name: 'Run x = 8', say: 'Press `x = 8`. Then predict what it will change.', press: 'x = 8' },
+  { name: 'Open a file', say: 'In the Files panel, press `triangle.m`.', open: 'triangle.m' },
+  { name: 'Run the file', say: 'In the Editor, press Run triangle.m.', run: 'triangle.m' },
+  { name: 'Type area', say: 'After `>>`, type `area` and press Enter.', type: 'area' }
+],
+finish: 'Now answer the questions below, or try commands of your own.'
+```
+
+`name` is the short text in the tracker, so keep it to three words, and `say` is the instruction. Without `steps`, the reader works freely, and `goals` can list things to try.
 
 ## Do not solve an end-of-chapter exercise
 

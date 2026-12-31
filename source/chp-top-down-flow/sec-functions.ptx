@@ -33,7 +33,7 @@
 			The first line is the <term>header</term>. It has four parts:
 		</p>
 
-		<table xml:id="tab-function-header">
+		<table xml:id="functions-tab-header">
 			<title>The header <pf>function cm = inches_to_cm(inches)</pf></title>
 			<tabular halign="left" top="minor" bottom="minor">
 				<col width="26%"/>
@@ -77,7 +77,7 @@
 			depthCm = inches_to_cm(depth);
 		</program>
 
-		<assemblage xml:id="assemblage-functions">
+		<assemblage xml:id="functions-box-syntax">
 			<title>MATLAB Function Syntax</title>
 			<program language="matlab">
 				function output = functionName(input1, input2)
@@ -95,7 +95,7 @@
 			</p>
 		</assemblage>
 
-		<exercise label="chk-functions-header-output">
+		<exercise label="functions-ckpt-header">
 			<title>Parts of a Header</title>
 			<statement>
 				<p>
@@ -115,10 +115,10 @@
 		</exercise>
 	</subsection>
 
-	<subsection xml:id="one-input-one-output">
+	<subsection xml:id="subsec-functions-one-input">
 		<title>Writing and Saving a Function</title>
 
-		<example xml:id="example-function-one-input-one-output">
+		<example xml:id="functions-ex-one-input">
 			<title>Inches to Centimeters</title>
 			<statement>
 				<p>
@@ -243,7 +243,7 @@
 			</sage>
 		</paragraphs>
 
-		<exercise label="chk-functions-file-name">
+		<exercise label="functions-ckpt-file-name">
 			<title>The Name of the File</title>
 			<statement>
 				<p>
@@ -271,14 +271,14 @@
 		</exercise>
 	</subsection>
 
-	<subsection xml:id="two-inputs-one-output">
+	<subsection xml:id="subsec-functions-two-inputs">
 		<title>More Than One Input</title>
 
 		<p>
 			The gas that you need for a trip depends on two values, the miles you drive and the miles your car goes on one gallon. A function for this has two inputs, with a comma between them.
 		</p>
 
-		<example xml:id="example-function-two-inputs-one-output">
+		<example xml:id="functions-ex-two-inputs">
 			<title>Gas for a Trip</title>
 			<statement>
 				<p>
@@ -324,7 +324,7 @@
 			</p>
 		</paragraphs>
 
-		<exercise label="chk-functions-input-order">
+		<exercise label="functions-ckpt-input-order">
 			<title>Pieces of Rope</title>
 			<statement>
 				<p>
@@ -388,7 +388,7 @@
 			</ol>
 		</p>
 
-		<table xml:id="tab-two-workspaces">
+		<table xml:id="functions-tab-two-workspaces">
 			<title>The two workspaces</title>
 			<tabular halign="left" top="minor" bottom="minor">
 				<col width="30%"/>
@@ -428,11 +428,11 @@
 				Run each program one step at a time. Watch in which of the two workspaces a value appears, and what is left at the end.
 			</p>
 
-			<interactive xml:id="viz-function-call" label="viz-function-call" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+			<interactive xml:id="functions-viz-call" label="functions-viz-call" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
 				<shortdescription>Steps through a function call and shows your Workspace and the workspace of the function side by side.</shortdescription>
-				<slate xml:id="viz-function-call-slate" surface="div"/>
+				<slate xml:id="functions-viz-call-slate" surface="div"/>
 				<script>
-					Calls.mount('viz-function-call-slate', {
+					Calls.mount('functions-viz-call-slate', {
 					  programs: [
 					    { title: 'One call',
 					      file: 'function fee = entry(people)\n    tickets = 12 * people;\n    fee = tickets + 3;\nend',
@@ -518,7 +518,7 @@
 			</p>
 		</paragraphs>
 
-		<exercise label="chk-functions-workspace">
+		<exercise label="functions-ckpt-after-the-call">
 			<title>After the Call</title>
 			<statement>
 				<p>
@@ -589,11 +589,11 @@
 				Each program calls a function twice. Before the second command, ask yourself what the first call gave back.
 			</p>
 
-			<interactive xml:id="viz-return-or-print" label="viz-return-or-print" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+			<interactive xml:id="functions-viz-return-or-print" label="functions-viz-return-or-print" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
 				<shortdescription>Steps through a function that prints and a function that returns its result.</shortdescription>
-				<slate xml:id="viz-return-or-print-slate" surface="div"/>
+				<slate xml:id="functions-viz-return-or-print-slate" surface="div"/>
 				<script>
-					Calls.mount('viz-return-or-print-slate', {
+					Calls.mount('functions-viz-return-or-print-slate', {
 					  programs: [
 					    { title: 'Prints',
 					      file: "function tell_fee(people)\n    fee = 12 * people + 3;\n    fprintf('Fee: %i\\n', fee)\nend",
@@ -634,14 +634,14 @@
 		</paragraphs>
 	</subsection>
 
-	<subsection xml:id="two-inputs-two-outputs">
+	<subsection xml:id="subsec-functions-two-outputs">
 		<title>More Than One Output</title>
 
 		<p>
 			A function can return several values. The outputs stand in square brackets, with commas between them, both in the header and in the call.
 		</p>
 
-		<example xml:id="example-function-two-inputs-two-outputs">
+		<example xml:id="functions-ex-two-outputs">
 			<title>Hours and Minutes</title>
 			<statement>
 				<p>
@@ -718,11 +718,11 @@
 				The function <pf>clock_time</pf> does the same calculation with shorter names. Step through both calls.
 			</p>
 
-			<interactive xml:id="viz-two-outputs" label="viz-two-outputs" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+			<interactive xml:id="functions-viz-two-outputs" label="functions-viz-two-outputs" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
 				<shortdescription>Steps through two calls of a function with two outputs.</shortdescription>
-				<slate xml:id="viz-two-outputs-slate" surface="div"/>
+				<slate xml:id="functions-viz-two-outputs-slate" surface="div"/>
 				<script>
-					Calls.mount('viz-two-outputs-slate', {
+					Calls.mount('functions-viz-two-outputs-slate', {
 					  programs: [
 					    { title: 'Two outputs',
 					      file: 'function [h, m] = clock_time(t)\n    h = floor(t / 60);\n    m = mod(t, 60);\nend',
@@ -789,7 +789,7 @@
 			</p>
 		</paragraphs>
 
-		<exercise label="chk-functions-multiple-outputs">
+		<exercise label="functions-ckpt-two-outputs">
 			<title>Store Both Outputs</title>
 			<statement>
 				<p>
@@ -909,12 +909,12 @@
 		</paragraphs>
 	</subsection>
 
-	<reading-questions xml:id="functions-reading-questions" label="functions-reading-questions">
+	<reading-questions xml:id="functions-reading-quiz" label="functions-reading-quiz">
 		<title>📖 Reading Quiz</title>
-		<exercise label="functions-quiz-questions">
+		<exercise label="functions-rq">
 			<title>Functions</title>
 
-			<task label="rq-functions-purpose">
+			<task label="functions-rq-1">
 				<statement><p>In which case is a function a better choice than a script?</p></statement>
 				<choices randomize="yes">
 					<choice correct="yes"><statement><p>Three of your scripts need the same calculation, with different numbers.</p></statement><feedback><p>Correct. You write and test the calculation once, and each script calls it with its own numbers.</p></feedback></choice>
@@ -924,7 +924,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-functions-header-output-symbol">
+			<task label="functions-rq-2">
 				<statement><p>You need a function named <pf>burn_time</pf>. It takes the length of a candle and the rate at which it burns, and it returns the number of hours. Which header is right?</p></statement>
 				<choices randomize="yes">
 					<choice correct="yes"><statement><p><pf>function hours = burn_time(candle, rate)</pf></p></statement><feedback><p>Correct. The output comes first, then <pf>=</pf>, the name, and the inputs in parentheses.</p></feedback></choice>
@@ -934,7 +934,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-functions-file-name-match">
+			<task label="functions-rq-3">
 				<statement>
 					<p>
 						This function is saved as <c>trip_fuel.m</c>:
@@ -956,7 +956,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-functions-call-three-inputs">
+			<task label="functions-rq-4">
 				<statement>
 					<p>
 						A barrel loses 3 liters each minute. This function is saved in its own file:
@@ -996,12 +996,12 @@
 				</evaluation>
 			</task>
 
-			<task label="chk-functions-script-vs-function">
+			<task label="functions-rq-5">
 				<statement correct="no"><p>A variable in a call must have the same name as the input in the header.</p></statement>
 				<feedback><p>False. The function receives the value, not the name. The order decides which input gets it.</p></feedback>
 			</task>
 
-			<task label="chk-functions-call-syntax">
+			<task label="functions-rq-6">
 				<statement>
 					<p>
 						This function counts the whole pieces that you can cut from a rope:
@@ -1033,7 +1033,7 @@
 				</evaluation>
 			</task>
 
-			<task label="rq-functions-private-workspace">
+			<task label="functions-rq-7">
 				<statement>
 					<p>
 						This function is saved in its own file:
@@ -1086,7 +1086,7 @@
 				</evaluation>
 			</task>
 
-			<task label="rq-functions-calling-from-script">
+			<task label="functions-rq-8">
 				<statement>
 					<p>
 						A fence needs one post more than it has sections. These two functions are saved in files of their own:
@@ -1113,7 +1113,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-functions-two-output-syntax">
+			<task label="functions-rq-9">
 				<statement>
 					<p>
 						This function counts the full pages in a photo album and the photos left over:
@@ -1181,7 +1181,7 @@
 				</evaluation>
 			</task>
 
-			<task label="rq-functions-tilde-ignore">
+			<task label="functions-rq-10">
 				<statement><p>A function <pf>f</pf> has two outputs, and you need only the second. What do you type?</p></statement>
 				<choices randomize="yes">
 					<choice correct="yes"><statement><p><pf>[~, b] = f(x)</pf></p></statement><feedback><p>Correct. The tilde stands in the place of the output that you do not want.</p></feedback></choice>
@@ -1191,7 +1191,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-functions-fail-a-zero">
+			<task label="functions-rq-11">
 				<statement>
 					<p>
 						One can of soda has 39 grams of sugar, and a teaspoon holds 4 grams. This function is saved in its own file:
@@ -1214,7 +1214,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-functions-script-vs-function-workspace">
+			<task label="functions-rq-12">
 				<statement><p>Drag each description to the kind of file that it fits.</p></statement>
 				<feedback>
 					<p>A script works in your Workspace. A function gets its values from the call and works in a workspace of its own.</p>
@@ -1233,7 +1233,7 @@
 				</cardsort>
 			</task>
 
-			<task label="rq-functions-where-to-save">
+			<task label="functions-rq-13">
 				<statement><p>Where do you save a function file so that MATLAB finds it?</p></statement>
 				<choices randomize="yes">
 					<choice correct="yes"><statement><p>In the current folder, or in a folder on the MATLAB path</p></statement><feedback><p>Correct. These are the places where MATLAB looks for the name that you type.</p></feedback></choice>
@@ -1243,14 +1243,14 @@
 				</choices>
 			</task>
 
-			<task label="rq-functions-end-keyword">
+			<task label="functions-rq-14">
 				<statement correct="yes"><p>In this book, every function closes with the keyword <pf>end</pf>.</p></statement>
 				<feedback><p>True. MATLAB accepts some function files without it, but <pf>end</pf> shows where the function stops.</p></feedback>
 			</task>
 		</exercise>
 	</reading-questions>
 
-	<exercises xml:id="subsec-functions-exercises" label="subsec-functions-exercises">
+	<exercises xml:id="functions-sec-exercises" label="functions-sec-exercises">
 
 		<introduction>
 			<p>
@@ -1268,7 +1268,7 @@
 		</aside>
 		</introduction>
 
-		<exercise xml:id="act-functions-trace" label="act-functions-trace">
+		<exercise xml:id="functions-cp-trace-the-calls" label="functions-cp-trace-the-calls">
 			<title>Trace the Calls</title>
 			<statement>
 				<p>
@@ -1345,7 +1345,7 @@
 			</solution>
 		</exercise>
 
-		<exercise xml:id="act-functions-two-workspaces" label="act-functions-two-workspaces">
+		<exercise xml:id="functions-cp-there-and-back" label="functions-cp-there-and-back">
 			<title>There and Back</title>
 			<statement>
 				<p>
@@ -1433,7 +1433,7 @@
 			</solution>
 		</exercise>
 
-		<exercise xml:id="act-functions-read-header" label="act-functions-read-header">
+		<exercise xml:id="functions-cp-use-a-function-without-its-body" label="functions-cp-use-a-function-without-its-body">
 			<title>Use a Function Without Its Body</title>
 			<statement>
 				<p>
@@ -1462,10 +1462,10 @@
 			</solution>
 		</exercise>
 
-		<exercise xml:id="act-functions-repair" label="act-functions-repair">
+		<exercise xml:id="functions-cp-repair-a-function" label="functions-cp-repair-a-function">
 			<title>Repair a Function</title>
 
-			<task label="act-functions-repair-input">
+			<task label="functions-cp-always-the-same-answer">
 				<title>Always the Same Answer</title>
 				<statement>
 					<p>
@@ -1495,7 +1495,7 @@
 				</solution>
 			</task>
 
-			<task label="act-functions-repair-workspace">
+			<task label="functions-cp-a-value-the-function-cannot-see">
 				<title>A Value the Function Cannot See</title>
 				<statement>
 					<p>
@@ -1529,7 +1529,7 @@
 			</task>
 		</exercise>
 
-		<exercise xml:id="act-functions-modify" label="act-functions-modify">
+		<exercise xml:id="functions-cp-add-a-second-output" label="functions-cp-add-a-second-output">
 			<title>Add a Second Output</title>
 			<statement>
 				<p>
@@ -1565,7 +1565,7 @@
 			</solution>
 		</exercise>
 
-		<exercise xml:id="act-functions-write-scratch" label="act-functions-write-scratch">
+		<exercise xml:id="functions-cp-rain-from-a-roof" label="functions-cp-rain-from-a-roof">
 			<title>Rain From a Roof</title>
 			<statement>
 				<p>
@@ -1603,7 +1603,7 @@
 			</solution>
 		</exercise>
 
-		<exercise xml:id="act-functions-from-script" label="act-functions-from-script">
+		<exercise xml:id="functions-cp-fence-panels" label="functions-cp-fence-panels">
 			<title>Fence Panels</title>
 			<statement>
 				<p>
@@ -1653,7 +1653,7 @@
 			</solution>
 		</exercise>
 
-		<exercise xml:id="act-functions-hello-greet" label="act-functions-hello-greet">
+		<exercise xml:id="functions-cp-hello-function" label="functions-cp-hello-function">
 			<title>Hello Function</title>
 			<statement>
 				<p>
