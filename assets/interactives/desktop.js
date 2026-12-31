@@ -9,6 +9,18 @@
  * A prepared command, and a file, wait for two predictions: will a result be
  * printed, and will the Workspace change?  After every command the box above
  * the panels says what changed.
+ *
+ * With `edit` the Editor holds one file that the reader can change, and there
+ * is no Files panel.  This needs machine.js.
+ *
+ *   Desktop.mount('viz-id', {
+ *     files: { 'party.m': '...' }, edit: 'party.m',
+ *     edits: [{ label: 'Rename packs', code: '...',       // a button that changes the file
+ *               needs: { packs: 6 },                      // only while the Workspace holds this
+ *               question: '...', answers: ['...'], right: 1, because: ['...'],
+ *               expect: 'rolls =\n    48\n' }],            // what the run prints, for the tests
+ *     goals: [{ text: '...', vars: { rolls: 80 } }]       // a run without leftovers that ends with these
+ *   });
  */
 var Desktop = (function () {
   'use strict';
@@ -47,8 +59,16 @@ var Desktop = (function () {
 
   function mount(id, options) {
     var session = new M.Session(), history = [], recall = 0, guess = null;
-    var files = options.files || null, open = null;
-    var goals = (options.goals || []).map(function (name) { return { text: GOALS[name][0], test: GOALS[name][1], item: el('li', null, GOALS[name][0]) }; });
+    var files = options.files || null, open = null, original = options.edit ? files[options.edit] : '';
+    var goals = (options.goals || []).map(function (goal) {
+      return typeof goal === 'string' ? { test: GOALS[goal][1], item: el('li', null, GOALS[goal][0]) } : { vars: goal.vars, item: el('li', null, Viz.rich(goal.text)) };
+    });
+    function reached(goal) {
+      if (goal.done) { return; }
+      goal.done = true;
+      goal.item.className = 'done';
+      Viz.add(goal.item, [el('span.viz-hidden', null, ' (done)')]);
+    }
 
     function panel(title, body) {
       var look = 'dt-panel dt-' + title.toLowerCase().replace(' ', '-') + (title === 'Files' ? '-panel' : '');
@@ -81,7 +101,16 @@ var Desktop = (function () {
 
     function flag(changed) { panels.forEach(function (p) { p.flag(changed.indexOf(p) >= 0); }); }
 
-    function print(text, kind) { log.appendChild(el('div' + (kind ? '.' + kind : ''), null, text || '\u00a0')); }
+    var tail = null;             // a line that fprintf has not finished
+    function print(text, kind, unfinished) {
+      var line = el((tail ? 'span' : 'div') + (kind ? '.' + kind : ''), null, text || '\u00a0');
+      (tail || log).appendChild(line);
+      tail = unfinished ? tail || line : null;
+    }
+    function wipe() {
+      log.textContent = '';
+      tail = null;
+    }
 
     // Put a command at the prompt and ask for two predictions.  The second
     // answer runs it.
@@ -114,6 +143,11 @@ var Desktop = (function () {
         recall = history.length;
       }
       print('>> ' + line, 'typed');
+      if (options.edit) {
+        var file = line.trim().replace(/;$/, ''), isFile = M.has(files, file + '.m') && !M.has(session.vars, file);
+        run(isFile ? files[file + '.m'] : line, isFile ? file : '', line);
+        return;
+      }
       if (ran) {
         report(line, runLines(files[ran]), true);
         return;
@@ -130,7 +164,7 @@ var Desktop = (function () {
       text.split('\n').some(function (line) {
         var out = session.run(line);
         out.events.forEach(function (e) {
-          if (e.type === 'clc') { log.textContent = ''; }
+          if (e.type === 'clc') { wipe(); }
           (e.lines || []).forEach(function (l) { print(l); });
         });
         all.events = all.events.concat(out.events);
@@ -183,11 +217,7 @@ var Desktop = (function () {
       drawWorkspace(stored.filter(function (e) { return e.old !== e.value; }).map(function (e) { return e.name; }));
       flag(changed);
       goals.forEach(function (g) {
-        if (!g.done && g.test(events, session.vars, line, ran, out.error)) {
-          g.done = true;
-          g.item.className = 'done';
-          Viz.add(g.item, [el('span.viz-hidden', null, ' (done)')]);
-        }
+        if (g.test && g.test(events, session.vars, line, ran, out.error)) { reached(g); }
       });
       log.scrollTop = log.scrollHeight;
     }
@@ -204,12 +234,93 @@ var Desktop = (function () {
       })));
     }
 
-    function drawWorkspace(fresh) {
+    /* ---------- one file that the reader can change ---------- */
+
+    // The text of a run.  It may end in the middle of a line.
+    function write(text, kind) {
+      text.split('\n').forEach(function (line, i, all) {
+        var end = i === all.length - 1;
+        if (line || !end) { print(line, kind, end); }
+      });
+    }
+
+    // Run a file, or without a name one command.  `answer` is what to say about
+    // the reader's prediction.
+    function run(text, name, heading, answer) {
+      var before = session.vars, out = Machine.run({ code: text, name: name, vars: before });
+      var bad = out.error instanceof M.MatlabError;
+      text = out.screen.slice(0, out.screen.length - out.message.length);
+      var wiped = out.moments.some(function (m) { return m.event && m.event.type === 'clc'; });
+      if (wiped) { wipe(); }
+      write(text);
+      write(out.message, 'error');
+      log.scrollTop = log.scrollHeight;
+      session.vars = out.vars;
+
+      function names(all) { return all.map(function (n) { return '`' + n + '`'; }).join(', '); }
+      var now = Object.keys(out.vars).sort(M.byName), made = now.filter(function (n) { return !M.has(before, n); });
+      var moved = now.filter(function (n) { return M.has(before, n) && before[n] !== out.vars[n]; });
+      var gone = Object.keys(before).filter(function (n) { return !M.has(out.vars, n); });
+      var old = now.filter(function (n) { return name && out.stored.indexOf(n) < 0; });
+      var cw = [], ws = [], lines;
+      if (wiped && !text) { cw.push('the text is gone.'); }
+      if (text) { cw.push('it shows `' + text.trim().replace(/ =\n\s*/g, ' = ').split('\n').join('`, `') + '`.'); }
+      if (bad) { cw.push((cw.length ? 'Then comes ' : '') + (name && out.error.reading ? 'an error message. MATLAB reads the whole file before it runs line 1, so no line has run.' : 'an error message. ' + explain(out.error))); }
+      if (!cw.length) { cw.push('nothing was printed.'); }
+      if (made.length) { ws.push(names(made) + (made.length > 1 ? ' are' : ' is') + ' new.'); }
+      if (moved.length) { ws.push(names(moved) + ' changed.'); }
+      if (gone.length) { ws.push(names(gone) + (gone.length > 1 ? ' are' : ' is') + ' gone.'); }
+      if (!ws.length) { ws.push('no change.'); }
+      out.leftovers.forEach(function (l) {
+        if (name) { ws.push('Line ' + (l.line + 1) + ' used `' + l.name + '`, but no line above it creates `' + l.name + '`. The value ' + M.formatNumber(l.value, 'short') + ' was there before this run.'); }
+      });
+      lines = out.error && !bad ? [Viz.rich(out.error.message)] : [[el('b', null, 'Command Window: '), Viz.rich(cw.join(' '))], [el('b', null, 'Workspace: '), Viz.rich(ws.join(' '))]];
+      Viz.fill(what, answer ? el('p.viz-say.' + (answer.right ? 'good' : 'bad'), null, Viz.rich(answer.text)) : el('p', null, 'After ', el('code', null, heading)),
+        el('ul', null, lines.map(function (l) { return el('li', null, l); })));
+      drawWorkspace(out.stored.filter(function (n) { return M.has(out.vars, n) && before[n] !== out.vars[n]; }), old);
+      flag([text || bad ? commandWindow : null, made.length || moved.length || gone.length ? workspace : null]);
+      goals.forEach(function (g) {
+        if (g.vars && name && text && !out.error && !out.leftovers.length && Object.keys(g.vars).every(function (n) { return out.vars[n] === g.vars[n]; })) { reached(g); }
+      });
+    }
+
+    function runFile(answer) {
+      var name = options.edit.replace(/\.m$/, '');
+      print('>> ' + name, 'typed');
+      run(files[options.edit], name, name, answer);
+    }
+
+    // a button that changes the file, and asks before it runs
+    function change(edit) {
+      if (Object.keys(edit.needs || {}).some(function (n) { return session.vars[n] !== edit.needs[n]; })) {
+        files[options.edit] = field.value = original;
+        tell('', ['This needs the values from a run of the first version. The file is that version again.', 'Press Run ' + options.edit + ', and then this button.']);
+        return;
+      }
+      files[options.edit] = field.value = edit.code;
+      flag([editor]);
+      Viz.fill(what, Viz.quiz(edit.question, edit.answers, edit.right, edit.because, function (right, text) {
+        runFile(files[options.edit] === edit.code ? { right: right, text: text } : null);      // the reader may have changed the file
+        what.focus({ preventScroll: true });
+      }));
+      what.querySelector('button').focus({ preventScroll: true });
+    }
+
+    function restart() {
+      session = new M.Session();
+      wipe();
+      drawWorkspace([]);
+      flag([workspace, commandWindow]);
+      tell('', ['MATLAB has started again. The Workspace is empty.', 'Your file `' + options.edit + '` is still there, because it is saved on the disk.']);
+    }
+
+    function drawWorkspace(fresh, old) {
       var names = Object.keys(session.vars).sort(M.byName);
       Viz.fill(table, names.length ? el('table', null,
         el('thead', null, el('tr', null, el('th', { scope: 'col' }, 'Name'), el('th', { scope: 'col' }, 'Value'))),
         el('tbody', null, names.map(function (n) {
-          return el('tr' + (fresh.indexOf(n) >= 0 ? '.new' : ''), null, el('td', null, n), el('td', null, M.formatNumber(session.vars[n], 'short')));
+          return el('tr' + (fresh.indexOf(n) >= 0 ? '.new' : ''), null, el('td', null, n), el('td', null, M.formatNumber(session.vars[n], 'short'),
+            old && old.indexOf(n) >= 0 ? el('span.ws-tag', null, 'from before this run') : null));
         }))) : el('span.ws-empty', null, 'Empty'));
     }
 
@@ -220,25 +331,36 @@ var Desktop = (function () {
       tell('', ['**Editor:** it now shows the commands saved in `' + name + '`.', '**Command Window** and **Workspace:** no change. Opening a file does not run it.'.replace(/\*\* and \*\*/, ' and ')]);
     }
 
+    var field = options.edit ? Viz.code(el('textarea', { rows: 6, 'aria-label': 'The file ' + options.edit, oninput: function () { files[options.edit] = field.value; } })) : null;
+    if (field) { Viz.code(input); }
+
     function drawEditor() {
+      if (field) {
+        field.value = files[options.edit] = original;
+        Viz.fill(editorBody, field, el('div.viz-bar', null, Viz.button('Run ' + options.edit, function () { runFile(null); }, { 'class': 'main' }), Viz.button('Restart MATLAB', restart)));
+        return;
+      }
       Viz.fill(editorBody, open ? [el('pre', null, files[open]), el('div.viz-bar', null, Viz.button('Run ' + open, function () { predict(open.replace(/\.m$/, ''), open); }, { 'class': 'main' }))] :
         el('span.ws-empty', null, 'No file is open. Choose one in the Files panel.'));
     }
 
     function reset() {
       session = new M.Session();
-      log.textContent = '';
+      wipe();
       input.value = '';
       open = null;
       drawWorkspace([]);
       if (files) { drawEditor(); }
       flag([]);
-      tell('', ['Press one of the buttons, or type a command after `>>` and press Enter.', 'This box then tells you what changed.']);
+      tell('', field ? ['Press Run ' + options.edit + '. This box then tells you what changed.', 'You can change the file, and you can type commands after `>>`.'] :
+        ['Press one of the buttons, or type a command after `>>` and press Enter.', 'This box then tells you what changed.']);
     }
 
     Viz.mount(id, function (root) {
-      var typed = el('div.viz-choices', { role: 'group', 'aria-label': 'Commands to try' }, el('span.viz-choices-label', null, 'Commands:'),
-        options.commands.map(function (c) { return el('button.mono', { type: 'button', onclick: function () { predict(c); } }, c); }));
+      var typed = options.commands ? el('div.viz-choices', { role: 'group', 'aria-label': 'Commands to try' }, el('span.viz-choices-label', null, 'Commands:'),
+        options.commands.map(function (c) { return el('button.mono', { type: 'button', onclick: function () { predict(c); } }, c); })) :
+        el('div.viz-choices', { role: 'group', 'aria-label': 'Change the file' }, el('span.viz-choices-label', null, 'Change the file:'),
+          options.edits.map(function (e) { return Viz.button(e.label, function () { change(e); }); }));
       if (files) {
         Viz.fill(fileList, Object.keys(files).map(function (name) { return el('button.mono', { type: 'button', onclick: function () { openFile(name); } }, name); }));
       }
@@ -246,7 +368,7 @@ var Desktop = (function () {
         typed,
         what,
         el('div.dt', null,
-          el('div.dt-side', null, files ? filePanel : null, workspace),
+          el('div.dt-side', null, files && !field ? filePanel : null, workspace),
           el('div.dt-main', null, files ? editor : null, commandWindow)),
         goals.length ? [el('p.viz-label', { style: 'margin-top:12px' }, 'Can you do these?'), el('ul.goals', null, goals.map(function (g) { return g.item; }))] : null,
         el('div.viz-bar', null, Viz.button('Start over', reset))

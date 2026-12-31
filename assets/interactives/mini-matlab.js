@@ -3,7 +3,9 @@
  * A very small MATLAB-like interpreter for the book's interactives. It knows
  * numbers, variables, arithmetic, a few functions, and a few commands: what
  * Chapter 1 teaches, and nothing else. When it does not know something it says
- * so, instead of guessing.
+ * so, instead of guessing. With `more` switched on it also reads text in
+ * quotes and square brackets on the left of `=`, which machine.js needs for
+ * scripts and functions.
  *
  * Every piece of an expression remembers where it stands in the source text,
  * so that an interactive can highlight it.
@@ -73,6 +75,8 @@ var MiniMatlab = (function () {
     'max mean median min mode more nchoosek now nthroot num2str numel ones open pause perms plot power primes print ' +
     'prod pwd quit rad2deg rand randi realmax realmin rng run save sec sind single sinh size sort std string sum tand ' +
     'tanh tic title toc true type var ver version which width zeros').split(' ');
+  // MATLAB has these too, but they are good variable names, so names.js does not warn about them
+  var UNITS = ['days', 'hours', 'milliseconds', 'minutes', 'seconds', 'years'];
 
   /* ---------- errors ---------- */
 
@@ -86,7 +90,7 @@ var MiniMatlab = (function () {
   function Unsupported(message) { this.message = message; }
 
   function unknown(name, asCommand) {
-    return LEFT_OUT.indexOf(name) < 0 ? new MatlabError("Unrecognized function or variable '" + name + "'.") :
+    return LEFT_OUT.concat(UNITS).indexOf(name) < 0 ? new MatlabError("Unrecognized function or variable '" + name + "'.") :
       new Unsupported('MATLAB has its own `' + name + '`, but this practice window does not. Try it in MATLAB.' +
         (asCommand ? '' : ' If you meant a variable, store a value in it first.'));
   }
@@ -94,13 +98,23 @@ var MiniMatlab = (function () {
   var MSG = {
     invalid: 'Invalid expression. Check for missing multiplication operator, missing or unbalanced delimiters, or other syntax error. To construct matrices, use brackets instead of parentheses.',
     delimiter: 'Invalid expression. When calling a function or indexing a variable, use parentheses. Otherwise, check for mismatched delimiters.',
+    text: 'Character vector is not terminated properly.',
+    string: 'String is not terminated properly.',
     equals: "Incorrect use of '=' operator. Assign a value to a variable using '=' and compare values for equality using '=='.",
     character: 'Invalid text character. Check for unsupported symbol, invisible character, or pasting of non-ASCII characters.'
   };
 
+  /* ---------- text ---------- */
+
+  // 'Ana' is a plain JavaScript string, and "Ana" is one of these.  MATLAB
+  // shows each with its own quotes.
+  function Quoted(text) { this.text = text; }
+  function isText(x) { return typeof x === 'string' || x instanceof Quoted; }
+  function textOf(x) { return x instanceof Quoted ? x.text : x; }
+
   /* ---------- tokens ---------- */
 
-  function tokenize(src) {
+  function tokenize(src, more) {
     var out = [], i = 0, m;
     if (/^\s*>/.test(src)) { throw new Unsupported('MATLAB prints the `>>` for you. Type only what comes after it.'); }
     while (i < src.length) {
@@ -111,6 +125,19 @@ var MiniMatlab = (function () {
         out.push({ t: 'num', text: m[0], v: parseFloat(m[0]), s: i, e: i + m[0].length });
       } else if ((m = /^[A-Za-z][A-Za-z0-9_]*/.exec(rest))) {
         out.push({ t: 'name', text: m[0], s: i, e: i + m[0].length });
+      } else if (more && c === "'" && out.length && out[out.length - 1].e === i && /^(name|num|\)|\])$/.test(out[out.length - 1].t)) {
+        throw new Unsupported("This practice window does not know `'` right after a name or a number. Text in quotes starts after `(`, `,`, or `=`.");
+      } else if (more && c === "'") {
+        m = /^'((?:[^']|'')*)'/.exec(rest);       // two quotes inside make one
+        if (!m) { throw new MatlabError(MSG.text, 'Error:', i); }
+        out.push({ t: 'text', text: m[0], v: m[1].replace(/''/g, "'"), s: i, e: i + m[0].length });
+      } else if (more && c === '"') {
+        m = /^"((?:[^"]|"")*)"/.exec(rest);
+        if (!m) { throw new MatlabError(MSG.string, 'Error:', i); }
+        out.push({ t: 'text', text: m[0], v: new Quoted(m[1].replace(/""/g, '"')), s: i, e: i + m[0].length });
+      } else if (more && '[]~'.indexOf(c) >= 0 && !/^~=/.test(rest)) {
+        m = [c];
+        out.push({ t: c, text: c, s: i, e: i + 1 });
       } else if ((m = /^(==|~=|<=|>=|&&|\|\||\.\*|\.\/|\.\^|<|>|&|\||~|\[|\]|\{|\}|:|'|"|!|@|\\|\.\.\.|\.)/.exec(rest))) {
         throw new Unsupported('This practice window does not know `' + m[0] + '`. Try that one in MATLAB.');
       } else if ('+-*/^(),;='.indexOf(c) >= 0) {
@@ -176,6 +203,11 @@ var MiniMatlab = (function () {
         p++;
         return { k: 'num', v: t.v, text: t.text, s: t.s, e: t.e };
       }
+      if (t.t === 'text') {
+        p++;
+        return { k: 'text', v: t.v, s: t.s, e: t.e };
+      }
+      if (t.t === '[' || t.t === ']' || t.t === '~') { throw new Unsupported('This practice window does not know `' + t.t + '` there. Try that one in MATLAB.'); }
       if (t.t === 'name') {
         p++;
         if (!is('(') || tokens[p].s < t.e) { return { k: 'name', name: t.text, s: t.s, e: t.e }; }
@@ -208,6 +240,7 @@ var MiniMatlab = (function () {
   }
 
   function apply(op, a, b) {
+    if (isText(a) || isText(b)) { throw new Unsupported('This practice window does no arithmetic with text. In MATLAB the result would surprise you: it uses a number code for each letter.'); }
     switch (op) {
       case '+': return a + b;
       case '-': return a - b;
@@ -226,15 +259,18 @@ var MiniMatlab = (function () {
     if (args.length < f[1]) { throw new MatlabError('Not enough input arguments.', 'Error using ' + name); }
     if (name === 'round' && args.length === 2) { throw new Unsupported('This practice window knows `round` with one input only. Try that one in MATLAB.'); }
     if (args.length > f[1]) { throw new MatlabError('Too many input arguments.', 'Error using ' + name); }
+    if (args.some(isText)) { throw new Unsupported('`' + name + '` works on numbers, and this input is text.'); }
     return f[0].apply(null, args);
   }
 
   function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
 
-  function evaluate(node, vars) {
+  // `env` is for machine.js: env.read(name, node) hears of every variable that
+  // is read, and env.call(node) may run a function that the reader wrote.
+  function evaluate(node, vars, env) {
     switch (node.k) {
-      case 'num': return node.v;
-      case 'paren': return evaluate(node.x, vars);
+      case 'num': case 'text': return node.v;
+      case 'paren': return evaluate(node.x, vars, env);
       case 'words':
         if (has(vars, node.name) || has(CONSTANTS, node.name)) { throw new MatlabError(MSG.invalid, 'Error:', node.s); }
         if (has(FUNCTIONS, node.name)) { throw new Unsupported('Put the input of `' + node.name + '` in parentheses. Without them, MATLAB reads it as text, not as a number.'); }
@@ -242,24 +278,30 @@ var MiniMatlab = (function () {
         error.words = true;
         throw error;
       case 'sign':
-        var x = evaluate(node.x, vars);
+        var x = evaluate(node.x, vars, env);
+        if (isText(x)) { apply('-', x, 0); }
         return node.op === '-' ? -x : x;
       case 'bin':
-        var a = evaluate(node.l, vars);
-        return apply(node.op, a, evaluate(node.r, vars));
+        var a = evaluate(node.l, vars, env);
+        return apply(node.op, a, evaluate(node.r, vars, env));
       case 'name':
-        if (has(vars, node.name)) { return vars[node.name]; }
+        if (has(vars, node.name)) {
+          if (env) { env.read(node.name, node); }
+          return vars[node.name];
+        }
+        if (env && env.knows(node.name)) { return env.call(node); }
         if (has(CONSTANTS, node.name)) { return CONSTANTS[node.name]; }
         if (has(FUNCTIONS, node.name)) { return call(node.name, []); }
         throw unknown(node.name);
       case 'call':
+        if (env && !has(vars, node.name) && env.knows(node.name)) { return env.call(node); }
         if (has(vars, node.name) || has(CONSTANTS, node.name)) {
-          throw new Unsupported(has(FUNCTIONS, node.name) || LEFT_OUT.indexOf(node.name) >= 0 ?
+          throw new Unsupported(has(FUNCTIONS, node.name) || LEFT_OUT.indexOf(node.name) >= 0 || (env && env.knows(node.name)) ?
             '`' + node.name + '` is a variable now, and it hides the function. Type `clear ' + node.name + '` to get the function back.' :
             'There is no sign between `' + node.name + '` and the parenthesis. In algebra that means multiply, but MATLAB needs the `*`.');
         }
         if (!has(FUNCTIONS, node.name)) { throw unknown(node.name); }
-        return call(node.name, node.args.map(function (arg) { return evaluate(arg, vars); }));
+        return call(node.name, node.args.map(function (arg) { return evaluate(arg, vars, env); }));
     }
   }
 
@@ -270,6 +312,7 @@ var MiniMatlab = (function () {
   }
 
   function formatNumber(x, format) {
+    if (isText(x)) { return typeof x === 'string' ? "'" + x + "'" : '"' + x.text + '"'; }
     if (isNaN(x)) { return 'NaN'; }
     if (!isFinite(x)) { return x > 0 ? 'Inf' : '-Inf'; }
     if (x === 0) { return '0'; }
@@ -290,6 +333,7 @@ var MiniMatlab = (function () {
   // blank lines), with numbers indented the way MATLAB does it
   function displayLines(name, x, format) {
     var text = formatNumber(x, format);
+    if (isText(x)) { return [name + ' =', '    ' + text]; }
     var width = /[.e]/.test(text) ? (text.length >= 10 ? text.length + (x < 0 ? 2 : 3) : 10) : Math.max(6, text.length + 3);
     while (text.length < width) { text = ' ' + text; }
     return [name + ' =', text];
@@ -298,8 +342,8 @@ var MiniMatlab = (function () {
   /* ---------- lines and statements ---------- */
 
   // cut "a = 1; b = 2" into its statements; a comment is dropped
-  function statements(line) {
-    var tokens = tokenize(line), out = [], from = 0, depth = 0;
+  function statements(line, more) {
+    var tokens = tokenize(line, more), out = [], from = 0, depth = 0;
     function add(to, quiet) {
       if (to > from) {
         var part = tokens.slice(from, to);
@@ -308,8 +352,8 @@ var MiniMatlab = (function () {
       from = to + 1;
     }
     tokens.forEach(function (t, i) {
-      if (t.t === '(') { depth++; }
-      if (t.t === ')') { depth--; }
+      if (t.t === '(' || t.t === '[') { depth++; }
+      if (t.t === ')' || t.t === ']') { depth--; }
       if (t.t === ';' || (t.t === ',' && depth <= 0)) { add(i, t.t === ';'); }
     });
     add(tokens.length, false);
@@ -432,6 +476,7 @@ var MiniMatlab = (function () {
     MatlabError: MatlabError, Unsupported: Unsupported,
     tokenize: tokenize, parse: parse, evaluate: evaluate, apply: apply, call: call,
     statements: statements, classify: classify, has: has, byName: byName,
+    isText: isText, textOf: textOf,
     formatNumber: formatNumber, rounded: rounded, displayLines: displayLines, Session: Session
   };
 })();

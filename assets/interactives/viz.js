@@ -82,6 +82,20 @@ var Viz = (function () {
       })));
   }
 
+  // A field for code.  Phones type curly quotes, and MATLAB needs straight ones.
+  function code(input) {
+    ['autocomplete', 'autocorrect', 'autocapitalize'].forEach(function (key) { input.setAttribute(key, 'off'); });
+    input.setAttribute('spellcheck', 'false');
+    input.addEventListener('input', function () {
+      var at = input.selectionStart, text = input.value.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
+      if (text !== input.value) {
+        input.value = text;
+        input.setSelectionRange(at, at);
+      }
+    });
+    return input;
+  }
+
   // The frame does not hear about the reader's choice of dark mode and text
   // size, so copy both from the page around it.
   function followPage() {
@@ -121,5 +135,5 @@ var Viz = (function () {
     return root;
   }
 
-  return { el: el, add: add, fill: fill, button: button, rich: rich, choices: choices, quiz: quiz, mount: mount };
+  return { el: el, add: add, fill: fill, button: button, rich: rich, choices: choices, quiz: quiz, code: code, mount: mount };
 })();

@@ -86,7 +86,7 @@ body.ptx-content > div > div { aspect-ratio: auto !important; }
 .viz-choices { margin-bottom: 12px; }
 .viz-choices-label { margin-right: 4px; font-weight: 600; }
 .viz-choices button { font-size: .93em; min-height: 30px; padding: 2px 10px; }
-.viz-choices button[aria-pressed=true] {
+.viz-choices button[aria-pressed=true], .viz-bar button[aria-pressed=true] {
   border-color: var(--primary-color);
   box-shadow: inset 0 0 0 1px var(--primary-color);
   font-weight: 600;
@@ -183,6 +183,47 @@ body.ptx-content > div > div { aspect-ratio: auto !important; }
 .goals li::before { content: "☐"; position: absolute; left: 4px; }
 .goals li.done::before { content: "☑"; color: var(--viz-good); font-weight: 700; }
 
+/* a file that the reader can change */
+.dt-what .viz-ask { margin: 0; padding: 0; border: 0; }
+.viz .dt-what .viz-say { min-height: 0; margin: 0 0 4px; }
+.viz .dt-edit textarea, .cl-code textarea { display: block; width: 100%; resize: vertical; line-height: 1.5; }
+.dt-edit .viz-bar { margin-top: 8px; }
+.dt td .ws-tag { display: block; margin-left: 0; }
+
+/* ---------- calls.js ---------- */
+
+.cl-code { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.cl-spaces { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 10px; }
+.cl-panel { min-width: 0; border: 2px solid var(--knowl-border-color); border-radius: 6px; overflow: hidden; background: var(--code-background); }
+.cl-theirs { border-style: dashed; }
+.cl-theirs.on { border-color: var(--viz-now); }
+.cl-panel .tr-code { border: 0; border-radius: 0; }
+.cl-spaces .dt-body { min-height: 96px; }
+.viz .cl-log { padding: 6px 0; min-height: 96px; }
+.cl-log li { padding: 3px 8px 3px 4px; border-left: 4px solid transparent; overflow-wrap: anywhere; white-space: pre-wrap; }
+.cl-log li.now { border-left-color: var(--viz-now); background: var(--viz-now-back); }
+.cl-log li.later { opacity: .6; }
+.viz .cl-log pre { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; white-space: pre-wrap; line-height: 1.35; }
+.cl-log .error, .pr-out .error { color: var(--viz-bad); }
+.cl-wait { margin-left: 8px; font-family: "Open Sans", Arial, sans-serif; font-size: .8em; font-weight: 700; color: var(--viz-now); }
+.viz.cl .viz-say { min-height: 4.4em; }
+
+/* ---------- printer.js ---------- */
+
+.viz .pr-line { align-items: flex-start; border: 0; padding: 0; }
+.pr-line .mono { padding-top: 6px; }
+.pr-line textarea { flex: 1 1 auto; min-width: 0; resize: none; overflow: hidden; line-height: 1.4; }
+.pr-result > .viz-label:first-child { margin-top: 10px; }
+.viz .viz-ask textarea { display: block; width: 100%; margin-bottom: 8px; resize: vertical; }
+.viz-ask .viz-choices { margin-bottom: 0; }
+.viz pre.pr-out { margin: 0 0 10px; padding: 6px 8px; border: 1px solid var(--knowl-border-color); border-radius: 5px; background: var(--code-background); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.4; }
+.pr-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.pr-piece { padding: 2px 6px; border: 1px solid var(--knowl-border-color); border-radius: 4px; font-family: Inconsolata, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pr-piece small { display: block; font-size: .8em; opacity: .8; }
+.pr-piece.slot { border: 2px solid var(--viz-now); background: var(--viz-now-back); font-weight: 700; }
+.pr-piece.line { border-style: dashed; }
+.pr-piece.none { border: 2px dashed var(--viz-bad); }
+
 /* ---------- names.js, display.js ---------- */
 
 .nm-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -220,6 +261,11 @@ body.ptx-content > div > div { aspect-ratio: auto !important; }
   .tr-right { order: 6; margin-top: 12px; }
   .tr-ws { min-height: 0; }
   .viz pre.tr-out { height: 52px; }
+
+  /* calls: the two workspaces stay side by side */
+  .cl-code { grid-template-columns: minmax(0, 1fr); }
+  .cl-spaces { gap: 6px; }
+  .viz .cl-log { min-height: 0; }
 
   .dt, .dt-side, .dt-main { display: flex; flex-direction: column; gap: 8px; }
   .dt-side, .dt-main { display: contents; }

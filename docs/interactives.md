@@ -7,10 +7,12 @@ The book's interactives are small programs in `assets/interactives/`. They run i
 | `tracer.js` | Steps through a program line by line and predicts what changes | Changing a Variable |
 | `precedence.js` | Chooses which operation goes first | Using the Command Window |
 | `display.js` | Compares the stored number with the displayed one | What the Screen Shows |
-| `desktop.js` | Runs commands and predicts what the Workspace and the screen do | MATLAB Desktop, What the Screen Shows |
+| `desktop.js` | Runs commands, or a script that can be changed, and predicts what the Workspace and the screen do | MATLAB Desktop, What the Screen Shows, Order, Clear, and Errors |
 | `names.js` | Decides whether a variable name is valid | Creating and Using Variables |
+| `printer.js` | Predicts the exact text that an `fprintf` command prints | Reporting with fprintf |
+| `calls.js` | Steps through a function call and watches two workspaces | What Happens During a Call, Returning and Printing, More Than One Output |
 
-All of them use `mini-matlab.js`, a small interpreter, and `viz.js` and `viz.css`, which hold the shared parts. The interpreter knows what Chapter 1 teaches: numbers, variables, arithmetic, a few functions, `clear`, `clc`, and `format`. It has no arrays, strings, comparisons, or loops. Later chapters need it to grow first.
+All of them use `mini-matlab.js`, a small interpreter, and `viz.js` and `viz.css`, which hold the shared parts. The interpreter knows numbers, text in quotes, variables, arithmetic, a few functions, `clear`, `clc`, and `format`. `machine.js` adds what Chapter 2 needs: script files, functions with their own workspaces, `fprintf`, and `disp`. There are no arrays, comparisons, or loops yet. Later chapters need the interpreter to grow first.
 
 ## Putting one in a page
 
@@ -30,7 +32,8 @@ All of them use `mini-matlab.js`, a small interpreter, and `viz.js` and `viz.css
 ```
 
 - The first argument of `mount` is the `xml:id` of the `<slate>`.
-- Keep the order of the files in `source`: `mini-matlab.js`, then `viz.js`, then the one you want.
+- Keep the order of the files in `source`: `mini-matlab.js`, then `machine.js` if it is needed, then `viz.js`, then the one you want.
+- `printer.js` and `calls.js` always need `machine.js`. `desktop.js` needs it when the reader can change the file.
 - Write `&lt;` and `&amp;` inside `<script>`.
 - The comment at the top of each file lists its settings.
 - Put the interactive in a `<paragraphs>` block. It then takes no number, so the numbers of figures and examples do not change.
@@ -46,4 +49,4 @@ This repository is public. A ready-made program, expression, or file must not co
 node scripts/test_interactives.js
 ```
 
-The tests cover the interpreter, the order of operations, and the settings of every interactive in the source. Run them after a change to `assets/interactives/` or to a `<script>` in the book.
+The tests cover the interpreter, the order of operations, and the settings of every interactive in the source. In `calls.js`, `printer.js`, and an editable `desktop.js`, each ready-made program carries `expect`, the text that MATLAB prints, and the tests compare it with what the interpreter does. Their questions follow one rule: the reply to the right answer begins with `Right`, and no other reply does. The tests use it to check `right`. Run them after a change to `assets/interactives/` or to a `<script>` in the book.

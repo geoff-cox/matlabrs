@@ -1,6 +1,7 @@
 /* Tests for the book's interactives.  Run with: node scripts/test_interactives.js
  *
- * 1. The small MATLAB interpreter: values, displays, and error messages.
+ * 1. The small MATLAB interpreter: values, displays, and error messages, for
+ *    single commands and for files with functions and fprintf.
  * 2. The order-of-operations stepper: every accepted order gives the same value.
  * 3. The settings in the book's source: every ready-made program, expression,
  *    and command does what the page around it says.
@@ -11,10 +12,12 @@ const root = path.join(__dirname, '..'), folder = path.join(root, 'assets/intera
 
 global.document = { getElementById() {}, createElement() { return {}; } };
 global.window = {};
-global.Viz = { el() {} };
+global.Viz = { el() {}, code(field) { return field; } };
 const load = name => require(path.join(folder, name + '.js'));
 const M = global.MiniMatlab = load('mini-matlab');
+const Machine = global.Machine = load('machine');
 const Precedence = load('precedence'), Tracer = load('tracer'), Names = load('names'), Display = load('display'), Desktop = load('desktop');
+const Calls = load('calls'), Printer = load('printer');
 
 const value = text => M.evaluate(M.parse(M.tokenize(text)), {});
 let checks = 0;
@@ -67,6 +70,56 @@ const typed = code => Object.keys(Tracer.lastChange(Tracer.record(code.split('\n
 same(typed('n = 7;\nn = n + 1'), ['2'], 'a typed program gets a question');
 same(typed('x = 4;\ny = 7;\nx = y;\ny = x;'), ['3'], 'the question is about the last line that changes a value');
 same(typed('x = 5\nx = 6, y = 7'), [], 'a line with two commands gets no question');
+
+// files, functions, and fprintf
+const run = (code, more) => Machine.run(Object.assign({ code }, more));
+const printed = text => run(text).screen;
+Object.entries({
+  "fprintf('Row %i, seat %i\\n', 7, 12)": 'Row 7, seat 12\n',
+  "fprintf('%i\\n', 4.5)": '4.500000e+00\n',
+  "fprintf('%i of %i', 5)": '5 of ',
+  "fprintf('%i s\\n', 58, 61)": '58 s\n61 s\n',
+  "fprintf('%i%%\\n', 80)": '80%\n',
+  "fprintf('%8.2f|\\n', 3.14159)": '    3.14|\n',
+  "fprintf('%g %g\\n', 0.5, 2)": '0.5 2\n',
+  "fprintf('%.1f %.1f\\n', 0.25, 0.35)": '0.2 0.3\n',
+  "name = 'Ana'; fprintf('Hi, %s!\\n', name)": 'Hi, Ana!\n',
+  "fprintf('It''s %i\\n', 6)": "It's 6\n",
+  "fprintf('%.2i %E\\n', 5, 2.5)": '05 2.500000E+00\n',
+  "fprintf('%.2f\\n', 1e25)": '10000000000000000905969664.00\n',
+  "disp('done')": 'done\n',
+  'name = "Ana"': 'name =\n    "Ana"\n\n'.slice(0, -1)
+}).forEach(([code, want]) => same(printed(code), want, code));
+
+const files = {
+  'plan.m': 'function nights = plan(pages)\n    pages = pages - 30;\n    nights = pages / 20;\nend',
+  'split.m': 'function [h, m] = split(t)\n    h = floor(t / 60);\n    m = mod(t, 60);\nend',
+  'tell.m': "function tell(n)\n    fprintf('%i\\n', n)\nend",
+  'slip.m': 'function fee = slip(n)\n    Fee = 2 * n;\nend',
+  'outer.m': 'function y = outer(x)\n    y = plan(x) + 1;\nend',
+  'loop.m': 'function y = loop(x)\n    y = loop(x);\nend'
+};
+same(run('pages = 90;\nn = plan(pages);', { files }).vars, { pages: 90, n: 3 }, 'a function changes its own copy');
+same(run('[a, b] = split(135); x = split(135); [~, y] = split(75);', { files }).vars, { a: 2, b: 15, x: 2, y: 15 });
+same(run('outer(90);', { files }).vars, { ans: 4 }, 'a function calls another one');
+Object.entries({
+  'plan()': 'Not enough input arguments.', 'plan(1, 2)': 'Too many input arguments.', '[a, b] = plan(9)': 'Too many output arguments.',
+  'x = tell(3)': 'Too many output arguments.', 'plam(9)': "Unrecognized function or variable 'plam'."
+}).forEach(([code, want]) => same(run(code, { files }).error.message, want, code));
+same(run('x = slip(3)', { files }).message, 'Output argument "fee" (and possibly others) not assigned a value in the execution with "slip" function.\n');
+[["x = 4;\nx'"], ['plan = 5;\nplan(9)'], ['function y = f(x)'], ['loop(1)'], ["fprintf('Row %i\\n')"], ["fprintf('%i\\n', 'Ana')"], ["n = 'Ana';\nwhos"]].forEach(([code]) => {
+  checks++;
+  assert(run(code, { files }).error instanceof M.Unsupported, code + ' must not be reported as an error text of MATLAB');
+});
+
+same(run('a = 4;\nb = 2a').vars, { a: 4 }, 'at the prompt, the commands before a mistake have run');
+same(run('a = 4;\nb = 2a', { name: 'party' }).vars, {}, 'in a file, nothing runs');
+const left = run('boxes = 10;\nrolls = packs * 8', { name: 'party', vars: { packs: 6 } });
+same([left.leftovers, left.stored], [[{ name: 'packs', line: 1, value: 6 }], ['boxes', 'rolls']]);
+same(run('x = depth', { name: 'pool' }).message, "Unrecognized function or variable 'depth'.\n\nError in pool (line 1)\nx = depth\n");
+same(Printer.compare('Row 7, seat 12', 'Row 7, seat 12\n'), null);
+checks++;
+assert(Printer.compare('Row 12, seat 7', 'Row 7, seat 12\n'));
 
 /* ---------- 2. the stepper ---------- */
 
@@ -135,9 +188,44 @@ const TESTS = {
   },
   Desktop(o, where) {
     Object.values(o.files || {}).forEach(code => { checks++; assert(!lastError(code), where + ', a file has an error'); });
-    (o.goals || []).forEach(name => { checks++; assert(M.has(Desktop.GOALS, name), where + ' has no goal ' + name); });
+    (o.goals || []).forEach(goal => { checks++; assert(goal.vars || M.has(Desktop.GOALS, goal), where + ' has no goal ' + goal); });
+    if (o.edit) {                // press the buttons from left to right
+      const name = o.edit.replace(/\.m$/, '');
+      let vars = run(o.files[o.edit], { name }).vars;
+      o.edits.forEach(e => {
+        const out = run(e.code, { name, vars });
+        checks++;
+        assert(Object.entries(e.needs || {}).every(([n, v]) => vars[n] === v), where + ', ' + e.label);
+        question(e, where);
+        same(out.screen, e.expect, where + ', ' + e.label);
+        vars = out.vars;
+      });
+      return;
+    }
     const session = new M.Session(), failing = o.commands.filter(line => session.run(line).error);
     same(failing, FAILING[where] || [], where + ', commands that fail when they run from left to right');
+  },
+  Calls(o, where) {
+    o.programs.forEach(p => {
+      const made = Calls.steps(p), here = where + ', ' + p.title;
+      same([made.run.screen, made.run.vars], [p.expect.screen, p.expect.vars], here);
+      question(p.ask, here);
+      checks += 2;
+      assert(Calls.find(made.steps, p.ask.before) > 0, here + ' has no step ' + p.ask.before);
+      assert((p.file + '\n' + p.commands).split('\n').every(l => l.length <= 32), here + ' has a line that is too long for a phone');
+    });
+  },
+  Printer(o, where) {
+    o.examples.forEach(e => {
+      const out = Printer.run(e.command);
+      same(out.printed && out.printed.text, e.expect, where + ', ' + e.title);
+      if (e.ask) {
+        question(e.ask, where);
+        same(e.ask.answers[e.ask.right].replace(/`/g, ''), e.expect.trim(), where + ', ' + e.title);
+      }
+      Object.keys(e.traps || {}).forEach(t => { checks++; assert(Printer.compare(t, e.expect), where + ' calls the right answer wrong'); });
+    });
+    o.goals.forEach(name => { checks++; assert(M.has(Printer.GOALS, name), where + ' has no goal ' + name); });
   },
   Names() {},
   Display(o, where) {
@@ -152,6 +240,11 @@ const TESTS = {
     });
   }
 };
+function question(q, where) {
+  checks++;
+  assert(q.because.length === q.answers.length && q.answers[q.right], where + ', the question does not fit its answers');
+  q.because.forEach((text, i) => { checks++; assert.strictEqual(/^Right\b/.test(text), i === q.right, where + ', the reply to answer ' + (i + 1) + ' does not fit `right`'); });
+}
 // the prepared commands that are meant to fail
 const FAILING = { 'viz-screen-and-workspace-slate': ['x + 2'] };
 let found = 0;
@@ -163,6 +256,8 @@ sources(path.join(root, 'source')).forEach(file => {
     found++;
     const slate = /<slate[^>]*xml:id="([^"]+)"/.exec(xml)[1];
     files.split(/\s+/).concat(/css="([^"]+)"/.exec(xml)[1]).forEach(f => { checks++; assert(fs.existsSync(path.join(root, 'assets', f)), f); });
+    checks++;
+    assert(!/\/(calls|printer)\.js/.test(files) && !/\bedit:/.test(xml) || /mini-matlab\.js interactives\/machine\.js interactives\/viz\.js/.test(files), slate + ' needs machine.js before viz.js');
     const mount = name => ({ mount(id, options) { same(id, slate, file); TESTS[name](options, slate); } });
     const kinds = Object.keys(TESTS);
     new Function(...kinds, plain(/<script>([\s\S]*?)<\/script>/.exec(xml)[1]))(...kinds.map(mount));
