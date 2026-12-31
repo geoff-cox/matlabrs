@@ -197,6 +197,7 @@ const walked = code => Paths.walk(code, 'demo');
   ["coin = 'dime';\nif strcmp(coin, 'dime')\n  disp('yes')\nend", 'yes\n', { 3: "strcmp('dime', 'dime')` is true" }],
   ["x = -2;\nif x^2 == 4\n  disp('a')\nelse\n  disp('b')\nend", 'a\n', { 3: '(-2)^2 == 4` is true' }],
   ['t = -5;\nif t > 3\n  disp(1)\nend', '', { 3: '`-5 > 3` is false' }],
+  ['x = 0.1 + 0.2;\nif x == 0.3\n  disp(1)\nelse\n  disp(2)\nend', '     2\n', { 3: '`x == 0.3` is false' }],
   ['x = 5;\nif x > 3 | y\n  disp(1)\nend', '     1\n', { 3: 'is true' }],
   ['x = 5;\nif x < 3 & y > 1\n  disp(1)\nend\ndisp(2)', '     2\n', { 3: 'is false', 5: 'below `end`' }],
   ['x = 7;\nif x > 9\n  disp(1)\nelse if x > 8\n  disp(2)\nend\nend', '', { 3: '7 > 9` is false', 5: '7 > 8` is false' }],
@@ -220,6 +221,8 @@ const walked = code => Paths.walk(code, 'demo');
 ["{6 7}", "{'a' 'b'}", '{6 -7}'].forEach(list => { checks++; assert(/Put commas/.test(walked('x = 6;\nswitch x\n  case ' + list + '\n    disp(1)\nend').run.error.message), list); });
 ['{6, -7}', '{6 - 7, 2}', '{6-7}', "{'a', 'b'}", '{mod(7, 4), 2}'].forEach(list => same(walked('x = 1;\nswitch x\n  case ' + list + '\n    disp(1)\nend').run.error, null, list));
 
+['if (x > 3) disp(1), end', 'if (x > 3) y = 1; end', 'if (x > 3) disp(1)\nend', 'if x > 9\n  disp(1)\nelseif (x > 3) disp(2)\nend'].forEach(code => { checks++; assert(/on a line of its own/.test(walked('x = 4;\n' + code).run.error.message), code); });
+
 // NumberLine: reasons that are true
 [
   ['4 <= x <= 6', 0, 'Look at x = 0. `4 <= 0` is false. That counts as 0. Then MATLAB asks `0 <= 6`, and that is true. For a range, write `x` in both comparisons and join them with `&`.'],
@@ -230,7 +233,7 @@ const walked = code => Paths.walk(code, 'demo');
   ['x > 6', 7, 'Look at x = 7. `7 > 6` is true.'],
   ['x', 7, 'Look at x = 7. `7` counts as true.'],
 ].forEach(([text, x, want]) => { const got = NumberLine.why(text, NumberLine.read(text), x); checks++; assert(got.startsWith(want), got); });
-[['>= 4', 'Put `x` in front'], ['x != 4', '`~=`'], ['>> x > 3', 'prints the `>>`']].forEach(([text, want]) => {
+[['>= 4', 'Put `x` in front'], ['~= 5', 'Put `x` in front'], ['x != 4', '`~=`'], ['>> x > 3', 'prints the `>>`']].forEach(([text, want]) => {
   checks++;
   assert.throws(() => NumberLine.read(text), err => err.message.includes(want), text);
 });

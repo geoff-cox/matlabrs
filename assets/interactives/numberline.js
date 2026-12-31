@@ -23,7 +23,7 @@ var NumberLine = (function () {
   // Read a condition with x.  Throws what to tell the reader.
   function read(text) {
     var tokens = M.tokenize(text), tree;
-    if (tokens.length && /^[<>=]/.test(tokens[0].t)) { throw new M.Unsupported('Put `x` in front of the `' + tokens[0].t + '`.'); }
+    if (tokens.length && /^(~=|[<>=])/.test(tokens[0].t)) { throw new M.Unsupported('Put `x` in front of the `' + tokens[0].t + '`.'); }
     if (!tokens.length) { throw new M.Unsupported('Type a condition with `x` first.'); }
     tree = M.parse(tokens);
     if (tokens.some(function (t) { return t.t === 'name' && t.text !== 'x' && !M.has(M.CONSTANTS, t.text) && !M.has(M.FUNCTIONS, t.text); })) { throw new M.Unsupported('Use only `x` and numbers here.'); }
@@ -55,8 +55,8 @@ var NumberLine = (function () {
   function isCompare(node) { return node.k === 'bin' && /[<>=]/.test(node.op); }
   function isChain(node) { return isCompare(node) && (isCompare(bare(node.l)) || isLogic(bare(node.l))); }
 
-  // why the answer for this x is what it is
-  function why(text, tree, x) {
+  // why the answer for this x is what it is; `more` goes before the advice
+  function why(text, tree, x, more) {
     var top = bare(tree), end = at(tree, x) ? 'true' : 'false', says = [], chain = '', odd = false;
     function code(n) { return '`' + put(text.slice(n.s, n.e), x) + '`'; }
     function word(n) { return at(n, x) ? 'true' : 'false'; }
@@ -85,7 +85,7 @@ var NumberLine = (function () {
     }
     say(tree);
     if (isLogic(top)) { says.push('So the whole condition is ' + end); } else if (!says.length) { says.push(code(tree) + ' counts as ' + end); } else if (odd) { says.push('The whole condition is ' + end); }
-    return 'Look at x = ' + x + '. ' + says.join('. ') + '.' + chain;
+    return 'Look at x = ' + x + '. ' + says.join('. ') + '.' + (more || '') + chain;
   }
 
   function mount(id, options) {
@@ -167,7 +167,7 @@ var NumberLine = (function () {
       have = solve(tree, xs);
       wrong = xs.filter(function (x) { return (want.indexOf(x) >= 0) !== (have.indexOf(x) >= 0); });
       Viz.fill(rows, table(text, tree, wrong));
-      if (wrong.length) { message('bad', why(text, tree, wrong[0]) + ' It should be ' + (want.indexOf(wrong[0]) >= 0 ? 'true' : 'false') + '.'); return; }
+      if (wrong.length) { message('bad', why(text, tree, wrong[0], ' It should be ' + (want.indexOf(wrong[0]) >= 0 ? 'true' : 'false') + '.')); return; }
       done('Right. ', true);
     }
 

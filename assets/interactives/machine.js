@@ -222,13 +222,24 @@ var Machine = (function () {
   function load(code, name, from) {
     var file = { name: name, lines: code.replace(/\s+$/, '').split('\n'), body: [], functions: {}, first: null }, inside = null, line = 0, open = [];
 
+    // `if (x > 3) disp(1)` is MATLAB, but here every command has its own line
+    function alone(tokens, word) {
+      var depth = 0;
+      tokens.forEach(function (t, i) {
+        if (t.t === '(') { depth++; }
+        if (t.t === ')') { depth--; }
+        if (i && !depth && t.t === 'name' && /^(num|name|text|\))$/.test(tokens[i - 1].t)) { throw helpful('Put the command after the condition on a line of its own, below the `' + word + '`.'); }
+      });
+      return tokens;
+    }
+
     // if, elseif, else, switch, case, otherwise, and the `end` of a block
     function block(st, i) {
       var word = st.tokens[0].text, rest = st.tokens.slice(1), top = open[open.length - 1], arm, made;
       if (word === 'if' || word === 'switch') {
         made = { kind: word, arms: [], s: st.s, e: st.e, at: st.s, from: i };
         if (word === 'if') {
-          made.arms.push({ word: word, line: i, test: M.parse(rest), body: [] });
+          made.arms.push({ word: word, line: i, test: M.parse(alone(rest, word)), body: [] });
         } else {
           made.on = M.parse(rest);
         }
@@ -245,7 +256,7 @@ var Machine = (function () {
       if (!top || (top.kind === 'if') !== /^else/.test(word)) { throw illegal(st.tokens[0]); }
       if (top.arms.some(function (a) { return a.word === 'else' || a.word === 'otherwise'; })) { throw illegal(st.tokens[0]); }
       arm = { word: word, line: i, body: [] };
-      if (word === 'elseif') { arm.test = M.parse(rest); }
+      if (word === 'elseif') { arm.test = M.parse(alone(rest, word)); }
       if (word === 'else') { arm.test = null; }
       if (word === 'case') { arm.values = values(rest); }
       if (word === 'otherwise') { arm.values = null; }

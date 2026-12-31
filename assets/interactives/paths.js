@@ -81,6 +81,7 @@ var Paths = (function () {
       var next = all[i + 1], before = all[i - 1], value = t.text;
       if (t.t === 'name' && M.has(vars, t.text) && !(next && next.t === '(')) {
         value = M.formatNumber(vars[t.text]);
+        if (typeof vars[t.text] === 'number' && isFinite(vars[t.text]) && Number(value) !== vars[t.text]) { value = t.text; }    // 0.3000 is not all of it
         if (/^-/.test(value) && (next && next.t === '^' || before && before.e > node.s && /^[-+*/^~]$/.test(before.t))) { value = '(' + value + ')'; }
       }
       out += text.slice(last, t.s) + value;

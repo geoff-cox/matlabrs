@@ -274,7 +274,7 @@
 		</p>
 
 		<p>
-			Every value in MATLAB has a <term>class</term>, which says what kind of value it is. The value in <pf>isLow</pf> has the class <c>logical</c>, and an ordinary number has the class <c>double</c>. The command <pf>whos</pf> lists your variables with their classes:
+			Every value in MATLAB has a <term>class</term>, which says what kind of value it is. The value in <pf>isLow</pf> has the class <c>logical</c>, and an ordinary number has the class <c>double</c>. Text in single quotes has the class <c>char</c>. The command <pf>whos</pf> lists your variables with their classes:
 		</p>
 
 		<pre>
@@ -659,7 +659,7 @@
 				<evaluation>
 					<evaluate>
 						<test correct="yes">
-							<strcmp>\s*((\(?\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)?|~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\))\s*&amp;{1,2}\s*(\(?\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)?|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\))|(\(?\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)?|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\))\s*&amp;{1,2}\s*(\(?\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)?|~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)))\s*;?\s*</strcmp>
+							<strcmp>((\s*((\(?\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)?|~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\))\s*&amp;{1,2}\s*(\(?\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)?|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\))|(\(?\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)?|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\))\s*&amp;{1,2}\s*(\(?\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)?|~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)))\s*;?\s*|\s*~\s*\(\s*((\(?\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)?|~\s*\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\))\s*\|{1,2}\s*(\(?\s*(x\s*==\s*5|5\s*==\s*x)\s*\)?|~\s*\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\))|(\(?\s*(x\s*==\s*5|5\s*==\s*x)\s*\)?|~\s*\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\))\s*\|{1,2}\s*(\(?\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)?|~\s*\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)))\s*;?\s*\)\s*;?\s*)|\s*\((\s*((\(?\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)?|~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\))\s*&amp;{1,2}\s*(\(?\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)?|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\))|(\(?\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)?|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\))\s*&amp;{1,2}\s*(\(?\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)?|~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)))\s*;?\s*|\s*~\s*\(\s*((\(?\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)?|~\s*\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\))\s*\|{1,2}\s*(\(?\s*(x\s*==\s*5|5\s*==\s*x)\s*\)?|~\s*\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\))|(\(?\s*(x\s*==\s*5|5\s*==\s*x)\s*\)?|~\s*\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\))\s*\|{1,2}\s*(\(?\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)?|~\s*\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)))\s*;?\s*\)\s*;?\s*)\)\s*;?\s*)</strcmp>
 							<feedback><p>Correct. Both parts have to be true.</p></feedback>
 						</test>
 						<test>
@@ -672,7 +672,7 @@
 						</test>
 						<test>
 							<strcmp>.*</strcmp>
-							<feedback><p>For which <pf>x</pf> is your condition true? Try it in the interactive.</p></feedback>
+							<feedback><p>Is your condition true for 0 and for 7? Is it false for 5 and for -3? You need two comparisons with <pf>x</pf> and an operator between them.</p></feedback>
 						</test>
 					</evaluate>
 				</evaluation>
@@ -1193,7 +1193,7 @@
 				<evaluation>
 					<evaluate>
 						<test correct="yes">
-							<strcmp>(\s*((\(?\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\))\s*&amp;{1,2}\s*(\(?\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\))|(\(?\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\))\s*&amp;{1,2}\s*(\(?\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)))\s*;?\s*|\s*~\s*\(\s*((\(?\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\))\s*\|{1,2}\s*(\(?\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\))|(\(?\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\))\s*\|{1,2}\s*(\(?\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)))\s*;?\s*\)\s*;?\s*)</strcmp>
+							<strcmp>((\s*((\(?\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\))\s*&amp;{1,2}\s*(\(?\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\))|(\(?\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\))\s*&amp;{1,2}\s*(\(?\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)))\s*;?\s*|\s*~\s*\(\s*((\(?\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\))\s*\|{1,2}\s*(\(?\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\))|(\(?\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\))\s*\|{1,2}\s*(\(?\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)))\s*;?\s*\)\s*;?\s*)|\s*\((\s*((\(?\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\))\s*&amp;{1,2}\s*(\(?\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\))|(\(?\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\))\s*&amp;{1,2}\s*(\(?\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)))\s*;?\s*|\s*~\s*\(\s*((\(?\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\))\s*\|{1,2}\s*(\(?\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\))|(\(?\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\))\s*\|{1,2}\s*(\(?\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)))\s*;?\s*\)\s*;?\s*)\)\s*;?\s*)</strcmp>
 							<feedback><p>Correct.</p></feedback>
 						</test>
 						<test>
@@ -1214,7 +1214,7 @@
 						</test>
 						<test>
 							<strcmp>.*</strcmp>
-							<feedback><p>You need two comparisons with <pf>n</pf> and an operator between them.</p></feedback>
+							<feedback><p>Try <pf>n = 5</pf>, <pf>n = 15</pf>, and <pf>n = 25</pf> in your expression. Only 15 may give true. You need two comparisons with <pf>n</pf>, joined by one operator.</p></feedback>
 						</test>
 					</evaluate>
 				</evaluation>
@@ -1234,7 +1234,7 @@
 				<evaluation>
 					<evaluate>
 						<test correct="yes">
-							<strcmp>(\s*((\(?\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\))\s*\|{1,2}\s*(\(?\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\))|(\(?\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\))\s*\|{1,2}\s*(\(?\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)))\s*;?\s*|\s*~\s*\(\s*((\(?\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\))\s*&amp;{1,2}\s*(\(?\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\))|(\(?\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\))\s*&amp;{1,2}\s*(\(?\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)))\s*;?\s*\)\s*;?\s*)</strcmp>
+							<strcmp>((\s*((\(?\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\))\s*\|{1,2}\s*(\(?\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\))|(\(?\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\))\s*\|{1,2}\s*(\(?\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)))\s*;?\s*|\s*~\s*\(\s*((\(?\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\))\s*&amp;{1,2}\s*(\(?\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\))|(\(?\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\))\s*&amp;{1,2}\s*(\(?\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)))\s*;?\s*\)\s*;?\s*)|\s*\((\s*((\(?\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\))\s*\|{1,2}\s*(\(?\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\))|(\(?\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\))\s*\|{1,2}\s*(\(?\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)))\s*;?\s*|\s*~\s*\(\s*((\(?\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\))\s*&amp;{1,2}\s*(\(?\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\))|(\(?\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\))\s*&amp;{1,2}\s*(\(?\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)?|~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)))\s*;?\s*\)\s*;?\s*)\)\s*;?\s*)</strcmp>
 							<feedback><p>Correct.</p></feedback>
 						</test>
 						<test>
