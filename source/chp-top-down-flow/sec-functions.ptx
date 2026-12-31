@@ -156,25 +156,15 @@
 		</example>
 
 		<paragraphs xml:id="functions-first-function">
-			<title>Your First Function</title>
-
+			<title>Save It, Then Call It</title>
 			<p>
-				Do these steps in MATLAB:
-				<ol>
-					<li>
-						<p>On the <q>Home</q> tab, click <q>New Script</q>, and type the four lines of <pf>inches_to_cm</pf>.</p>
-					</li>
-					<li>
-						<p>Save the file as <c>inches_to_cm.m</c>. The file name is the name in the header plus <c>.m</c>, because MATLAB finds a function by the name of its file.</p>
-					</li>
-					<li>
-						<p>Go to the Command Window and type the call <pf>inches_to_cm(10)</pf>.</p>
-					</li>
-				</ol>
+				Type a function in a new file in the Editor, as you did with a script, and save it as <c>inches_to_cm.m</c>. The file name is the name in the header plus <c>.m</c>, because MATLAB finds a function by the name of its file.
 			</p>
-
 			<p>
-				Saving the file does not run anything. The body runs when you call the function. Do not use the <q>Run</q> button here. It is for scripts, and it has no value to give to <pf>inches</pf>.
+				Saving the file does not run anything. The body runs when you call the function. Go to the Command Window and type the call <pf>inches_to_cm(10)</pf>. Do not use the <q>Run</q> button here. It is for scripts, and it has no value to give to <pf>inches</pf>.
+			</p>
+			<p>
+				<xref ref="functions-cp-first-function" text="type-global"/> at the end of this section takes you through these steps in MATLAB.
 			</p>
 		</paragraphs>
 
@@ -421,61 +411,6 @@
 			Your <pf>miles</pf> is still 100. The two variables share a name, but they are in different workspaces. The Command Window and your scripts use the <term>base workspace</term>, the one you see in the Workspace panel. A function has its own <term>private workspace</term>. MATLAB's documentation calls it the function workspace.
 		</p>
 
-		<paragraphs xml:id="functions-step-through">
-			<title>Step Through a Call</title>
-
-			<p>
-				Run each program one step at a time. Watch in which of the two workspaces a value appears, and what is left at the end.
-			</p>
-
-			<interactive xml:id="functions-viz-call" label="functions-viz-call" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
-				<shortdescription>Steps through a function call and shows your Workspace and the workspace of the function side by side.</shortdescription>
-				<slate xml:id="functions-viz-call-slate" surface="div"/>
-				<script>
-					Calls.mount('functions-viz-call-slate', {
-					  programs: [
-					    { title: 'One call',
-					      file: 'function fee = entry(people)\n    tickets = 12 * people;\n    fee = tickets + 3;\nend',
-					      commands: 'total = entry(4)',
-					      ask: { before: 'back', question: 'The body is done. Which variables will your Workspace have after the call?',
-					        answers: ['`total`', '`fee` and `total`', '`people`, `tickets`, `fee`, and `total`'], right: 0,
-					        because: ['Right. Only the value 51 comes back, and your command stores it in `total`.',
-					          '`fee` is a name inside the function. Only its value, 51, comes back.',
-					          'The function has its own workspace, and that workspace goes away.'] },
-					      after: 'Only the value 51 came back.',
-					      expect: { screen: 'total =\n    51\n', vars: { total: 51 } } },
-					    { title: 'Own copy',
-					      file: 'function nights = plan(pages)\n    pages = pages - 30;\n    nights = pages / 20;\nend',
-					      commands: 'pages = 90;\nn = plan(pages)',
-					      ask: { before: 'line 2', question: 'Line 2 of the function is next. It changes `pages` to 60. What will `pages` hold in your Workspace?',
-					        answers: ['90', '60'], right: 0,
-					        because: ['Right. The function works on its own copy.',
-					          'The function got a copy of the value. It changes its own `pages`, not yours.'] },
-					      after: 'Your `pages` still holds 90.',
-					      expect: { screen: 'n =\n     3\n', vars: { pages: 90, n: 3 } } },
-					    { title: 'Order',
-					      file: 'function n = haul(boxes, van)\n    n = ceil(boxes / van);\nend',
-					      commands: 'van = 6;\nboxes = 20;\nt = haul(van, boxes)',
-					      ask: { before: 'command 3', question: 'The next command calls `haul(van, boxes)`. What will `boxes` hold inside the function?',
-					        answers: ['20', '6'], right: 1,
-					        because: ['MATLAB goes by position, not by name. The first value, 6, goes into the first input.',
-					          'Right. The first value goes into the first input, whatever its name was outside.'] },
-					      after: 'One trip is not enough for 20 boxes in a van that holds 6. The answer is wrong, and there is no error message.',
-					      expect: { screen: 't =\n     1\n', vars: { van: 6, boxes: 20, t: 1 } } }
-					  ]
-					});
-				</script>
-			</interactive>
-
-			<p>
-				<ol>
-					<li>In <em>One call</em>, <pf>fee</pf> holds 51 just before the function ends. Why is there no <pf>fee</pf> in your Workspace afterward?</li>
-					<li>In <em>Own copy</em>, which <pf>pages</pf> does line 2 of the function change?</li>
-					<li>In <em>Order</em>, click <q>Write your own</q>, and change the last command so that <pf>t</pf> is the right number of trips.</li>
-				</ol>
-			</p>
-		</paragraphs>
-
 		<paragraphs xml:id="functions-inputs-as-expressions">
 			<title>Variables and Calculations as Inputs</title>
 
@@ -518,31 +453,132 @@
 			</p>
 		</paragraphs>
 
-		<exercise label="functions-ckpt-after-the-call">
-			<title>After the Call</title>
-			<statement>
+		<exercise label="functions-ckpt-step-through">
+			<title>Step Through a Call</title>
+
+			<introduction>
 				<p>
-					You start MATLAB and run one command, <pf>needed = trip_gallons(270, 30);</pf>. Which variables are in your Workspace?
+					Run each program one step at a time. Watch in which of the two workspaces a value appears, and what is left at the end.
 				</p>
-			</statement>
-			<choices randomize="yes">
-				<choice correct="yes">
-					<statement><p>Only <pf>needed</pf></p></statement>
-					<feedback><p>Correct. The value 9 came back, and your command stored it in <pf>needed</pf>. The names inside the function are gone.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>gallons</pf> and <pf>needed</pf></p></statement>
-					<feedback><p>The function returns the value of its output, not the variable. No <pf>gallons</pf> appears in your Workspace.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>miles</pf>, <pf>milesPerGallon</pf>, <pf>gallons</pf>, and <pf>needed</pf></p></statement>
-					<feedback><p>The first three were in the private workspace of the function, and MATLAB removed it when the function ended.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p>None, because the line ends with a semicolon</p></statement>
-					<feedback><p>The semicolon hides the output. The value is stored all the same.</p></feedback>
-				</choice>
-			</choices>
+				<interactive xml:id="functions-viz-call" label="functions-viz-call" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+					<shortdescription>Steps through a function call and shows your Workspace and the workspace of the function side by side.</shortdescription>
+					<slate xml:id="functions-viz-call-slate" surface="div"/>
+					<script>
+						Calls.mount('functions-viz-call-slate', {
+						  programs: [
+						    { title: 'One call',
+						      file: 'function fee = entry(people)\n    tickets = 12 * people;\n    fee = tickets + 3;\nend',
+						      commands: 'total = entry(4)',
+						      ask: { before: 'back', question: 'The body is done. Which variables will your Workspace have after the call?',
+						        answers: ['`total`', '`fee` and `total`', '`people`, `tickets`, `fee`, and `total`'], right: 0,
+						        because: ['Right. Only the value 51 comes back, and your command stores it in `total`.',
+						          '`fee` is a name inside the function. Only its value, 51, comes back.',
+						          'The function has its own workspace, and that workspace goes away.'] },
+						      after: 'Only the value 51 came back.',
+						      expect: { screen: 'total =\n    51\n', vars: { total: 51 } } },
+						    { title: 'Own copy',
+						      file: 'function nights = plan(pages)\n    pages = pages - 30;\n    nights = pages / 20;\nend',
+						      commands: 'pages = 90;\nn = plan(pages)',
+						      ask: { before: 'line 2', question: 'Line 2 of the function is next. It changes `pages` to 60. What will `pages` hold in your Workspace?',
+						        answers: ['90', '60'], right: 0,
+						        because: ['Right. The function works on its own copy.',
+						          'The function got a copy of the value. It changes its own `pages`, not yours.'] },
+						      after: 'Your `pages` still holds 90.',
+						      expect: { screen: 'n =\n     3\n', vars: { pages: 90, n: 3 } } },
+						    { title: 'Order',
+						      file: 'function n = haul(boxes, van)\n    n = ceil(boxes / van);\nend',
+						      commands: 'van = 6;\nboxes = 20;\nt = haul(van, boxes)',
+						      ask: { before: 'command 3', question: 'The next command calls `haul(van, boxes)`. What will `boxes` hold inside the function?',
+						        answers: ['20', '6'], right: 1,
+						        because: ['MATLAB goes by position, not by name. The first value, 6, goes into the first input.',
+						          'Right. The first value goes into the first input, whatever its name was outside.'] },
+						      after: 'One trip is not enough for 20 boxes in a van that holds 6. The answer is wrong, and there is no error message.',
+						      expect: { screen: 't =\n     1\n', vars: { van: 6, boxes: 20, t: 1 } } }
+						  ]
+						});
+					</script>
+				</interactive>
+			</introduction>
+
+			<task label="functions-ckpt-step-through-a">
+				<statement>
+					<p>
+						You start MATLAB and run one command, <pf>needed = trip_gallons(270, 30);</pf>. Which variables are in your Workspace?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>Only <pf>needed</pf></p></statement>
+						<feedback><p>Correct. The value 9 came back, and your command stored it in <pf>needed</pf>. The names inside the function are gone.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>gallons</pf> and <pf>needed</pf></p></statement>
+						<feedback><p>The function returns the value of its output, not the variable. No <pf>gallons</pf> appears in your Workspace.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>miles</pf>, <pf>milesPerGallon</pf>, <pf>gallons</pf>, and <pf>needed</pf></p></statement>
+						<feedback><p>The first three were in the private workspace of the function, and MATLAB removed it when the function ended.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>None, because the line ends with a semicolon</p></statement>
+						<feedback><p>The semicolon hides the output. The value is stored all the same.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="functions-ckpt-step-through-b">
+				<statement>
+					<p>
+						In <em>Own copy</em>, line 2 of the function is <pf>pages = pages - 30;</pf>. Which <pf>pages</pf> does it change?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>The one in the workspace of the function</p></statement>
+						<feedback><p>Correct. Your <pf>pages</pf> still holds 90 after the call.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The one in your Workspace</p></statement>
+						<feedback><p>Look at your Workspace after the call. <pf>pages</pf> still holds 90 there.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Both, because they have the same name</p></statement>
+						<feedback><p>The two variables only share a name. Each workspace has its own.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>None. A function cannot change its inputs</p></statement>
+						<feedback><p>It can change its own copy. In the function, <pf>pages</pf> went from 90 to 60.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="functions-ckpt-step-through-c">
+				<statement>
+					<p>
+						In <em>Order</em>, the call gives the wrong number of trips. Complete the command so that <pf>t</pf> is right.</p><p><pf>t = haul(</pf><fillin mode="string" answer="boxes, van" width="14"/><pf>)</pf>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<strcmp>\s*boxes\s*,\s*van\s*</strcmp>
+							<feedback><p>Correct. The boxes come first in the header, so they come first in the call. Now <pf>t</pf> is 4. To run it, click <q>Write your own</q> and change the last command.</p></feedback>
+						</test>
+						<test>
+							<strcmp>\s*van\s*,\s*boxes\s*</strcmp>
+							<feedback><p>That is the call from the example. It gives 6 to the input <pf>boxes</pf>.</p></feedback>
+						</test>
+						<test>
+							<strcmp>\s*20\s*,\s*6\s*</strcmp>
+							<feedback><p>That gives 4 trips. Now use the variables instead of the numbers.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Look at the header, <pf>function n = haul(boxes, van)</pf>. Give the two variables in that order, with a comma between them.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
 		</exercise>
 	</subsection>
 
@@ -582,48 +618,96 @@
 			The function <pf>inches_to_cm</pf> returns its result, so the rest of your command can use it. The function <pf>print_cm</pf> only shows text on the screen. It gives no value back, so there is nothing to add. In this book, a function returns its result unless the exercise asks it to print.
 		</p>
 
-		<paragraphs xml:id="functions-return-or-print">
+		<exercise label="functions-ckpt-return-or-print">
 			<title>Compare Them Step by Step</title>
 
-			<p>
-				Each program calls a function twice. Before the second command, ask yourself what the first call gave back.
-			</p>
+			<introduction>
+				<p>
+					Each program calls a function twice. Before the second command, ask yourself what the first call gave back.
+				</p>
+				<interactive xml:id="functions-viz-return-or-print" label="functions-viz-return-or-print" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+					<shortdescription>Steps through a function that prints and a function that returns its result.</shortdescription>
+					<slate xml:id="functions-viz-return-or-print-slate" surface="div"/>
+					<script>
+						Calls.mount('functions-viz-return-or-print-slate', {
+						  programs: [
+						    { title: 'Prints',
+						      file: "function tell_fee(people)\n    fee = 12 * people + 3;\n    fprintf('Fee: %i\\n', fee)\nend",
+						      commands: 'tell_fee(4)\nhalf = tell_fee(4) / 2',
+						      ask: { before: 'command 2', question: 'The first command printed 51. What will `half = tell_fee(4) / 2` do?',
+						        answers: ['Store 25.5 in `half`', 'Stop with an error'], right: 1,
+						        because: ['`tell_fee` shows 51 on the screen, but its header names no output. There is no value to divide.',
+						          'Right. The header names no output, so there is no value to divide.'] },
+						      expect: { screen: 'Fee: 51\nError using tell_fee\nToo many output arguments.\n', vars: {} } },
+						    { title: 'Returns',
+						      file: 'function fee = entry(people)\n    fee = 12 * people + 3;\nend',
+						      commands: 'entry(4);\nhalf = entry(4) / 2',
+						      ask: { before: 'back', question: 'This command ends with a semicolon and names no variable. What happens to the 51?',
+						        answers: ['It is lost', 'MATLAB stores it in `ans`'], right: 1,
+						        because: ['The semicolon only hides the output. MATLAB stores the value in `ans`.',
+						          'Right. A value came back, and no variable was named for it.'] },
+						      after: 'The second call gave 51 back to the command, so MATLAB could divide it.',
+						      expect: { screen: 'half =\n   25.5000\n', vars: { ans: 51, half: 25.5 } } }
+						  ]
+						});
+					</script>
+				</interactive>
+			</introduction>
 
-			<interactive xml:id="functions-viz-return-or-print" label="functions-viz-return-or-print" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
-				<shortdescription>Steps through a function that prints and a function that returns its result.</shortdescription>
-				<slate xml:id="functions-viz-return-or-print-slate" surface="div"/>
-				<script>
-					Calls.mount('functions-viz-return-or-print-slate', {
-					  programs: [
-					    { title: 'Prints',
-					      file: "function tell_fee(people)\n    fee = 12 * people + 3;\n    fprintf('Fee: %i\\n', fee)\nend",
-					      commands: 'tell_fee(4)\nhalf = tell_fee(4) / 2',
-					      ask: { before: 'command 2', question: 'The first command printed 51. What will `half = tell_fee(4) / 2` do?',
-					        answers: ['Store 25.5 in `half`', 'Stop with an error'], right: 1,
-					        because: ['`tell_fee` shows 51 on the screen, but its header names no output. There is no value to divide.',
-					          'Right. The header names no output, so there is no value to divide.'] },
-					      expect: { screen: 'Fee: 51\nError using tell_fee\nToo many output arguments.\n', vars: {} } },
-					    { title: 'Returns',
-					      file: 'function fee = entry(people)\n    fee = 12 * people + 3;\nend',
-					      commands: 'entry(4);\nhalf = entry(4) / 2',
-					      ask: { before: 'back', question: 'This command ends with a semicolon and names no variable. What happens to the 51?',
-					        answers: ['It is lost', 'MATLAB stores it in `ans`'], right: 1,
-					        because: ['The semicolon only hides the output. MATLAB stores the value in `ans`.',
-					          'Right. A value came back, and no variable was named for it.'] },
-					      after: 'The second call gave 51 back to the command, so MATLAB could divide it.',
-					      expect: { screen: 'half =\n   25.5000\n', vars: { ans: 51, half: 25.5 } } }
-					  ]
-					});
-				</script>
-			</interactive>
+			<task label="functions-ckpt-return-or-print-a">
+				<statement>
+					<p>
+						After <pf>tell_fee(4)</pf>, your Workspace is empty. After <pf>entry(4);</pf>, it holds <pf>ans</pf>. Why?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p><pf>entry</pf> returned the value, and <pf>tell_fee</pf> only printed it</p></statement>
+						<feedback><p>Correct. MATLAB can store a value only when one comes back.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The semicolon after <pf>entry(4)</pf> stores the value</p></statement>
+						<feedback><p>A semicolon only hides the output. The value came back because the header of <pf>entry</pf> names an output.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>tell_fee</pf> never computed a fee</p></statement>
+						<feedback><p>It did. The 51 on the screen is the fee. It stayed in the workspace of the function.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>fprintf</pf> removed the value</p></statement>
+						<feedback><p><pf>fprintf</pf> only shows a value. The variable <pf>fee</pf> went away because the function ended.</p></feedback>
+					</choice>
+				</choices>
+			</task>
 
-			<p>
-				<ol>
-					<li>After <pf>tell_fee(4)</pf>, your Workspace is empty. After <pf>entry(4);</pf>, it is not. Why?</li>
-					<li>In <em>Prints</em>, click <q>Write your own</q>. Change the header of <pf>tell_fee</pf>, and nothing else, so that the second command works.</li>
-				</ol>
-			</p>
-		</paragraphs>
+			<task label="functions-ckpt-return-or-print-b">
+				<statement>
+					<p>
+						In <em>Prints</em>, change the header of <pf>tell_fee</pf>, and nothing else, so that the second command works.</p><p><pf>function </pf><fillin mode="string" answer="fee = " width="8"/><pf>tell_fee(people)</pf>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<strcmp>\s*(fee|\[\s*fee\s*\])\s*=\s*</strcmp>
+							<feedback><p>Correct. The header now names an output, and the body already stores a value in <pf>fee</pf>. To try it, click <q>Write your own</q>.</p></feedback>
+						</test>
+						<test>
+							<strcmp>\s*\w+\s*=\s*</strcmp>
+							<feedback><p>An output needs a value. Which variable does the body store the fee in?</p></feedback>
+						</test>
+						<test>
+							<strcmp>\s*fee\s*</strcmp>
+							<feedback><p>The name is right. What stands between an output and the name of the function?</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Compare the header of <pf>entry</pf>. It names its output before the name of the function.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+		</exercise>
 
 		<paragraphs xml:id="functions-body-semicolons">
 			<title>Semicolons in the Body</title>
@@ -711,37 +795,86 @@
 			</p>
 		</paragraphs>
 
-		<paragraphs xml:id="functions-two-outputs-steps">
+		<exercise label="functions-ckpt-watch-two-outputs">
 			<title>Watch Two Values Come Back</title>
 
-			<p>
-				The function <pf>clock_time</pf> does the same calculation with shorter names. Step through both calls.
-			</p>
+			<introduction>
+				<p>
+					The function <pf>clock_time</pf> does the same calculation with shorter names. Step through both calls.
+				</p>
+				<interactive xml:id="functions-viz-two-outputs" label="functions-viz-two-outputs" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+					<shortdescription>Steps through two calls of a function with two outputs.</shortdescription>
+					<slate xml:id="functions-viz-two-outputs-slate" surface="div"/>
+					<script>
+						Calls.mount('functions-viz-two-outputs-slate', {
+						  programs: [
+						    { title: 'Two outputs',
+						      file: 'function [h, m] = clock_time(t)\n    h = floor(t / 60);\n    m = mod(t, 60);\nend',
+						      commands: '[a, b] = clock_time(135)\nx = clock_time(135)',
+						      ask: { before: 'command 2', question: 'The next command has one name on the left. What will `x` hold?',
+						        answers: ['2', '15', 'both values'], right: 0,
+						        because: ['Right. With one name on the left, you get the first output only.',
+						          'With one name on the left, you get the first output, and that is `h`.',
+						          'A name on the left takes one value. You get the first output only.'] },
+						      expect: { screen: 'a =\n     2\nb =\n    15\nx =\n     2\n', vars: { a: 2, b: 15, x: 2 } } }
+						  ]
+						});
+					</script>
+				</interactive>
+			</introduction>
 
-			<interactive xml:id="functions-viz-two-outputs" label="functions-viz-two-outputs" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
-				<shortdescription>Steps through two calls of a function with two outputs.</shortdescription>
-				<slate xml:id="functions-viz-two-outputs-slate" surface="div"/>
-				<script>
-					Calls.mount('functions-viz-two-outputs-slate', {
-					  programs: [
-					    { title: 'Two outputs',
-					      file: 'function [h, m] = clock_time(t)\n    h = floor(t / 60);\n    m = mod(t, 60);\nend',
-					      commands: '[a, b] = clock_time(135)\nx = clock_time(135)',
-					      ask: { before: 'command 2', question: 'The next command has one name on the left. What will `x` hold?',
-					        answers: ['2', '15', 'both values'], right: 0,
-					        because: ['Right. With one name on the left, you get the first output only.',
-					          'With one name on the left, you get the first output, and that is `h`.',
-					          'A name on the left takes one value. You get the first output only.'] },
-					      expect: { screen: 'a =\n     2\nb =\n    15\nx =\n     2\n', vars: { a: 2, b: 15, x: 2 } } }
-					  ]
-					});
-				</script>
-			</interactive>
+			<task label="functions-ckpt-watch-two-outputs-a">
+				<statement>
+					<p>
+						What does <pf>[~, y] = clock_time(100)</pf> store in <pf>y</pf>? <fillin mode="number" answer="40" width="6"/>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The tilde skips the hours, so <pf>y</pf> receives the minutes.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="1"/>
+							<feedback><p>That is the number of hours, the output that the tilde skips.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="100"/>
+							<feedback><p>That is the input. The function splits it into 1 hour and 40 minutes.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Split 100 minutes into hours and minutes. Then see which one <pf>y</pf> receives.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
 
-			<p>
-				Click <q>Write your own</q>, and add the command <pf>[~, y] = clock_time(100)</pf>. What will <pf>y</pf> hold?
-			</p>
-		</paragraphs>
+			<task label="functions-ckpt-watch-two-outputs-b">
+				<statement>
+					<p>
+						What does <pf>[m, h] = clock_time(100)</pf> store in <pf>m</pf>? <fillin mode="number" answer="1" width="6"/>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The first name receives the first output, and that is the hours. The names you choose do not matter.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="40"/>
+							<feedback><p>The function also calls its minutes <pf>m</pf>, but the names do not have to match. MATLAB goes by position.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Which output comes first in the header of <pf>clock_time</pf>?</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+		</exercise>
 
 		<paragraphs xml:id="functions-unset-output">
 			<title>When an Output Gets No Value</title>
@@ -1182,16 +1315,6 @@
 			</task>
 
 			<task label="functions-rq-10">
-				<statement><p>A function <pf>f</pf> has two outputs, and you need only the second. What do you type?</p></statement>
-				<choices randomize="yes">
-					<choice correct="yes"><statement><p><pf>[~, b] = f(x)</pf></p></statement><feedback><p>Correct. The tilde stands in the place of the output that you do not want.</p></feedback></choice>
-					<choice><statement><p><pf>[b, ~] = f(x)</pf></p></statement><feedback><p>This keeps the first output and skips the second.</p></feedback></choice>
-					<choice><statement><p><pf>b = f(x)</pf></p></statement><feedback><p>This stores the first output in <pf>b</pf>.</p></feedback></choice>
-					<choice><statement><p><pf>[_, b] = f(x)</pf></p></statement><feedback><p>An underscore cannot stand alone. The symbol for a skipped output is the tilde, <pf>~</pf>.</p></feedback></choice>
-				</choices>
-			</task>
-
-			<task label="functions-rq-11">
 				<statement>
 					<p>
 						One can of soda has 39 grams of sugar, and a teaspoon holds 4 grams. This function is saved in its own file:
@@ -1214,7 +1337,7 @@
 				</choices>
 			</task>
 
-			<task label="functions-rq-12">
+			<task label="functions-rq-11">
 				<statement><p>Drag each description to the kind of file that it fits.</p></statement>
 				<feedback>
 					<p>A script works in your Workspace. A function gets its values from the call and works in a workspace of its own.</p>
@@ -1233,7 +1356,7 @@
 				</cardsort>
 			</task>
 
-			<task label="functions-rq-13">
+			<task label="functions-rq-12">
 				<statement><p>Where do you save a function file so that MATLAB finds it?</p></statement>
 				<choices randomize="yes">
 					<choice correct="yes"><statement><p>In the current folder, or in a folder on the MATLAB path</p></statement><feedback><p>Correct. These are the places where MATLAB looks for the name that you type.</p></feedback></choice>
@@ -1241,11 +1364,6 @@
 					<choice><statement><p>In any folder inside the current folder</p></statement><feedback><p>MATLAB looks in the current folder itself. It looks in the folders inside it only if they are on the path.</p></feedback></choice>
 					<choice><statement><p>In the Workspace</p></statement><feedback><p>The Workspace holds variables, not files. Save the function file in the current folder.</p></feedback></choice>
 				</choices>
-			</task>
-
-			<task label="functions-rq-14">
-				<statement correct="yes"><p>In this book, every function closes with the keyword <pf>end</pf>.</p></statement>
-				<feedback><p>True. MATLAB accepts some function files without it, but <pf>end</pf> shows where the function stops.</p></feedback>
 			</task>
 		</exercise>
 	</reading-questions>
@@ -1267,6 +1385,87 @@
 			</p>
 		</aside>
 		</introduction>
+
+		<exercise xml:id="functions-cp-first-function" label="functions-cp-first-function">
+			<title>Write, Save, and Call a Function</title>
+
+			<introduction>
+				<p>
+					Do these steps in MATLAB on your computer.
+				</p>
+			</introduction>
+
+			<task label="functions-cp-first-function-a">
+				<title>Type the Function</title>
+				<statement>
+					<p>
+						On the <q>Home</q> tab, click <q>New Script</q>, and type this function into the empty file. <em>When done, click <q>Check Me</q> and go to the next tab.</em>
+					</p>
+					<program language="matlab">
+						function cm = inches_to_cm(inches)
+						    cm = 2.54 * inches;
+						end
+					</program>
+				</statement>
+				<areas/>
+			</task>
+
+			<task label="functions-cp-first-function-b">
+				<title>Save the File</title>
+				<statement>
+					<p>
+						Save the file as <c>inches_to_cm.m</c>. Nothing runs yet.
+					</p>
+				</statement>
+				<areas/>
+			</task>
+
+			<task label="functions-cp-first-function-c">
+				<title>Call It</title>
+				<statement>
+					<p>
+						Go to the Command Window and type the call <pf>inches_to_cm(10)</pf>. What does MATLAB show for <pf>ans</pf>? <fillin mode="number" answer="25.4" width="8"/>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The 10 went into the input, and 25.4 came back.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="2.54"/>
+							<feedback><p>That is the result for 1 inch.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>If MATLAB says that it does not know the function, check that the file name is <c>inches_to_cm.m</c> and that the file is in the current folder.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+
+			<task label="functions-cp-first-function-d">
+				<title>Test It</title>
+				<statement>
+					<p>
+						Test the function with an input whose answer you know. What does <pf>inches_to_cm(0)</pf> give? <fillin mode="number" answer="0" width="8"/>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. Zero inches are zero centimeters, so the function passes this test.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Zero inches are zero centimeters. If the function gives anything else, look for a mistake in its second line.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+		</exercise>
 
 		<exercise xml:id="functions-cp-trace-the-calls" label="functions-cp-trace-the-calls">
 			<title>Trace the Calls</title>
