@@ -122,6 +122,7 @@ var Precedence = (function () {
     var blocker = inputs(node).filter(function (x) { return x.k !== 'num'; })[0];
     if (node.k === 'call') { return 'Not yet. `' + node.name + '` needs ' + (M.FUNCTIONS[node.name][1] === 1 ? 'one number' : 'two numbers') + ', so the work inside its parentheses comes first.'; }
     if (blocker.k === 'paren') { return 'Not yet. The work inside the parentheses comes first.'; }
+    if (blocker.k === 'sign' && node.k === 'sign') { return 'Not yet. The sign closest to the number comes first.'; }
     if (rank(blocker) === rank(node)) {
       if (rank(node) === 4) { return 'Not yet. Comparisons are on the same level, so MATLAB works from left to right.'; }
       return 'Not yet. ' + (blocker.op === node.op ? 'Both operations' : '`' + blocker.op + '` and `' + node.op + '`') + ' are on the same level, so MATLAB works from left to right.';

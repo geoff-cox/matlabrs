@@ -9,7 +9,7 @@ var Names = (function () {
   var M = MiniMatlab, el = Viz.el;
 
   // legal names that would hide something a beginner needs
-  var BUILT_IN = Object.keys(M.FUNCTIONS).concat(M.LEFT_OUT, M.COMMANDS, 'pi', 'ans', 'eps', 'Inf', 'NaN');
+  var BUILT_IN = Object.keys(M.FUNCTIONS).concat(Object.keys(M.TEXT_FUNCTIONS), Object.keys(M.CONSTANTS), M.LEFT_OUT, M.COMMANDS, 'ans');
 
   function check(name) {
     var odd = name.replace(/[A-Za-z0-9_]/g, '').split('').filter(function (c, i, all) { return all.indexOf(c) === i; });

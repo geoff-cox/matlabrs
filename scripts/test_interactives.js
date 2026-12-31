@@ -188,6 +188,52 @@ for (let i = 0; i < 2000; i++) {
 
 Object.entries({ x6: true, '6x': false, x_6: true, 'x.6': false, _lastValue: false, lastValue_: true, 'n!': false, end: false, pi: true, 'total cost': false })
   .forEach(([name, want]) => same(Names.legal(Names.check(name)), want, name));
+['true', 'false', 'NaN', 'nan', 'pi', 'lower', 'strcmp', 'sqrt'].forEach(name => same(Names.check(name).builtIn, true, name));
+
+// Paths: a reader's own program.  [code, what is printed, { line: part of the reason }]
+const walked = code => Paths.walk(code, 'demo');
+[
+  ["coin = 'Dime';\nswitch lower(coin)\n  case 'dime'\n    disp(10)\nend", '    10\n', { 4: 'Its case fits' }],
+  ["coin = 'dime';\nif strcmp(coin, 'dime')\n  disp('yes')\nend", 'yes\n', { 3: "strcmp('dime', 'dime')` is true" }],
+  ["x = -2;\nif x^2 == 4\n  disp('a')\nelse\n  disp('b')\nend", 'a\n', { 3: '(-2)^2 == 4` is true' }],
+  ['t = -5;\nif t > 3\n  disp(1)\nend', '', { 3: '`-5 > 3` is false' }],
+  ['x = 5;\nif x > 3 | y\n  disp(1)\nend', '     1\n', { 3: 'is true' }],
+  ['x = 5;\nif x < 3 & y > 1\n  disp(1)\nend\ndisp(2)', '     2\n', { 3: 'is false', 5: 'below `end`' }],
+  ['x = 7;\nif x > 9\n  disp(1)\nelse if x > 8\n  disp(2)\nend\nend', '', { 3: '7 > 9` is false', 5: '7 > 8` is false' }],
+  ['x = 1;\nif x > 9\n  if x > 3\n    disp(1)\n  end\nend', '', { 4: 'inside lines that MATLAB skips' }],
+].forEach(([code, screen, reasons]) => {
+  const made = walked(code);
+  same([made.run.screen, made.crowded, made.run.error], [screen, false, null], code);
+  Object.keys(reasons).forEach(line => { checks++; assert(Paths.why(made, line - 1).includes(reasons[line]), code + '\n' + Paths.why(made, line - 1)); });
+});
+// a program that stops: the lines that did not run say so, and the others keep their reason
+[
+  ['if y > 1\n  disp(1)\nelse\n  disp(2)\nend\ndisp(3)', { 2: 'error at line 1', 4: 'error at line 1', 6: 'error at line 1' }],
+  ['x = 1;\nif x == 2\n  disp(1)\nelseif y\n  disp(2)\nelse\n  disp(3)\nend', { 3: '1 == 2` is false', 5: 'error at line 4', 7: 'error at line 4' }],
+  ['x = 1;\nif x == 1\n  disp(y)\n  disp(2)\nelse\n  disp(3)\nend', { 4: 'error at line 3', 6: 'A condition above it was true' }],
+  ['x = 1;\nswitch x\n  case y\n    disp(1)\n  otherwise\n    disp(2)\nend', { 4: 'error at line 3', 6: 'error at line 3' }],
+].forEach(([code, reasons]) => {
+  const made = walked(code);
+  Object.keys(reasons).forEach(line => { checks++; assert(Paths.why(made, line - 1).includes(reasons[line]), code + '\n' + Paths.why(made, line - 1)); });
+});
+["x = 5;\nif x > 3, disp('a'), end", "x = 5;\nif x > 3\n  disp(1)\nelse disp(2)\nend", "x = 5;\nif x > 3\n  disp(1), end", 'x = 5; if x > 3\n  disp(1)\nend', 'x = 5;\nswitch x\n  case 5, disp(1)\nend'].forEach(code => same(walked(code).crowded, true, code));
+["{6 7}", "{'a' 'b'}", '{6 -7}'].forEach(list => { checks++; assert(/Put commas/.test(walked('x = 6;\nswitch x\n  case ' + list + '\n    disp(1)\nend').run.error.message), list); });
+['{6, -7}', '{6 - 7, 2}', '{6-7}', "{'a', 'b'}", '{mod(7, 4), 2}'].forEach(list => same(walked('x = 1;\nswitch x\n  case ' + list + '\n    disp(1)\nend').run.error, null, list));
+
+// NumberLine: reasons that are true
+[
+  ['4 <= x <= 6', 0, 'Look at x = 0. `4 <= 0` is false. That counts as 0. Then MATLAB asks `0 <= 6`, and that is true. For a range, write `x` in both comparisons and join them with `&`.'],
+  ['x == 3 | 5', 0, 'Look at x = 0. `0 == 3` is false. `5` is a number, not a comparison, and every number but 0 counts as true. So the whole condition is true.'],
+  ['x > 2 & x < 5', 1, 'Look at x = 1. `1 > 2` is false. `1 < 5` is true. So the whole condition is false.'],
+  ['~(x > 2)', 1, 'Look at x = 1. `1 > 2` is false. So the whole condition is true.'],
+  ['~x > 5', 7, 'Look at x = 7. `7` stands alone, and every number but 0 counts as true. So `~7` is false. That counts as 0. Then MATLAB asks `0 > 5`, and that is false. Put the comparison in parentheses, after the `~`.'],
+  ['x > 6', 7, 'Look at x = 7. `7 > 6` is true.'],
+  ['x', 7, 'Look at x = 7. `7` counts as true.'],
+].forEach(([text, x, want]) => { const got = NumberLine.why(text, NumberLine.read(text), x); checks++; assert(got.startsWith(want), got); });
+[['>= 4', 'Put `x` in front'], ['x != 4', '`~=`'], ['>> x > 3', 'prints the `>>`']].forEach(([text, want]) => {
+  checks++;
+  assert.throws(() => NumberLine.read(text), err => err.message.includes(want), text);
+});
 same(Display.unpack('1.2346e+03').plain, '1234.6');
 same(Display.unpack('1.2000e-04').plain, '0.00012');
 

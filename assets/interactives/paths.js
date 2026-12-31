@@ -15,7 +15,7 @@
  * The lines above the first `if` or `switch` always run, so they are not asked
  * about.  After the last step the reader can write a program.
  *
- * Keep lines to at most 34 characters, so that they fit on a phone.
+ * Keep lines to about 24 characters.  On a phone, longer ones wrap.
  */
 var Paths = (function () {
   'use strict';
@@ -24,7 +24,7 @@ var Paths = (function () {
   // Everything about one program: what each line is, and what happened to it.
   //   line = { text, kind: 'first' | 'test' | 'body' | 'end' | '', arm, block, ran, order, truth, note }
   function walk(code, name) {
-    var run = Machine.run({ code: code, name: name }), texts = code.split('\n'), order = 0, first = texts.length;
+    var run = Machine.run({ code: code, name: name }), texts = code.split('\n'), order = 0, first = texts.length, crowded = false;
     var lines = texts.map(function (text) { return { text: text, kind: '', ran: false, order: 0, note: '' }; });
     if (run.error && run.error.reading || run.error instanceof M.Unsupported) { return { run: run, lines: lines, blocks: 0 }; }
 
@@ -32,6 +32,7 @@ var Paths = (function () {
     (function read(body, arm, block) {
       body.forEach(function (part) {
         if (part.st.kind !== 'if' && part.st.kind !== 'switch') {
+          if (lines[part.line].kind && lines[part.line].kind !== 'body') { crowded = true; }
           if (!lines[part.line].kind) { lines[part.line].kind = 'body'; }
           lines[part.line].arm = arm;
           lines[part.line].block = block;
@@ -39,9 +40,11 @@ var Paths = (function () {
         }
         blocks++;
         first = Math.min(first, part.line);
+        if (lines[part.line].kind && lines[part.line].kind !== 'else' || lines[part.st.end].kind || part.st.end === part.line) { crowded = true; }   // `else if` is fine
         lines[part.line].kind = part.st.kind === 'if' ? 'test' : 'switch';
         lines[part.st.end].kind = 'end';
         part.st.arms.forEach(function (a) {
+          if (a.line !== part.line && lines[a.line].kind) { crowded = true; }
           if (!lines[a.line].kind || a.line === part.line) { lines[a.line].kind = a.word === 'else' || a.word === 'otherwise' ? 'else' : 'test'; }
           lines[a.line].arm = a;
           lines[a.line].outer = arm;
@@ -56,25 +59,31 @@ var Paths = (function () {
       var l = lines[m.frames[0].line];
       if (!l.order) { l.order = ++order; }
       l.ran = true;
-      if (m.phase === 'test') { l.truth = m.truth; l.note = put(m.st.arms[m.arm].test, l.text, m.frames[0].vars) + ' is ' + (m.truth ? 'true' : 'false'); }
+      if (m.phase === 'test') { l.truth = m.truth; l.test = put(m.st.arms[m.arm].test, l.text, m.frames[0].vars); l.note = l.test + ' is ' + (m.truth ? 'true' : 'false'); }
       if (m.phase === 'case') { l.truth = m.truth; l.note = m.truth ? 'fits ' + M.formatNumber(m.value) : 'does not fit'; }
       if (m.phase === 'switch') { l.note = 'look for ' + M.formatNumber(m.value); }
       if (m.phase === 'else') { l.truth = true; l.note = m.st.kind === 'if' ? 'nothing above was true' : 'no case fits'; }
-      if (m.phase === 'error') { l.note = 'MATLAB stops here'; }
+      if (m.phase === 'error') { l.stopped = true; l.note = 'MATLAB stops here'; }
     });
     lines.forEach(function (l) {
       if (!l.ran && (l.kind === 'test' || l.kind === 'else')) { l.note = 'not looked at'; }
       if (!l.ran && l.kind === 'body') { l.note = 'skipped'; }
     });
-    return { run: run, lines: lines, blocks: blocks };
+    return { run: run, lines: lines, blocks: blocks, crowded: crowded };
   }
 
-  // the condition as it stands in the line, with values for the variables
+  // The condition as it stands in the line, with values for the variables.  A
+  // negative value goes in parentheses where the sign could be misread.
   function put(node, text, vars) {
     var out = '', last = node.s;
     M.tokenize(text, true).forEach(function (t, i, all) {
       if (t.s < node.s || t.e > node.e) { return; }
-      out += text.slice(last, t.s) + (t.t === 'name' && M.has(vars, t.text) && !(all[i + 1] && all[i + 1].t === '(') ? M.formatNumber(vars[t.text]) : t.text);
+      var next = all[i + 1], before = all[i - 1], value = t.text;
+      if (t.t === 'name' && M.has(vars, t.text) && !(next && next.t === '(')) {
+        value = M.formatNumber(vars[t.text]);
+        if (/^-/.test(value) && (next && next.t === '^' || before && before.e > node.s && /^[-+*/^~]$/.test(before.t))) { value = '(' + value + ')'; }
+      }
+      out += text.slice(last, t.s) + value;
       last = t.e;
     });
     return out;
@@ -89,18 +98,22 @@ var Paths = (function () {
     if (l.ran) {
       if (!arm) { return n + ' runs too. It stands below `end`, so it runs in every case.'; }
       if (head.kind === 'else') { return n + ' runs. ' + (isIf ? 'No condition above it was true.' : 'No case fits.'); }
-      return n + ' runs. ' + (isIf ? '`' + head.note.replace(/ is true$/, '') + '` is true.' : 'Its case fits.');
+      return n + ' runs. ' + (isIf ? '`' + head.test + '` is true.' : 'Its case fits.');
     }
-    if (!arm) { return n + ' does not run.'; }
-    if (head.outer && !made.lines[head.outer.line].truth) { return n + ' does not run. It stands inside lines that MATLAB skips.'; }
-    if (head.ran) { return n + ' does not run. ' + (isIf ? '`' + head.note.replace(/ is false$/, '') + '` is false.' : 'Its case does not fit.'); }
-    return n + ' does not run. ' + (isIf ? 'A condition above it was true, so MATLAB goes to `end`.' : 'A case above it fits, so MATLAB goes to `end`.');
+    n += ' does not run. ';
+    var stop = made.lines.map(function (x) { return Boolean(x.stopped); }).indexOf(true);
+    if (arm && head.ran && head.truth === false) { return n + (isIf ? '`' + head.test + '` is false.' : 'Its case does not fit.'); }
+    if (!arm || head.ran || !l.block.arms.some(function (a) { return made.lines[a.line].truth; })) {
+      if (arm && !head.ran && head.outer && made.lines[head.outer.line].truth !== true && !made.lines[head.outer.line].stopped && !(stop >= 0 && stop < head.outer.line)) { return n + 'It stands inside lines that MATLAB skips.'; }
+      return n + 'MATLAB stops with an error at line ' + (stop + 1) + '.';
+    }
+    return n + (isIf ? 'A condition above it was true, so MATLAB goes to `end`.' : 'A case above it fits, so MATLAB goes to `end`.');
   }
 
   function mount(id, options) {
     var steps = options.steps, now = 0, made, picked = {}, own = null, name = options.name || 'demo';
     var tracker = Viz.tracker(steps.map(function (s) { return s.name; }));
-    var say = el('p.step-say', { 'aria-live': 'polite' }), code = el('div.pt-code'), tell = el('p.viz-say', { role: 'status', 'aria-live': 'polite' }), out = el('div'), bar = el('div.viz-bar');
+    var say = el('p.step-say', { 'aria-live': 'polite' }), code = el('div.pt-code', { tabindex: '-1' }), tell = el('p.viz-say', { role: 'status', 'aria-live': 'polite' }), out = el('div'), bar = el('div.viz-bar');
     var field = Viz.code(el('textarea', { rows: 9, 'aria-label': 'Your program' }));
 
     function message(kind, text) {
@@ -126,12 +139,15 @@ var Paths = (function () {
       if (over) { write(steps[steps.length - 1].code); } else { show(steps[now]); }
     }
 
+    // the button that was pressed is gone, so the keyboard goes on from here
+    function reach() { code.focus({ preventScroll: true }); }
+
     // before the check the lines are buttons, afterwards they have notes
     function drawCode(wrong) {
       Viz.fill(code, el('div.dt-head', null, name + '.m'), el('ol.pt-lines', { 'aria-label': 'The program' }, made.lines.map(function (l, i) {
         var number = el('span.pt-number', { 'aria-hidden': 'true' }, i + 1);
         if (!wrong) {
-          if (l.kind !== 'body') { return el('li', null, el('span.pt-mark'), number, el('span.mono.pt-text', null, l.text)); }
+          if (l.kind !== 'body') { return el('li', null, el('span.pt-line', null, el('span.pt-mark'), number, el('span.mono.pt-text', null, l.text))); }
           var b = el('button.pt-pick', { type: 'button', 'aria-pressed': 'false', 'aria-label': 'Line ' + (i + 1) + ': ' + l.text.trim(), onclick: function () {
             picked[i] = !picked[i];
             b.setAttribute('aria-pressed', String(picked[i]));
@@ -140,8 +156,8 @@ var Paths = (function () {
           return el('li', null, b);
         }
         var bad = wrong.indexOf(i) >= 0;
-        return el('li' + (l.ran ? '.ran' : l.kind === 'end' || !l.kind ? '' : '.idle') + (bad ? '.wrong' : ''), null,
-          el('span.pt-mark', null, l.ran ? el('span.pt-order', null, el('span.viz-hidden', null, 'Stop '), l.order) : null), number, el('span.mono.pt-text', null, l.text),
+        return el('li' + (l.ran ? '.ran' : l.kind === 'end' || !l.kind ? '' : '.idle') + (bad ? '.wrong' : ''), null, el('span.pt-line', null,
+          el('span.pt-mark', null, l.ran ? el('span.pt-order', null, el('span.viz-hidden', null, 'Stop '), l.order) : null), number, el('span.mono.pt-text', null, l.text)),
           l.note || bad ? el('span.pt-note' + (l.truth === true ? '.yes' : l.truth === false ? '.no' : ''), null, l.note, bad ? el('b', null, picked[i] ? ' ✗ you clicked it' : ' ✗ you missed it') : null) : null);
       })));
     }
@@ -153,11 +169,11 @@ var Paths = (function () {
       message(wrong.length ? 'bad' : 'good', wrong.length ? why(made, wrong[0]) : 'Right. ' + (step.after || ''));
       if (wrong.length && step.after) { Viz.add(tell, [' ', Viz.rich(step.after)]); }
       Viz.fill(out, el('p.viz-label', { style: 'margin-top:10px' }, 'Command Window'), el('pre.pr-out', null, made.run.screen || el('i', null, 'nothing is printed')));
-      var again = Viz.button('Try again', function () { show(step); }), next;
+      var again = Viz.button('Try again', function () { show(step); reach(); }), next;
       if (own) {
-        next = Viz.button('Change the program', function () { write(own.code); }, { 'class': 'main' });
+        next = Viz.button('Change the program', function () { write(own.code); field.focus({ preventScroll: true }); }, { 'class': 'main' });
       } else {
-        next = Viz.button(now === steps.length - 1 ? 'Finish' : 'Next step', function () { now += 1; draw(); }, { 'class': 'main' });
+        next = Viz.button(now === steps.length - 1 ? 'Finish' : 'Next step', function () { now += 1; draw(); reach(); }, { 'class': 'main' });
       }
       Viz.fill(bar, next, again);
       next.focus({ preventScroll: true });
@@ -181,13 +197,15 @@ var Paths = (function () {
         message('bad', test.run.error instanceof M.Unsupported ? test.run.error.message : 'MATLAB cannot read line ' + (test.run.error.line + 1) + '. ' + test.run.error.message);
         return;
       }
+      if (test.crowded) { message('bad', 'Put each command on a line of its own, below the `if`, `else`, or `case`, and above the `end`.'); return; }
       if (!choices(test).length) { message('bad', 'This program has no line that depends on an `if` or a `switch`.'); return; }
       own = { code: text };
       show(own);
+      reach();
     }
 
     Viz.mount(id, function (root) {
-      Viz.add(root, [el('div.dt-top', null, say, Viz.button('Start over', function () { now = 0; draw(); })), tracker, code, tell, out, bar]);
+      Viz.add(root, [el('div.dt-top', null, say, Viz.button('Start over', function () { now = 0; draw(); reach(); })), tracker, code, tell, out, bar]);
       draw();
     });
   }

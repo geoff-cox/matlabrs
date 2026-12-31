@@ -71,13 +71,22 @@ var MiniMatlab = (function () {
     rem: [function (a, b) { return b === 0 ? NaN : a - Math.trunc(a / b) * b; }, 2]
   };
 
+  // functions of text: name -> [function, number of inputs]
+  function changed(f) { return function (x) { return x instanceof Quoted ? new Quoted(f(x.text)) : f(x); }; }
+  var TEXT_FUNCTIONS = {
+    lower: [changed(function (x) { return x.toLowerCase(); }), 1],
+    upper: [changed(function (x) { return x.toUpperCase(); }), 1],
+    strcmp: [function (a, b) { return isText(a) && isText(b) && textOf(a) === textOf(b); }, 2]
+  };
+  function isFunction(name) { return has(FUNCTIONS, name) || has(TEXT_FUNCTIONS, name); }
+
   // MATLAB has these too, but this interpreter does not
-  var LEFT_OUT = ('acos acosd acosh acot area asin asind asinh atan atan2 atand atanh cd char class clearvars clf close cosd cosh ' +
-    'cot csc cumsum date datetime deg2rad delete diary dir disp doc double echo edit exit factor figure fprintf ' +
-    'gamma gcd grid height help hold hypot i input isempty iskeyword islogical isprime j lcm legend length linspace load log2 logical ' +
-    'max mean median min mode more nchoosek now nthroot num2str numel ones open pause perms plot power primes print ' +
-    'prod pwd quit rad2deg rand randi realmax realmin rng run save sec sind single sinh size sort std strcmp string sum tand ' +
-    'tanh tic title toc type var ver version which width xor zeros').split(' ');
+  var LEFT_OUT = ('acos acosd acosh acot all and any area asin asind asinh atan atan2 atand atanh cd char class clearvars clf close cosd cosh ' +
+    'cot csc cumsum date datetime deg2rad delete diary dir disp doc double echo edit error exit factor figure fprintf ' +
+    'gamma gcd grid height help hold hypot i input ischar isempty iskeyword islogical isnan isnumeric isprime j lcm legend length linspace load log2 logical ' +
+    'max mean median min mode more nchoosek not now nthroot num2str numel ones open or pause perms plot power primes print ' +
+    'prod pwd quit rad2deg rand randi realmax realmin rng run save sec sind single sinh size sort std strcmpi string sum tand ' +
+    'tanh tic title toc type var ver version warning which width xor zeros').split(' ');
   // MATLAB has these too, but they are good variable names, so names.js does not warn about them
   var UNITS = ['days', 'hours', 'milliseconds', 'minutes', 'seconds', 'years'];
 
@@ -117,7 +126,7 @@ var MiniMatlab = (function () {
 
   // MATLAB takes any number but 0 as true
   function truth(x) {
-    if (isText(x)) { throw new Unsupported('This practice window cannot use text as true or false. Compare it, or use `switch`.'); }
+    if (isText(x)) { throw new Unsupported('This practice window cannot use text as true or false. Compare it with `strcmp`, or use `switch`.'); }
     if (typeof x === 'number' && isNaN(x)) { throw new Unsupported('NaN is neither true nor false. MATLAB stops here with an error.'); }
     return Boolean(x);
   }
@@ -126,7 +135,7 @@ var MiniMatlab = (function () {
 
   function tokenize(src, more) {
     var out = [], i = 0, m;
-    if (/^\s*>/.test(src)) { throw new Unsupported('MATLAB prints the `>>` for you. Type only what comes after it.'); }
+    if (/^\s*>>/.test(src)) { throw new Unsupported('MATLAB prints the `>>` for you. Type only what comes after it.'); }
     while (i < src.length) {
       var rest = src.slice(i), c = src[i];
       if (/\s/.test(c)) { i++; continue; }
@@ -135,6 +144,8 @@ var MiniMatlab = (function () {
         out.push({ t: 'num', text: m[0], v: parseFloat(m[0]), s: i, e: i + m[0].length });
       } else if ((m = /^[A-Za-z][A-Za-z0-9_]*/.exec(rest))) {
         out.push({ t: 'name', text: m[0], s: i, e: i + m[0].length });
+      } else if (/^!=/.test(rest)) {
+        throw new Unsupported('MATLAB writes “not equal” as `~=`.');
       } else if (more && c === "'" && out.length && out[out.length - 1].e === i && /^(name|num|\)|\])$/.test(out[out.length - 1].t)) {
         throw new Unsupported("This practice window does not know `'` right after a name or a number. Text in quotes starts after `(`, `,`, or `=`.");
       } else if (more && c === "'") {
@@ -264,7 +275,7 @@ var MiniMatlab = (function () {
   function apply(op, a, b) {
     if (op === '&' || op === '&&') { return truth(a) && truth(b); }
     if (op === '|' || op === '||') { return truth(a) || truth(b); }
-    if (/[<>=]/.test(op) && (isText(a) || isText(b))) { throw new Unsupported('This practice window compares numbers only. To compare text, use `switch`.'); }
+    if (/[<>=]/.test(op) && (isText(a) || isText(b))) { throw new Unsupported('This practice window compares numbers only. To compare text, use `strcmp` or `switch`.'); }
     if (isText(a) || isText(b)) { throw new Unsupported('This practice window does no arithmetic with text. In MATLAB the result would surprise you: it uses a number code for each letter.'); }
     a = Number(a);
     b = Number(b);
@@ -288,10 +299,14 @@ var MiniMatlab = (function () {
   }
 
   function call(name, args) {
-    var f = FUNCTIONS[name];
+    var texts = has(TEXT_FUNCTIONS, name), f = texts ? TEXT_FUNCTIONS[name] : FUNCTIONS[name];
     if (args.length < f[1]) { throw new MatlabError('Not enough input arguments.', 'Error using ' + name); }
     if (name === 'round' && args.length === 2) { throw new Unsupported('This practice window knows `round` with one input only. Try that one in MATLAB.'); }
     if (args.length > f[1]) { throw new MatlabError('Too many input arguments.', 'Error using ' + name); }
+    if (texts) {
+      if (name !== 'strcmp' && !isText(args[0])) { throw new Unsupported('`' + name + '` works on text, and this input is a number.'); }
+      return f[0].apply(null, args);
+    }
     if (args.some(isText)) { throw new Unsupported('`' + name + '` works on numbers, and this input is text.'); }
     return f[0].apply(null, args.map(Number));
   }
@@ -305,23 +320,25 @@ var MiniMatlab = (function () {
 
   // `env` is for machine.js: env.read(name, node) hears of every variable that
   // is read, and env.call(node) may run a function that the reader wrote.
-  function evaluate(node, vars, env) {
+  // `test` is for the condition of an `if`: there MATLAB does not look at the
+  // right side of `&` and `|` either when the left side settles the answer.
+  function evaluate(node, vars, env, test) {
     switch (node.k) {
       case 'num': case 'text': return node.v;
-      case 'paren': return evaluate(node.x, vars, env);
+      case 'paren': return evaluate(node.x, vars, env, test);
       case 'words':
         if (has(vars, node.name) || has(CONSTANTS, node.name)) { throw new MatlabError(MSG.invalid, 'Error:', node.s); }
-        if (has(FUNCTIONS, node.name)) { throw new Unsupported('Put the input of `' + node.name + '` in parentheses. Without them, MATLAB reads it as text, not as a number.'); }
+        if (isFunction(node.name)) { throw new Unsupported('Put the input of `' + node.name + '` in parentheses. Without them, MATLAB reads it as text, not as a number.'); }
         var error = unknown(node.name, true);
         error.words = true;
         throw error;
       case 'sign':
         return before(node.op, evaluate(node.x, vars, env));
       case 'bin':
-        var a = evaluate(node.l, vars, env);
-        if (node.op === '&&' && !truth(a)) { return false; }       // the right side is not looked at
-        if (node.op === '||' && truth(a)) { return true; }
-        return apply(node.op, a, evaluate(node.r, vars, env));
+        var logical = /^[&|]/.test(node.op), a = evaluate(node.l, vars, env, test && logical), short = test || node.op.length === 2;
+        if (short && node.op.charAt(0) === '&' && !truth(a)) { return false; }       // the right side is not looked at
+        if (short && node.op.charAt(0) === '|' && truth(a)) { return true; }
+        return apply(node.op, a, evaluate(node.r, vars, env, test && logical));
       case 'name':
         if (has(vars, node.name)) {
           if (env) { env.read(node.name, node); }
@@ -329,16 +346,16 @@ var MiniMatlab = (function () {
         }
         if (env && env.knows(node.name)) { return env.call(node); }
         if (has(CONSTANTS, node.name)) { return CONSTANTS[node.name]; }
-        if (has(FUNCTIONS, node.name)) { return call(node.name, []); }
+        if (isFunction(node.name)) { return call(node.name, []); }
         throw unknown(node.name);
       case 'call':
         if (env && !has(vars, node.name) && env.knows(node.name)) { return env.call(node); }
         if (has(vars, node.name) || has(CONSTANTS, node.name)) {
-          throw new Unsupported(has(FUNCTIONS, node.name) || LEFT_OUT.indexOf(node.name) >= 0 || (env && env.knows(node.name)) ?
+          throw new Unsupported(isFunction(node.name) || LEFT_OUT.indexOf(node.name) >= 0 || (env && env.knows(node.name)) ?
             '`' + node.name + '` is a variable now, and it hides the function. Type `clear ' + node.name + '` to get the function back.' :
             'There is no sign between `' + node.name + '` and the parenthesis. In algebra that means multiply, but MATLAB needs the `*`.');
         }
-        if (!has(FUNCTIONS, node.name)) { throw unknown(node.name); }
+        if (!isFunction(node.name)) { throw unknown(node.name); }
         return call(node.name, node.args.map(function (arg) { return evaluate(arg, vars, env); }));
     }
   }
@@ -512,7 +529,7 @@ var MiniMatlab = (function () {
   }
 
   return {
-    KEYWORDS: KEYWORDS, COMMANDS: COMMANDS, LEFT_OUT: LEFT_OUT, CONSTANTS: CONSTANTS, FUNCTIONS: FUNCTIONS,
+    KEYWORDS: KEYWORDS, COMMANDS: COMMANDS, LEFT_OUT: LEFT_OUT, CONSTANTS: CONSTANTS, FUNCTIONS: FUNCTIONS, TEXT_FUNCTIONS: TEXT_FUNCTIONS,
     MatlabError: MatlabError, Unsupported: Unsupported,
     tokenize: tokenize, parse: parse, evaluate: evaluate, apply: apply, call: call, before: before, truth: truth,
     statements: statements, classify: classify, has: has, byName: byName,

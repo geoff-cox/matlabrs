@@ -14,7 +14,7 @@ The book's interactives are small programs in `assets/interactives/`. They run i
 | `numberline.js` | Marks the numbers from 0 to 10 that make a condition true, or writes a condition for marked numbers | Logical Expressions |
 | `paths.js` | Clicks the lines of an `if` or a `switch` that will run, then sees the way MATLAB takes | If Statements, Switch Statement |
 
-All of them use `mini-matlab.js`, a small interpreter, and `viz.js` and `viz.css`, which hold the shared parts. The interpreter knows numbers, logical values, text in quotes, variables, arithmetic, comparisons, `~`, `&`, `|`, a few functions, `clear`, `clc`, and `format`. `machine.js` adds what Chapter 2 needs: script files, functions with their own workspaces, `fprintf`, and `disp`. It also runs `if` and `switch` for Chapter 3. There are no arrays or loops yet. Later chapters need the interpreter to grow first.
+All of them use `mini-matlab.js`, a small interpreter, and `viz.js` and `viz.css`, which hold the shared parts. The interpreter knows numbers, logical values, text in quotes, variables, arithmetic, comparisons, `~`, `&`, `|`, a few functions of numbers, `lower`, `upper`, `strcmp`, `clear`, `clc`, and `format`. `machine.js` adds what Chapter 2 needs: script files, functions with their own workspaces, `fprintf`, and `disp`. It also runs `if` and `switch` for Chapter 3. There are no arrays or loops yet. Later chapters need the interpreter to grow first.
 
 ## Putting one in a page
 
@@ -77,7 +77,7 @@ Paths.mount('if-statement-viz-paths-slate', {
 });
 ```
 
-`runs` lists the numbers of the clickable lines that run, and `screen` is the printed text. The reader never sees these two. The tests compare them with what the interpreter does, so work them out by hand, or in MATLAB. Keep a line to 34 characters and a program to 16 lines, or it does not fit on a phone.
+`runs` lists the numbers of the clickable lines that run, and `screen` is the printed text. The reader never sees these two. The tests compare them with what the interpreter does, so work them out by hand, or in MATLAB. Keep a program to 16 lines, and a line to about 24 characters: on a phone, longer ones wrap. Put each command on a line of its own.
 
 ## A condition on the number line
 

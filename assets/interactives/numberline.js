@@ -23,6 +23,7 @@ var NumberLine = (function () {
   // Read a condition with x.  Throws what to tell the reader.
   function read(text) {
     var tokens = M.tokenize(text), tree;
+    if (tokens.length && /^[<>=]/.test(tokens[0].t)) { throw new M.Unsupported('Put `x` in front of the `' + tokens[0].t + '`.'); }
     if (!tokens.length) { throw new M.Unsupported('Type a condition with `x` first.'); }
     tree = M.parse(tokens);
     if (tokens.some(function (t) { return t.t === 'name' && t.text !== 'x' && !M.has(M.CONSTANTS, t.text) && !M.has(M.FUNCTIONS, t.text); })) { throw new M.Unsupported('Use only `x` and numbers here.'); }
@@ -49,11 +50,42 @@ var NumberLine = (function () {
   // the condition with a number in the place of x
   function put(text, x) { return text.replace(/\bx\b/g, x < 0 ? '(' + x + ')' : x); }
 
+  function bare(node) { while (node.k === 'paren') { node = node.x; } return node; }
+  function isLogic(node) { return node.k === 'bin' && /^[&|]/.test(node.op) || node.k === 'sign' && node.op === '~'; }
+  function isCompare(node) { return node.k === 'bin' && /[<>=]/.test(node.op); }
+  function isChain(node) { return isCompare(node) && (isCompare(bare(node.l)) || isLogic(bare(node.l))); }
+
   // why the answer for this x is what it is
   function why(text, tree, x) {
-    var rows = parts(tree), simple = rows.slice(0, -1), end = at(tree, x) ? 'true' : 'false';
-    if (!simple.length) { return 'Look at x = ' + x + '. `' + put(text, x) + '` is ' + end + '.'; }
-    return 'Look at x = ' + x + '. ' + simple.map(function (n) { return '`' + put(text.slice(n.s, n.e), x) + '` is ' + (at(n, x) ? 'true' : 'false'); }).join(', and ') + '. So the whole condition is ' + end + '.';
+    var top = bare(tree), end = at(tree, x) ? 'true' : 'false', says = [], chain = '', odd = false;
+    function code(n) { return '`' + put(text.slice(n.s, n.e), x) + '`'; }
+    function word(n) { return at(n, x) ? 'true' : 'false'; }
+    function say(n) {
+      n = bare(n);
+      if (isLogic(n)) {
+        (n.k === 'sign' ? [n.x] : [n.l, n.r]).forEach(function (part) {
+          say(part);
+          if (!isLogic(bare(part)) && !isCompare(bare(part)) && bare(part).k !== 'name') { says.push(code(part) + ' is a number, not a comparison, and every number but 0 counts as true'); }
+          if (bare(part).k === 'name') { says.push('`' + put(bare(part).name, x) + '` stands alone, and every number but 0 counts as true'); }
+        });
+        if (n !== top) { says.push('So ' + code(n) + ' is ' + word(n)); }
+        return;
+      }
+      if (isChain(n)) {         // 4 < x < 9
+        var left = at(n.l, x);
+        say(n.l);
+        says.push('That counts as ' + (left ? 1 : 0) + '. Then MATLAB asks `' + (left ? 1 : 0) + ' ' + n.op + ' ' + put(text.slice(n.r.s, n.r.e), x) + '`, and that is ' + word(n));
+        chain = bare(n.l).op === '~' ? ' Put the comparison in parentheses, after the `~`.' : isCompare(bare(n.l)) ? ' For a range, write `x` in both comparisons and join them with `&`.' : '';
+        return;
+      }
+      if (isCompare(n)) {
+        if (/[<>=&|~]/.test(text.slice(n.l.s, n.l.e) + text.slice(n.r.s, n.r.e))) { odd = true; }
+        says.push(code(n) + ' is ' + word(n));
+      }
+    }
+    say(tree);
+    if (isLogic(top)) { says.push('So the whole condition is ' + end); } else if (!says.length) { says.push(code(tree) + ' counts as ' + end); } else if (odd) { says.push('The whole condition is ' + end); }
+    return 'Look at x = ' + x + '. ' + says.join('. ') + '.' + chain;
   }
 
   function mount(id, options) {

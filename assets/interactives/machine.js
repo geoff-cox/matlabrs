@@ -207,7 +207,9 @@ var Machine = (function () {
     var list = [], part = [], depth = 0, last = tokens[tokens.length - 1];
     if (!tokens.length || tokens[0].t !== '{') { return [M.parse(tokens)]; }
     if (last.t !== '}') { throw new M.MatlabError('Invalid expression. When calling a function or indexing a variable, use parentheses. Otherwise, check for mismatched delimiters.', 'Error:', tokens[0].s); }
-    tokens.slice(1, -1).forEach(function (t) {
+    tokens.slice(1, -1).forEach(function (t, i, all) {
+      var last = all[i - 1], next = all[i + 1];
+      if (!depth && last && t.s > last.e && /^(num|name|text|\)|\])$/.test(last.t) && (/^(num|name|text|\()$/.test(t.t) || /^[-+~]$/.test(t.t) && next && next.s === t.e)) { throw helpful('Put commas between the values in the curly braces.'); }
       if (t.t === '(') { depth++; }
       if (t.t === ')') { depth--; }
       if (t.t === ',' && !depth) { list.push(M.parse(part)); part = []; } else { part.push(t); }
@@ -334,7 +336,7 @@ var Machine = (function () {
     function find(frame, name) {
       return has(frame.file.functions, name) ? frame.file.functions[name] : has(files, name + '.m') && files[name + '.m'].first || null;
     }
-    function value(frame, node) { return M.evaluate(node, frame.vars, env(frame)); }
+    function value(frame, node, test) { return M.evaluate(node, frame.vars, env(frame), test); }
 
     function call(frame, node, wanted) {
       if (frame.missing.indexOf(node.name) >= 0) { throw new M.MatlabError('Not enough input arguments.'); }
@@ -379,7 +381,7 @@ var Machine = (function () {
         frame.line = arm.line;
         frame.reads = [];
         if (arm.test) {
-          found = value(frame, arm.test);
+          found = value(frame, arm.test, true);
           fits = M.truth(found);
           moment({ phase: 'test', st: st, arm: i, truth: fits, value: found, reads: frame.reads });
         } else if (arm.values) {

@@ -304,11 +304,13 @@ body.ptx-content > div > div { aspect-ratio: auto !important; }
 .pt-code { border: 2px solid var(--knowl-border-color); border-radius: 6px; background: var(--code-background); }
 .pt-code textarea { display: block; width: 100%; resize: vertical; line-height: 1.5; }
 .viz .pt-lines { padding: 4px 0; }
-.pt-lines li, .viz .pt-pick { display: flex; flex-wrap: wrap; align-items: baseline; }
+.pt-lines li { display: flex; flex-wrap: wrap; align-items: baseline; }
+.pt-line, .viz .pt-pick { display: flex; align-items: baseline; min-width: 0; max-width: 100%; }
+.pt-code:focus { outline: none; }
 .pt-lines li { padding: 2px 8px 2px 4px; border-left: 4px solid transparent; }
 .pt-mark { flex: 0 0 1.7em; text-align: center; }
 .pt-number { flex: 0 0 1.6em; padding-right: .5em; text-align: right; opacity: .65; font-size: .9em; }
-.pt-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pt-text { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .viz .pt-pick { width: 100%; min-height: 0; margin: -1px 0; padding: 1px 0; border: 1px dashed var(--button-border-color); border-radius: 4px; background: none; color: inherit; text-align: left; }
 .viz .pt-pick[aria-pressed=true] { border: 1px solid var(--primary-color); background: var(--viz-now-back); color: inherit; }
 .pt-lines li.ran { border-left-color: var(--viz-now); background: var(--viz-now-back); }
@@ -345,6 +347,8 @@ body.ptx-content > div > div { aspect-ratio: auto !important; }
   /* calls: the two workspaces stay side by side */
   .cl-code { grid-template-columns: minmax(0, 1fr); }
   .cl-spaces { gap: 6px; }
+  .viz .cl-spaces th, .viz .cl-spaces td { padding: 2px 3px 2px 2px; font-size: .87em; overflow-wrap: normal; }
+  .viz .cl-spaces td { overflow-wrap: break-word; }
   .viz .cl-log { min-height: 0; }
 
   /* a phone has no room for the names, and the line below the tracker says the step */
