@@ -2,1160 +2,1655 @@
 <section xml:id="sec-scripts" label="sec-scripts" xmlns:xi="http://www.w3.org/2001/XInclude">
 	<title>Scripts</title>
 
-	<subsection xml:id="scripts-fprintf">
-		<title>Reporting with fprintf</title>
+	<subsection xml:id="subsec-scripts">
+		<title>Writing and Running a Script</title>
 
 		<p>
-			Scripts often need to communicate results to a user. The simplest way to do this is to leave the semicolon off a variable assignment.
-			For more polished output, use the <pf>fprintf</pf> command. The general pattern for <pf>fprintf</pf> is:
+			You plan a trip of 270 miles. Your car goes 30 miles on a gallon of gas, and a gallon costs 3.25 dollars. These commands compute the cost of the gas:
 		</p>
 
-		<program language="matlab">
-			<code>
-				fprintf('text with placeholders', value1, value2, ...);
-			</code>
-		</program>
+		<sidebyside widths="60% 36%">
+			<stack>
+				<p>Commands ⤵︎</p>
+				<program language="matlab">
+					miles = 270;
+					milesPerGallon = 30;
+					pricePerGallon = 3.25;
+					gallons = miles / milesPerGallon
+					cost = gallons * pricePerGallon
+				</program>
+			</stack>
+			<stack>
+				<p>Output ⤵︎</p>
+				<pre>
+				gallons = 9
+				cost = 29.2500
+				</pre>
+			</stack>
+		</sidebyside>
 
 		<p>
-			The <q>placeholders</q> start with a percent sign and indicate how MATLAB should display each value.
-			The table below shows some common placeholders:
+			Now you want the cost of a trip of 540 miles. At the prompt, you have to store the new value and then run the last two commands again. For ten trips, you do that ten times.
 		</p>
-
-		<tabular halign="center" top="minor" bottom="minor" left="minor" right="minor">
-			<row header="yes">
-				<cell>Placeholder</cell>
-				<cell>Description</cell>
-			</row>
-			<row>
-				<cell><pf>%i</pf></cell>
-				<cell>Integer (whole number)</cell>
-			</row>
-			<row>
-				<cell><pf>%f</pf></cell>
-				<cell>Decimal (fixed-point) number</cell>
-			</row>
-			<row>
-				<cell><pf>%g</pf></cell>
-				<cell>Compact numeric format</cell>
-			</row>
-			<row>
-				<cell><pf>%s</pf></cell>
-				<cell>Text</cell>
-			</row>
-		</tabular>
 
 		<p>
-			You can control rounding by specifying the number of digits after the decimal point. For example, <pf>%.2f</pf> prints two digits after the decimal.
+			A <term>script</term> is a file that holds MATLAB commands. When you run the file, MATLAB carries out the commands from top to bottom, as if you had typed each one at the prompt. To repeat the calculation, you change one number in the file and run it again.
 		</p>
 
-		<program language="matlab">
-			<code>
-				r = 4.5;
-				C = 2*pi*r;
-				A = pi*r^2;
-				fprintf('Radius r = %.2f\n', r);
-				fprintf('Circumference C = %.3f\n', C);
-				fprintf('Area A = %.3f\n', A);
-			</code>
-		</program>
+		<paragraphs xml:id="scripts-first-script">
+			<title>Write, Save, and Run</title>
 
-		<p>
-			Two special characters are especially common in formatted output:
-			<ul marker="square">
-				<li><pf>\n</pf> starts a new line</li>
-				<li><pf>\t</pf> inserts a tab</li>
-			</ul>
-		</p>
+			<p>
+				Do these steps in MATLAB:
+				<ol>
+					<li>
+						<p>On the <q>Home</q> tab, click <q>New Script</q>. An empty file opens in the Editor.</p>
+					</li>
+					<li>
+						<p>Type the five commands from the top of this page. Nothing runs while you type.</p>
+					</li>
+					<li>
+						<p>On the <q>Editor</q> tab, click <q>Save</q>, and name the file <c>fuelCost.m</c>. The file appears in the Files panel, which shows the files in the current working directory. MATLAB also calls this directory the current folder.</p>
+					</li>
+					<li>
+						<p>Click <q>Run</q>. The values of <pf>gallons</pf> and <pf>cost</pf> appear in the Command Window. If MATLAB says that the file is not in the current folder, click <q>Change Folder</q>.</p>
+					</li>
+					<li>
+						<p>Change 270 to 540 in the first line, and click <q>Run</q> again. Now <pf>gallons</pf> is 18 and <pf>cost</pf> is 58.5000.</p>
+					</li>
+				</ol>
+			</p>
 
-		<program language="matlab">
-			<code>
-				x = 12;  y = 3.4567;
-				fprintf('x:\t%d\n', x);
-				fprintf('y:\t%.2f\n', y);
-			</code>
-		</program>
+			<p>
+				You can also run a script from the Command Window. Type its name without the <c>.m</c>, as in <pf>fuelCost</pf>, and press <kbd>Enter</kbd>. MATLAB then runs the version of the file that is saved on your computer, so click <q>Save</q> first. The <q>Run</q> button does both. It saves the file and then runs it.
+			</p>
+		</paragraphs>
 
-		<p>
-			You can also control spacing with a <term>field width</term>. For example, <pf>%8.2f</pf> uses a field that is 8 characters wide.
-			This helps align columns.
-		</p>
+		<paragraphs xml:id="scripts-names">
+			<title>Naming a Script</title>
 
-		<program language="matlab">
-			<code>
-				a = 2;  b = -4;  c = -6;
-				fprintf('Coefficients:\n');
-				fprintf('%8s %8s %8s\n', 'a', 'b', 'c');
-				fprintf('%8d %8d %8d\n', a, b, c);
-			</code>
-		</program>
+			<p>
+				A script name follows the rules for variable names. It starts with a letter and continues with letters, digits, or underscores. Avoid two kinds of names that follow the rules but cause trouble:
+				<ul marker="square">
+					<li>
+						<p>The name of a variable in the script. Suppose <c>cost.m</c> stores a value in <pf>cost</pf>. After the first run, typing <pf>cost</pf> shows the variable, and the script does not run.</p>
+					</li>
+					<li>
+						<p>The name of a MATLAB function. If you save a script as <c>sqrt.m</c>, then <pf>sqrt(16)</pf> stops working, because MATLAB finds your file first.</p>
+					</li>
+				</ul>
+			</p>
+		</paragraphs>
 
-		<p>
-			To print a percent sign, use <pf>%%</pf>.
-		</p>
+		<example xml:id="scripts-ex-basic">
+			<title>What a Script Leaves Behind</title>
+			<statement>
+				<p>
+					You have 75 books to pack, and a box holds 20. This script is saved as <c>packing.m</c>. It shows nothing, because every line ends with a semicolon.
+				</p>
+				<program language="matlab">
+					books = 75;
+					perBox = 20;
+					boxes = ceil(books / perBox);
+				</program>
+				<p>
+					Run the script, and then use its result at the prompt:
+				</p>
+				<sidebyside widths="58% 38%">
+					<stack>
+						<p>Commands ⤵︎</p>
+						<program language="matlab">
+							packing
+							boxes
+							spare = boxes * perBox - books
+						</program>
+					</stack>
+					<stack>
+						<p>Output ⤵︎</p>
+						<pre>
+						boxes = 4
+						spare = 5
+						</pre>
+					</stack>
+				</sidebyside>
+				<p>
+					A script uses the same Workspace as the Command Window. Its variables stay there after the script ends, so <pf>boxes</pf>, <pf>perBox</pf>, and <pf>books</pf> still have their values. There is room for 5 more books.
+				</p>
+			</statement>
+		</example>
 
-		<program language="matlab">
-			<code>
-				p = 0.237;
-				fprintf('Success rate: %.1f%%\n', 100*p);
-			</code>
-		</program>
+		<exercise label="scripts-ckpt-run-and-name">
+			<title>Script Quiz</title>
 
-		<p>
-			The activities below use <pf>fprintf</pf>. Before moving on, paste these examples into MATLAB to become more familiar with the command.
-		</p>
+			<task label="scripts-ckpt-run-and-name-a">
+				<statement><p>How do you run a script named <c>myScript.m</c> from the Command Window?</p></statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p>Type <pf>myScript</pf> and press <kbd>Enter</kbd>.</p></statement><feedback><p>Correct. Type the name without the <c>.m</c>.</p></feedback></choice>
+					<choice><statement><p>Type <pf>myscript</pf> and press <kbd>Enter</kbd>.</p></statement><feedback><p>Capital letters matter. MATLAB looks for a file named <c>myscript.m</c> and does not find it.</p></feedback></choice>
+					<choice><statement><p>Type <pf>myScript.m</pf> and press <kbd>Enter</kbd>.</p></statement><feedback><p>The <c>.m</c> belongs to the name of the file. It is not part of the command.</p></feedback></choice>
+					<choice><statement><p>Type <pf>'myScript'</pf>, with the quotes, and press <kbd>Enter</kbd>.</p></statement><feedback><p>In quotes, the name is only text. MATLAB shows the text and runs nothing.</p></feedback></choice>
+				</choices>
+			</task>
 
+			<task label="scripts-ckpt-run-and-name-b">
+				<statement correct="yes"><p>The variables that a script creates are still in the Workspace after the script ends.</p></statement>
+				<feedback><p>True. A script uses the same Workspace as the Command Window, so its variables stay there.</p></feedback>
+			</task>
+
+			<task label="scripts-ckpt-run-and-name-c">
+				<statement><p>Which of these is a valid name for a script file?</p></statement>
+				<choices randomize="yes">
+					<choice><statement><p><c>my script.m</c></p></statement><feedback><p>A name cannot contain a space.</p></feedback></choice>
+					<choice><statement><p><c>2ndScript.m</c></p></statement><feedback><p>A name cannot start with a digit.</p></feedback></choice>
+					<choice correct="yes"><statement><p><c>calcArea.m</c></p></statement><feedback><p>Correct. The name starts with a letter and contains only letters.</p></feedback></choice>
+					<choice><statement><p><c>calc-area.m</c></p></statement><feedback><p>MATLAB reads the hyphen as a minus sign.</p></feedback></choice>
+				</choices>
+			</task>
+		</exercise>
 	</subsection>
 
-	<subsection xml:id="subsec-scripts">
-		<title>Writing Simple Scripts</title>
+	<subsection xml:id="subsec-scripts-order">
+		<title>Order, Clear, and Errors</title>
 
 		<p>
-			Scripts are a first step toward thinking programmatically: instead of 
-			typing commands one at a time in the Command Window, you save a file 
-			that you can run repeatedly.
+			MATLAB runs a script one line at a time, starting at the top. A line can use only names that already have a value. In this version of <c>fuelCost.m</c>, a new first line clears the Workspace, and the last two lines have changed places:
+		</p>
+
+		<program language="matlab" line-numbers="yes">
+			clear;
+			miles = 270;
+			milesPerGallon = 30;
+			pricePerGallon = 3.25;
+			cost = gallons * pricePerGallon
+			gallons = miles / milesPerGallon
+		</program>
+
+		<p>
+			MATLAB stops and prints a message in red:
+		</p>
+
+		<pre>
+		Unrecognized function or variable 'gallons'.
+
+		Error in fuelCost (line 5)
+		cost = gallons * pricePerGallon
+		</pre>
+
+		<p>
+			Read the message in this order:
+			<ol>
+				<li>
+					<p>The first line says what is wrong. MATLAB knows nothing named <pf>gallons</pf>.</p>
+				</li>
+				<li>
+					<p>The next line says where. It is line 5 of <c>fuelCost.m</c>. The Editor shows a number beside every line. MATLAB may also mark the spot in line 5 with <c>^</c> signs.</p>
+				</li>
+				<li>
+					<p>Look at line 5, and then ask which line above it creates <pf>gallons</pf>. None does. Line 6 creates it, one line too late.</p>
+				</li>
+			</ol>
+			To repair the script, put line 6 above line 5.
 		</p>
 
 		<p>
-			A <term>script</term> is a saved <pf>.m</pf> file containing MATLAB 
-			commands that execute top to bottom that you can run repeatedly.
-			Think of it as a recipe: you write the steps once, and MATLAB 
-			follows them every time you run the file. Scripts are ideal when 
-			you want to repeat the same sequence of calculations with different 
-			input values.
-		</p>
-
-		<p>
-			<ul marker="square">
-				<li><p>The filename must end in <pf>.m</pf> and match valid MATLAB naming rules.</p></li>
-				<li><p>Scripts share the base workspace; variables persist after the script runs.</p></li>
-				<li><p>Run a script by typing its name in the Command Window or pressing the Run button.</p></li>
-				<li><p>Scripts have no inputs or outputs; use functions for that.</p></li>
-			</ul>
+			Lines 1 to 4 did run, so <pf>miles</pf>, <pf>milesPerGallon</pf>, and <pf>pricePerGallon</pf> are in the Workspace. MATLAB never reached line 6.
 		</p>
 
 		<aside>
-			<title><q>Running</q> a Script</title>
+			<title>When No Line Runs</title>
 			<p>
-				When you <q>run</q> a script, MATLAB executes the commands in order, starting at the top and skipping over comments (i.e., lines that begin with <pf>%</pf>).
-				This is why the order of your commands matters.
+				MATLAB reads the whole file before it runs line 1. If a line is not valid MATLAB, such as <pf>cost = 3.25gallons</pf>, no line runs. The message then starts with the word <c>Error</c> and gives the file, the line, and the column.
 			</p>
 		</aside>
 
-		<exercise label="scripts-quiz">
-			<title>Script Quiz</title>
+		<paragraphs xml:id="scripts-leftovers">
+			<title>Leftovers From an Earlier Run</title>
 
-			<task label="scripts-quiz-run">
-				<statement><p>How do you run a MATLAB script named <pf>myScript.m</pf> from the Command Window?</p></statement>
-				<choices>
-					<choice correct="yes"><statement><p>Type <pf>myScript</pf> and press Enter.</p></statement><feedback><p>Correct. Type the script name (without <pf>.m</pf>) to run it.</p></feedback></choice>
-					<choice><statement><p>Type <pf>run("myScript.m")</pf>.</p></statement><feedback><p>This syntax works but is not the most common way.</p></feedback></choice>
-					<choice><statement><p>Type <pf>myScript.m</pf> and press Enter.</p></statement><feedback><p>MATLAB does not include the extension when calling a script.</p></feedback></choice>
-					<choice><statement><p>Double-click the file in the Editor.</p></statement><feedback><p>That opens the file for editing, not running.</p></feedback></choice>
-				</choices>
-			</task>
+			<p>
+				A script does not start with an empty Workspace. It can use variables that an earlier run left there, and then a mistake can stay hidden.
+			</p>
 
-			<task label="scripts-quiz-workspace">
-				<statement correct="yes"><p>Variables created in a script remain in the base workspace after the script finishes.</p></statement>
-				<feedback><p>True. Scripts share the base workspace, so their variables persist.</p></feedback>
-			</task>
+			<p>
+				The practice window below holds a script named <c>party.m</c>. Run it once. Then press the two buttons at the top, <q>Rename packs on line 1</q> first. Each button changes the file and asks what the next run will do.
+			</p>
 
-			<task label="scripts-quiz-naming">
-				<statement><p>Which of the following is a valid MATLAB script filename?</p></statement>
-				<choices>
-					<choice><statement><p><pf>my script.m</pf></p></statement><feedback><p>Spaces are not allowed in MATLAB identifiers.</p></feedback></choice>
-					<choice><statement><p><pf>2ndScript.m</pf></p></statement><feedback><p>Names cannot begin with a digit.</p></feedback></choice>
-					<choice correct="yes"><statement><p><pf>calcArea.m</pf></p></statement><feedback><p>Correct. This starts with a letter and contains only letters and digits.</p></feedback></choice>
-					<choice><statement><p><pf>calc-area.m</pf></p></statement><feedback><p>Hyphens are not allowed in MATLAB names.</p></feedback></choice>
-				</choices>
-			</task>
+			<interactive xml:id="scripts-viz-run-a-script" label="scripts-viz-run-a-script" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/desktop.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+				<shortdescription>A script that you can change and run, with a Command Window and a Workspace panel.</shortdescription>
+				<slate xml:id="scripts-viz-run-a-script-slate" surface="div"/>
+				<script>
+					Desktop.mount('scripts-viz-run-a-script-slate', {
+					  files: { 'party.m': 'packs = 6;\nperPack = 8;\nrolls = packs * perPack' },
+					  edit: 'party.m',
+					  edits: [
+					    { label: 'Rename packs on line 1', needs: { packs: 6 },
+					      code: 'boxes = 10;\nperPack = 8;\nrolls = packs * perPack',
+					      question: 'Line 1 now stores 10 in `boxes`. Line 3 has not changed. What will the file do?',
+					      answers: ['Show `rolls = 80`', 'Show `rolls = 48`', 'Stop with an error'], right: 1,
+					      because: ['Line 3 still reads `packs`. The 10 went into `boxes`.',
+					        'Right. `packs` is left from the first run, and MATLAB does not warn you.',
+					        'That is what an empty Workspace would give. The first run left `packs` behind, so line 3 finds the old 6.'],
+					      expect: 'rolls =\n    48\n' },
+					    { label: 'Put clear at the top',
+					      code: 'clear\nboxes = 10;\nperPack = 8;\nrolls = packs * perPack',
+					      question: 'Now line 1 is `clear`. What will the file do?',
+					      answers: ['Show `rolls = 48`', 'Stop with an error'], right: 1,
+					      because: ['`clear` removes `packs` before line 4 reads it.',
+					        'Right. Every run now starts with an empty Workspace, so the mistake shows at once.'],
+					      expect: 'Unrecognized function or variable \'packs\'.\n\nError in party (line 4)\nrolls = packs * perPack\n' }
+					  ],
+					  goals: [{ text: 'Repair the last line so that a run shows `rolls = 80` and uses nothing from an earlier run.', vars: { rolls: 80 } }]
+					});
+				</script>
+			</interactive>
 
-		</exercise>
+			<p>
+				<ol>
+					<li>After the first change, the file shows 48 and no error. Where did the old value come from?</li>
+					<li>Repair the last line of the file and run it. Why do you not have to press <q>Restart MATLAB</q> first?</li>
+				</ol>
+			</p>
+		</paragraphs>
 
-		<example xml:id="ex-scripts-basic">
-				<title>A Simple Script</title>
-				<statement>
-						<p>The following script calculates and displays the area of a circle with radius 5.</p>
-						<program language="matlab">
-							% circleArea.m
-							radius = 5;
-							area = pi * radius^2;
-							fprintf('Area = %.4f\n', area)
-						</program>
-						<p>Running <pf>circleArea</pf> in the Command Window prints: <c>Area = 78.5398</c></p>
-				</statement>
-		</example>
+		<paragraphs xml:id="scripts-clear-first">
+			<title>Two Lines for the Top of a Script</title>
 
-		<example xml:id="ex-scripts-multiple">
-				<title>Script with Multiple Calculations</title>
-				<statement>
-						<p>This script converts a temperature from Celsius to Fahrenheit and Kelvin.</p>
-						<program language="matlab">
-							% tempConvert.m
-							celsius = 100;
-							fahrenheit = (9/5) * celsius + 32;
-							kelvin = celsius + 273.15;
-							fprintf('%g C = %g F = %g K\n', celsius, fahrenheit, kelvin)
-						</program>
-				</statement>
-		</example>
+			<p>
+				Start every script with these two lines:
+			</p>
 
-		<example xml:id="ex-scripts-comments">
-			<title>Using Comments in Scripts</title>
+			<program language="matlab">
+				clear;
+				clc;
+			</program>
+
+			<p>
+				<ul marker="square">
+					<li>
+						<p><pf>clear</pf> removes all variables. The script then depends only on its own lines, and a missing line causes an error the first time you run it.</p>
+					</li>
+					<li>
+						<p><pf>clc</pf> empties the Command Window, so everything you see there comes from this run.</p>
+					</li>
+				</ul>
+				Both belong at the top. If <pf>clear</pf> stands further down, it removes values that the script has just stored.
+			</p>
+		</paragraphs>
+	</subsection>
+
+	<subsection xml:id="subsec-scripts-fprintf">
+		<title>Reporting with fprintf</title>
+
+		<p>
+			If you leave off a semicolon, MATLAB shows a name and a value, such as <c>cost = 29.2500</c>. With <pf>fprintf</pf>, you write the whole line yourself, with words and units:
+		</p>
+
+		<program language="matlab">
+			miles = 270;
+			cost = 29.25;
+			fprintf('The trip is %i miles.\n', miles)
+			fprintf('The gas costs $%.2f.\n', cost)
+		</program>
+
+		<p>
+			This prints:
+		</p>
+
+		<pre>
+		The trip is 270 miles.
+		The gas costs $29.25.
+		</pre>
+
+		<p>
+			The text to print stands in single quotes. Double quotes work too. Use them when the text has an apostrophe, as in <pf>fprintf("Today's trip\n")</pf>. MATLAB prints the text as you typed it, with two exceptions:
+			<ul marker="square">
+				<li>
+					<p>A <term>placeholder</term> starts with a percent sign and holds the place of a value. Here <pf>%i</pf> holds the place of <pf>miles</pf>. The value itself comes after the text and a comma. Inside the quotes, a percent sign does not start a comment.</p>
+				</li>
+				<li>
+					<p>The code <pf>\n</pf> starts a new line.</p>
+				</li>
+			</ul>
+		</p>
+
+		<table xml:id="scripts-tab-fprintf-placeholders">
+			<title>Placeholders for <pf>fprintf</pf></title>
+			<tabular halign="left" top="minor" bottom="minor">
+				<col width="17%"/>
+				<col width="33%"/>
+				<col width="31%"/>
+				<col width="19%"/>
+				<row header="yes" bottom="minor">
+					<cell>Placeholder</cell>
+					<cell>Use it for</cell>
+					<cell>Example</cell>
+					<cell>Prints</cell>
+				</row>
+				<row>
+					<cell><pf>%i</pf></cell>
+					<cell><p>a whole number</p></cell>
+					<cell><pf>fprintf('%i', 270)</pf></cell>
+					<cell><c>270</c></cell>
+				</row>
+				<row>
+					<cell><pf>%.2f</pf></cell>
+					<cell><p>a number with 2 decimals</p></cell>
+					<cell><pf>fprintf('%.2f', pi)</pf></cell>
+					<cell><c>3.14</c></cell>
+				</row>
+				<row>
+					<cell><pf>%f</pf></cell>
+					<cell><p>a number with 6 decimals</p></cell>
+					<cell><pf>fprintf('%f', pi)</pf></cell>
+					<cell><c>3.141593</c></cell>
+				</row>
+				<row>
+					<cell><pf>%g</pf></cell>
+					<cell><p>a number without extra zeros, rounded to 6 digits</p></cell>
+					<cell><pf>fprintf('%g', 0.50)</pf></cell>
+					<cell><c>0.5</c></cell>
+				</row>
+				<row>
+					<cell><pf>%s</pf></cell>
+					<cell><p>text</p></cell>
+					<cell><pf>fprintf('%s', 'Oslo')</pf></cell>
+					<cell><c>Oslo</c></cell>
+				</row>
+			</tabular>
+		</table>
+
+		<p>
+			To get another number of decimals, change the 2 in <pf>%.2f</pf>. You will also see <pf>%d</pf>, which does the same as <pf>%i</pf>. Text can be stored in a variable, as in <pf>city = 'Oslo';</pf>, and printed with <pf>%s</pf>.
+		</p>
+
+		<p>
+			One command can print several values. They fill the placeholders from left to right:
+		</p>
+
+		<program language="matlab">
+			fprintf('%i miles cost $%.2f.\n', miles, cost)
+		</program>
+
+		<p>
+			This prints <c>270 miles cost $29.25.</c> The first value goes into the first placeholder, and the second value into the second. MATLAB does not check whether the values fit your words.
+		</p>
+
+		<p>
+			The command only prints. It stores nothing, and it does not round the value of <pf>cost</pf> in the Workspace. A semicolon at the end of the command does not hide the text, so you can leave it off.
+		</p>
+
+		<paragraphs xml:id="scripts-fprintf-predict">
+			<title>Predict What It Prints</title>
+
+			<p>
+				For each example below, type exactly what the command prints, and say where the next prompt will stand. The result shows which value went into which placeholder. In the last three examples, the values do not fit the placeholders. Guess what MATLAB does, and then check.
+			</p>
+
+			<interactive xml:id="scripts-viz-fprintf" label="scripts-viz-fprintf" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/printer.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+				<shortdescription>Predict the text that an fprintf command prints, then see it piece by piece.</shortdescription>
+				<slate xml:id="scripts-viz-fprintf-slate" surface="div"/>
+				<script>
+					Printer.mount('scripts-viz-fprintf-slate', {
+					  examples: [
+					    { title: 'Two values', command: "fprintf('Row %i, seat %i\\n', 7, 12)",
+					      traps: { 'Row 12, seat 7': 'The first value goes into the first placeholder.' },
+					      expect: 'Row 7, seat 12\n' },
+					    { title: 'Digits', command: "fprintf('Height: %.2f m\\n', 1.7)",
+					      traps: { 'Height: 1.7 m': 'The `.2` asks for two digits after the point, even when the last one is 0.' },
+					      expect: 'Height: 1.70 m\n' },
+					    { title: 'No \\n', command: "fprintf('Cats: %i', 3)",
+					      expect: 'Cats: 3' },
+					    { title: 'Wrong kind', command: "fprintf('Weight: %i kg\\n', 4.5)",
+					      ask: { question: 'What does it print?', answers: ['`Weight: 4 kg`', '`Weight: 4.5 kg`', '`Weight: 4.500000e+00 kg`'], right: 2,
+					        because: ['MATLAB does not drop the .5.', 'MATLAB does not print it that way.', 'Right.'] },
+					      after: '`%i` is for whole numbers. For any other number, MATLAB switches to scientific notation. The code cells in this book print 4.5 here.',
+					      expect: 'Weight: 4.500000e+00 kg\n' },
+					    { title: 'One value short', command: "fprintf('%i min %i s\\n', 5)",
+					      after: 'It never reaches the `\\n`.',
+					      expect: '5 min ' },
+					    { title: 'Extra values', command: "fprintf('Lap: %i s\\n', 58, 61, 57)",
+					      traps: { 'Lap: 58 s': 'There are two more values. MATLAB uses them too.' },
+					      expect: 'Lap: 58 s\nLap: 61 s\nLap: 57 s\n' }
+					  ],
+					  goals: ['percent', 'lines']
+					});
+				</script>
+			</interactive>
+
+			<p>
+				<ol>
+					<li>In <em>Wrong kind</em>, change one character so that the command prints <c>Weight: 4.5 kg</c>.</li>
+					<li>In <em>One value short</em>, why does the next prompt not start on a new line?</li>
+				</ol>
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="scripts-fprintf-problems">
+			<title>When the Output Looks Wrong</title>
+
+			<p>
+				Find what you see in the first column:
+			</p>
+
+			<table xml:id="scripts-tab-fprintf-problems">
+				<title>What went wrong with <pf>fprintf</pf></title>
+				<tabular halign="left" top="minor" bottom="minor">
+					<col width="36%"/>
+					<col width="64%"/>
+					<row header="yes" bottom="minor">
+						<cell>What you see</cell>
+						<cell>What to check</cell>
+					</row>
+					<row bottom="minor">
+						<cell><p>The next output, or the prompt, follows on the same line.</p></cell>
+						<cell><p>The text does not end with <pf>\n</pf>.</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell><p>A number looks like <c>3.500000e+00</c>.</p></cell>
+						<cell><p>You used <pf>%i</pf> for 3.5, which is not a whole number. Use <pf>%.1f</pf> or <pf>%g</pf>. The code cells in this book run Octave, and Octave prints <c>3.5</c> here.</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell><p>The end of the text is missing.</p></cell>
+						<cell><p>There are more placeholders than values. MATLAB stops at the first placeholder that has no value.</p></cell>
+					</row>
+					<row bottom="minor">
+						<cell><p>The same line appears several times.</p></cell>
+						<cell><p>There are more values than placeholders. MATLAB starts the text again until every value is used.</p></cell>
+					</row>
+					<row>
+						<cell><p>The text stops where a percent sign should be.</p></cell>
+						<cell><p>Inside the quotes, <pf>%</pf> starts a placeholder. Type <pf>%%</pf> to print one percent sign. In a code cell, Octave may stop with the error <c>invalid format specified</c>.</p></cell>
+					</row>
+				</tabular>
+			</table>
+		</paragraphs>
+
+		<example xml:id="scripts-ex-several-results">
+			<title>Several Results in One Line</title>
 			<statement>
-				<p>Comments (lines starting with <pf>%</pf>) document your script without affecting execution.</p>
+				<p>
+					You want to build stairs with 14 steps. Each step is 18 cm high and 28 cm deep. The script <c>staircase.m</c> finds how high and how deep the stairs are, and how long the board along the side has to be.
+				</p>
 				<program language="matlab">
-					% projectile.m  -- models vertical launch
-					% Input values
-					v0 = 20;          % initial speed (m/s)
-					g  = 9.81;        % gravity (m/s^2)
-
-					% Time to peak
-					t_peak = v0 / g;
-
-					% Maximum height
-					h_max = v0^2 / (2 * g);
-
-					fprintf('Peak time: %.2f s,  Max height: %.2f m\n', t_peak, h_max)
+					clear;
+					clc;
+					stepCount = 14;
+					stepHeight = 18;
+					stepDepth = 28;
+					rise = stepCount * stepHeight;
+					depth = stepCount * stepDepth;
+					board = sqrt(rise^2 + depth^2);
+					fprintf('Rise %i cm, depth %i cm\n', rise, depth)
+					fprintf('Board %.1f cm\n', board)
 				</program>
+				<p>
+					It prints:
+				</p>
+				<pre>
+				Rise 252 cm, depth 392 cm
+				Board 466.0 cm
+				</pre>
+				<p>
+					The rise and the depth are whole numbers, so <pf>%i</pf> fits. The length of the board is 466.0129, so the script uses <pf>%.1f</pf> to print it with one decimal.
+				</p>
 			</statement>
 		</example>
-	
+
+		<example xml:id="scripts-ex-comments">
+			<title>A Script That Others Can Read</title>
+			<statement>
+				<p>
+					Here is the finished version of <c>fuelCost.m</c>:
+				</p>
+				<program language="matlab">
+					% Cost of the gas for one trip
+					clear;
+					clc;
+
+					% Values
+					miles = 270;             % one way
+					milesPerGallon = 30;
+					pricePerGallon = 3.25;   % dollars
+
+					% Computations
+					gallons = miles / milesPerGallon;
+					cost = gallons * pricePerGallon;
+
+					% Report
+					fprintf('Gas:  %g gallons\n', gallons)
+					fprintf('Cost: $%.2f\n', cost)
+				</program>
+				<p>
+					It prints:
+				</p>
+				<pre>
+				Gas:  9 gallons
+				Cost: $29.25
+				</pre>
+				<p>
+					The script has three parts, and a blank line separates them. The numbers that you may want to change stand together at the top.
+				</p>
+				<p>
+					Write a comment when it tells the reader something that the command does not, such as the purpose of the script or the unit of a number. A comment such as <pf>% store 30 in milesPerGallon</pf> only repeats the command.
+				</p>
+				<p>
+					You can also type <pf>%</pf> in front of a command to switch it off for a test. Delete the <pf>%</pf> to switch it on again.
+				</p>
+			</statement>
+		</example>
+
+		<paragraphs xml:id="scripts-fprintf-try">
+			<title>Try It</title>
+
+			<p>
+				Change this script so that it prints <c>Gas for 270 miles: 29 dollars</c>. The value of <pf>cost</pf> stays 29.25.
+			</p>
+
+			<sage language="octave">
+				<input>
+					miles = 270;
+					cost = 29.25;
+					fprintf('%i miles cost $%.2f.\n', miles, cost)
+				</input>
+			</sage>
+
+			<p>
+				To see one value or one text without a placeholder, use <pf>disp</pf>. The command <pf>disp('Done')</pf> prints <c>Done</c> and starts a new line by itself.
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="scripts-fprintf-width">
+			<title>Lining Up Numbers</title>
+			<p>
+				A number in front of the point sets the width. The placeholder <pf>%8.2f</pf> uses 8 characters and puts the number at the right end of them. The commands
+			</p>
+			<program language="matlab">
+				fprintf('Gas  %8.2f\n', 29.25)
+				fprintf('Food %8.2f\n', 104.5)
+			</program>
+			<p>
+				print the decimal points below each other:
+			</p>
+			<pre>
+			Gas     29.25
+			Food   104.50
+			</pre>
+		</paragraphs>
 	</subsection>
 
 	<reading-questions xml:id="scripts-reading-quiz" label="scripts-reading-quiz">
 		<title>📖 Reading Quiz</title>
-		<exercise label="scripts-quiz-questions">
-		<task label="rq-scripts-workspace">
-				<statement><p>A script named <pf>compute.m</pf> assigns <pf>x = 42</pf>. After running the script, what happens to the variable <pf>x</pf>?</p></statement>
-				<choices>
-						<choice correct="yes"><statement><p>It remains in the base workspace.</p></statement><feedback><p>Correct. Scripts share the base workspace.</p></feedback></choice>
-						<choice><statement><p>It is deleted automatically.</p></statement><feedback><p>Variables in scripts persist unless you call <pf>clear</pf>.</p></feedback></choice>
-						<choice><statement><p>It is stored inside the script file.</p></statement><feedback><p>Variables live in the workspace, not inside the file.</p></feedback></choice>
-						<choice><statement><p>It causes an error because scripts cannot create variables.</p></statement><feedback><p>Scripts can create variables; they go into the base workspace.</p></feedback></choice>
+		<exercise label="scripts-rq">
+			<title>Scripts and fprintf</title>
+
+			<task label="scripts-rq-1">
+				<statement>
+					<p>
+						Yesterday this script printed <c>Burns for 16.0 hours</c>. Today, after you restart MATLAB, it stops with <c>Unrecognized function or variable 'burnRate'.</c> Nobody changed the file. Why?
+					</p>
+					<program language="matlab">
+						candleLength = 24;
+						hours = candleLength / burnRate;
+						fprintf('Burns for %.1f hours\n', hours)
+					</program>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p>Yesterday <pf>burnRate</pf> was in the Workspace, because you had typed it at the prompt.</p></statement><feedback><p>Correct. The file never creates <pf>burnRate</pf>. Add <pf>burnRate = 1.5;</pf> to the script. With <pf>clear;</pf> on the first line, you would have seen the error yesterday.</p></feedback></choice>
+					<choice><statement><p>You have to run the script twice. The first run creates <pf>burnRate</pf>.</p></statement><feedback><p>No line of this script creates <pf>burnRate</pf>, however often you run it.</p></feedback></choice>
+					<choice><statement><p>The semicolon on line 2 hides <pf>burnRate</pf>.</p></statement><feedback><p>A semicolon hides output. It does not remove a variable, and line 2 only reads <pf>burnRate</pf>.</p></feedback></choice>
+					<choice><statement><p>After a restart, MATLAB has lost part of the file.</p></statement><feedback><p>The file is saved on disk and does not change. A restart empties the Workspace.</p></feedback></choice>
 				</choices>
-		</task>
-		<task label="rq-scripts-vs-function">
-				<statement><p>What is the main difference between a script and a function?</p></statement>
-				<choices>
-						<choice correct="yes"><statement><p>Functions accept inputs and return outputs; scripts do not.</p></statement><feedback><p>Correct. That is the defining distinction.</p></feedback></choice>
-						<choice><statement><p>Scripts can only run once; functions can run many times.</p></statement><feedback><p>Both can run any number of times.</p></feedback></choice>
-						<choice><statement><p>Functions are saved as <pf>.mat</pf> files; scripts are saved as <pf>.m</pf> files.</p></statement><feedback><p>Both scripts and functions are saved as <pf>.m</pf> files.</p></feedback></choice>
-						<choice><statement><p>Scripts are faster than functions.</p></statement><feedback><p>Speed difference is negligible; the distinction is about inputs/outputs and workspace.</p></feedback></choice>
+			</task>
+
+			<task label="scripts-rq-2">
+				<statement>
+					<p>
+						This script works out how much rice to cook for 4 people:
+					</p>
+					<program language="matlab">
+						people = 4;
+						rice = 75 * people;
+						fprintf('Rice for %i people: %i g\n', people, rice)
+					</program>
+					<p>
+						You need the amount for 7 people. What do you do?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p>Change the 4 to 7 in the file and run the script again.</p></statement><feedback><p>Correct. The script prints <c>Rice for 7 people: 525 g</c>.</p></feedback></choice>
+					<choice><statement><p>Type <pf>people = 7</pf> in the Command Window, and then run the script.</p></statement><feedback><p>The first line of the script runs next and replaces your 7 with 4.</p></feedback></choice>
+					<choice><statement><p>Run the script, and then type <pf>people = 7</pf> in the Command Window.</p></statement><feedback><p>This changes only <pf>people</pf>. MATLAB computed <pf>rice</pf> before, from the 4, and does not go back.</p></feedback></choice>
+					<choice><statement><p>Type <pf>rice(7)</pf> in the Command Window.</p></statement><feedback><p><pf>rice</pf> is a variable that holds one number. It does not compute anything.</p></feedback></choice>
 				</choices>
-		</task>
-		<task label="rq-scripts-comment">
-				<statement><p>In MATLAB, the character used to start a comment is:</p></statement>
-				<choices>
-						<choice correct="yes"><statement><p><pf>%</pf></p></statement><feedback><p>Correct. Everything after <pf>%</pf> on a line is a comment.</p></feedback></choice>
-						<choice><statement><p><pf>#</pf></p></statement><feedback><p>That is the comment character in Python and other languages, not MATLAB.</p></feedback></choice>
-						<choice><statement><p><pf>//</pf></p></statement><feedback><p>That is used in C, C++, and Java.</p></feedback></choice>
-						<choice><statement><p><pf>--</pf></p></statement><feedback><p>That is used in SQL and Lua.</p></feedback></choice>
+			</task>
+
+			<task label="scripts-rq-3">
+				<statement correct="no"><p>Line 3 of a script computes <pf>hours</pf> from <pf>burnRate</pf>, and line 4 stores a new value in <pf>burnRate</pf>. When line 4 runs, <pf>hours</pf> changes too.</p></statement>
+				<feedback><p>False. Line 3 computed a number and stored it in <pf>hours</pf>. MATLAB does not go back to that line.</p></feedback>
+			</task>
+
+			<task label="scripts-rq-4">
+				<statement>
+					<p>
+						What happens when this script runs?
+					</p>
+					<program language="matlab">
+						cups = 3;
+						flour = 120 * cups;
+						clear;
+						fprintf('Flour: %i g\n', flour)
+					</program>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p>MATLAB stops with an error at the last line.</p></statement><feedback><p>Correct. <pf>clear</pf> removed <pf>flour</pf> before the last line could read it. Put <pf>clear</pf> on the first line.</p></feedback></choice>
+					<choice><statement><p>It prints <c>Flour: 360 g</c>.</p></statement><feedback><p>The value was 360 until <pf>clear</pf> removed the variable.</p></feedback></choice>
+					<choice><statement><p>It prints <c>Flour: 0 g</c>.</p></statement><feedback><p><pf>clear</pf> does not set variables to 0. It removes them, so the name has no value.</p></feedback></choice>
+					<choice><statement><p>It clears the screen and prints <c>Flour: 360 g</c>.</p></statement><feedback><p>That would be <pf>clc</pf>, which removes only the text on the screen.</p></feedback></choice>
 				</choices>
-		</task>
-		<task label="rq-scripts-extension">
-				<statement correct="yes"><p>A MATLAB script must be saved with the <pf>.m</pf> file extension.</p></statement>
-				<feedback><p>True. MATLAB recognizes code files by the <pf>.m</pf> extension.</p></feedback>
-		</task>
-		<task label="rq-scripts-suppress">
-				<statement><p>Adding a semicolon (<pf>;</pf>) at the end of a line in a script:</p></statement>
-				<choices>
-						<choice correct="yes"><statement><p>Suppresses the automatic display of that line's result.</p></statement><feedback><p>Correct. Without a semicolon, MATLAB prints the result; with one, it does not.</p></feedback></choice>
-						<choice><statement><p>Ends the script.</p></statement><feedback><p>The semicolon does not end execution; it only suppresses output.</p></feedback></choice>
-						<choice><statement><p>Creates a comment.</p></statement><feedback><p>Comments start with <pf>%</pf>, not <pf>;</pf>.</p></feedback></choice>
-						<choice><statement><p>Has no effect in scripts.</p></statement><feedback><p>Semicolons work the same in scripts as in the Command Window.</p></feedback></choice>
+			</task>
+
+			<task label="scripts-rq-5">
+				<statement>
+					<p>
+						You type <pf>nails = 9;</pf> in the Command Window and then run this script. Which variables are in the Workspace afterward?
+					</p>
+					<program language="matlab">
+						clear;
+						planks = 12;
+						screws = 4 * planks;
+						fprintf('Buy %i screws\n', screws)
+					</program>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p><pf>planks</pf> and <pf>screws</pf></p></statement><feedback><p>Correct. <pf>clear</pf> removed the <pf>nails</pf> that you typed. The script then created the other two.</p></feedback></choice>
+					<choice><statement><p><pf>nails</pf>, <pf>planks</pf>, and <pf>screws</pf></p></statement><feedback><p>The first line of the script removes every variable that was in the Workspace.</p></feedback></choice>
+					<choice><statement><p>Only <pf>screws</pf>, because the script prints it</p></statement><feedback><p>Printing does not decide what is stored. Each assignment creates a variable, shown or not.</p></feedback></choice>
+					<choice><statement><p>None, because the script has ended</p></statement><feedback><p>A script uses the same Workspace as the Command Window, so its variables stay.</p></feedback></choice>
 				</choices>
-		</task>
-		<task label="rq-scripts-name-rule">
-				<statement correct="no"><p>A MATLAB script can be named <pf>3dPlot.m</pf>.</p></statement>
-				<feedback><p>False. MATLAB names must begin with a letter, not a digit.</p></feedback>
-		</task>
-		<task label="rq-scripts-run-method">
-				<statement><p>Which of the following correctly runs a script named <pf>analysis.m</pf>?</p></statement>
-				<choices>
-						<choice correct="yes"><statement><p>Type <pf>analysis</pf> in the Command Window.</p></statement><feedback><p>Correct. Omit the extension when calling a script.</p></feedback></choice>
-						<choice><statement><p>Type <pf>analysis.m</pf> in the Command Window.</p></statement><feedback><p>MATLAB expects the name without the extension.</p></feedback></choice>
-						<choice><statement><p>Type <pf>call analysis</pf> in the Command Window.</p></statement><feedback><p>There is no <pf>call</pf> keyword in MATLAB.</p></feedback></choice>
-						<choice><statement><p>Type <pf>execute('analysis')</pf> in the Command Window.</p></statement><feedback><p>There is no <pf>execute</pf> function in MATLAB.</p></feedback></choice>
+			</task>
+
+			<task label="scripts-rq-6">
+				<statement>
+					<p>
+						You save these two lines as <c>wingspan.m</c>:
+					</p>
+					<program language="matlab">
+						wingspan = 34;
+						fprintf('Wingspan: %i m\n', wingspan)
+					</program>
+					<p>
+						You type <pf>wingspan</pf>, and MATLAB prints <c>Wingspan: 34 m</c>. You type <pf>wingspan</pf> again, and MATLAB shows only <c>wingspan = 34</c>. Why?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p>The script created a variable with its own name, and MATLAB looks for a variable first.</p></statement><feedback><p>Correct. Give the file another name, such as <c>show_wingspan.m</c>. To run the old one again, type <pf>clear wingspan</pf> first.</p></feedback></choice>
+					<choice><statement><p>A script can run only once until you restart MATLAB.</p></statement><feedback><p>You can run a script as often as you like. Here the second command did not run it at all.</p></feedback></choice>
+					<choice><statement><p>The second time, you have to type <pf>wingspan.m</pf>.</p></statement><feedback><p>The <c>.m</c> is never part of the command. The first command worked without it.</p></feedback></choice>
+					<choice><statement><p>The script needs <pf>clc;</pf> on its first line.</p></statement><feedback><p><pf>clc</pf> clears the screen. The variable would still be there.</p></feedback></choice>
 				</choices>
-		</task>
-		<task label="rq-scripts-clear">
-				<statement><p>To remove all variables from the workspace before running a script, you would add <fillin answer="clear" mode="string" width="10"/> as the first line of the script.</p></statement>
-		</task>
-		<task label="rq-scripts-order">
-				<statement correct="yes"><p>MATLAB executes script commands in order from top to bottom.</p></statement>
-				<feedback><p>True. Scripts execute sequentially unless control structures change the flow.</p></feedback>
-		</task>
-		<task label="rq-scripts-clc">
-				<statement><p>The command <pf>clc</pf> placed at the top of a script will:</p></statement>
-				<choices>
-						<choice correct="yes"><statement><p>Clear the Command Window display.</p></statement><feedback><p>Correct. <pf>clc</pf> clears the Command Window but does not affect variables.</p></feedback></choice>
-						<choice><statement><p>Clear all workspace variables.</p></statement><feedback><p>Use <pf>clear</pf> to remove variables.</p></feedback></choice>
-						<choice><statement><p>Close all open figures.</p></statement><feedback><p>Use <pf>close all</pf> to close figures.</p></feedback></choice>
-						<choice><statement><p>Delete the script file.</p></statement><feedback><p><pf>clc</pf> only clears the Command Window display.</p></feedback></choice>
+			</task>
+
+			<task label="scripts-rq-7">
+				<statement><p>A script prints a report. You add <pf>clc</pf> as its last line. What do you see after it runs?</p></statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p>An empty Command Window</p></statement><feedback><p>Correct. The report was there for a moment, and then <pf>clc</pf> removed it. Put <pf>clc</pf> at the top.</p></feedback></choice>
+					<choice><statement><p>The report, and nothing above it</p></statement><feedback><p>That is what you get with <pf>clc</pf> on the first line. On the last line, it removes the report too.</p></feedback></choice>
+					<choice><statement><p>The report, and everything that was there before</p></statement><feedback><p>That is what you get without <pf>clc</pf>.</p></feedback></choice>
+					<choice><statement><p>An error, because the variables are gone</p></statement><feedback><p><pf>clc</pf> does not touch the variables. That would be <pf>clear</pf>.</p></feedback></choice>
 				</choices>
-		</task>
+			</task>
+
+			<task label="scripts-rq-8">
+				<statement>
+					<p>
+						What does this script print?
+					</p>
+					<program language="matlab">
+						tents = 3;
+						pegs = 14;
+						fprintf('Tents: %i\nPegs: %i', tents, pegs)
+						fprintf('Total: %i\n', tents * pegs)
+					</program>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p><c>Tents: 3</c> on one line and <c>Pegs: 14Total: 42</c> on the next</p></statement><feedback><p>Correct. The <pf>\n</pf> inside the first text starts a new line. The first text does not end with <pf>\n</pf>, so the second command continues on the same line.</p></feedback></choice>
+					<choice><statement><p>Three lines: <c>Tents: 3</c>, <c>Pegs: 14</c>, and <c>Total: 42</c></p></statement><feedback><p>A new command does not start a new line. Only <pf>\n</pf> does, and the first text does not end with one.</p></feedback></choice>
+					<choice><statement><p><c>Tents: 3Pegs: 14</c> on one line and <c>Total: 42</c> on the next</p></statement><feedback><p>One command can print more than one line. The <pf>\n</pf> after the first <pf>%i</pf> starts a new line.</p></feedback></choice>
+					<choice><statement><p><c>Tents: tents</c> on one line and <c>Pegs: pegsTotal: 42</c> on the next</p></statement><feedback><p>Each <pf>%i</pf> is replaced by the value stored in the variable, not by its name.</p></feedback></choice>
+				</choices>
+			</task>
+
+			<task label="scripts-rq-9">
+				<statement><p>The variable <pf>price</pf> holds 7.5. Which command prints <c>Price: 7.50</c>?</p></statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p><pf>fprintf('Price: %.2f\n', price)</pf></p></statement><feedback><p>Correct. The <pf>.2</pf> asks for two digits after the point.</p></feedback></choice>
+					<choice><statement><p><pf>fprintf('Price: %g\n', price)</pf></p></statement><feedback><p><pf>%g</pf> leaves out extra zeros, so this prints <c>Price: 7.5</c>.</p></feedback></choice>
+					<choice><statement><p><pf>fprintf('Price: %f\n', price)</pf></p></statement><feedback><p>Without a number of digits, <pf>%f</pf> prints six decimals: <c>Price: 7.500000</c>.</p></feedback></choice>
+					<choice><statement><p><pf>fprintf('Price: price\n')</pf></p></statement><feedback><p>MATLAB prints the text as you typed it, so you see <c>Price: price</c>. The value needs a placeholder.</p></feedback></choice>
+				</choices>
+			</task>
+
+			<task label="scripts-rq-10">
+				<statement><p>Which comment tells the reader something that the command does not?</p></statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p><pf>depth = 1.8;   % meters, at the deep end</pf></p></statement><feedback><p>Correct. The command alone does not give the unit or the place.</p></feedback></choice>
+					<choice><statement><p><pf>depth = 1.8;   % store 1.8 in depth</pf></p></statement><feedback><p>The command already says that.</p></feedback></choice>
+					<choice><statement><p><pf>depth = 1.8;   % a variable</pf></p></statement><feedback><p>Anyone who reads MATLAB sees that <pf>depth</pf> is a variable.</p></feedback></choice>
+					<choice><statement><p><pf>% depth = 1.8;</pf></p></statement><feedback><p>The <pf>%</pf> at the start of the line switches the command off. MATLAB stores nothing.</p></feedback></choice>
+				</choices>
+			</task>
+
+			<task label="scripts-rq-11">
+				<statement correct="yes"><p>A script is saved in a file whose name ends in <c>.m</c>.</p></statement>
+				<feedback><p>True. MATLAB recognizes its code files by the <c>.m</c>.</p></feedback>
+			</task>
 		</exercise>
 	</reading-questions>
 
-	<reading-questions xml:id="scripts-coding-practice" label="scripts-coding-practice">
-		<title>🧑🏻‍💻 Coding Practice</title>
+	<exercises xml:id="scripts-sec-exercises" label="scripts-sec-exercises">
 
 		<introduction>
 			<p>
-				These questions and activities help you practice the concepts covered in this section. Try to answer each question on your own before checking the provided solutions.
+				Do these tasks in MATLAB, or in the code cells on this page. The cells run Octave, and they may show fewer digits than MATLAB. The expected results are the ones MATLAB shows.
+			</p>
+			<p>
+				Treat each cell as a fresh start, and type every variable that a cell needs in that same cell. Leave <pf>clc</pf> out of a cell. It does not work there.
 			</p>
 		</introduction>
 
-		<exercise xml:id="script-drills" label="script-drills">
-			<title>Script Drills</title>
-				
-			<task label="pa-scripts-cylinder">
-				<title>Cylinder Volume Script</title>
-				<statement>
-					<p>Write a script that computes the volume of a cylinder (<m>V = \pi r^2 h</m>) with <pf>r = 3</pf> and <pf>h = 7</pf>. Display the result with <pf>fprintf</pf>.</p>
-					<sage language="octave">
-						<input>
-							%─── TYPE YOUR CODE HERE ───%
-							
-							%───────────────────────────%
-						</input>
-					</sage>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						r = 3;
-						h = 7;
-						V = pi * r^2 * h;
-						fprintf('Volume = %.4f\n', V)
-					</program>
-				</solution>
-			</task>
-
-			<task label="pa-scripts-speed">
-				<title>Speed Calculation</title>
-				<statement>
-					<p>
-						In the code cell below, write commands to compute the speed 
-						(<m>v = d/t</m>) for distance <pf>d = 150</pf> km and time 
-						<pf>t = 2.5</pf> hours. Print the speed in km/h.
-					</p>
-					<sage language="octave">
-						<input>
-							%─── TYPE YOUR CODE HERE ───%
-							
-							%───────────────────────────%
-						</input>
-					</sage>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						d = 150;
-						t = 2.5;
-						v = d / t;
-						fprintf('Speed = %.1f km/h\n', v)
-					</program>
-				</solution>
-			</task>
-
-			<task label="pa-scripts-bmi">
-				<title>BMI Calculator</title>
-				<statement>
-					<p>
-						In the code cell below, write a script that computes BMI 
-						(<m>\text{BMI} = \text{mass} / \text{height}^2</m>) for 
-						mass = 70 kg and height = 1.75 m.
-					</p>
-					<sage language="octave">
-						<input>
-							%─── TYPE YOUR CODE HERE ───%
-							
-							%───────────────────────────%
-						</input>
-					</sage>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						mass = 70;
-						height = 1.75;
-						bmi = mass / height^2;
-						fprintf('BMI = %.2f\n', bmi)
-					</program>
-				</solution>
-			</task>
-
-			<task label="ex-scripts-practice-1">
-				<title>Hypotenuse Calculation</title>
-				<statement>
-					<p>
-						In the code cell below, write a script that computes the 
-						hypotenuse of a right triangle with legs <pf>a = 3</pf> 
-						and <pf>b = 4</pf>, then prints the result.
-					</p>
-					<sage language="octave">
-						<input>
-							%─── TYPE YOUR CODE HERE ───%
-							
-							%───────────────────────────%
-						</input>
-					</sage>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						% hypotenuse.m
-						a = 3;
-						b = 4;
-						c = sqrt(a^2 + b^2);
-						fprintf('Hypotenuse = %g\n', c)
-					</program>
-				</solution>
-			</task>
-			
+		<exercise label="scripts-cp-paint-for-a-wall" language="octave" indentation="hide">
+			<title>Paint for a Wall</title>
+			<statement>
+				<p>
+					A wall of 60 square meters needs two coats of paint, and one liter covers 8 square meters. Put the blocks in order so that the script prints <c>Paint: 15.0 liters</c>. One block offers two versions of a line. Choose the one that works.
+				</p>
+			</statement>
+			<blocks>
+				<block>
+					<cline>wall = 60;</cline>
+					<cline>coats = 2;</cline>
+				</block>
+				<block><cline>painted = coats * wall;</cline></block>
+				<block>
+					<choice correct="yes"><cline>liters = painted / 8;</cline></choice>
+					<choice><cline>liters = 8 / painted;</cline></choice>
+				</block>
+				<block><cline>fprintf('Paint: %.1f liters\n', liters)</cline></block>
+			</blocks>
+			<solution component="example-solution">
+				<program language="matlab">
+					wall = 60;
+					coats = 2;
+					painted = coats * wall;
+					liters = painted / 8;
+					fprintf('Paint: %.1f liters\n', liters)
+				</program>
+				<p>
+					With <pf>liters = 8 / painted;</pf>, the script runs without an error, but it prints <c>Paint: 0.1 liters</c>. One liter covers 8 square meters, so you divide the area by 8.
+				</p>
+			</solution>
 		</exercise>
 
-		<exercise xml:id="writing-scripts" label="writing-scripts">
-			<title>Writing Scripts</title>
+		<exercise xml:id="scripts-cp-short-scripts" label="scripts-cp-short-scripts">
+			<title>Short Scripts</title>
+
+			<task label="scripts-cp-wheel-turns">
+				<title>Wheel Turns</title>
+				<statement>
+					<p>
+						The wheel of a bicycle has a diameter of 0.7 meters. In one turn, the bicycle moves <m>\pi</m> times the diameter. Write a script that computes this distance and the number of turns in 1000 meters. It prints:
+					</p>
+					<pre>
+					One turn: 2.20 m
+					Turns per km: 454.7
+					</pre>
+					<sage language="octave">
+						<input>
+							clear;
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						diameter = 0.7;    % meters
+						oneTurn = pi * diameter;
+						turns = 1000 / oneTurn;
+						fprintf('One turn: %.2f m\n', oneTurn)
+						fprintf('Turns per km: %.1f\n', turns)
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-water-for-tomatoes">
+				<title>Water for Tomatoes</title>
+				<statement>
+					<p>
+						A tomato plant needs 1.5 liters of water a day. Write a script that stores the number of plants in a variable and prints the water for one day and for one week. For 14 plants, it prints:
+					</p>
+					<pre>
+					Per day: 21.0 liters
+					Per week: 147.0 liters
+					</pre>
+					<p>
+						Then change one number in the script to get the water for 20 plants.
+					</p>
+					<sage language="octave">
+						<input>
+							clear;
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						plants = 14;
+						perDay = 1.5 * plants;     % liters
+						perWeek = 7 * perDay;
+						fprintf('Per day: %.1f liters\n', perDay)
+						fprintf('Per week: %.1f liters\n', perWeek)
+					</program>
+					<p>
+						With <pf>plants = 20;</pf>, the script prints 30.0 liters per day and 210.0 liters per week.
+					</p>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-feet-and-inches">
+				<title>Feet and Inches</title>
+				<statement>
+					<p>
+						A door is 75 inches high, and 12 inches make one foot. Write a script that stores the 75, finds the whole feet and the inches left over, and prints <c>6 ft 3 in</c>. Use <pf>floor</pf> and <pf>mod</pf>.
+					</p>
+					<sage language="octave">
+						<input>
+							clear;
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						inches = 75;
+						feet = floor(inches / 12);
+						left = mod(inches, 12);
+						fprintf('%i ft %i in\n', feet, left)
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-ladder-against-a-wall">
+				<title>Ladder Against a Wall</title>
+				<statement>
+					<p>
+						A ladder is 6 meters long, and its foot stands 1.5 meters from a wall. It reaches a height of <m>\sqrt{6^2 - 1.5^2}</m> meters. Write a script that stores both lengths in variables and prints <c>The ladder reaches 5.81 m.</c>
+					</p>
+					<sage language="octave">
+						<input>
+							clear;
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						ladder = 6;        % meters
+						fromWall = 1.5;
+						reach = sqrt(ladder^2 - fromWall^2);
+						fprintf('The ladder reaches %.2f m.\n', reach)
+					</program>
+				</solution>
+			</task>
+		</exercise>
+
+		<exercise label="scripts-cp-printing-with-fprintf">
+			<title>Printing With fprintf</title>
+
+			<task label="scripts-cp-four-placeholders">
+				<title>Four Placeholders</title>
+				<statement>
+					<p>
+						The variable <pf>x</pf> holds 7.25. Enter exactly what each command prints. To check, type <pf>x = 7.25;</pf> in MATLAB and run the commands.
+					</p>
+					<p>
+						<ul>
+							<li><pf>fprintf('%f\n', x)</pf> prints <fillin mode="string" answer="7.250000" width="9"/></li>
+							<li><pf>fprintf('%g\n', x)</pf> prints <fillin mode="string" answer="7.25" width="9"/></li>
+							<li><pf>fprintf('%.3f\n', x)</pf> prints <fillin mode="string" answer="7.250" width="9"/></li>
+							<li><pf>fprintf('%.0f\n', x)</pf> prints <fillin mode="string" answer="7" width="9"/></li>
+						</ul>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<strcmp use-answer="yes"/>
+							<feedback><p>Correct. Without a number of digits, <pf>%f</pf> prints six decimals.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p><pf>%f</pf> prints six decimals unless you ask for another number.</p></feedback>
+						</test>
+					</evaluate>
+					<evaluate>
+						<test correct="yes">
+							<strcmp use-answer="yes"/>
+							<feedback><p>Correct. <pf>%g</pf> prints no extra zeros.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p><pf>%g</pf> prints the number without extra zeros.</p></feedback>
+						</test>
+					</evaluate>
+					<evaluate>
+						<test correct="yes">
+							<strcmp use-answer="yes"/>
+							<feedback><p>Correct. The <pf>.3</pf> asks for three digits after the point.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>There are three digits after the point, even when the last one is 0.</p></feedback>
+						</test>
+					</evaluate>
+					<evaluate>
+						<test correct="yes">
+							<strcmp use-answer="yes"/>
+							<feedback><p>Correct. The <pf>.0</pf> asks for no digits after the point, so MATLAB rounds.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>The <pf>.0</pf> asks for no digits after the point, and then the point is left out too.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+				<solution component="example-solution">
+					<p>
+						The commands print <c>7.250000</c>, <c>7.25</c>, <c>7.250</c>, and <c>7</c>.
+					</p>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-one-line-too-few">
+				<title>One Line Too Few</title>
+				<statement>
+					<p>
+						This script prints everything on one line: <c>Start: 12 kmEnd: 87 km</c>. Repair it so that <c>End: 87 km</c> is on a line of its own, and the next prompt starts on a new line too.
+					</p>
+					<sage language="octave">
+						<input>
+							fprintf('Start: %i km', 12)
+							fprintf('End: %i km', 87)
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						fprintf('Start: %i km\n', 12)
+						fprintf('End: %i km\n', 87)
+					</program>
+					<p>
+						Each text needs its own <pf>\n</pf> at the end.
+					</p>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-a-fast-reader">
+				<title>A Fast Reader</title>
+				<statement>
+					<p>
+						You read 20 pages in 50 minutes, so this script should print <c>Read 20 pages in 50 min</c>. What does it print instead? Repair the last line.
+					</p>
+					<sage language="octave">
+						<input>
+							minutes = 50;
+							pages = 20;
+							fprintf('Read %i pages in %i min\n', minutes, pages)
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<p>
+						It prints <c>Read 50 pages in 20 min</c>. The values fill the placeholders in the order in which they stand after the text, so <pf>pages</pf> has to come first:
+					</p>
+					<program language="matlab">
+						fprintf('Read %i pages in %i min\n', pages, minutes)
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-line-up-the-prices">
+				<title>Line Up the Prices</title>
+				<statement>
+					<p>
+						Store the prices 8.5, 12.25, and 104 in three variables. Print them so that the decimal points are below each other:
+					</p>
+					<pre>
+					Tape     8.50
+					Rope    12.25
+					Pump   104.00
+					</pre>
+					<sage language="octave">
+						<input>
+							clear;
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						tape = 8.5;
+						rope = 12.25;
+						pump = 104;
+						fprintf('Tape %8.2f\n', tape)
+						fprintf('Rope %8.2f\n', rope)
+						fprintf('Pump %8.2f\n', pump)
+					</program>
+					<p>
+						Each number takes up 8 characters. The blank space in front of a short number fills the rest.
+					</p>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-weather-report">
+				<title>Weather Report</title>
+				<statement>
+					<p>
+						Store the text <c>Oslo</c> in <pf>city</pf> and the number <m>-4</m> in <pf>temp</pf>. Use both variables in one <pf>fprintf</pf> command that prints <c>Oslo: -4 degrees</c>.
+					</p>
+					<sage language="octave">
+						<input>
+							clear;
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						city = 'Oslo';
+						temp = -4;
+						fprintf('%s: %i degrees\n', city, temp)
+					</program>
+				</solution>
+			</task>
+		</exercise>
+
+		<exercise label="scripts-cp-scripts-that-misbehave">
+			<title>Scripts That Misbehave</title>
 			<introduction>
 				<p>
-					These activities guide you through writing scripts step-by-step. 
-					They are designed to build confidence and reinforce the concepts
-					covered in this section. Try completing each task on your own 
-					before checking the provided solutions.
+					None of these scripts stops with an error, but each one does something wrong. Say why before you repair it.
 				</p>
 			</introduction>
 
-			<task label="writing-scripts-circle-1">
-				<title>Circle Report 1</title>
+			<task label="scripts-cp-a-total-that-grows">
+				<title>A Total That Grows</title>
 				<statement>
 					<p>
-						Write a script that computes the circumference and area of a circle from its radius, then prints a formatted report.
+						Do this task in MATLAB. Save these lines as <c>refill.m</c>:
 					</p>
-					<p>
-						Create a new script and add <pf>clc</pf> and <pf>clear</pf> at the top.
-					</p>
-				</statement>
-				<solution component="example-solution">
 					<program language="matlab">
-						<code>
-							clc;
-							clear;
-						</code>
+						liters = liters + 12;
+						fprintf('Tank: %i liters\n', liters)
 					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-circle-2">
-				<title>Circle Report 2</title>
-				<statement>
 					<p>
-						Define a radius variable <pf>r</pf> (starting with <m>r = 4.5</m>).
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						<code>
-							% Selected Value
-							r = 4.5;
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-circle-3">
-				<title>Circle Report 3</title>
-				<statement>
-					<p>
-						Compute the circumference <m>C = 2\pi r</m> and area <m>A = \pi r^2</m>.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						<code>
-							% Computations
-							C = 2*pi*r;
-							A = pi*r^2;
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-circle-4">
-				<title>Circle Report 4</title>
-				<statement>
-					<p>
-						Print a clean report with three decimal places.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						<code>
-							% Display Results
-							fprintf('Circle report\n');
-							fprintf('Radius:        %.3f\n', r);
-							fprintf('Circumference: %.3f\n', C);
-							fprintf('Area:          %.3f\n', A);
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-circle-5">
-				<title>Circle Report 5</title>
-				<statement>
-					<p>
-						Change <pf>r</pf> to a new value (such as <m>10</m>) and run again.
+						Type <pf>liters = 30</pf> at the prompt, and then run the script twice. The first run prints 42, and the second prints 54. Change the script so that every run prints <c>Tank: 42 liters</c>.
 					</p>
 				</statement>
 				<solution component="example-solution">
 					<p>
-						Your script should automatically update the report whenever you change the input.
+						The first run leaves 42 in <pf>liters</pf>, and the second run adds 12 to that. The script has to store its own starting value:
 					</p>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-temperature-1">
-				<title>Temperature Conversion 1</title>
-				<statement>
-					<p>
-						The conversion formula between Fahrenheit and Celsius is:
-						<md>\text{tempC} = (\text{tempF} - 32)\cdot \frac59</md>
-						Write a script that converts a temperature from Fahrenheit to Celsius and use <pf>fprintf</pf> to print some relevant messages to the command window.
-					</p>
-					<p>
-						Create a new script and add <pf>clc</pf> and <pf>clear</pf> at the top.
-					</p>
-				</statement>
-				<solution component="example-solution">
 					<program language="matlab">
-						<code>
-							clc;
-							clear;
-						</code>
+						clear;
+						liters = 30;
+						liters = liters + 12;
+						fprintf('Tank: %i liters\n', liters)
 					</program>
 				</solution>
 			</task>
 
-			<task label="writing-scripts-temperature-2">
-				<title>Temperature Conversion 2</title>
+			<task label="scripts-cp-beads-on-strings">
+				<title>Beads on Strings</title>
 				<statement>
 					<p>
-						Define a variable <pf>tempF</pf> for the temperature in Fahrenheit and start it at <m>77^{\circ}</m>F.
+						You want to share 120 beads among 6 strings. The script prints <c>6 strings, 30 beads each</c>, but <m>6 \cdot 30</m> is 180. What went wrong?
 					</p>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						<code>
-							% Selected Values
-							tempF = 77;
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-temperature-3">
-				<title>Temperature Conversion 3</title>
-				<statement>
-					<p>
-						Compute the corresponding Celsius temperature and print both values using <pf>fprintf</pf>, rounding to one decimal place.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						<code>
-							% Computation
-							tempC = (tempF - 32) * (5/9);
-							% Display results
-							fprintf('Temperature: %.1f F = %.1f C\n', tempF, tempC);
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-temperature-4">
-				<title>Temperature Conversion 4</title>
-				<statement>
-					<p>
-						Rerun the script with different temperatures (e.g., <m>32^{\circ}</m>F, <m>100^{\circ}</m>F).
-					</p>
+					<sage language="octave">
+						<input>
+							beads = 120;
+							strings = 4;
+							each = beads / strings;
+							strings = 6;
+							fprintf('%i strings, %i beads each\n', strings, each)
+						</input>
+					</sage>
 				</statement>
 				<solution component="example-solution">
 					<p>
-						Your output should show <m>32</m> F corresponds to approximately <m>0</m> C, and <m>100</m> F corresponds to approximately <m>37.8</m> C.
+						Line 3 computes 30 from the old value, 4. Line 4 changes <pf>strings</pf>, but <pf>each</pf> keeps its value. Store the 6 before you divide:
+					</p>
+					<program language="matlab">
+						beads = 120;
+						strings = 6;
+						each = beads / strings;
+						fprintf('%i strings, %i beads each\n', strings, each)
+					</program>
+					<p>
+						Now it prints <c>6 strings, 20 beads each</c>.
 					</p>
 				</solution>
 			</task>
 
-			<task label="writing-scripts-projectile-1">
-				<title>Projectile Height 1</title>
+			<task label="scripts-cp-two-lines-instead-of-one">
+				<title>Two Lines Instead of One</title>
 				<statement>
 					<p>
-						A projectile's height <m>h(t)</m> at time <m>t</m> seconds is given by the formula:
-						<md>h(t) = h_0 + v_0 t - \tfrac12 g t^2</md>,
-						with parameters:
-						<ul marker="square">
-							<li><m>h_0</m> is the initial height (in meters),</li>
-							<li><m>v_0</m> is the initial velocity (in meters per second), and</li>
-							<li><m>g = 9.81\ \text{m/s}^2</m> is the acceleration due to gravity.</li>
-						</ul>
+						This script prints two lines, <c>Seats: 45</c> and <c>Seats: 60</c>. It should print one line, <c>Seats: 45 of 60</c>.
 					</p>
-					<p>
-						Write a script that computes the height of a projectile at any given time.
-					</p>
-					<p>
-						Create a new script and add <pf>clc</pf> and <pf>clear</pf> at the top.
-					</p>
+					<sage language="octave">
+						<input>
+							taken = 45;
+							seats = 60;
+							fprintf('Seats: %i\n', taken, seats)
+						</input>
+					</sage>
 				</statement>
 				<solution component="example-solution">
 					<program language="matlab">
-						<code>
-							clc;
-							clear;
-						</code>
+						fprintf('Seats: %i of %i\n', taken, seats)
 					</program>
+					<p>
+						Each value needs its own placeholder. When values are left over, MATLAB starts the text again.
+					</p>
 				</solution>
 			</task>
 
-			<task label="writing-scripts-projectile-2">
-				<title>Projectile Height 2</title>
+			<task label="scripts-cp-rainy-days">
+				<title>Rainy Days</title>
 				<statement>
 					<p>
-						Define the model parameters. Use an initial height of <m>1.5</m> meters and an initial velocity of <m>12</m> m/s.
+						It rained on 31 of 50 days. The script prints <c>Rainy days: 1%</c>. It should print <c>Rainy days: 62%</c>.
 					</p>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						<code>
-							% Selected Values
-							h0 = 1.5;
-							v0 = 12;
-							g  = 9.81;
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-projectile-3">
-				<title>Projectile Height 3</title>
-				<statement>
-					<p>
-						Compute the height <pf>h</pf> at time <pf>t = 0.8</pf>.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						<code>
-							% Computation (height formula)
-							t = 0.8;
-							h = h0 + v0*t - 0.5*g*t^2;
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-projectile-4">
-				<title>Projectile Height 4</title>
-				<statement>
-					<p>
-						Compute the time of maximum height <m>t_\text{peak}</m> and the maximum height <m>h(t_\text{peak})</m>.
-					</p>
-					<p>
-						Recall that the peak occurs when the velocity is zero, i.e., when <m>h'(t_\text{peak}) = 0</m>. Do the calculus to find the formula for <m>t_\text{peak}</m>.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						<code>
-							% compute tPeak and h(tPeak)
-							tPeak = v0/g;
-							hMax  = h0 + v0*tPeak - 0.5*g*tPeak^2;
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-projectile-5">
-				<title>Projectile Height 5</title>
-				<statement>
-					<p>
-						Print a report showing <pf>t</pf>, <pf>h</pf>, <pf>tPeak</pf>, and <pf>hMax</pf> (2-decimal places).
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						<code>
-							% Display Results
-							fprintf('Projectile report\n');
-							fprintf('At t = %.2f s, height h = %.2f m\n', t, h);
-							fprintf('Peak occurs at t = %.2f s, max height = %.2f m\n', tPeak, hMax);
-						</code>
-					</program>
-					<p>
-						Running this should display the following in the Command Window:
-					</p>
-					<program language="matlab">
-						<code>
-							Projectile report
-							At t = 0.80 s, height h = 7.96 m
-							Peak occurs at t = 1.22 s, max height = 8.84 m
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-projectile-6">
-				<title>Projectile Height 6</title>
-				<statement>
-					<p>
-						Rerun your script with (i) <pf>t = 0</pf> and (ii) <pf>t = tPeak</pf>.
-					</p>
+					<sage language="octave">
+						<input>
+							rainy = 31;
+							days = 50;
+							fprintf('Rainy days: %.0f%%\n', rainy / days)
+						</input>
+					</sage>
 				</statement>
 				<solution component="example-solution">
 					<p>
-						Part (i) should display:
+						The value of <pf>rainy / days</pf> is 0.62, and <pf>%.0f</pf> rounds it to 1. Multiply by 100 to get a percent:
 					</p>
 					<program language="matlab">
-						<code>
-							Projectile report
-							At t = 0.00 s, height h = 1.50 m
-							Peak occurs at t = 1.22 s, max height = 8.84 m
-						</code>
-					</program>
-					<p>
-						Part (ii) should display:
-					</p>
-					<program language="matlab">
-						<code>
-							Projectile report
-							At t = 1.22 s, height h = 8.84 m
-							Peak occurs at t = 1.22 s, max height = 8.84 m
-						</code>
+						percent = 100 * rainy / days;
+						fprintf('Rainy days: %.0f%%\n', percent)
 					</program>
 				</solution>
 			</task>
-
-			<task label="writing-scripts-piggy-bank-1">
-				<title>Piggy Bank 1</title>
-				<statement>
-					<p>
-						Create a script that performs the following tasks.
-					</p>
-					<p>
-						Create a new script. At the very top, add <pf>clc</pf> and <pf>clear</pf> so each run starts with a clean state.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						Add the following lines to the top of your script:
-					</p>
-					<program language="matlab">	
-						<code>
-							% (a) Add clc and clear
-							clc;    % Clear the Command Window
-							clear;  % Clear the workspace
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-piggy-bank-2">
-				<title>Piggy Bank 2</title>
-				<statement>
-					<p>
-						Suppose your piggy bank has the following number of coins:
-						<ul marker="square">
-							<li>87 pennies</li>
-							<li>113 nickels</li>
-							<li>13 dimes</li>
-							<li>233 quarters</li>
-						</ul>
-						Inside the script, define a variable for the quantity of each type of coin.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						Add the following lines to your script:
-					</p>
-					<program language="matlab">
-						<code>
-							% (b) Inputs: quantity of each type of coin
-							nPennies  = 87;
-							nNickels  = 113;
-							nDimes    = 13;
-							nQuarters = 233;
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-piggy-bank-3">
-				<title>Piggy Bank 3</title>
-				<statement>
-					<p>
-						In the same script, compute the worth (in cents) of each type of coin, and then compute the total value of all the coins.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						Add the following lines to your script:
-					</p>
-					<program language="matlab">
-						<code>
-							% (c) Computations: values in cents
-							pValue = nPennies;          % 1 cent each
-							nValue = 5  * nNickels;
-							dValue = 10 * nDimes;
-							qValue = 25 * nQuarters;
-
-							totalCents = pValue + nValue + dValue + qValue;
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-piggy-bank-4">
-				<title>Piggy Bank 4</title>
-				<statement>
-					<p>
-						Display the total value of all the coins using the <pf>fprintf</pf> command.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						Add the following lines to your script:
-					</p>
-					<program language="matlab">
-						<code>
-							% (d) Display the total value in cents
-							fprintf('Total value (in cents): %i cents\n', totalCents);
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-piggy-bank-5">
-				<title>Piggy Bank 5</title>
-				<statement>
-					<p>
-						Save the script as <pf>piggy_bank_counter.m</pf>. Run the script to test it and see the output.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						The output in the Command Window should be:
-					</p>
-					<program language="matlab">
-						<code>
-							Total value (in cents): 6607 cents
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-piggy-bank-6">
-				<title>Piggy Bank 6</title>
-				<statement>
-					<p>
-						Finally, compute 
-						<ul marker="square">
-							<li>the total value (in dollars)</li>
-							<li>the number of dollars</li>
-							<li>the left-over cents</li>
-						</ul>
-						and run the script again to display these values.
-					</p>
-					<p>
-						<em>Hint: After getting the total value in dollars, use MATLAB's <pf>floor</pf> function to round the dollar amount down to the nearest whole number to get the number of dollars.</em>
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						Add the following lines to your script:
-					</p>
-					<program language="matlab">
-						<code>
-							% (f) Convert to dollars and print the dollars and cents
-							totalDollars = totalCents/100;
-							nDollars = floor(totalDollars);
-							nCents = totalCents - nDollars * 100;
-							fprintf('Total value (in dollars): %i dollars and %i cents\n', nDollars, nCents);
-						</code>
-					</program>
-					<p>
-						The output in the Command Window should be:
-					</p>
-					<program language="matlab">
-						<code>
-							Total value (in dollars): 66 dollars and 7 cents
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-quadratic-1">
-				<title>Quadratic Equation 1</title>
-				<statement>
-					<p>
-						The solution to the quadratic equation of the form:
-						<md>a x^2 + b x + c = 0</md>
-						is given by the quadratic formula:
-						<md>x = \frac{-b \pm \sqrt{b^2 - 4 a c}}{2 a}</md>.
-					</p>
-					<p>
-						An important part of this formula is the value under the square root, called the <term>discriminant</term>, given by: 
-						<md>\Delta = b^2 - 4 a c</md>.
-
-						Knowing the discriminant tells you the nature of the solutions:
-						<ul marker="square">
-							<li>If <m>\Delta</m> is positive, there are two distinct real solutions.</li>
-							<li>If <m>\Delta</m> is zero, there is exactly one real (repeated) solution.</li>
-							<li>If <m>\Delta</m> is negative, the solutions are complex numbers.</li>
-						</ul>
-
-						For example, the equation <m>x^2 + x - 6 = 0</m> has 
-						<ul marker="square">
-							<li>coefficients	<m>a = 1</m>, <m>b = 1</m>, and <m>c = -6</m>, and</li>
-							<li>discriminant	<m>\Delta = 1^2 - 4(1)(-6) = 25</m>, which is positive.</li>
-						</ul>
-						So there are two distinct real solutions given by:
-						<md>
-							<mrow> 
-								x_1 \amp = \frac{-1 + \sqrt{1^2 - 4(1)(-6)}}{2(1)} = \frac{-1 + \sqrt{25}}{2} = 2,
-								\quad \text{and}
-							</mrow>
-							<mrow>
-								x_2 \amp = \frac{-1 - \sqrt{1^2 - 4(1)(-6)}}{2(1)} = \frac{-1 - \sqrt{25}}{2} = -3
-							</mrow>
-						</md>.
-
-						Write a script that uses the quadratic formula to solve a quadratic equation.
-					</p>
-					<p>
-						Create a new script file and add the following to the top:
-					</p>
-					<program language="matlab">
-						<code>
-							% This script uses the quadratic formula to solve an equation of the form:
-							%    
-							%    a*x^2 + b*x + c = 0
-							%    
-							% where a, b, and c are given.
-
-							clc; clear;
-						</code>
-					</program>
-					<p>
-						This ensures each run starts from a clean state.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						Add the following lines to the top of your script:
-					</p>
-					<program language="matlab">	
-						<code>
-							% (a) Add clc and clear
-							clc;    % Clear the Command Window
-							clear;  % Clear the workspace
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-quadratic-2">
-				<title>Quadratic Equation 2</title>
-				<statement>
-					<p>
-						Define variables <pf>a</pf>, <pf>b</pf>, and <pf>c</pf> in your script to represent the coefficients of any possible quadratic equation.
-					</p>
-					<p>
-						As a starting point, use the values in the example above.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						Add the following lines to your script:
-					</p>
-					<program language="matlab">
-						<code>
-							% (b) Set a, b, and c  (example: x^2 + x - 6 = 0)
-							a = 1;
-							b = 1;
-							c = -6;
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-quadratic-3">
-				<title>Quadratic Equation 3</title>
-				<statement>
-					<p>
-						Using these variables, compute
-						<ul marker="square">
-							<li>the discriminant and</li>
-							<li>the solutions to the quadratic equation.</li>
-						</ul>
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						Add the following lines to your script:
-					</p>
-					<program language="matlab">
-						<code>
-							% (c) Compute the discriminant and the two solutions
-							discriminant = b^2 - 4*a*c;
-							x1 = (-b + sqrt(discriminant)) / (2*a);
-							x2 = (-b - sqrt(discriminant)) / (2*a);
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-quadratic-4">
-				<title>Quadratic Equation 4</title>
-				<statement>
-					<p>
-						Display the two solutions using <pf>fprintf</pf> and <pf>disp</pf> (for the solutions).
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						Add the following lines to your script:
-					</p>
-					<program language="matlab">
-						<code>
-							% (d) Print a short report
-							fprintf('\n');
-							fprintf('Solving the equation:\n');
-							fprintf('    %g x^2 + %g x + %g = 0\n\n', a, b, c);
-
-							fprintf('Discriminant: %g\n', discriminant);
-							fprintf('Solutions:\n');
-							fprintf('    x1 = ');
-							disp(x1);
-							fprintf('    x2 = ');
-							disp(x2);
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-quadratic-5">
-				<title>Quadratic Equation 5</title>
-				<statement>
-					<p>
-						Save the script as <pf>quadratic_solver.m</pf> and run it to make sure it works.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						The output in the Command Window should be:
-					</p>
-					<program language="matlab">
-						<code>
-							Solutions: 
-							x1 =  2
-							x2 = -3
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-quadratic-6">
-				<title>Quadratic Equation 6</title>
-				<statement>
-					<p>
-						Change the values of <pf>a</pf>, <pf>b</pf>, and <pf>c</pf> to solve the equation
-						<md>2 x^2 - 4 x - 6 = 0</md>.
-						Run the script again to see the new solutions.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						Update the coefficient definitions in your script as follows:
-					</p>
-					<program language="matlab">
-						<code>
-							% (f) Update coefficients for new equation
-							a = 2;
-							b = -4;
-							c = -6;
-						</code>
-					</program>
-					<p>
-						The output in the Command Window should be:
-					</p>
-					<program language="matlab">
-						<code>
-							Solutions: 
-							x1 =  3
-							x2 =  -1
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-quadratic-7">
-				<title>Quadratic Equation 7</title>
-				<statement>
-					<p>
-						Change the values of <pf>a</pf>, <pf>b</pf>, and <pf>c</pf> to solve the equation
-						<md>x^2 + 2x + 5 = 0</md>.
-						Run the script again to see the new solutions.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						Update the coefficient definitions in your script as follows:
-					</p>
-					<program language="matlab">
-						<code>
-							% (g) Update coefficients for new equation
-							a = 1;
-							b = 2;
-							c = 5;
-						</code>
-					</program>
-					<p>
-						The output in the Command Window should be:
-					</p>
-					<program language="matlab">
-						<code>
-							Solutions: 
-							x1 =	-1.0000 + 2.0000i
-
-							x2 =	-1.0000 - 2.0000i
-						</code>
-					</program>
-				</solution>
-			</task>
-
-			<task label="writing-scripts-quadratic-8">
-				<title>Quadratic Equation 8</title>
-				<statement>
-					<p>
-						The previous example shows that our script can handle complex solutions.
-					</p>
-					<p>
-						Are there any quadratic equations that our script cannot handle? If so, give an example and explain why the script fails.
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						The script fails when <pf>a = 0</pf>, because the quadratic formula divides by <m>2a</m>.  
-						For example, the equation <md>2x + 5 = 0</md> corresponds to <pf>a = 0</pf>, and then the expressions
-						<pf>(2*a)</pf> in the denominator become zero.
-					</p>
-
-					<p>
-						A more robust solver would first check whether <pf>a</pf> is zero, and if so, switch to solving a linear equation.
-						Making that kind of decision requires flow control, which we will study later.
-					</p>
-				</solution>
-			</task>
-
 		</exercise>
 
-	</reading-questions>
+		<exercise label="scripts-cp-height-of-a-ball">
+			<title>Height of a Ball</title>
+			<introduction>
+				<p>
+					You throw a ball straight up. After <m>t</m> seconds, its height in meters is
+					<md>h = h_0 + v_0 t - \tfrac12 g t^2</md>.
+					Here <m>h_0</m> is the height at which you let go, and <m>v_0</m> is the speed at that moment in meters per second. The number <m>g = 9.81</m> is the acceleration due to gravity, in meters per second squared.
+				</p>
+				<p>
+					Each task adds to the script from the task before it. Work in one script file, or in this cell:
+				</p>
+				<sage language="octave">
+					<input>
+						clear;
+						%─── TYPE YOUR CODE HERE ───%
 
+						%───────────────────────────%
+					</input>
+				</sage>
+			</introduction>
+
+			<task label="scripts-cp-height-of-a-ball-a">
+				<title>Store the Values</title>
+				<statement>
+					<p>
+						Create a script named <c>ballHeight.m</c>. Put a comment on the first line that says what the script does, and <pf>clear;</pf> on the second. Then store the values <m>h_0 = 1.5</m>, <m>v_0 = 12</m>, and <m>g = 9.81</m>, each with a comment that gives its unit.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						% Height of a ball that is thrown straight up
+						clear;
+
+						% Values
+						h0 = 1.5;    % meters
+						v0 = 12;     % meters per second
+						g = 9.81;    % meters per second squared
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-height-of-a-ball-b">
+				<title>Height at One Time</title>
+				<statement>
+					<p>
+						Store 0.8 in <pf>t</pf>, and compute the height <pf>h</pf> at that time. Look at the value in the Workspace, or leave off the semicolon. It should be 7.9608.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						% Height at time t
+						t = 0.8;     % seconds
+						h = h0 + v0*t - 0.5*g*t^2;
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-height-of-a-ball-c">
+				<title>Print the Height</title>
+				<statement>
+					<p>
+						End the script with a command that uses <pf>t</pf> and <pf>h</pf> to print <c>After 0.80 s: 7.96 m</c>.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						% Report
+						fprintf('After %.2f s: %.2f m\n', t, h)
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-height-of-a-ball-d">
+				<title>The Highest Point</title>
+				<statement>
+					<p>
+						The ball is at its highest point after <m>v_0 / g</m> seconds. Below the line that computes <pf>h</pf>, add two lines. Store this time in <pf>tPeak</pf>, and store the height at that time in <pf>hMax</pf>.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						% Highest point
+						tPeak = v0 / g;
+						hMax = h0 + v0*tPeak - 0.5*g*tPeak^2;
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-height-of-a-ball-e">
+				<title>The Whole Report</title>
+				<statement>
+					<p>
+						Add a second line to the report. The script should now print:
+					</p>
+					<pre>
+					After 0.80 s: 7.96 m
+					Peak after 1.22 s: 8.84 m
+					</pre>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						% Height of a ball that is thrown straight up
+						clear;
+
+						% Values
+						h0 = 1.5;    % meters
+						v0 = 12;     % meters per second
+						g = 9.81;    % meters per second squared
+
+						% Height at time t
+						t = 0.8;     % seconds
+						h = h0 + v0*t - 0.5*g*t^2;
+
+						% Highest point
+						tPeak = v0 / g;
+						hMax = h0 + v0*tPeak - 0.5*g*tPeak^2;
+
+						% Report
+						fprintf('After %.2f s: %.2f m\n', t, h)
+						fprintf('Peak after %.2f s: %.2f m\n', tPeak, hMax)
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-height-of-a-ball-f">
+				<title>Too Early</title>
+				<statement>
+					<p>
+						Change the line <pf>t = 0.8;</pf> to <pf>t = tPeak;</pf> and run the script. MATLAB stops with an error. Why? Move lines so that the script runs. Both lines of the report should now show the same time and the same height.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<p>
+						The line reads <pf>tPeak</pf> before the script has computed it. Put the lines that compute <pf>tPeak</pf> and <pf>hMax</pf> directly below the values of <pf>h0</pf>, <pf>v0</pf>, and <pf>g</pf>. The script then prints:
+					</p>
+					<pre>
+					After 1.22 s: 8.84 m
+					Peak after 1.22 s: 8.84 m
+					</pre>
+				</solution>
+			</task>
+		</exercise>
+
+		<exercise xml:id="scripts-cp-piggy-bank" label="scripts-cp-piggy-bank">
+			<title>Piggy Bank</title>
+			<introduction>
+				<p>
+					A piggy bank holds 87 pennies, 113 nickels, 13 dimes, and 233 quarters. The coins are worth 1, 5, 10, and 25 cents. How much money is that?
+				</p>
+				<p>
+					Each task adds to the script from the task before it. Work in one script file, or in this cell:
+				</p>
+				<sage language="octave">
+					<input>
+						clear;
+						%─── TYPE YOUR CODE HERE ───%
+
+						%───────────────────────────%
+					</input>
+				</sage>
+			</introduction>
+
+			<task label="scripts-cp-piggy-bank-a">
+				<title>Store the Coins</title>
+				<statement>
+					<p>
+						Create a script named <c>piggyBank.m</c> that starts with <pf>clear;</pf>. Store the number of coins of each kind in a variable of its own.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						% Money in a piggy bank
+						clear;
+
+						% Number of coins
+						pennies = 87;
+						nickels = 113;
+						dimes = 13;
+						quarters = 233;
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-piggy-bank-b">
+				<title>Value in Cents</title>
+				<statement>
+					<p>
+						Compute the value of all the coins in cents, and store it in <pf>total</pf>.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						% Value in cents
+						total = pennies + 5*nickels + 10*dimes + 25*quarters;
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-piggy-bank-c">
+				<title>Print the Total</title>
+				<statement>
+					<p>
+						Print the total and run the script. It should print <c>6607 cents</c>.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						fprintf('%i cents\n', total)
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-piggy-bank-d">
+				<title>Dollars and Cents</title>
+				<statement>
+					<p>
+						Use <pf>floor</pf> and <pf>mod</pf> to find the whole dollars and the cents left over. Replace the last line of the script so that it prints <c>66 dollars and 7 cents</c>.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						% Money in a piggy bank
+						clear;
+
+						% Number of coins
+						pennies = 87;
+						nickels = 113;
+						dimes = 13;
+						quarters = 233;
+
+						% Value in cents
+						total = pennies + 5*nickels + 10*dimes + 25*quarters;
+
+						% Report
+						dollars = floor(total / 100);
+						cents = mod(total, 100);
+						fprintf('%i dollars and %i cents\n', dollars, cents)
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-piggy-bank-e">
+				<title>Fewer Quarters</title>
+				<statement>
+					<p>
+						You take out quarters until 100 are left. Which line of the script do you change? Change it, and run the script again.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<p>
+						Only the line <pf>quarters = 100;</pf> changes. The script prints <c>32 dollars and 82 cents</c>. All the other lines compute with whatever is stored in <pf>quarters</pf>.
+					</p>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-piggy-bank-f">
+				<title>Half Dollars</title>
+				<statement>
+					<p>
+						You find 5 half dollars, worth 50 cents each, and put them in with the rest. Change the script so that it counts them too. Which lines change?
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<p>
+						Add <pf>halfDollars = 5;</pf> below the other coins, and add <pf>50*halfDollars</pf> to the line that computes <pf>total</pf>. The report does not change. With 100 quarters, the script prints <c>35 dollars and 32 cents</c>.
+					</p>
+				</solution>
+			</task>
+		</exercise>
+
+		<exercise label="scripts-cp-quadratic-equation">
+			<title>Quadratic Equation</title>
+			<introduction>
+				<p>
+					The solutions of the equation <m>a x^2 + b x + c = 0</m> are
+					<md>x_1 = \frac{-b + \sqrt{b^2 - 4 a c}}{2 a} \qquad x_2 = \frac{-b - \sqrt{b^2 - 4 a c}}{2 a}</md>.
+					The number <m>b^2 - 4ac</m> under the square root is the <term>discriminant</term>. If it is positive, there are two solutions. If it is 0, both formulas give the same solution.
+				</p>
+				<p>
+					For example, <m>x^2 + x - 6 = 0</m> has the discriminant <m>1^2 - 4 \cdot 1 \cdot (-6) = 25</m> and the solutions 2 and <m>-3</m>.
+				</p>
+				<p>
+					Each task adds to the script from the task before it. Work in one script file, or in this cell:
+				</p>
+				<sage language="octave">
+					<input>
+						clear;
+						%─── TYPE YOUR CODE HERE ───%
+
+						%───────────────────────────%
+					</input>
+				</sage>
+			</introduction>
+
+			<task label="scripts-cp-quadratic-equation-a">
+				<title>Store the Coefficients</title>
+				<statement>
+					<p>
+						Create a script named <c>quadraticReport.m</c> that starts with a comment and <pf>clear;</pf>. Store the numbers of the example <m>x^2 + x - 6 = 0</m> in <pf>a</pf>, <pf>b</pf>, and <pf>c</pf>.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						% Solve a*x^2 + b*x + c = 0
+						clear;
+
+						% Values (x^2 + x - 6 = 0)
+						a = 1;
+						b = 1;
+						c = -6;
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-quadratic-equation-b">
+				<title>The Discriminant</title>
+				<statement>
+					<p>
+						Compute the discriminant from <pf>a</pf>, <pf>b</pf>, and <pf>c</pf>, and store it. Check that it is 25.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						discriminant = b^2 - 4*a*c;
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-quadratic-equation-c">
+				<title>The Two Solutions</title>
+				<statement>
+					<p>
+						Compute <pf>x1</pf> and <pf>x2</pf>. Use the variable that holds the discriminant, so that you do not type its formula again. Which parts of the formula need parentheses?
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						x1 = (-b + sqrt(discriminant)) / (2*a);
+						x2 = (-b - sqrt(discriminant)) / (2*a);
+					</program>
+					<p>
+						Both the top and the bottom of the fraction need parentheses. Without the second pair, MATLAB divides by 2 and then multiplies by <pf>a</pf>.
+					</p>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-quadratic-equation-d">
+				<title>Print the Solutions</title>
+				<statement>
+					<p>
+						Print the discriminant and the two solutions with <pf>%g</pf>. The script should print:
+					</p>
+					<pre>
+					Discriminant: 25
+					x1 = 2
+					x2 = -3
+					</pre>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						% Report
+						fprintf('Discriminant: %g\n', discriminant)
+						fprintf('x1 = %g\n', x1)
+						fprintf('x2 = %g\n', x2)
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-quadratic-equation-e">
+				<title>Check the Solutions</title>
+				<statement>
+					<p>
+						A solution makes <m>a x^2 + b x + c</m> equal to 0. Add a line at the end of the script that computes this with <pf>x1</pf> and prints <c>Check: 0</c>.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<program language="matlab">
+						% Solve a*x^2 + b*x + c = 0
+						clear;
+
+						% Values (x^2 + x - 6 = 0)
+						a = 1;
+						b = 1;
+						c = -6;
+
+						% Computations
+						discriminant = b^2 - 4*a*c;
+						x1 = (-b + sqrt(discriminant)) / (2*a);
+						x2 = (-b - sqrt(discriminant)) / (2*a);
+
+						% Report
+						fprintf('Discriminant: %g\n', discriminant)
+						fprintf('x1 = %g\n', x1)
+						fprintf('x2 = %g\n', x2)
+						fprintf('Check: %g\n', a*x1^2 + b*x1 + c)
+					</program>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-quadratic-equation-f">
+				<title>Another Equation</title>
+				<statement>
+					<p>
+						Change the values in the script to solve <m>2x^2 - 4x - 6 = 0</m>, and run it again.
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<p>
+						Store 2 in <pf>a</pf> and <m>-4</m> in <pf>b</pf>. The value of <pf>c</pf> is already <m>-6</m>. Change the equation in the comment too. The script prints:
+					</p>
+					<pre>
+					Discriminant: 64
+					x1 = 3
+					x2 = -1
+					Check: 0
+					</pre>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-quadratic-equation-g">
+				<title>One Solution</title>
+				<statement>
+					<p>
+						Solve <m>x^2 - 6x + 9 = 0</m>. What do you notice about <pf>x1</pf> and <pf>x2</pf>?
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<p>
+						Store 1 in <pf>a</pf>, <m>-6</m> in <pf>b</pf>, and 9 in <pf>c</pf>. The discriminant is 0, so <pf>x1</pf> and <pf>x2</pf> are both 3.
+					</p>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-quadratic-equation-h">
+				<title>An Equation That Does Not Fit</title>
+				<statement>
+					<p>
+						Try <pf>a = 0</pf>, <pf>b = 2</pf>, and <pf>c = 5</pf>. What does the script print for <pf>x1</pf> and <pf>x2</pf>, and why?
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<p>
+						The script prints <c>x1 = NaN</c> and <c>x2 = -Inf</c>. The formula divides by <m>2a</m>, which is 0. MATLAB does not stop. It stores <c>NaN</c>, which means <q>not a number</q>, for <m>0/0</m> and <c>-Inf</c>, negative infinity, for <m>-4/0</m>.
+					</p>
+					<p>
+						With <m>a = 0</m>, the equation is <m>2x + 5 = 0</m>. It is not quadratic, so the formula does not apply. The solution is <m>-2.5</m>.
+					</p>
+				</solution>
+			</task>
+		</exercise>
+	</exercises>
 </section>

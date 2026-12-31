@@ -1,11 +1,89 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<exercises xml:id="vectors-coding-exercises" label="vectors-coding-exercises">
+<exercises xml:id="vectors-chp-exercises" label="vectors-chp-exercises">
 	<title>💻 Coding Exercises</title>
 
-	<exercise label="vectors-coding-exercise-1">
+	<introduction>
+		<assemblage xml:id="vectors-takeaways">
+			<title>🗝️ Key Takeaways</title>
+			<p>
+				<dl width="narrow">
+					<li>
+						<title>Vectors</title>
+						<p>An ordered collection of numbers stored under a single variable name.</p>
+						<p>Also called one-dimensional arrays, lists, or arrays in other languages.</p>
+					</li>
+					<li>
+						<title>Vectors</title>
+						<p>
+							A vector is an ordered collection of numbers stored under a single name. Other languages call the same idea a <q>list</q> or an <q>array.</q>
+						</p>
+						<p>
+							Row vectors use commas or spaces (<pf>[1, 2, 3]</pf>); column vectors use semicolons (<pf>[1; 2; 3]</pf>); the transpose operator <pf>'</pf> flips between the two.
+						</p>
+					</li>
+					<li>
+						<title>Building Vectors</title>
+						<p>
+							<ul marker="square">
+								<li>Bracket literals; <pf>[88, 92, 75]</pf>; when you know the values.</li>
+								<li>Colon notation; <pf>start:step:stop</pf>; when the values follow a regular pattern.</li>
+								<li><pf>zeros(1, n)</pf> and <pf>ones(1, n)</pf>; when you need a placeholder of known size.</li>
+							</ul>
+						</p>
+					</li>
+					<li>
+						<title>Indexing</title>
+						<p>
+							Use <pf>v(i)</pf> to access the value at position <pf>i</pf>. MATLAB indexes from <pf>1</pf>, not <pf>0</pf>. The keyword <pf>end</pf> always refers to the last position, and you can do arithmetic on it (<pf>v(end - 1)</pf>).
+						</p>
+						<p>
+							An index can itself be a vector: <pf>v(2:4)</pf> and <pf>v([1, 4, 7])</pf> both return slices.
+						</p>
+					</li>
+					<li>
+						<title>Modifying Vectors</title>
+						<p>
+							<ul marker="square">
+								<li><pf>v(i) = newval</pf>; change a value.</li>
+								<li><pf>v(end + 1) = newval</pf>; grow the vector by one.</li>
+								<li><pf>v(i) = []</pf>; delete an element; later positions shift down.</li>
+							</ul>
+						</p>
+					</li>
+					<li>
+						<title>Vectorization</title>
+						<p>
+							Most operators and built-in functions work on whole vectors at once, applying the operation to every element without a loop.
+							<ul marker="square">
+								<li><pf>+</pf> and <pf>-</pf> work element-wise without a dot.</li>
+								<li><pf>.*</pf>, <pf>./</pf>, and <pf>.^</pf> need the dot; plain <pf>*</pf>, <pf>/</pf>, and <pf>^</pf> are reserved for matrix operations.</li>
+								<li>Functions like <pf>sqrt</pf>, <pf>sin</pf>, <pf>abs</pf>, and <pf>round</pf> apply to every element automatically.</li>
+								<li>Aggregate functions like <pf>sum</pf>, <pf>prod</pf>, <pf>max</pf>, <pf>min</pf>, and <pf>mean</pf> reduce a whole vector to a single number.</li>
+							</ul>
+						</p>
+					</li>
+					<li>
+						<title>Vectors and Loops</title>
+						<p>
+							Two ways to loop over a vector:
+							<ul marker="square">
+								<li><pf>for i = 1:length(v)</pf>; by index, when you need the position.</li>
+								<li><pf>for x = v</pf>; by value, when you only need the element.</li>
+							</ul>
+						</p>
+						<p>
+							To build a result vector inside a loop, preallocate it with <pf>zeros</pf> first, then fill in <pf>result(i) = ...</pf> one element at a time. Preallocation avoids the cost of resizing the vector on every iteration, and the same advice applies in most other languages.
+						</p>
+					</li>
+				</dl>
+			</p>
+		</assemblage>
+	</introduction>
+
+	<exercise label="vectors-ce-creating-and-indexing">
 		<title>Creating and Indexing Vectors</title>
 
-		<task label="vectors-coding-firstAndLast">
+		<task label="vectors-ce-first-and-last">
 			<statement>
 				<p>
 					⭐ Write a function <pf>firstAndLast()</pf> that takes a vector <pf>v</pf> and returns its first and last elements as two separate outputs.
@@ -61,7 +139,7 @@
 			<!-- private-solution: vectors-coding-exercises.1 -->
 		</task>
 
-		<task label="vectors-coding-swapEnds">
+		<task label="vectors-ce-swap-ends">
 			<statement>
 				<p>
 					👩🏻‍💻 Write a function <pf>swapEnds()</pf> that takes a vector <pf>v</pf> and returns a new vector with the first and last elements swapped. All other elements should remain in place.
@@ -111,7 +189,7 @@
 			<!-- private-solution: vectors-coding-exercises.2 -->
 		</task>
 
-		<task label="vectors-coding-dropEnds">
+		<task label="vectors-ce-drop-ends">
 			<statement>
 				<p>
 					👩🏻‍💻 Write a function <pf>dropEnds()</pf> that takes a vector <pf>v</pf> and returns a new vector with the first and last elements removed.
@@ -161,7 +239,7 @@
 			<!-- private-solution: vectors-coding-exercises.3 -->
 		</task>
 
-		<task label="vectors-coding-everyOther">
+		<task label="vectors-ce-every-other">
 			<statement>
 				<p>
 					⭐ Write a function <pf>everyOther()</pf> that takes a vector <pf>v</pf> and returns a new vector containing the elements at the odd positions: positions 1, 3, 5, and so on.
@@ -211,7 +289,7 @@
 			<!-- private-solution: vectors-coding-exercises.4 -->
 		</task>
 
-		<task label="vectors-coding-reverseVector">
+		<task label="vectors-ce-reverse-vector">
 			<statement>
 				<p>
 					Write a function <pf>reverseVector()</pf> that takes a vector <pf>v</pf> and returns a new vector with the elements in reverse order. Use slicing, not a loop.
@@ -261,7 +339,7 @@
 			<!-- private-solution: vectors-coding-exercises.5 -->
 		</task>
 
-		<task label="vectors-coding-innerSum">
+		<task label="vectors-ce-inner-sum">
 			<statement>
 				<p>
 					👩🏻‍💻 Write a function <pf>innerSum()</pf> that takes a vector <pf>v</pf> and returns the sum of all elements except the first and last. If <pf>v</pf> has fewer than three elements, return <pf>0</pf>. Use slicing and the <pf>sum</pf> function.
@@ -314,7 +392,7 @@
 			<!-- private-solution: vectors-coding-exercises.6 -->
 		</task>
 
-		<task label="vectors-coding-replaceElement">
+		<task label="vectors-ce-replace-element">
 			<statement>
 				<p>
 					Write a function <pf>replaceElement()</pf> that takes a vector <pf>v</pf>, a position <pf>i</pf>, and a new value <pf>newval</pf>, and returns a new vector with the element at position <pf>i</pf> replaced by <pf>newval</pf>. All other elements should remain unchanged.
@@ -376,7 +454,7 @@
 			<!-- private-solution: vectors-coding-exercises.7 -->
 		</task>
 
-		<task label="vectors-coding-appendValue">
+		<task label="vectors-ce-append-value">
 			<statement>
 				<p>
 					👩🏻‍💻 Write a function <pf>appendValue()</pf> that takes a vector <pf>v</pf> and a value <pf>x</pf>, and returns a new vector with <pf>x</pf> added to the end.
@@ -432,7 +510,7 @@
 			<!-- private-solution: vectors-coding-exercises.8 -->
 		</task>
 
-		<task label="vectors-coding-removeElement">
+		<task label="vectors-ce-remove-element">
 			<statement>
 				<p>
 					Write a function <pf>removeElement()</pf> that takes a vector <pf>v</pf> and a position <pf>i</pf>, and returns a new vector with the element at position <pf>i</pf> removed. All elements after position <pf>i</pf> should shift down by one.
@@ -490,10 +568,10 @@
 
 	</exercise>
 
-	<exercise label="vectors-coding-exercise-2">
+	<exercise label="vectors-ce-arithmetic">
 		<title>Vector Arithmetic</title>
 
-		<task label="vectors-coding-shiftAndScale">
+		<task label="vectors-ce-shift-and-scale">
 			<statement>
 				<p>
 					⭐ Write a function <pf>shiftAndScale()</pf> that takes a vector <pf>v</pf>, a shift <pf>s</pf>, and a scale factor <pf>k</pf>, and returns a new vector where every element has had <pf>s</pf> added to it and then been multiplied by <pf>k</pf>. Do not use a loop.
@@ -555,7 +633,7 @@
 			<!-- private-solution: vectors-coding-exercises.10 -->
 		</task>
 
-		<task label="vectors-coding-celsiusToFahrenheit">
+		<task label="vectors-ce-celsius-to-fahrenheit">
 			<statement>
 				<p>
 					👩🏻‍💻 Write a function <pf>tempsC2F()</pf> that takes a vector of temperatures in degrees Celsius and returns a vector of the same temperatures in degrees Fahrenheit. The conversion formula is:
@@ -607,7 +685,7 @@
 			<!-- private-solution: vectors-coding-exercises.11 -->
 		</task>
 
-		<task label="vectors-coding-circleAreas">
+		<task label="vectors-ce-circle-areas">
 			<statement>
 				<p>
 					Write a function <pf>circleAreas()</pf> that takes a vector of circle radii and returns a vector of the corresponding areas. The area of a circle of radius <m>r</m> is <m>\pi r^2</m>. Do not use a loop.
@@ -657,7 +735,7 @@
 			<!-- private-solution: vectors-coding-exercises.12 -->
 		</task>
 
-		<task label="vectors-coding-magnitudes">
+		<task label="vectors-ce-magnitudes">
 			<statement>
 				<p>
 					⭐ A two-dimensional vector with components <m>(x, y)</m> has magnitude <m>\sqrt{x^2 + y^2}</m>. Write a function <pf>magnitudes()</pf> that takes two equal-length vectors <pf>x</pf> and <pf>y</pf> <mdash/> the <m>x</m>- and <m>y</m>-components of a collection of vectors and returns a vector of their magnitudes. Do not use a loop.
@@ -713,7 +791,7 @@
 			<!-- private-solution: vectors-coding-exercises.13 -->
 		</task>
 
-		<task label="vectors-coding-distances">
+		<task label="vectors-ce-distances">
 			<statement>
 				<p>
 					Write a function <pf>distances()</pf> that takes four equal-length vectors <pf>x1</pf>, <pf>y1</pf>, <pf>x2</pf>, and <pf>y2</pf>, where each set of four entries describes a pair of points, and returns a vector of the straight-line distances between them. The distance between <m>(x_1, y_1)</m> and <m>(x_2, y_2)</m> is:
@@ -783,7 +861,7 @@
 			<!-- private-solution: vectors-coding-exercises.14 -->
 		</task>
 
-		<task label="vectors-coding-evaluateQuadratic">
+		<task label="vectors-ce-evaluate-quadratic">
 			<statement>
 				<p>
 					Write a function <pf>evalQuad()</pf> that takes three scalar coefficients <pf>a</pf>, <pf>b</pf>, and <pf>c</pf>, and a vector <pf>x</pf>, and returns a vector containing the value of the quadratic
@@ -853,7 +931,7 @@
 			<!-- private-solution: vectors-coding-exercises.15 -->
 		</task>
 
-		<task label="vectors-coding-compoundBalance">
+		<task label="vectors-ce-compound-balance">
 			<statement>
 				<p>
 					⭐ An investment of principal <m>P</m> dollars earning annual interest rate <m>r</m> (compounded yearly) grows to
@@ -918,7 +996,7 @@
 			<!-- private-solution: vectors-coding-exercises.16 -->
 		</task>
 
-		<task label="vectors-coding-digitsToNumber">
+		<task label="vectors-ce-digits-to-number">
 			<statement>
 				<p>
 					⭐ Write a function <pf>digitsToNumber()</pf> that takes a row vector of decimal digits and returns the nonnegative integer formed by those digits. Do not use a loop. Instead use element-wise operations and the <pf>sum</pf> function to combine the digits into a single number.
@@ -971,10 +1049,10 @@
 
 	</exercise>
 
-	<exercise label="vectors-coding-exercise-3">
+	<exercise label="vectors-ce-write-your-own">
 		<title>Vectors and Loops - Write your own Built-in Functions</title>
 
-		<task label="vectors-coding-mySum">
+		<task label="vectors-ce-my-sum">
 			<statement>
 				<p>
 					Write a function <pf>mySum()</pf> that takes a vector <pf>v</pf> and returns the sum of all its elements. Use a loop and do not use the built-in <pf>sum</pf> function.
@@ -1024,7 +1102,7 @@
 			<!-- private-solution: vectors-coding-exercises.18 -->
 		</task>
 
-		<task label="vectors-coding-myMax">
+		<task label="vectors-ce-my-max">
 			<statement>
 				<p>
 					Write a function <pf>myMax()</pf> that takes a vector <pf>v</pf> and returns its largest element. Use a loop and do not use the built-in <pf>max</pf> function.
@@ -1074,7 +1152,7 @@
 			<!-- private-solution: vectors-coding-exercises.19 -->
 		</task>
 
-		<task label="vectors-coding-myMin">
+		<task label="vectors-ce-my-min">
 			<statement>
 				<p>
 					Write a function <pf>myMin()</pf> that takes a vector <pf>v</pf> and returns its smallest element. Use a loop and do not use the built-in <pf>min</pf> function.
@@ -1124,7 +1202,7 @@
 			<!-- private-solution: vectors-coding-exercises.20 -->
 		</task>
 
-		<task label="vectors-coding-myMean">
+		<task label="vectors-ce-my-mean">
 			<statement>
 				<p>
 					Write a function <pf>myMean()</pf> that takes a vector <pf>v</pf> and returns the average (arithmetic mean) of its elements. Use a loop and do not use the built-in <pf>mean</pf> function.
@@ -1174,7 +1252,7 @@
 			<!-- private-solution: vectors-coding-exercises.21 -->
 		</task>
 
-		<task label="vectors-coding-myDiff">
+		<task label="vectors-ce-my-diff">
 			<statement>
 				<p>
 					Write a function <pf>myDiff()</pf> that takes a vector <pf>v</pf> of length <m>n</m> and returns a vector <pf>w</pf> of length <m>n - 1</m>, where each element of <pf>w</pf> is the difference between consecutive elements of <pf>v</pf>:
@@ -1228,7 +1306,7 @@
 			<!-- private-solution: vectors-coding-exercises.22 -->
 		</task>
 
-		<task label="vectors-coding-myReplace">
+		<task label="vectors-ce-my-replace">
 			<statement>
 				<p>
 					Write a function <pf>myReplace()</pf> that replaces all occurrences of a value <pf>val</pf> in a vector <pf>v</pf> with a new value <pf>newVal</pf>. Use a loop.
@@ -1292,7 +1370,7 @@
 			<!-- private-solution: vectors-coding-exercises.23 -->
 		</task>
 
-		<task label="vectors-coding-myFind">
+		<task label="vectors-ce-my-find">
 			<statement>
 				<p>
 					Write a function <pf>myFind()</pf> that takes a vector <pf>v</pf> and a target value <pf>target</pf>, and returns a vector containing every position where <pf>target</pf> appears in <pf>v</pf>. If <pf>target</pf> does not appear in <pf>v</pf>, return <pf>[]</pf>. Use a loop. Do not use the built-in <pf>find</pf> function.
@@ -1353,10 +1431,10 @@
 		</task>
 	</exercise>
 
-	<exercise label="vectors-coding-exercise-4">
+	<exercise label="vectors-ce-loops">
 		<title>Vectors and Loops</title>
 
-		<task label="vectors-coding-countEvens">
+		<task label="vectors-ce-count-evens">
 			<statement>
 				<p>
 					⭐ Write a function <pf>countEvens()</pf> that takes a vector <pf>v</pf> of integers and returns the number of even elements. Use a loop.
@@ -1408,7 +1486,7 @@
 			<!-- private-solution: vectors-coding-exercises.25 -->
 		</task>
 
-		<task label="vectors-coding-countAbove">
+		<task label="vectors-ce-count-above">
 			<statement>
 				<p>
 					⭐ Write a function <pf>countAbove()</pf> that takes a vector <pf>v</pf> and a threshold <pf>t</pf>, and returns the number of elements in <pf>v</pf> that are strictly greater than <pf>t</pf>. Use a loop.
@@ -1466,7 +1544,7 @@
 			<!-- private-solution: vectors-coding-exercises.26 -->
 		</task>
 
-		<task label="vectors-coding-firstAbove">
+		<task label="vectors-ce-first-above">
 			<statement>
 				<p>
 					⭐ Write a function <pf>firstAbove()</pf> that takes a vector <pf>v</pf> and a threshold <pf>t</pf>, and returns the position of the <em>first</em> element in <pf>v</pf> that is strictly greater than <pf>t</pf>. If no such element exists, return <pf>-1</pf>. Use a loop, and use <pf>return</pf> to stop the loop as soon as you find a match.
@@ -1524,7 +1602,7 @@
 			<!-- private-solution: vectors-coding-exercises.27 -->
 		</task>
 
-		<task label="vectors-coding-runningTotal">
+		<task label="vectors-ce-running-total">
 			<statement>
 				<p>
 					Write a function <pf>runningTotal()</pf> that takes a vector <pf>v</pf> and returns a new vector <pf>w</pf> of the same length, where <pf>w(i)</pf> is the sum of the first <pf>i</pf> elements of <pf>v</pf>. Preallocate the result vector with <pf>zeros</pf>, then fill it in using a loop.
@@ -1576,7 +1654,7 @@
 			<!-- private-solution: vectors-coding-exercises.28 -->
 		</task>
 
-		<task label="vectors-coding-indexOfMax">
+		<task label="vectors-ce-index-of-max">
 			<statement>
 				<p>
 					⭐ Write a function <pf>indexOfMax()</pf> that takes a vector <pf>v</pf> and returns the <em>position</em> of its largest element, not the value itself. If the largest value appears more than once, return the position of the first occurrence. Use a loop.
@@ -1628,7 +1706,7 @@
 			<!-- private-solution: vectors-coding-exercises.29 -->
 		</task>
 
-		<task label="vectors-coding-vectorContains">
+		<task label="vectors-ce-vector-contains">
 			<statement>
 				<p>
 					⭐ Write a function <pf>vectorContains()</pf> that takes a vector <pf>v</pf> and a target value <pf>target</pf>, and returns <pf>true</pf> if <pf>target</pf> appears anywhere in <pf>v</pf>, and <pf>false</pf> otherwise. Use a loop. Do not use the built-in <pf>find</pf> or <pf>any</pf> functions.
@@ -1686,7 +1764,7 @@
 			<!-- private-solution: vectors-coding-exercises.30 -->
 		</task>
 
-		<task label="vectors-coding-firstIndexOf">
+		<task label="vectors-ce-first-index-of">
 			<statement>
 				<p>
 					⭐ Write a function <pf>firstIndexOf()</pf> that takes a vector <pf>v</pf> and a target value <pf>target</pf>, and returns the position of the first time <pf>target</pf> appears in <pf>v</pf>. If <pf>target</pf> does not appear in <pf>v</pf>, return <pf>[]</pf>. Use a loop. Do not use the built-in <pf>find</pf> function.
@@ -1746,7 +1824,7 @@
 			<!-- private-solution: vectors-coding-exercises.31 -->
 		</task>
 
-		<task label="vectors-coding-extractDigits">
+		<task label="vectors-ce-extract-digits">
 			<statement>
 				<p>
 					⭐ Write a function <pf>extractDigits()</pf> that takes a nonnegative integer <pf>n</pf> and returns a row vector containing its decimal digits in order. Use a loop.
@@ -1797,7 +1875,7 @@
 			<!-- private-solution: vectors-coding-exercises.32 -->
 		</task>
 
-		<task label="vectors-coding-countVals">
+		<task label="vectors-ce-count-vals">
 			<statement>
 				<p>
 					Write a function <pf>countVals()</pf> that takes a vector <pf>v</pf> and a target value <pf>target</pf>, and returns the number of times <pf>target</pf> appears in <pf>v</pf>. Use a loop.
@@ -1856,7 +1934,7 @@
 			<!-- private-solution: vectors-coding-exercises.33 -->
 		</task>
 
-		<task label="vectors-coding-allPositive">
+		<task label="vectors-ce-all-positive">
 			<statement>
 				<p>
 					⭐ Write a function <pf>allPositive()</pf> that takes a vector <pf>v</pf> and returns <pf>true</pf> if every element of <pf>v</pf> is positive, and <pf>false</pf> otherwise. Zero does not count as positive. Use a loop.
@@ -1910,10 +1988,10 @@
 		</task>
 	</exercise>
 
-	<exercise label="vectors-coding-exercise-5">
+	<exercise label="vectors-ce-loops-extended">
 		<title>Vectors and Loops Extended</title>
 
-		<task label="vectors-coding-reverseWithLoop">
+		<task label="vectors-ce-reverse-with-loop">
 			<statement>
 				<p>
 					⭐ Write a function <pf>reverseWithLoop()</pf> that uses a loop to reverse the order of the values inside a vector. Preallocate the result vector with <pf>zeros</pf>.
@@ -1963,7 +2041,7 @@
 			<!-- private-solution: vectors-coding-exercises.35 -->
 		</task>
 
-		<task label="vectors-coding-interweave">
+		<task label="vectors-ce-interweave">
 			<statement>
 				<p>
 					⭐ Write a function <pf>interweave()</pf> that takes two equal-length vectors <pf>v</pf> and <pf>u</pf> and returns a new vector that alternates between them: the first element of <pf>v</pf>, then the first element of <pf>u</pf>, then the second of <pf>v</pf>, then the second of <pf>u</pf>, and so on. Preallocate the result vector with <pf>zeros</pf>.
@@ -2019,7 +2097,7 @@
 			<!-- private-solution: vectors-coding-exercises.36 -->
 		</task>
 
-		<task label="vectors-coding-findClosest">
+		<task label="vectors-ce-find-closest">
 			<statement>
 				<p>
 					⭐ Write a function <pf>findClosest()</pf> that takes a vector <pf>v</pf> and a target value <pf>target</pf>, and returns the element of <pf>v</pf> that is closest to <pf>target</pf>. The closest element is the one whose absolute difference from <pf>target</pf> is smallest. If two elements are equally close, return the one that appears first. Use a loop.
@@ -2077,7 +2155,7 @@
 			<!-- private-solution: vectors-coding-exercises.37 -->
 		</task>
 
-		<task label="vectors-coding-properDivisors">
+		<task label="vectors-ce-proper-divisors">
 			<statement>
 				<p>
 					⭐ Write a function <pf>proper_divisors()</pf> that takes a positive integer and returns a vector of its proper divisors. Use a loop.
@@ -2132,7 +2210,7 @@
 			<!-- private-solution: vectors-coding-exercises.38 -->
 		</task>
 
-		<task label="vectors-coding-amicablePartner">
+		<task label="vectors-ce-amicable-partner">
 			<statement>
 				<p>
 					Write a function <pf>amicablePartner()</pf> that takes a positive integer <pf>n</pf> and 
@@ -2191,7 +2269,7 @@
 			<!-- private-solution: vectors-coding-exercises.39 -->
 		</task>
 
-		<task label="vectors-coding-isSymmetric">
+		<task label="vectors-ce-is-symmetric">
 			<statement>
 				<p>
 					⭐ Write a function <pf>isSymmetric()</pf> that takes a vector <pf>v</pf> and returns <pf>true</pf> if <pf>v</pf> reads the same forward and backward, and <pf>false</pf> otherwise. Use a loop.
@@ -2244,7 +2322,7 @@
 			<!-- private-solution: vectors-coding-exercises.40 -->
 		</task>
 
-		<task label="vectors-coding-dropEqualNeighbors">
+		<task label="vectors-ce-drop-equal-neighbors">
 			<statement>
 				<p>
 					⭐ Write a function <pf>dropEqualNeighbors()</pf> that takes a vector <pf>v</pf> and returns a new vector with consecutive duplicate values merged together. In other words, whenever the same value appears several times in a row, keep only the first one. Use a loop.
@@ -2297,7 +2375,7 @@
 			<!-- private-solution: vectors-coding-exercises.41 -->
 		</task>
 
-		<task label="vectors-coding-peakIndices">
+		<task label="vectors-ce-peak-indices">
 			<statement>
 				<p>
 					⭐ Write a function <pf>peakIndices()</pf> that takes a vector <pf>v</pf> and returns the positions of all peaks. A peak is an element that is strictly greater than its immediate neighbors. The first and last elements cannot be peaks. Use a loop.
@@ -2350,7 +2428,7 @@
 			<!-- private-solution: vectors-coding-exercises.42 -->
 		</task>
 
-		<task label="vectors-coding-signChangeCount">
+		<task label="vectors-ce-sign-change-count">
 			<statement>
 				<p>
 					⭐ Write a function <pf>signChangeCount()</pf> that takes a vector <pf>v</pf> and returns the number of times adjacent nonzero elements have opposite signs. A change from positive to zero, or from negative to zero, does not count as a sign change. Use a loop.
@@ -2403,7 +2481,7 @@
 			<!-- private-solution: vectors-coding-exercises.43 -->
 		</task>
 
-		<task label="vectors-coding-smoothValues">
+		<task label="vectors-ce-smooth-values">
 			<statement>
 				<p>
 					⭐ Write a function <pf>smoothValues()</pf> that takes a vector <pf>v</pf> and a nonnegative integer <pf>k</pf>, and returns a new vector where each element is replaced by the average of itself and up to <pf>k</pf> neighbors on each side. 
@@ -2464,7 +2542,7 @@
 			<!-- private-solution: vectors-coding-exercises.44 -->
 		</task>
 
-		<task label="vectors-coding-nthLargest">
+		<task label="vectors-ce-nth-largest">
 			<statement>
 				<p>
 					⭐ Write a function <pf>nthLargest()</pf> that takes a vector <pf>v</pf> and an integer <pf>n</pf>, and returns the nth largest value and the position of its first occurrence. If the largest value appears more than once, the nth largest value is still the largest value strictly less than that maximum. If no such value exists, return <pf>NaN</pf> and <pf>-1</pf>.
@@ -2539,7 +2617,7 @@
 			<!-- private-solution: vectors-coding-exercises.45 -->
 		</task>
 
-		<task label="vectors-coding-histogramBins">
+		<task label="vectors-ce-histogram-bins">
 			<statement>
 				<p>
 					Write a function <pf>histogramBins()</pf> that takes a vector <pf>v</pf> of values in the interval <m>[0,1]</m> and a positive integer <pf>k</pf>, and returns a length-<pf>k</pf> vector of histogram bin counts. Use <pf>k</pf> equal-width bins. Values in <pf>[0, 1)</pf> should go into bin <pf>floor(k*x) + 1</pf>, and the value <pf>1</pf> should go into the last bin. Use a loop. Do not use MATLAB's built-in <pf>histcounts</pf> function.

@@ -1,104 +1,284 @@
-<exercises xml:id="top-down-flow-exercises" label="top-down-flow-exercises">
+<exercises xml:id="top-down-flow-chp-exercises" label="top-down-flow-chp-exercises">
   <title>💻 Coding Exercises</title>
 
-  <exercise label="scripts-coding-exercises">
-    <title>Script Coding Exercises</title>
-    <task label="ce-scripts-rectangle">
-      <title>Rectangle Properties</title>
+  <introduction>
+    <assemblage xml:id="top-down-flow-takeaways">
+      <title>🗝️ Key Takeaways</title>
+      <p>
+        <ul marker="square">
+          <li>
+            A script runs from top to bottom, so a line that stores a value has to stand above the lines
+            that use it.
+          </li>
+          <li>
+            Start a script with <pf>clear</pf>, so that a leftover variable cannot hide a mistake.
+          </li>
+          <li>
+            In <pf>fprintf</pf>, the values fill the placeholders from left to right. Only
+            <pf>\n</pf> starts a new line.
+          </li>
+          <li>
+            A call copies its values into the inputs of the function by order, not by name.
+          </li>
+          <li>
+            A function has its own workspace. Only the values of its outputs come back.
+          </li>
+          <li>
+            Printing shows a value. Returning it lets the rest of your code use it.
+          </li>
+          <li>
+            Save a function in a file with the same name, and test it with inputs whose answers
+            you know.
+          </li>
+        </ul>
+      </p>
+    </assemblage>
+
+    <p>
+      Do these exercises in MATLAB, or in the code cells on this page. The cells run Octave, and they may show fewer digits than MATLAB. The expected results are the ones MATLAB shows.
+    </p>
+  </introduction>
+
+  <exercise label="top-down-flow-ce-repair">
+    <title>Repair the Code</title>
+    <introduction>
+      <p>
+        Say what is wrong in each task. Then write a corrected version that gives the result shown.
+      </p>
+    </introduction>
+
+    <task label="top-down-flow-ce-repair-a">
+      <title>Boxes of Tiles</title>
       <statement>
-        <p>Write a script that computes both the area and perimeter of a rectangle.</p>
+        <program language="matlab">
+          tilesPerBox = 18;
+          boxes = 14;
+          total = tilesPerBox * boxes;
+          fprintf('%i boxes hold %i tiles\n', total, boxes)
+        </program>
         <p>
-          Use descriptive variable names and report the result using 
-          <xref ref="scripts-fprintf" text="custom"><pf>fprintf</pf></xref>.
+          Expected: <c>14 boxes hold 252 tiles</c>
         </p>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
+      </statement>
+      <response/>
+    </task>
+
+    <task label="top-down-flow-ce-repair-b">
+      <title>Snowfall</title>
+      <statement>
         <p>
-          For example, if the width is <m>4</m> and the height is <m>6</m>, the script should print something like:
+          This script has two mistakes.
         </p>
         <program language="matlab">
+          snow = 12.5;    % centimeters
+          hours = 5;
+          fprintf('Snow: %.1f cm', snow)
+          fprintf('Rate: %.1f cm per hour\n', hours / snow)
+        </program>
+        <p>
+          Expected, on two lines:
+        </p>
+        <pre>
+          Snow: 12.5 cm
+          Rate: 2.5 cm per hour
+        </pre>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
+      </statement>
+      <response/>
+    </task>
+
+    <task label="top-down-flow-ce-repair-c">
+      <title>Cost of a Lamp</title>
+      <statement>
+        <p>
+          A lamp uses a number of watts, <pf>watts</pf>, for a number of hours, <pf>hours</pf>. This function should return the cost in dollars when 1000 watt-hours cost 15 cents. MATLAB stops at the header.
+        </p>
+        <program language="matlab">
+          function lamp_cost(watts, hours) = dollars
+              dollars = 0.15 * watts * hours / 1000;
+          end
+        </program>
+        <p>
+          Expected: <pf>lamp_cost(60, 100)</pf> gives <c>ans = 0.9000</c>
+        </p>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
+      </statement>
+      <response/>
+    </task>
+  </exercise>
+
+  <exercise label="top-down-flow-ce-scripts">
+    <title>Scripts</title>
+    <introduction>
+      <p>
+        Use variable names that say what the values mean, and print the results with <xref ref="subsec-scripts-fprintf" text="custom"><pf>fprintf</pf></xref>.
+      </p>
+    </introduction>
+    <task label="top-down-flow-ce-scripts-rectangle">
+      <title>Rectangle Properties</title>
+      <statement>
+        <p>Write a script that computes the area and the perimeter of a rectangle.</p>
+        <p>
+          For a width of 4 and a height of 6, the script should print something like:
+        </p>
+        <pre>
           Width: 4
           Height: 6
           Area: 24
           Perimeter: 20
-        </program>
+        </pre>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
       </statement>
       <!-- private-solution: top-down-flow-exercises.1 -->
     </task>
 
-    <task label="ce-scripts-distance">
+    <task label="top-down-flow-ce-scripts-distance">
       <title>Distance Traveled</title>
       <statement>
         <p>
-          Write a script called <pf>distance_traveled.m</pf> that computes 
-          the distance (<m>m</m>) traveled by an object moving at constant 
-          velocity (<m>m/s</m>).
+          Write a script named <c>distance_traveled.m</c>. It computes how many meters an object travels at a constant velocity, given in meters per second.
         </p>
         <p>
-          Use descriptive variable names and report the result using 
-          <xref ref="scripts-fprintf" text="custom"><pf>fprintf</pf></xref>.
+          For a velocity of 30 meters per second and a time of 5 seconds, the script should print something like:
         </p>
-        <p>
-          For example, if the velocity is <m>30</m> m/s and the time is <m>5</m> 
-          seconds, the script should print something like:
-        </p>
-        <program language="matlab">
+        <pre>
           Velocity: 30 m/s
           Time: 5 seconds
           Distance traveled: 150 meters
-        </program>
+        </pre>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
       </statement>
       <!-- private-solution: top-down-flow-exercises.2 -->
     </task>
 
-    <task label="ce-scripts-celsius">
+    <task label="top-down-flow-ce-scripts-celsius">
       <title>Celsius to Fahrenheit</title>
       <statement>
         <p>
-          Write a script that converts a temperature in Celsius to Fahrenheit 
-          using 
+          Write a script that converts a temperature from Celsius to Fahrenheit with the formula
           <md>F = \frac{9}{5}C + 32</md>.
         </p>
         <p>
-          Use descriptive variable names and report the result using 
-          <xref ref="scripts-fprintf" text="custom"><pf>fprintf</pf></xref>.
+          For 100 degrees Celsius, the script should print something like:
         </p>
-        <p>
-          For example, if the Celsius temperature is <m>100</m>, the script should print something like:
-        </p>
-        <program language="matlab">
+        <pre>
           Celsius: 100 C
           Fahrenheit: 212 F
-        </program>
+        </pre>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
       </statement>
       <!-- private-solution: top-down-flow-exercises.3 -->
     </task>
 
-    <task label="ce-scripts-compound">
+    <task label="top-down-flow-ce-scripts-compound">
       <title>Compound Interest</title>
       <statement>
         <p>
-          Write a script to compute the final value of an investment using <m>A = P(1 + r)^n</m>.
+          Write a script that computes the final value of an investment with the formula <m>A = P(1 + r)^n</m>. Here <m>P</m> is the principal, the amount at the start, <m>r</m> is the interest rate for one year, and <m>n</m> is the number of years.
         </p>
         <p>
-          Use descriptive variable names and report the result using 
-          <xref ref="scripts-fprintf" text="custom"><pf>fprintf</pf></xref>.
+          For a principal of 1000, an interest rate of 0.05, and 10 years, the script should print something like:
         </p>
-        <p>
-          For example, if the principal is <m>1000</m>, the interest rate is <m>0.05</m>, and the number of years is <m>10</m>, the script should print something like:
-        </p>
-        <program language="matlab">
+        <pre>
           Principal: 1000
           Interest Rate: 0.05
           Years: 10
           Final Amount: 1628.89
-        </program>
+        </pre>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
       </statement>
       <!-- private-solution: top-down-flow-exercises.4 -->
     </task>
   </exercise>
 
-  <exercise label="functions-coding-exercises">
-    <title>Function Coding Exercises</title>
-    <task xml:id="coding-celsius-to-fahrenheit" label="coding-celsius-to-fahrenheit">
+  <exercise label="top-down-flow-ce-packing-list">
+    <title>Packing List</title>
+    <statement>
+      <p>
+        You pack a tent of 2.4 kilograms, a stove of 0.55 kilograms, and 3 kilograms of water. Write a script that stores the three masses, computes the total, and prints this table:
+      </p>
+      <pre>
+        Item      Mass
+        Tent      2.40
+        Stove     0.55
+        Water     3.00
+        Total     5.95
+      </pre>
+      <p>
+        The decimal points have to be below each other. Then change one number in the script, for a lighter tent of 1.85 kilograms, and run it again. The total should be 5.40.
+      </p>
+      <sage language="octave">
+        <input>
+          clear;
+          %─── TYPE YOUR CODE HERE ───%
+
+          %───────────────────────────%
+        </input>
+      </sage>
+    </statement>
+  </exercise>
+
+  <exercise label="top-down-flow-ce-functions">
+    <title>Functions</title>
+    <introduction>
+      <p>
+        Save each function in a file with its name, and write a comment below the header. Then type the test cases in the Command Window. In a code cell, type the function below <pf>clear;</pf> and the test cases below the function.
+      </p>
+      <p>
+        In the tables, <c>(1x1) double</c> means that the variable holds a single number. The sign <m>\approx</m> in a test case means that the number is rounded.
+      </p>
+    </introduction>
+    <task xml:id="top-down-flow-ce-celsius-to-fahrenheit" label="top-down-flow-ce-celsius-to-fahrenheit">
       <title>Temperature Conversion</title>
       <statement>
         <p>
@@ -106,24 +286,30 @@
           The conversion formula is: <m>F = \frac{9}{5}C + 32</m>.
         </p>
         <tabular valign="top" top="minor">
-          <col width="11%" halign="right" /><col width="15%" halign="left" />
-          <col width="28%" halign="center" /><col width="46%" halign="left"/>
-          <row><cell>Inputs:</cell><cell><p><pf>celsius</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>temperature in degrees Celsius</p></cell></row>
-          <row bottom="minor"><cell>Outputs:</cell><cell><p><pf>fahrenheit</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>temperature in degrees Fahrenheit</p></cell></row>
+          <col width="11%" halign="right" /><col width="22%" halign="left" />
+          <col width="21%" halign="center" /><col width="46%" halign="left"/>
+          <row><cell>Inputs:</cell><cell><p><pf>celsius</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>temperature in degrees Celsius</p></cell></row>
+          <row bottom="minor"><cell>Outputs:</cell><cell><p><pf>fahrenheit</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>temperature in degrees Fahrenheit</p></cell></row>
         </tabular>
         <p>Test cases:</p>
         <program language="matlab">
-          <code>
-  f1 = celsius_to_fahrenheit(0)	% Expected: f1 = 32
-  f2 = celsius_to_fahrenheit(100)  % Expected: f2 = 212
-  f3 = celsius_to_fahrenheit(20)   % Expected: f3 = 68
-          </code>
+          f1 = celsius_to_fahrenheit(0)    % Expected: 32
+          f2 = celsius_to_fahrenheit(100)  % Expected: 212
+          f3 = celsius_to_fahrenheit(20)   % Expected: 68
         </program>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
       </statement>
       <!-- private-solution: coding-celsius-to-fahrenheit.1 -->
     </task>
 
-    <task xml:id="coding-triangle-area" label="coding-triangle-area">
+    <task xml:id="top-down-flow-ce-triangle-area" label="top-down-flow-ce-triangle-area">
       <title>Triangle Area</title>
       <statement>
         <p>
@@ -131,29 +317,35 @@
           The formula is: <m>A = \frac{1}{2} \times \text{base} \times \text{height}</m>.
         </p>
         <tabular valign="top" top="minor">
-          <col width="11%" halign="right" /><col width="15%" halign="left" />
-          <col width="28%" halign="center" /><col width="46%" halign="left"/>
-          <row><cell>Inputs:</cell><cell><p><pf>base</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>length of the triangle's base</p></cell></row>
-          <row><cell></cell><cell><p><pf>height</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>height of the triangle</p></cell></row>
-          <row bottom="minor"><cell>Outputs:</cell><cell><p><pf>area</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>area of the triangle</p></cell></row>
+          <col width="11%" halign="right" /><col width="22%" halign="left" />
+          <col width="21%" halign="center" /><col width="46%" halign="left"/>
+          <row><cell>Inputs:</cell><cell><p><pf>base</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>length of the triangle's base</p></cell></row>
+          <row><cell></cell><cell><p><pf>height</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>height of the triangle</p></cell></row>
+          <row bottom="minor"><cell>Outputs:</cell><cell><p><pf>area</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>area of the triangle</p></cell></row>
         </tabular>
         <p>Test cases:</p>
         <program language="matlab">
-          <code>
-  a1 = triangle_area(6, 4)	% Expected: a1 = 12
-  a2 = triangle_area(5, 12)   % Expected: a2 = 30
-  a3 = triangle_area(7.5, 3.2) % Expected: a3 = 12
-          </code>
+          a1 = triangle_area(6, 4)      % Expected: 12
+          a2 = triangle_area(5, 12)     % Expected: 30
+          a3 = triangle_area(7.5, 3.2)  % Expected: 12
         </program>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
       </statement>
       <!-- private-solution: coding-triangle-area.1 -->
     </task>
 
-    <task xml:id="coding-sphere-properties" label="coding-sphere-properties">
+    <task xml:id="top-down-flow-ce-sphere-properties" label="top-down-flow-ce-sphere-properties">
       <title>Sphere Properties</title>
       <statement>
         <p>
-          Write a function named <pf>sphere_properties</pf> that computes both the surface area and volume of a sphere given its radius.
+          Write a function named <pf>sphere_properties</pf> that returns the surface area and the volume of a sphere with a given radius.
         </p>
         <p>
           The formulas are:
@@ -163,65 +355,85 @@
           </ul>
         </p>
         <tabular valign="top" top="minor">
-          <col width="11%" halign="right" /><col width="15%" halign="left" />
-          <col width="28%" halign="center" /><col width="46%" halign="left"/>
-          <row><cell>Inputs:</cell><cell><p><pf>radius</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>radius of the sphere</p></cell></row>
-          <row><cell>Outputs:</cell><cell><p><pf>surface_area</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>surface area of the sphere</p></cell></row>
-          <row bottom="minor"><cell></cell><cell><p><pf>volume</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>volume of the sphere</p></cell></row>
+          <col width="11%" halign="right" /><col width="25%" halign="left" />
+          <col width="21%" halign="center" /><col width="43%" halign="left"/>
+          <row><cell>Inputs:</cell><cell><p><pf>radius</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>radius of the sphere</p></cell></row>
+          <row><cell>Outputs:</cell><cell><p><pf>surface_area</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>surface area of the sphere</p></cell></row>
+          <row bottom="minor"><cell></cell><cell><p><pf>volume</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>volume of the sphere</p></cell></row>
         </tabular>
         <p>Test cases:</p>
         <program language="matlab">
-          <code>
-  [A1, V1] = sphere_properties(1)  % Expected: A1 ≈ 12.5664, V1 ≈ 4.1888
-  [A2, V2] = sphere_properties(2)  % Expected: A2 ≈ 50.2655, V2 ≈ 33.5103
-  [A3, V3] = sphere_properties(5)  % Expected: A3 ≈ 314.1593, V3 ≈ 523.5988
-          </code>
+          [A1, V1] = sphere_properties(1)
+          % Expected: A1 ≈ 12.5664, V1 ≈ 4.1888
+
+          [A2, V2] = sphere_properties(2)
+          % Expected: A2 ≈ 50.2655, V2 ≈ 33.5103
+
+          [A3, V3] = sphere_properties(5)
+          % Expected: A3 ≈ 314.1593, V3 ≈ 523.5988
         </program>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
       </statement>
       <!-- private-solution: coding-sphere-properties.1 -->
     </task>
 
-    <task xml:id="coding-compound-interest" label="coding-compound-interest">
+    <task xml:id="top-down-flow-ce-compound-interest" label="top-down-flow-ce-compound-interest">
       <title>Compound Interest Calculator</title>
       <statement>
         <p>
-          Write a function named <pf>compound_interest</pf> that calculates the future value of an investment with compound interest,
-          and also returns the total interest earned and the effective annual rate.
+          Write a function named <pf>compound_interest</pf> with three outputs, the final value of an investment, the interest that it earned, and the effective annual rate.
         </p>
         <p>
-          The compound interest formula is: <m>A = P\left(1 + \frac{r}{n}\right)^{nt}</m>,
-          where <m>P</m> is the principal, <m>r</m> is the annual rate (decimal), <m>n</m> is compounding frequency per year, and <m>t</m> is time in years.
-          The effective annual rate (EAR) is: <m>\text{EAR} = \left(1 + \frac{r}{n}\right)^n - 1</m>.
+          The final value is <m>A = P\left(1 + \frac{r}{n}\right)^{nt}</m>. Here <m>P</m> is the principal, <m>r</m> is the interest rate for one year as a decimal, <m>n</m> is the number of times per year that interest is added, and <m>t</m> is the time in years. The interest earned is the final value minus the principal.
+        </p>
+        <p>
+          The effective annual rate is <m>\left(1 + \frac{r}{n}\right)^n - 1</m>. It is the rate that gives the same result when interest is added only once a year.
         </p>
         <tabular valign="top" top="minor">
-          <col width="11%" halign="right" /><col width="22%" halign="left" />
-          <col width="21%" halign="center" /><col width="46%" halign="left"/>
-          <row><cell>Inputs:</cell><cell><p><pf>principal</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>initial investment amount</p></cell></row>
-          <row><cell></cell><cell><p><pf>rate</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>annual interest rate (as decimal)</p></cell></row>
-          <row><cell></cell><cell><p><pf>compounds_per_year</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>compounding frequency (e.g., 12 for monthly)</p></cell></row>
-          <row><cell></cell><cell><p><pf>years</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>time period in years</p></cell></row>
-          <row><cell>Outputs:</cell><cell><p><pf>final_amount</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>total amount after compound interest</p></cell></row>
-          <row><cell></cell><cell><p><pf>interest_earned</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>total interest earned</p></cell></row>
-          <row bottom="minor"><cell></cell><cell><p><pf>effective_rate</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>effective annual rate</p></cell></row>
+          <col width="11%" halign="right" /><col width="36%" halign="left" />
+          <col width="21%" halign="center" /><col width="32%" halign="left"/>
+          <row><cell>Inputs:</cell><cell><p><pf>principal</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>initial investment amount</p></cell></row>
+          <row><cell></cell><cell><p><pf>rate</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>annual interest rate (as decimal)</p></cell></row>
+          <row><cell></cell><cell><p><pf>compounds_per_year</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>times per year that interest is added (12 for monthly)</p></cell></row>
+          <row><cell></cell><cell><p><pf>years</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>time period in years</p></cell></row>
+          <row><cell>Outputs:</cell><cell><p><pf>final_amount</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>total amount after compound interest</p></cell></row>
+          <row><cell></cell><cell><p><pf>interest_earned</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>total interest earned</p></cell></row>
+          <row bottom="minor"><cell></cell><cell><p><pf>effective_rate</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>effective annual rate</p></cell></row>
         </tabular>
         <p>Test cases:</p>
         <program language="matlab">
-          <code>
-  % $1000 at 5% monthly for 10 years
-  [final1, int1, effRate1] = compound_interest(1000, 0.05, 12, 10)
-  % Expected: final1 ≈ 1647.01, int1 ≈ 647.01, effRate1 ≈ 0.0512
-          </code>
+          % $1000 at 5% per year, compounded monthly, for 10 years
+          [A, I, E] = compound_interest(1000, 0.05, 12, 10)
+          % Expected: A ≈ 1647.01, I ≈ 647.01, E ≈ 0.0512
         </program>
+        <p>
+          MATLAB shows the first value as <c>1.6470e+03</c>, which means <m>1.6470 \times 10^3</m>.
+        </p>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
       </statement>
       <!-- private-solution: coding-compound-interest.1 -->
     </task>
 
-    <task xml:id="coding-triangle-3d" label="coding-triangle-3d">
+    <task xml:id="top-down-flow-ce-triangle-3d" label="top-down-flow-ce-triangle-3d">
       <title>Triangle Perimeter and Area in 3D Space</title>
       <statement>
         <p>
-          Write a function named <pf>triangle_3d</pf> that computes the perimeter and area of a triangle in 3D space
-          given the coordinates of its three vertices.
+          Write a function named <pf>triangle_3d</pf> that computes the perimeter and the area of a triangle in space
+          from the coordinates of its three corners.
         </p>
         <p>
           Hints:
@@ -243,24 +455,103 @@
         <tabular valign="top" top="minor">
           <col width="11%" halign="right" /><col width="22%" halign="left" />
           <col width="21%" halign="center" /><col width="46%" halign="left"/>
-          <row><cell>Inputs:</cell><cell><p><pf>x1, y1, z1</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>coordinates of first vertex</p></cell></row>
-          <row><cell></cell><cell><p><pf>x2, y2, z2</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>coordinates of second vertex</p></cell></row>
-          <row><cell></cell><cell><p><pf>x3, y3, z3</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>coordinates of third vertex</p></cell></row>
-          <row><cell>Outputs:</cell><cell><p><pf>perimeter</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>perimeter of the triangle</p></cell></row>
-          <row bottom="minor"><cell></cell><cell><p><pf>area</pf></p></cell><cell><p>(1x1) double</p></cell><cell><p>area of the triangle</p></cell></row>
+          <row><cell>Inputs:</cell><cell><p><pf>x1, y1, z1</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>coordinates of the first corner</p></cell></row>
+          <row><cell></cell><cell><p><pf>x2, y2, z2</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>coordinates of the second corner</p></cell></row>
+          <row><cell></cell><cell><p><pf>x3, y3, z3</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>coordinates of the third corner</p></cell></row>
+          <row><cell>Outputs:</cell><cell><p><pf>perimeter</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>perimeter of the triangle</p></cell></row>
+          <row bottom="minor"><cell></cell><cell><p><pf>area</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>area of the triangle</p></cell></row>
         </tabular>
         <p>Test cases:</p>
         <program language="matlab">
-          <code>
-  [p1, a1] = triangle_3d(0, 0, 0, 4, 0, 0, 0, 3, 0)
-  % Expected: p1 = 12, a1 = 6  (3-4-5 right triangle)
+          % A right triangle with sides 3, 4, and 5
+          [p1, a1] = triangle_3d(0,0,0, 4,0,0, 0,3,0)
+          % Expected: p1 = 12, a1 = 6
 
-  [p2, a2] = triangle_3d(0, 0, 0, 1, 0, 0, 0.5, sqrt(3)/2, 0)
-  % Expected: p2 = 3, a2 ≈ 0.4330  (equilateral)
-          </code>
+          % A triangle with three sides of length 1
+          [p2, a2] = triangle_3d(0,0,0, 1,0,0, 0.5,sqrt(3)/2,0)
+          % Expected: p2 = 3, a2 ≈ 0.4330
         </program>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
       </statement>
       <!-- private-solution: coding-triangle-3d.1 -->
+    </task>
+  </exercise>
+
+  <exercise xml:id="top-down-flow-ce-kettle-time" label="top-down-flow-ce-kettle-time">
+    <title>Time to Heat Water</title>
+    <introduction>
+      <p>
+        To heat <m>m</m> kilograms of water by <m>d</m> degrees Celsius, a kettle needs <m>4.186 \cdot m \cdot d</m> kilojoules of energy. A kettle with a power of <m>p</m> kilowatts gives <m>p</m> kilojoules each second.
+      </p>
+    </introduction>
+
+    <task label="top-down-flow-ce-kettle-time-a">
+      <title>Energy</title>
+      <statement>
+        <p>
+          Write a function named <pf>heat_energy</pf> that returns the energy.
+        </p>
+        <tabular valign="top" top="minor">
+          <col width="11%" halign="right" /><col width="22%" halign="left" />
+          <col width="21%" halign="center" /><col width="46%" halign="left"/>
+          <row><cell>Inputs:</cell><cell><p><pf>mass</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>mass of the water in kilograms</p></cell></row>
+          <row><cell></cell><cell><p><pf>degrees</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>how many degrees Celsius warmer it gets</p></cell></row>
+          <row bottom="minor"><cell>Outputs:</cell><cell><p><pf>energy</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>energy in kilojoules</p></cell></row>
+        </tabular>
+        <p>Test cases:</p>
+        <program language="matlab">
+          e1 = heat_energy(1, 80)     % Expected: 334.8800
+          e2 = heat_energy(0.25, 70)  % Expected: 73.2550
+        </program>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
+      </statement>
+    </task>
+
+    <task label="top-down-flow-ce-kettle-time-b">
+      <title>Time</title>
+      <statement>
+        <p>
+          Write a second function, named <pf>kettle_time</pf>, that returns how many seconds the kettle needs. Its body has to call <pf>heat_energy</pf> and must not repeat the number 4.186.
+        </p>
+        <tabular valign="top" top="minor">
+          <col width="11%" halign="right" /><col width="22%" halign="left" />
+          <col width="21%" halign="center" /><col width="46%" halign="left"/>
+          <row><cell>Inputs:</cell><cell><p><pf>mass</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>mass of the water in kilograms</p></cell></row>
+          <row><cell></cell><cell><p><pf>degrees</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>how many degrees Celsius warmer it gets</p></cell></row>
+          <row><cell></cell><cell><p><pf>kilowatts</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>power of the kettle in kilowatts</p></cell></row>
+          <row bottom="minor"><cell>Outputs:</cell><cell><p><pf>seconds</pf></p></cell><cell><p>(1x1)<nbsp/>double</p></cell><cell><p>time in seconds</p></cell></row>
+        </tabular>
+        <p>Test cases:</p>
+        <program language="matlab">
+          t1 = kettle_time(1, 80, 2)       % Expected: 167.4400
+          t2 = kettle_time(0.25, 70, 1.5)  % Expected: 48.8367
+        </program>
+        <p>
+          In a code cell, type both functions below <pf>clear;</pf>.
+        </p>
+        <sage language="octave">
+          <input>
+            clear;
+            %─── TYPE YOUR CODE HERE ───%
+
+            %───────────────────────────%
+          </input>
+        </sage>
+      </statement>
     </task>
   </exercise>
 </exercises>

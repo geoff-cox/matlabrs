@@ -1,5 +1,88 @@
-<exercises xml:id="conditional-flow-exercises" label="conditional-flow-exercises">
+<exercises xml:id="conditional-flow-chp-exercises" label="conditional-flow-chp-exercises">
   <title>💻 Coding Exercises</title>
+
+  <introduction>
+    <assemblage xml:id="conditional-flow-takeaways">
+      <title>🗝️ Key Takeaways</title>
+      <p>
+        <ul marker="square">
+          <li>
+            <term>Logical values</term>.
+            MATLAB stores logical values as <pf>1</pf> (true) or <pf>0</pf> (false).
+          </li>
+          <li>
+            <p><term>Relational operators</term>. Use relational operators</p>
+            <tabular>
+              <row><cell><pf>==</pf></cell><cell>equal to</cell><cell><pf>~=</pf></cell><cell>not equal to</cell></row>
+              <row><cell><pf>&lt;</pf></cell><cell>less than</cell><cell><pf>&lt;=</pf></cell><cell>less than or equal to</cell></row>
+              <row><cell><pf>&gt;</pf></cell><cell>greater than</cell><cell><pf>&gt;=</pf></cell><cell>greater than or equal to</cell></row>
+            </tabular>
+            <p>to create <term>logical expressions</term> that evaluate to <pf>1</pf> (true) or <pf>0</pf> (false).</p>
+          </li>
+          <li>
+            <term>Single equals vs. double equals</term>.
+            A single equals (<pf>=</pf>) assigns a value to a variable, while a double equals (<pf>==</pf>) compares two values.
+          </li>
+          <li>
+            <term>NOT operator</term>.
+            Use <pf>~</pf> to negate a logical value or expression. For example, <pf>~(x &gt; 0)</pf> evaluates to true when x is not greater than 0.
+          </li>
+          <li>
+            <p>
+              <term>Combining logical expressions</term>.
+              Use <pf>&amp;</pf> for AND (both must be true) and <pf>|</pf> for OR (at least one must be true). For example:
+            </p>
+            <program language="matlab">
+              <code>
+                (age &gt;= 18) &amp; hasLicense  % true only if both are true
+                (x &lt; 0) | (x &gt; 100)       % true if either is true
+              </code>
+            </program>
+          </li>
+          <li>
+            <term>Operator precedence</term>.
+            When combining logical operators, NOT (<pf>~</pf>) is evaluated first, then AND (<pf>&amp;</pf>), then OR (<pf>|</pf>). Use parentheses to clarify complex expressions.
+          </li>
+          <li>
+            <p><term>If statement</term>.</p>
+            <program language="matlab">
+              <code>
+                if condA
+                  blockA	% ⬅ runs if condA is true
+                elseif condB
+                  blockB	% ⬅ runs if condB is true and condA is false
+                else
+                  blockC	% ⬅ runs if condA and condB are both false
+                end
+              </code>
+            </program>
+          </li>
+          <li>
+            <p><term>Switch statement</term>.</p>
+            <program language="matlab">
+              <code>
+                switch var
+                  case valueA
+                    blockA	% ⬅ runs if var matches valueA exactly
+                  case valueB
+                    blockB	% ⬅ runs if var matches valueB exactly
+                  otherwise
+                    blockC	% ⬅ runs if no cases above match
+                end
+              </code>
+            </program>
+          </li>
+          <li>
+            <p>
+              <term>If vs. Switch</term>.
+              Use <pf>switch</pf> to compare one variable against a small set of exact values (especially strings or integers).
+              Use <pf>if</pf> when your conditions involve ranges, inequalities, or multiple variables.
+            </p>
+          </li>
+        </ul>
+      </p>
+    </assemblage>
+  </introduction>
 
   <exercisegroup>
     <title>Foundational</title>
@@ -8,7 +91,7 @@
       <p>This exercise covers the basics of logical values.</p>
     </introduction>
 
-    <exercise label="coding-logical-values-1">
+    <exercise label="conditional-flow-ce-flag-classifier">
       <title>Flag Classifier</title>
       <statement>
         <p>
@@ -63,7 +146,7 @@
       <p>This exercise takes logical values a step further.</p>
     </introduction>
 
-    <exercise label="coding-logical-values-2">
+    <exercise label="conditional-flow-ce-logical-value-inspector">
       <title>Logical Value Inspector</title>
       <statement>
         <p>
@@ -124,7 +207,7 @@
 				<p>These exercises cover the basics of logical expressions.</p>
 			</introduction>
 
-			<exercise label="coding-logical-statements-even-positive">
+			<exercise label="conditional-flow-ce-logical-even-positive">
 				<title>Even and Positive</title>
 				<statement>
 					<p>
@@ -175,7 +258,7 @@
 				<!-- private-solution: conditional-flow-exercises.3 -->
 			</exercise>
 
-			<exercise label="coding-logical-statements-xor">
+			<exercise label="conditional-flow-ce-logical-xor">
 				<title>Exclusive OR (XOR)</title>
 				<statement>
 					<p>
@@ -240,7 +323,7 @@
 				<p>This exercise takes logical expressions a step further.</p>
 			</introduction>
 
-			<exercise label="coding-logical-statements-is-in-range">
+			<exercise label="conditional-flow-ce-logical-in-range">
 				<title>Number in Range</title>
 				<statement>
 					<p>
@@ -304,10 +387,10 @@
 
 		</exercisegroup>
 
-  <exercise xml:id="if-statement-exercises" label="if-statement-exercises">
+  <exercise xml:id="conditional-flow-ce-if-statements" label="conditional-flow-ce-if-statements">
     <title>Conditional Flow (if statements)</title>
 
-    <task xml:id="coding-check-range0" label="coding-check-range0">
+    <task xml:id="conditional-flow-ce-if-in-range" label="conditional-flow-ce-if-in-range">
       <title>Number in Range</title>
 
       <statement>
@@ -372,7 +455,7 @@
 
     </task>
 
-    <task xml:id="coding-tax-bracket0" label="coding-tax-bracket0">
+    <task xml:id="conditional-flow-ce-tax-bracket" label="conditional-flow-ce-tax-bracket">
       <title>Tax Bracket Rate Finder</title>
 
       <statement>
@@ -436,7 +519,7 @@
 
     </task>
 
-    <task xml:id="coding-water-state0" label="coding-water-state0">
+    <task xml:id="conditional-flow-ce-water-state" label="conditional-flow-ce-water-state">
       <title>Water Phase Identifier</title>
 
       <statement>
@@ -499,7 +582,7 @@
 
     </task>
 
-    <task xml:id="coding-bmi-category0" label="coding-bmi-category0">
+    <task xml:id="conditional-flow-ce-bmi-category-1" label="conditional-flow-ce-bmi-category-1">
       <title>BMI Category Classifier</title>
 
       <statement>
@@ -573,7 +656,7 @@
 
     </task>
 
-    <task xml:id="coding-check-even-positive0" label="coding-check-even-positive0">
+    <task xml:id="conditional-flow-ce-if-even-positive" label="conditional-flow-ce-if-even-positive">
       <title>Even and Positive</title>
 
       <statement>
@@ -630,7 +713,7 @@
 
     </task>
 
-    <task xml:id="coding-xor-function0" label="coding-xor-function0">
+    <task xml:id="conditional-flow-ce-if-xor" label="conditional-flow-ce-if-xor">
       <title>Exclusive OR (XOR)</title>
 
       <statement>
@@ -690,7 +773,7 @@
 
     </task>
 
-    <task xml:id="coding-parking-fee0" label="coding-parking-fee0">
+    <task xml:id="conditional-flow-ce-parking-fee" label="conditional-flow-ce-parking-fee">
       <title>Parking Fee Calculator</title>
 
       <statement>
@@ -757,7 +840,7 @@
 
     </task>
 
-    <task xml:id="coding-hurricane-category0" label="coding-hurricane-category0">
+    <task xml:id="conditional-flow-ce-hurricane-category" label="conditional-flow-ce-hurricane-category">
       <title>Hurricane Category Classifier</title>
 
       <statement>
@@ -823,7 +906,7 @@
 
     </task>
 
-    <task xml:id="coding-leap-year0" label="coding-leap-year0">
+    <task xml:id="conditional-flow-ce-leap-year" label="conditional-flow-ce-leap-year">
       <title>Leap Year Checker</title>
 
       <statement>
@@ -887,7 +970,7 @@
 
     </task>
 
-    <task xml:id="coding-quadratic-solver0" label="coding-quadratic-solver0">
+    <task xml:id="conditional-flow-ce-quadratic-solver" label="conditional-flow-ce-quadratic-solver">
       <title>Quadratic Equation Solver</title>
 
       <statement>
@@ -947,7 +1030,7 @@
 
     </task>
 
-    <task xml:id="coding-quadrant-checker0" label="coding-quadrant-checker0">
+    <task xml:id="conditional-flow-ce-quadrant-checker" label="conditional-flow-ce-quadrant-checker">
       <title>Coordinate Quadrant Checker</title>
 
       <statement>
@@ -1020,7 +1103,7 @@
 
     </task>
 
-    <task xml:id="coding-is-valid-triangle0" label="coding-is-valid-triangle0">
+    <task xml:id="conditional-flow-ce-is-valid-triangle" label="conditional-flow-ce-is-valid-triangle">
       <title>Valid Triangle Detector</title>
 
       <statement>
@@ -1078,7 +1161,7 @@
 
     </task>
 
-    <task xml:id="coding-triangle-type0" label="coding-triangle-type0">
+    <task xml:id="conditional-flow-ce-triangle-type" label="conditional-flow-ce-triangle-type">
       <title>Triangle Type Classifier</title>
 
       <statement>
@@ -1147,7 +1230,7 @@
 
     </task>
 
-    <task label="ce-if-absolute-value0">
+    <task label="conditional-flow-ce-absolute-value">
       <title>Absolute Value</title>
       <statement>
         <p>Write a function <pf>myAbs</pf> that returns the absolute value of a number using an if/else statement (do not use the built-in <pf>abs</pf> function).</p>
@@ -1169,7 +1252,7 @@ ans = 0</program></stack>
       <!-- private-solution: if-statement-exercises.1 -->
     </task>
 
-    <task label="ce-if-grade0">
+    <task label="conditional-flow-ce-letter-grade">
       <title>Grade Classifier</title>
       <statement>
         <p>Write a function <pf>letterGrade</pf> that returns a letter grade string for a numeric score: A (≥90), B (≥80), C (≥70), D (≥60), F (otherwise).</p>
@@ -1200,7 +1283,7 @@ ans = 0</program></stack>
       <!-- private-solution: if-statement-exercises.2 -->
     </task>
 
-    <task label="ce-if-max20">
+    <task label="conditional-flow-ce-larger-of-two">
       <title>Maximum of Two Numbers</title>
       <statement>
         <p>Write a function <pf>myMax</pf> that returns the larger of two numbers.</p>
@@ -1232,7 +1315,7 @@ ans = 0</program></stack>
       <!-- private-solution: if-statement-exercises.3 -->
     </task>
 
-    <task label="ce-if-bmi0">
+    <task label="conditional-flow-ce-bmi-category-2">
       <title>BMI Category</title>
       <statement>
         <p>Write a function <pf>bmiCategory</pf> that classifies a BMI value: <c>Underweight</c> (BMI &lt; 18.5), <c>Normal</c> (18.5<ndash/>24.9), <c>Overweight</c> (25<ndash/>29.9), <c>Obese</c> (≥30).</p>
@@ -1266,10 +1349,10 @@ ans = 0</program></stack>
 
   </exercise>
 
-  <exercise xml:id="switch-statement-exercises" label="switch-statement-exercises">
+  <exercise xml:id="conditional-flow-ce-switch-statements" label="conditional-flow-ce-switch-statements">
     <title>Conditional Flow (switch statements)</title>
 
-    <task xml:id="coding-rock-paper-scissors0" label="coding-rock-paper-scissors0">
+    <task xml:id="conditional-flow-ce-rock-paper-scissors" label="conditional-flow-ce-rock-paper-scissors">
       <title>Rock-Paper-Scissors Judge</title>
 
       <statement>
@@ -1342,7 +1425,7 @@ ans = 0</program></stack>
       </statement>
 
     </task>
-    <task xml:id="coding-zodiac-sign0" label="coding-zodiac-sign0">
+    <task xml:id="conditional-flow-ce-zodiac-sign" label="conditional-flow-ce-zodiac-sign">
       <title>Zodiac Sign Finder</title>
 
       <statement>
@@ -1422,7 +1505,7 @@ ans = 0</program></stack>
 
   </exercise>
 
-        <exercise label="ce-switch-day-type0">
+        <exercise label="conditional-flow-ce-switch-day-type">
             <title>Weekday or Weekend</title>
             <statement>
                 <p>Write a function <pf>dayType</pf> that returns <c>'Weekday'</c> or <c>'Weekend'</c> given a day number (1=Mon … 7=Sun).</p>
@@ -1442,7 +1525,7 @@ ans = Weekend</program></stack>
             <!-- private-solution: conditional-flow-exercises.6 -->
         </exercise>
 
-        <exercise label="ce-switch-grade-points0">
+        <exercise label="conditional-flow-ce-switch-grade-points">
             <title>Letter Grade to GPA</title>
             <statement>
                 <p>Write a function <pf>gradeToGPA</pf> that converts a letter grade to GPA points: A→4, B→3, C→2, D→1, F→0.</p>
@@ -1464,7 +1547,7 @@ ans = 0</program></stack>
             <!-- private-solution: conditional-flow-exercises.7 -->
         </exercise>
 
-        <exercise label="ce-switch-season0">
+        <exercise label="conditional-flow-ce-switch-season">
             <title>Month to Season</title>
             <statement>
                 <p>Write a function <pf>monthToSeason</pf> that returns the season for a given month number (1=Jan … 12=Dec): Winter (12,1,2), Spring (3,4,5), Summer (6,7,8), Fall (9,10,11).</p>

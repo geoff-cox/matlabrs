@@ -3,718 +3,1673 @@
 	<title>Functions</title>
 
 	<subsection xml:id="subsec-functions">
-		<title>Writing Simple Functions</title>
+		<title>What a Function Is</title>
 
 		<p>
-			Scripts execute statements from top to bottom, and functions bundle a sequence of reusable calculations with clear inputs and outputs. This section focuses on how to write simple MATLAB functions and how they differ from scripts.
+			<pf>sqrt(16)</pf> is a <term>function call</term>. The name of the function is <pf>sqrt</pf>, the <term>input</term> is 16, and the <term>output</term> is 4. You do not see the commands that compute the 4, and you do not need to.
 		</p>
 
 		<p>
-			A function goes one step further: it accepts <term>inputs</term>, performs a calculation, and returns <term>outputs</term>.
-			Functions let you package a useful computation into a reusable tool, just like MATLAB's built-in commands
-			<pf>sqrt</pf>, <pf>abs</pf>, and <pf>floor</pf>.
-			This chapter covers two major concepts:
-			<dl width="narrow">
-				<li><title>Scripts</title>
-					<p>
-						A sequence of MATLAB commands saved in a <pf>.m</pf> file.
-						Scripts share the base workspace, run top to bottom, and are ideal for
-						one-time tasks or structured computations with no inputs or outputs.
-					</p>
-				</li>
-				<li><title>Functions</title>
-					<p>
-						A named, reusable block of code that accepts inputs and returns outputs.
-						Functions use their own private workspace, keeping internal variables
-						separate from the Command Window.
-					</p>
-				</li>
-			</dl>
+			You can write functions of your own. Suppose a script converts the width, the height, and the depth of a box from inches to centimeters:
 		</p>
+
+		<program language="matlab">
+			widthCm = 2.54 * width;
+			heightCm = 2.54 * height;
+			depthCm = 2.54 * depth;
+		</program>
 
 		<p>
-			A MATLAB <term>function</term> is a <pf>.m</pf> file that stores a sequence of MATLAB commands.
-			Like a script, MATLAB executes those commands from top to bottom.
-			The key difference is that a function is designed to accept <term>inputs</term> (known information) and return <term>outputs</term> (desired information).
+			The same formula appears three times. If it has a mistake, you have to repair it in three places. Instead, write the formula once and give it a name. That is a <term>function</term>:
 		</p>
+
+		<program language="matlab">
+			function cm = inches_to_cm(inches)
+			    cm = 2.54 * inches;
+			end
+		</program>
 
 		<p>
-			You have already used many built-in MATLAB functions (such as <pf>sqrt</pf>, <pf>abs</pf>, and <pf>floor</pf>).
-			The functions you write in this course work the same way: MATLAB only cares about the inputs you provide and the outputs the function returns.
+			The first line is the <term>header</term>. It has four parts:
 		</p>
 
-		<assemblage xml:id="assemblage-functions">
+		<table xml:id="functions-tab-header">
+			<title>The header <pf>function cm = inches_to_cm(inches)</pf></title>
+			<tabular halign="left" top="minor" bottom="minor">
+				<col width="26%"/>
+				<col width="16%"/>
+				<col width="58%"/>
+				<row header="yes" bottom="minor">
+					<cell>In the header</cell>
+					<cell>Part</cell>
+					<cell>What it does</cell>
+				</row>
+				<row>
+					<cell><pf>function</pf></cell>
+					<cell>keyword</cell>
+					<cell><p>tells MATLAB that a function starts here</p></cell>
+				</row>
+				<row>
+					<cell><pf>cm</pf></cell>
+					<cell>output</cell>
+					<cell><p>is the variable whose value goes back to the call</p></cell>
+				</row>
+				<row>
+					<cell><pf>inches_to_cm</pf></cell>
+					<cell>name</cell>
+					<cell><p>is what you type to call the function</p></cell>
+				</row>
+				<row>
+					<cell><pf>inches</pf></cell>
+					<cell>input</cell>
+					<cell><p>is the variable that receives the value from the call</p></cell>
+				</row>
+			</tabular>
+		</table>
+
+		<p>
+			The lines between the header and <pf>end</pf> are the <term>body</term>. This body has one line. It reads the input and stores a value in the output. The function <term>returns</term> this value to the call. The script can now call the function, as it calls <pf>sqrt</pf>:
+		</p>
+
+		<program language="matlab">
+			widthCm = inches_to_cm(width);
+			heightCm = inches_to_cm(height);
+			depthCm = inches_to_cm(depth);
+		</program>
+
+		<assemblage xml:id="functions-box-syntax">
 			<title>MATLAB Function Syntax</title>
-			<p>Syntax: <pf>function output = functionName(input)</pf></p>
+			<program language="matlab">
+				function output = functionName(input1, input2)
+				    % commands that store a value in output
+				end
+			</program>
 			<p>
 				<ul marker="square">
-					<li><p>The file must be saved as <pf>functionName.m</pf>; the file name must match the function name exactly.</p></li>
-					<li><p>Functions use a <term>private workspace</term>: internal variables are not visible outside the function after it finishes.</p></li>
-					<li><p>Inputs are listed in parentheses; multiple inputs are separated by commas: <pf>functionName(a, b, c)</pf>.</p></li>
-					<li><p>A single output is written to the left of the <pf>=</pf>; multiple outputs use square brackets: <pf>[out1, out2] = functionName(in)</pf>.</p></li>
-					<li><p>The function body contains the commands that compute the output(s) from the input(s).</p></li>
-					<li><p>The function ends with the keyword <pf>end</pf>.</p></li>
+					<li><p>The function name follows the rules for variable names. Save the function in a file with the same name, <c>functionName.m</c>.</p></li>
+					<li><p>The inputs stand in parentheses, with commas between them.</p></li>
+					<li><p>The body must store a value in every output, under the name that the header gives it.</p></li>
+					<li><p>Two or more outputs stand in square brackets, as in <pf>[out1, out2]</pf>.</p></li>
+					<li><p>The keyword <pf>end</pf> closes the function.</p></li>
 				</ul>
 			</p>
 		</assemblage>
 
-		<exercise label="chk-functions-file-name">
-			<statement><p>A MATLAB function named <pf>triangle_area</pf> must be saved in a file called:</p></statement>
-			<choices>
+		<exercise label="functions-ckpt-header">
+			<title>Parts of a Header</title>
+			<statement>
+				<p>
+					Click every <em>input</em> in this header.
+				</p>
+			</statement>
+			<areas>
+				<p>
+					<area correct="no"><pf>function</pf></area> <area correct="no"><pf>liters</pf></area> <pf>=</pf> <area correct="no"><pf>paint_needed</pf></area><pf>(</pf><area correct="yes"><pf>wall</pf></area><pf>,</pf> <area correct="yes"><pf>coats</pf></area><pf>)</pf>
+				</p>
+			</areas>
+			<feedback>
+				<p>
+					The inputs are the names in the parentheses. The name in front of <pf>=</pf> is the output, and <pf>paint_needed</pf> is the name of the function.
+				</p>
+			</feedback>
+		</exercise>
+	</subsection>
+
+	<subsection xml:id="subsec-functions-one-input">
+		<title>Writing and Saving a Function</title>
+
+		<example xml:id="functions-ex-one-input">
+			<title>Inches to Centimeters</title>
+			<statement>
+				<p>
+					This function is saved as <c>inches_to_cm.m</c>:
+				</p>
+				<program language="matlab">
+					function cm = inches_to_cm(inches)
+					    % Convert a length from inches to centimeters
+					    cm = 2.54 * inches;
+					end
+				</program>
+				<p>
+					Now you can call it at the prompt:
+				</p>
+				<sidebyside widths="48% 48%">
+					<stack>
+						<p>Commands ⤵︎</p>
+						<program language="matlab">
+							inches_to_cm(10)
+							desk = inches_to_cm(48)
+						</program>
+					</stack>
+					<stack>
+						<p>Output ⤵︎</p>
+						<pre>
+						ans = 25.4000
+						desk = 121.9200
+						</pre>
+					</stack>
+				</sidebyside>
+				<p>
+					The first call gives no name for the result, so MATLAB stores it in <pf>ans</pf>. The second call stores it in <pf>desk</pf>.
+				</p>
+			</statement>
+		</example>
+
+		<paragraphs xml:id="functions-first-function">
+			<title>Your First Function</title>
+
+			<p>
+				Do these steps in MATLAB:
+				<ol>
+					<li>
+						<p>On the <q>Home</q> tab, click <q>New Script</q>, and type the four lines of <pf>inches_to_cm</pf>.</p>
+					</li>
+					<li>
+						<p>Save the file as <c>inches_to_cm.m</c>. The file name is the name in the header plus <c>.m</c>, because MATLAB finds a function by the name of its file.</p>
+					</li>
+					<li>
+						<p>Go to the Command Window and type the call <pf>inches_to_cm(10)</pf>.</p>
+					</li>
+				</ol>
+			</p>
+
+			<p>
+				Saving the file does not run anything. The body runs when you call the function. Do not use the <q>Run</q> button here. It is for scripts, and it has no value to give to <pf>inches</pf>.
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="functions-testing">
+			<title>Test It First</title>
+
+			<p>
+				Test a new function with inputs whose answers you know. One inch is 2.54 centimeters, so <pf>inches_to_cm(1)</pf> has to give 2.5400. Zero inches are zero centimeters, so <pf>inches_to_cm(0)</pf> has to give 0. If both are right, try a number from your problem.
+			</p>
+
+			<p>
+				If MATLAB answers with an error, compare the call with the header:
+			</p>
+
+			<p>
+				<ul>
+					<li>
+						<p>The call <pf>inches_to_cm</pf> gives <c>Not enough input arguments.</c> There is no value for <pf>inches</pf>.</p>
+					</li>
+					<li>
+						<p>The call <pf>inches_to_cm(5, 2)</pf> gives <c>Too many input arguments.</c> The header has only one input.</p>
+					</li>
+					<li>
+						<p>The call <pf>inch_to_cm(5)</pf> gives <c>Unrecognized function or variable 'inch_to_cm'.</c> No file has this name. Check the spelling, and check that the file is in the current folder.</p>
+					</li>
+				</ul>
+			</p>
+
+			<p>
+				The word <em>argument</em> in these messages means an input or an output.
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="functions-no-clear">
+			<title>No clear in a Function</title>
+
+			<p>
+				Do not type <pf>clear;</pf> or <pf>clc;</pf> in a function file. With a command above the header, MATLAB reads the file as a script. A <pf>clear</pf> in the body would remove the inputs. A function does not need it, because it never sees leftovers from an earlier run.
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="functions-where-to-save">
+			<title>Where to Save Your Function File</title>
+
+			<p>
+				Save the file in the current folder, next to the scripts that call it. MATLAB looks there first. It also looks in a list of other folders, which is called the <term>MATLAB path</term>. MATLAB does not look in a folder inside the current folder, unless that folder is on the path.
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="functions-in-a-cell">
+			<title>Functions in a Code Cell</title>
+
+			<p>
+				A code cell on this page is not a function file. It holds the function and also the commands that call it, so it works like a script. Keep <pf>clear;</pf> on the first line, then type the function, and then the lines that call it. Run this cell. Then add a call that converts 60 inches. It should give 152.40.
+			</p>
+
+			<sage language="octave">
+				<input>
+					clear;
+					function cm = inches_to_cm(inches)
+					    cm = 2.54 * inches;
+					end
+
+					inches_to_cm(1)
+				</input>
+			</sage>
+		</paragraphs>
+
+		<exercise label="functions-ckpt-file-name">
+			<title>The Name of the File</title>
+			<statement>
+				<p>
+					A file starts with <pf>function n = tile_count(area)</pf>. What do you name the file?
+				</p>
+			</statement>
+			<choices randomize="yes">
 				<choice correct="yes">
-					<statement><p><pf>triangle_area.m</pf></p></statement>
-					<feedback><p>The file name must match the function name exactly (without the <pf>.m</pf> extension in the header).</p></feedback>
+					<statement><p><c>tile_count.m</c></p></statement>
+					<feedback><p>Correct. The file has the name of the function.</p></feedback>
 				</choice>
 				<choice>
-					<statement><p><pf>function.m</pf></p></statement>
-					<feedback><p>The file name must match the function name, not just the keyword <pf>function</pf>.</p></feedback>
+					<statement><p><c>function.m</c></p></statement>
+					<feedback><p>The word <pf>function</pf> is the keyword. The name of the function comes after the <pf>=</pf>.</p></feedback>
 				</choice>
 				<choice>
-					<statement><p><pf>triangle.m</pf></p></statement>
-					<feedback><p>The file name must be the complete function name: <pf>triangle_area.m</pf>.</p></feedback>
+					<statement><p><c>n.m</c></p></statement>
+					<feedback><p><pf>n</pf> is the output. The name of the function comes after the <pf>=</pf>.</p></feedback>
 				</choice>
 				<choice>
-					<statement><p>Any name ending in <pf>.m</pf></p></statement>
-					<feedback><p>MATLAB requires the file name to match the function name so it can locate the function.</p></feedback>
+					<statement><p>Any name that ends in <c>.m</c></p></statement>
+					<feedback><p>MATLAB finds a function by its file name. With another name, the call stops with <c>Unrecognized function or variable 'tile_count'.</c></p></feedback>
 				</choice>
 			</choices>
 		</exercise>
+	</subsection>
 
-		<exercise label="chk-functions-workspace">
-			<statement><p>True or False: Variables created inside a MATLAB function automatically appear in the base Workspace after the function finishes.</p></statement>
-			<choices>
-				<choice>
-					<statement><p>True</p></statement>
-					<feedback><p>Functions use a private workspace. Internal variables disappear when the function ends; only the declared outputs are returned.</p></feedback>
-				</choice>
+	<subsection xml:id="subsec-functions-two-inputs">
+		<title>More Than One Input</title>
+
+		<p>
+			The gas that you need for a trip depends on two values, the miles you drive and the miles your car goes on one gallon. A function for this has two inputs, with a comma between them.
+		</p>
+
+		<example xml:id="functions-ex-two-inputs">
+			<title>Gas for a Trip</title>
+			<statement>
+				<p>
+					This function is saved as <c>trip_gallons.m</c>:
+				</p>
+				<program language="matlab">
+					function gallons = trip_gallons(miles, milesPerGallon)
+					    % Gallons of gas for a trip
+					    gallons = miles / milesPerGallon;
+					end
+				</program>
+				<p>
+					Two calls at the prompt:
+				</p>
+				<sidebyside widths="48% 48%">
+					<stack>
+						<p>Commands ⤵︎</p>
+						<program language="matlab">
+							trip_gallons(270, 30)
+							trip_gallons(45, 30)
+						</program>
+					</stack>
+					<stack>
+						<p>Output ⤵︎</p>
+						<pre>
+						ans = 9
+						ans = 1.5000
+						</pre>
+					</stack>
+				</sidebyside>
+			</statement>
+		</example>
+
+		<paragraphs xml:id="functions-input-order">
+			<title>The Order of the Inputs</title>
+
+			<p>
+				The first value in the call goes to the first input in the header, and the second value to the second. So <pf>trip_gallons(270, 30)</pf> stores 270 in <pf>miles</pf> and 30 in <pf>milesPerGallon</pf>.
+			</p>
+
+			<p>
+				What does <pf>trip_gallons(30, 270)</pf> do? It runs without an error and returns 0.1111. That is the gas for 30 miles in a car that goes 270 miles on a gallon. MATLAB does not know what the numbers mean. When a function gives a strange answer, check the order of the inputs first.
+			</p>
+		</paragraphs>
+
+		<exercise label="functions-ckpt-input-order">
+			<title>Pieces of Rope</title>
+			<statement>
+				<p>
+					This function counts how many whole pieces you can cut from a rope:
+				</p>
+				<program language="matlab">
+					function pieces = cut_rope(ropeLength, pieceLength)
+					    pieces = floor(ropeLength / pieceLength);
+					end
+				</program>
+				<p>
+					Your rope is 40 meters long, and each piece is 8 meters long. Which call is right?
+				</p>
+			</statement>
+			<choices randomize="yes">
 				<choice correct="yes">
-					<statement><p>False</p></statement>
-					<feedback><p>Correct. Functions use a private workspace, so their internal variables do not appear in the base Workspace.</p></feedback>
+					<statement><p><pf>cut_rope(40, 8)</pf></p></statement>
+					<feedback><p>Correct. The header asks for the rope first. The call returns 5.</p></feedback>
+				</choice>
+				<choice>
+					<statement><p><pf>cut_rope(8, 40)</pf></p></statement>
+					<feedback><p>This cuts pieces of 40 meters from a rope of 8 meters. It returns 0, and no error tells you why.</p></feedback>
+				</choice>
+				<choice>
+					<statement><p><pf>cut_rope(40 / 8)</pf></p></statement>
+					<feedback><p>This is one value, 5. The function needs two, so MATLAB answers <c>Not enough input arguments.</c></p></feedback>
+				</choice>
+				<choice>
+					<statement><p><pf>40 = cut_rope(8)</pf></p></statement>
+					<feedback><p>Both lengths are known when you call the function, so both belong in the parentheses.</p></feedback>
 				</choice>
 			</choices>
 		</exercise>
+	</subsection>
 
-		<exercise label="chk-functions-multiple-outputs">
-			<statement><p>Which syntax correctly captures two outputs from a function <pf>f</pf>?</p></statement>
-			<choices>
-				<choice>
-					<statement><p><pf>a, b = f(x)</pf></p></statement>
-					<feedback><p>This is not valid MATLAB syntax.</p></feedback>
+	<subsection xml:id="subsec-functions-call">
+		<title>What Happens During a Call</title>
+
+		<p>
+			Suppose your Workspace already has a <pf>miles</pf> and a <pf>gallons</pf>. Does a call to <pf>trip_gallons</pf> change them?
+		</p>
+
+		<program language="matlab">
+			miles = 100;
+			gallons = 2;
+			needed = trip_gallons(270, 30);
+		</program>
+
+		<p>
+			MATLAB carries out the call in three steps:
+			<ol>
+				<li>
+					<p>It makes a new workspace for the function and copies the inputs into it: 270 into <pf>miles</pf> and 30 into <pf>milesPerGallon</pf>.</p>
+				</li>
+				<li>
+					<p>It runs the body. The body sees only the new workspace, so it stores 9 in the function's own <pf>gallons</pf>.</p>
+				</li>
+				<li>
+					<p>It copies the value of the output, 9, back to the call and removes the function's workspace. The call stores the 9 in <pf>needed</pf>.</p>
+				</li>
+			</ol>
+		</p>
+
+		<table xml:id="functions-tab-two-workspaces">
+			<title>The two workspaces</title>
+			<tabular halign="left" top="minor" bottom="minor">
+				<col width="30%"/>
+				<col width="30%"/>
+				<col width="40%"/>
+				<row header="yes" bottom="minor">
+					<cell/>
+					<cell>Your Workspace</cell>
+					<cell>Workspace of <pf>trip_gallons</pf></cell>
+				</row>
+				<row bottom="minor">
+					<cell><p>Before the call</p></cell>
+					<cell><p><pf>miles</pf> 100<nbsp/><nbsp/> <pf>gallons</pf> 2</p></cell>
+					<cell><p>There is none.</p></cell>
+				</row>
+				<row bottom="minor">
+					<cell><p>At the end of the body</p></cell>
+					<cell><p><pf>miles</pf> 100<nbsp/><nbsp/> <pf>gallons</pf> 2</p></cell>
+					<cell><p><pf>miles</pf> 270<nbsp/><nbsp/> <pf>milesPerGallon</pf> 30<nbsp/><nbsp/> <pf>gallons</pf> 9</p></cell>
+				</row>
+				<row>
+					<cell><p>After the call</p></cell>
+					<cell><p><pf>miles</pf> 100<nbsp/><nbsp/> <pf>gallons</pf> 2<nbsp/><nbsp/> <pf>needed</pf> 9</p></cell>
+					<cell><p>It is gone.</p></cell>
+				</row>
+			</tabular>
+		</table>
+
+		<p>
+			Your <pf>miles</pf> is still 100. The two variables share a name, but they are in different workspaces. The Command Window and your scripts use the <term>base workspace</term>, the one you see in the Workspace panel. A function has its own <term>private workspace</term>. MATLAB's documentation calls it the function workspace.
+		</p>
+
+		<paragraphs xml:id="functions-step-through">
+			<title>Step Through a Call</title>
+
+			<p>
+				Run each program one step at a time. Watch in which of the two workspaces a value appears, and what is left at the end.
+			</p>
+
+			<interactive xml:id="functions-viz-call" label="functions-viz-call" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+				<shortdescription>Steps through a function call and shows your Workspace and the workspace of the function side by side.</shortdescription>
+				<slate xml:id="functions-viz-call-slate" surface="div"/>
+				<script>
+					Calls.mount('functions-viz-call-slate', {
+					  programs: [
+					    { title: 'One call',
+					      file: 'function fee = entry(people)\n    tickets = 12 * people;\n    fee = tickets + 3;\nend',
+					      commands: 'total = entry(4)',
+					      ask: { before: 'back', question: 'The body is done. Which variables will your Workspace have after the call?',
+					        answers: ['`total`', '`fee` and `total`', '`people`, `tickets`, `fee`, and `total`'], right: 0,
+					        because: ['Right. Only the value 51 comes back, and your command stores it in `total`.',
+					          '`fee` is a name inside the function. Only its value, 51, comes back.',
+					          'The function has its own workspace, and that workspace goes away.'] },
+					      after: 'Only the value 51 came back.',
+					      expect: { screen: 'total =\n    51\n', vars: { total: 51 } } },
+					    { title: 'Own copy',
+					      file: 'function nights = plan(pages)\n    pages = pages - 30;\n    nights = pages / 20;\nend',
+					      commands: 'pages = 90;\nn = plan(pages)',
+					      ask: { before: 'line 2', question: 'Line 2 of the function is next. It changes `pages` to 60. What will `pages` hold in your Workspace?',
+					        answers: ['90', '60'], right: 0,
+					        because: ['Right. The function works on its own copy.',
+					          'The function got a copy of the value. It changes its own `pages`, not yours.'] },
+					      after: 'Your `pages` still holds 90.',
+					      expect: { screen: 'n =\n     3\n', vars: { pages: 90, n: 3 } } },
+					    { title: 'Order',
+					      file: 'function n = haul(boxes, van)\n    n = ceil(boxes / van);\nend',
+					      commands: 'van = 6;\nboxes = 20;\nt = haul(van, boxes)',
+					      ask: { before: 'command 3', question: 'The next command calls `haul(van, boxes)`. What will `boxes` hold inside the function?',
+					        answers: ['20', '6'], right: 1,
+					        because: ['MATLAB goes by position, not by name. The first value, 6, goes into the first input.',
+					          'Right. The first value goes into the first input, whatever its name was outside.'] },
+					      after: 'One trip is not enough for 20 boxes in a van that holds 6. The answer is wrong, and there is no error message.',
+					      expect: { screen: 't =\n     1\n', vars: { van: 6, boxes: 20, t: 1 } } }
+					  ]
+					});
+				</script>
+			</interactive>
+
+			<p>
+				<ol>
+					<li>In <em>One call</em>, <pf>fee</pf> holds 51 just before the function ends. Why is there no <pf>fee</pf> in your Workspace afterward?</li>
+					<li>In <em>Own copy</em>, which <pf>pages</pf> does line 2 of the function change?</li>
+					<li>In <em>Order</em>, click <q>Write your own</q>, and change the last command so that <pf>t</pf> is the right number of trips.</li>
+				</ol>
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="functions-inputs-as-expressions">
+			<title>Variables and Calculations as Inputs</title>
+
+			<p>
+				An input does not have to be a number that you type. Suppose <pf>width</pf> is 10 and <pf>height</pf> is 4:
+			</p>
+
+			<tabular halign="left" top="minor" bottom="minor">
+				<col width="45%"/>
+				<col width="30%"/>
+				<col width="25%"/>
+				<row header="yes" bottom="minor">
+					<cell>Command</cell>
+					<cell>The function receives</cell>
+					<cell>Result</cell>
+				</row>
+				<row>
+					<cell><pf>inches_to_cm(width)</pf></cell>
+					<cell>10</cell>
+					<cell>25.4000</cell>
+				</row>
+				<row>
+					<cell><pf>inches_to_cm(width + height)</pf></cell>
+					<cell>14</cell>
+					<cell>35.5600</cell>
+				</row>
+				<row>
+					<cell><pf>2 * inches_to_cm(width)</pf></cell>
+					<cell>10</cell>
+					<cell>50.8000</cell>
+				</row>
+			</tabular>
+
+			<p>
+				MATLAB first works out the value in the parentheses, and the function receives only that value. It does not receive the name <pf>width</pf>. So the names in a call do not have to match the names in the header.
+			</p>
+
+			<p>
+				The value can also come from another call. In <pf>round(inches_to_cm(width))</pf>, MATLAB carries out the inner call first. Then <pf>round</pf> receives 25.4 and returns 25.
+			</p>
+		</paragraphs>
+
+		<exercise label="functions-ckpt-after-the-call">
+			<title>After the Call</title>
+			<statement>
+				<p>
+					You start MATLAB and run one command, <pf>needed = trip_gallons(270, 30);</pf>. Which variables are in your Workspace?
+				</p>
+			</statement>
+			<choices randomize="yes">
+				<choice correct="yes">
+					<statement><p>Only <pf>needed</pf></p></statement>
+					<feedback><p>Correct. The value 9 came back, and your command stored it in <pf>needed</pf>. The names inside the function are gone.</p></feedback>
 				</choice>
+				<choice>
+					<statement><p><pf>gallons</pf> and <pf>needed</pf></p></statement>
+					<feedback><p>The function returns the value of its output, not the variable. No <pf>gallons</pf> appears in your Workspace.</p></feedback>
+				</choice>
+				<choice>
+					<statement><p><pf>miles</pf>, <pf>milesPerGallon</pf>, <pf>gallons</pf>, and <pf>needed</pf></p></statement>
+					<feedback><p>The first three were in the private workspace of the function, and MATLAB removed it when the function ended.</p></feedback>
+				</choice>
+				<choice>
+					<statement><p>None, because the line ends with a semicolon</p></statement>
+					<feedback><p>The semicolon hides the output. The value is stored all the same.</p></feedback>
+				</choice>
+			</choices>
+		</exercise>
+	</subsection>
+
+	<subsection xml:id="subsec-functions-return-print">
+		<title>Returning and Printing</title>
+
+		<p>
+			These two functions compute the same number:
+		</p>
+
+		<program language="matlab">
+			function cm = inches_to_cm(inches)
+			    cm = 2.54 * inches;
+			end
+		</program>
+
+		<program language="matlab">
+			function print_cm(inches)
+			    fprintf('%.2f cm\n', 2.54 * inches)
+			end
+		</program>
+
+		<p>
+			The second header has no output and no <pf>=</pf>. At the prompt, the two look alike, because <pf>inches_to_cm(10)</pf> and <pf>print_cm(10)</pf> both put 25.4 on the screen. Now add two lengths:
+		</p>
+
+		<program language="matlab">
+			total = inches_to_cm(10) + inches_to_cm(4)
+			total = print_cm(10) + print_cm(4)
+		</program>
+
+		<p>
+			The first command shows <c>total = 35.5600</c>. The second stops with the error <c>Too many output arguments.</c> It asks <pf>print_cm</pf> for one output, but the header has none. So even one is too many.
+		</p>
+
+		<p>
+			The function <pf>inches_to_cm</pf> returns its result, so the rest of your command can use it. The function <pf>print_cm</pf> only shows text on the screen. It gives no value back, so there is nothing to add. In this book, a function returns its result unless the exercise asks it to print.
+		</p>
+
+		<paragraphs xml:id="functions-return-or-print">
+			<title>Compare Them Step by Step</title>
+
+			<p>
+				Each program calls a function twice. Before the second command, ask yourself what the first call gave back.
+			</p>
+
+			<interactive xml:id="functions-viz-return-or-print" label="functions-viz-return-or-print" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+				<shortdescription>Steps through a function that prints and a function that returns its result.</shortdescription>
+				<slate xml:id="functions-viz-return-or-print-slate" surface="div"/>
+				<script>
+					Calls.mount('functions-viz-return-or-print-slate', {
+					  programs: [
+					    { title: 'Prints',
+					      file: "function tell_fee(people)\n    fee = 12 * people + 3;\n    fprintf('Fee: %i\\n', fee)\nend",
+					      commands: 'tell_fee(4)\nhalf = tell_fee(4) / 2',
+					      ask: { before: 'command 2', question: 'The first command printed 51. What will `half = tell_fee(4) / 2` do?',
+					        answers: ['Store 25.5 in `half`', 'Stop with an error'], right: 1,
+					        because: ['`tell_fee` shows 51 on the screen, but its header names no output. There is no value to divide.',
+					          'Right. The header names no output, so there is no value to divide.'] },
+					      expect: { screen: 'Fee: 51\nError using tell_fee\nToo many output arguments.\n', vars: {} } },
+					    { title: 'Returns',
+					      file: 'function fee = entry(people)\n    fee = 12 * people + 3;\nend',
+					      commands: 'entry(4);\nhalf = entry(4) / 2',
+					      ask: { before: 'back', question: 'This command ends with a semicolon and names no variable. What happens to the 51?',
+					        answers: ['It is lost', 'MATLAB stores it in `ans`'], right: 1,
+					        because: ['The semicolon only hides the output. MATLAB stores the value in `ans`.',
+					          'Right. A value came back, and no variable was named for it.'] },
+					      after: 'The second call gave 51 back to the command, so MATLAB could divide it.',
+					      expect: { screen: 'half =\n   25.5000\n', vars: { ans: 51, half: 25.5 } } }
+					  ]
+					});
+				</script>
+			</interactive>
+
+			<p>
+				<ol>
+					<li>After <pf>tell_fee(4)</pf>, your Workspace is empty. After <pf>entry(4);</pf>, it is not. Why?</li>
+					<li>In <em>Prints</em>, click <q>Write your own</q>. Change the header of <pf>tell_fee</pf>, and nothing else, so that the second command works.</li>
+				</ol>
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="functions-body-semicolons">
+			<title>Semicolons in the Body</title>
+
+			<p>
+				End each line that stores a value with a semicolon. Without one, MATLAB shows the value each time the function runs. That looks like a result, even when the function returns nothing.
+			</p>
+		</paragraphs>
+	</subsection>
+
+	<subsection xml:id="subsec-functions-two-outputs">
+		<title>More Than One Output</title>
+
+		<p>
+			A function can return several values. The outputs stand in square brackets, with commas between them, both in the header and in the call.
+		</p>
+
+		<example xml:id="functions-ex-two-outputs">
+			<title>Hours and Minutes</title>
+			<statement>
+				<p>
+					A movie lasts 135 minutes. This function is saved as <c>split_minutes.m</c>:
+				</p>
+				<program language="matlab">
+					function [wholeHours, minutesLeft] = split_minutes(total)
+					    % Split minutes into whole hours and the minutes left
+					    wholeHours = floor(total / 60);
+					    minutesLeft = mod(total, 60);
+					end
+				</program>
+				<p>
+					A call that stores both outputs:
+				</p>
+				<sidebyside widths="48% 48%">
+					<stack>
+						<p>Command ⤵︎</p>
+						<program language="matlab">
+							[h, m] = split_minutes(135)
+						</program>
+					</stack>
+					<stack>
+						<p>Output ⤵︎</p>
+						<pre>
+						h = 2
+						m = 15
+						</pre>
+					</stack>
+				</sidebyside>
+				<p>
+					Outputs are matched by order, like inputs. The first output goes into <pf>h</pf>, and the second into <pf>m</pf>.
+				</p>
+			</statement>
+		</example>
+
+		<paragraphs xml:id="functions-fewer-outputs">
+			<title>Asking for Fewer Outputs</title>
+
+			<p>
+				You do not have to store every output:
+			</p>
+
+			<tabular halign="left" top="minor" bottom="minor">
+				<col width="45%"/>
+				<col width="55%"/>
+				<row header="yes" bottom="minor">
+					<cell>Command</cell>
+					<cell>What it stores</cell>
+				</row>
+				<row>
+					<cell><pf>[h, m] = split_minutes(135)</pf></cell>
+					<cell><p>2 in <pf>h</pf> and 15 in <pf>m</pf></p></cell>
+				</row>
+				<row>
+					<cell><pf>h = split_minutes(135)</pf></cell>
+					<cell><p>2 in <pf>h</pf></p></cell>
+				</row>
+				<row>
+					<cell><pf>[~, m] = split_minutes(135)</pf></cell>
+					<cell><p>15 in <pf>m</pf></p></cell>
+				</row>
+			</tabular>
+
+			<p>
+				With one name on the left, you always get the first output. To get only the second, put a tilde, <pf>~</pf>, in the place of the first.
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="functions-two-outputs-steps">
+			<title>Watch Two Values Come Back</title>
+
+			<p>
+				The function <pf>clock_time</pf> does the same calculation with shorter names. Step through both calls.
+			</p>
+
+			<interactive xml:id="functions-viz-two-outputs" label="functions-viz-two-outputs" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/calls.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+				<shortdescription>Steps through two calls of a function with two outputs.</shortdescription>
+				<slate xml:id="functions-viz-two-outputs-slate" surface="div"/>
+				<script>
+					Calls.mount('functions-viz-two-outputs-slate', {
+					  programs: [
+					    { title: 'Two outputs',
+					      file: 'function [h, m] = clock_time(t)\n    h = floor(t / 60);\n    m = mod(t, 60);\nend',
+					      commands: '[a, b] = clock_time(135)\nx = clock_time(135)',
+					      ask: { before: 'command 2', question: 'The next command has one name on the left. What will `x` hold?',
+					        answers: ['2', '15', 'both values'], right: 0,
+					        because: ['Right. With one name on the left, you get the first output only.',
+					          'With one name on the left, you get the first output, and that is `h`.',
+					          'A name on the left takes one value. You get the first output only.'] },
+					      expect: { screen: 'a =\n     2\nb =\n    15\nx =\n     2\n', vars: { a: 2, b: 15, x: 2 } } }
+					  ]
+					});
+				</script>
+			</interactive>
+
+			<p>
+				Click <q>Write your own</q>, and add the command <pf>[~, y] = clock_time(100)</pf>. What will <pf>y</pf> hold?
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="functions-unset-output">
+			<title>When an Output Gets No Value</title>
+
+			<p>
+				Suppose the last line of the body stores its result under another name:
+			</p>
+
+			<program language="matlab">
+				function [wholeHours, minutesLeft] = split_minutes(total)
+				    wholeHours = floor(total / 60);
+				    leftover = mod(total, 60);
+				end
+			</program>
+
+			<p>
+				The call <pf>[h, m] = split_minutes(135)</pf> stops with this message:
+			</p>
+
+			<pre>
+			Output argument "minutesLeft" (and possibly others) not
+			assigned a value in the execution with "split_minutes"
+			function.
+			</pre>
+
+			<p>
+				The function did compute 15, but it stored it in <pf>leftover</pf>. MATLAB returns only the values of the outputs that the header names. Use the same name in the header and in the body, with the same capital letters.
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="functions-reading-a-header">
+			<title>Reading a Header</title>
+
+			<p>
+				To use a function, you do not have to read its body. These two lines are enough:
+			</p>
+
+			<program language="matlab">
+				function [wholeHours, minutesLeft] = split_minutes(total)
+				    % Split minutes into whole hours and the minutes left
+			</program>
+
+			<p>
+				The header says that the function needs one input and returns two outputs, the whole hours first. The comment says what it does. Type <pf>help split_minutes</pf>, and MATLAB prints that comment. Write one below the header of every function that you keep.
+			</p>
+		</paragraphs>
+
+		<exercise label="functions-ckpt-two-outputs">
+			<title>Store Both Outputs</title>
+			<statement>
+				<p>
+					A function <pf>f</pf> has two outputs. Which command stores both of them?
+				</p>
+			</statement>
+			<choices randomize="yes">
 				<choice correct="yes">
 					<statement><p><pf>[a, b] = f(x)</pf></p></statement>
-					<feedback><p>Square brackets on the left side of the assignment are used to capture multiple outputs.</p></feedback>
+					<feedback><p>Correct. The names stand in square brackets, in the order of the outputs.</p></feedback>
+				</choice>
+				<choice>
+					<statement><p><pf>a, b = f(x)</pf></p></statement>
+					<feedback><p>MATLAB reads this as two commands. The first tries to show <pf>a</pf>, and the second stores only the first output in <pf>b</pf>.</p></feedback>
 				</choice>
 				<choice>
 					<statement><p><pf>(a, b) = f(x)</pf></p></statement>
-					<feedback><p>Parentheses are not used on the left side for capturing outputs.</p></feedback>
+					<feedback><p>Parentheses hold inputs. The outputs stand in square brackets.</p></feedback>
 				</choice>
 				<choice>
 					<statement><p><pf>a = f(x), b</pf></p></statement>
-					<feedback><p>This is not valid MATLAB syntax for capturing two outputs.</p></feedback>
+					<feedback><p>MATLAB reads this as two commands. The first stores only the first output in <pf>a</pf>, and the second tries to show <pf>b</pf>.</p></feedback>
 				</choice>
 			</choices>
 		</exercise>
-
-		<exercise label="chk-functions-header-output">
-			<statement><p>In the function header <pf>function y = f(x)</pf>, which symbol represents the output?</p></statement>
-			<choices>
-				<choice>
-					<statement><p><pf>f</pf></p></statement>
-					<feedback><p><pf>f</pf> is the function name, not the output.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>x</pf></p></statement>
-					<feedback><p><pf>x</pf> is the input, listed inside the parentheses.</p></feedback>
-				</choice>
-				<choice correct="yes">
-					<statement><p><pf>y</pf></p></statement>
-					<feedback><p>Correct. The output variable appears between <pf>function</pf> and the <pf>=</pf> sign.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>function</pf></p></statement>
-					<feedback><p><pf>function</pf> is the keyword that begins every function definition.</p></feedback>
-				</choice>
-			</choices>
-		</exercise>
-
 	</subsection>
 
-	<subsection xml:id="one-input-one-output">
-		<title>One Input, One Output</title>
+	<subsection xml:id="subsec-functions-from-script">
+		<title>From a Script to a Function</title>
 
 		<p>
-			Functions help you package a useful calculation into a reusable tool.
-			Instead of rewriting the same computations in many scripts, you write them once as a function and then call that function whenever you need it.
-		</p>
-
-		<p>
-			Here is an example of a simple function that computes the perimeter of a square given its side length.
-		</p>
-
-		<listing>
-			<title>MATLAB Function with 1 Input and 1 Output</title>
-			<program language="matlab">
-				<code>
-					function perimeter = square_perimeter(side)
-
-						% Use the input (side) to compute the output (perimeter)
-						perimeter = 4 * side;
-
-					end
-				</code>
-			</program>
-		</listing>
-
-		<p>
-			To use this function, save it in a file named <pf>square_perimeter.m</pf>.
-			Then, in the Command Window (or in another script), call the function by providing an input value inside parentheses.
-			For example, to compute the perimeter of a square with side length 5, type:
+			This script computes the cost of the gas for one trip:
 		</p>
 
 		<program language="matlab">
-			<code>
-				p = square_perimeter(5)	% returns 20 and stores it in variable p
-			</code>
+			clear;
+			clc;
+			miles = 270;
+			milesPerGallon = 30;
+			pricePerGallon = 3.25;
+			gallons = miles / milesPerGallon;
+			cost = gallons * pricePerGallon
 		</program>
 
 		<p>
-			MATLAB will run the commands inside the function, using the input value you provided (<pf>5</pf>) to compute the output value (<pf>20</pf>).
-			The result is then returned to the Command Window and stored in the variable <pf>p</pf>.
-		</p>
-
-		<example xml:id="example-function-one-input-one-output">
-			<title>One Input, One Output</title>
-			<statement>
-				<p>
-					Functions help you package a useful calculation into a reusable tool.
-					Instead of rewriting the same computations in many scripts, you write them once as a function and then call that function whenever you need it.
-				</p>
-				<p>
-					Here is a function that computes the perimeter of a square given its side length.
-					Save it in a file named <pf>square_perimeter.m</pf>.
-				</p>
-				<program language="matlab">
-					<code>
-						function perimeter = square_perimeter(side)
-
-							% Use the input (side) to compute the output (perimeter)
-							perimeter = 4 * side;
-
-						end
-					</code>
-				</program>
-				<p>
-					To call this function, type the following in the Command Window or in a script:
-				</p>
-				<program language="matlab">
-					<code>
-						p = square_perimeter(5)   % returns 20 and stores it in variable p
-					</code>
-				</program>
-				<p>
-					MATLAB runs the commands inside the function using the provided input (<pf>5</pf>), computes the output (<pf>20</pf>), and stores it in <pf>p</pf>.
-				</p>
-			</statement>
-		</example>
-
-	</subsection>
-
-	<subsection xml:id="two-inputs-one-output">
-		<title>Two Inputs, One Output</title>
-
-		<p>
-			To create a function in MATLAB, you start by opening a new function file.
-			Here is an example of a function that computes the perimeter of a rectangle given its two sides.
-		</p>
-
-		<listing>
-			<title>MATLAB Function with 2 Inputs and 1 Output</title>
-			<program language="matlab">
-				<code>
-					function perimeter = rectangle_perimeter(side1, side2)
-
-						% Use the inputs (side1 and side2) 
-						% to compute the output (perimeter)
-						perimeter = 2 * side1 + 2 * side2;
-
-					end
-				</code>
-			</program>
-		</listing>
-
-		<p>
-			The first line of the function file is the <term>function header</term>, which defines the function's name, inputs, and outputs. For example, in the function above, the line
+			To compare several trips or prices, turn the script into a function. The result is saved as <c>trip_cost.m</c>:
 		</p>
 
 		<program language="matlab">
-			<code>
-				function perimeter = rectangle_perimeter(side1, side2)
-			</code>
+			function cost = trip_cost(miles, milesPerGallon, price)
+			    % Cost of the gas for a trip (price is for one gallon)
+			    gallons = miles / milesPerGallon;
+			    cost = gallons * price;
+			end
 		</program>
 
 		<p>
-			declares a function named <pf>rectangle_perimeter</pf> that takes two inputs (<pf>side1</pf> and <pf>side2</pf>) and returns one output (<pf>perimeter</pf>).
+			Four things changed:
+			<ol>
+				<li>
+					<p>The values that you want to change became the inputs. The lines that stored them are gone, because the values now come from the call.</p>
+				</li>
+				<li>
+					<p>The result that you want became the output.</p>
+				</li>
+				<li>
+					<p>The lines in between became the body. The number of gallons is only a step on the way, so it is not in the header. It stays in the private workspace.</p>
+				</li>
+				<li>
+					<p>The lines <pf>clear;</pf> and <pf>clc;</pf> are gone, and the line that shows the result has a semicolon.</p>
+				</li>
+			</ol>
 		</p>
 
 		<p>
-			When you save the function, the function name should match the file name (without the <pf>.m</pf> extension).
-			In this example, the function is named <pf>rectangle_perimeter</pf>, so the file should be saved as <pf>rectangle_perimeter.m</pf>.
+			Test the function with the numbers of the script: <pf>trip_cost(270, 30, 3.25)</pf> gives 29.2500, as before.
 		</p>
 
-		<aside>
-			<title>Where to save your function file</title>
+		<paragraphs xml:id="functions-called-from-script">
+			<title>A Script That Calls the Function</title>
+
 			<p>
-				For MATLAB to find your function, save the <pf>.m</pf> file in the Current Folder (or in a folder on the MATLAB path).
-				If MATLAB says it cannot find your function, this is the first thing to check.
+				A script can now call the function as often as it needs to:
+			</p>
+
+			<program language="matlab">
+				clear;
+				clc;
+				low = trip_cost(270, 30, 3.25);
+				high = trip_cost(270, 30, 3.75);
+				fprintf('Between $%.2f and $%.2f\n', low, high)
+			</program>
+
+			<p>
+				It prints <c>Between $29.25 and $33.75</c>. The function computes, and the script decides what to print.
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="functions-call-functions">
+			<title>A Function That Calls Another</title>
+
+			<p>
+				The body of a function can call other functions. The function <pf>trip_gallons</pf> already computes the gallons, so <pf>trip_cost</pf> can use it:
+			</p>
+
+			<program language="matlab">
+				function cost = trip_cost(miles, milesPerGallon, price)
+				    % Cost of the gas for a trip (price is for one gallon)
+				    gallons = trip_gallons(miles, milesPerGallon);
+				    cost = gallons * price;
+				end
+			</program>
+
+			<p>
+				While <pf>trip_gallons</pf> runs, <pf>trip_cost</pf> waits. Each of the two has its own private workspace. Keep both files in the current folder, so that MATLAB finds them.
+			</p>
+		</paragraphs>
+	</subsection>
+
+	<reading-questions xml:id="functions-reading-quiz" label="functions-reading-quiz">
+		<title>📖 Reading Quiz</title>
+		<exercise label="functions-rq">
+			<title>Functions</title>
+
+			<task label="functions-rq-1">
+				<statement><p>In which case is a function a better choice than a script?</p></statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p>Three of your scripts need the same calculation, with different numbers.</p></statement><feedback><p>Correct. You write and test the calculation once, and each script calls it with its own numbers.</p></feedback></choice>
+					<choice><statement><p>You want to store the given values and print one report.</p></statement><feedback><p>A script is enough for that. A function helps when you need a calculation again with other values.</p></feedback></choice>
+					<choice><statement><p>You want to look at every variable in the Workspace afterward.</p></statement><feedback><p>A script leaves its variables in the Workspace. A function does not.</p></feedback></choice>
+					<choice><statement><p>You want to clear the screen before you start.</p></statement><feedback><p>That is one command, <pf>clc</pf>. It belongs at the top of a script.</p></feedback></choice>
+				</choices>
+			</task>
+
+			<task label="functions-rq-2">
+				<statement><p>You need a function named <pf>burn_time</pf>. It takes the length of a candle and the rate at which it burns, and it returns the number of hours. Which header is right?</p></statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p><pf>function hours = burn_time(candle, rate)</pf></p></statement><feedback><p>Correct. The output comes first, then <pf>=</pf>, the name, and the inputs in parentheses.</p></feedback></choice>
+					<choice><statement><p><pf>function burn_time = hours(candle, rate)</pf></p></statement><feedback><p>This function is named <pf>hours</pf>. The name stands directly in front of the parentheses.</p></feedback></choice>
+					<choice><statement><p><pf>function burn_time(candle, rate)</pf></p></statement><feedback><p>This header names no output, so the function returns nothing.</p></feedback></choice>
+					<choice><statement><p><pf>function [hours, candle] = burn_time(rate)</pf></p></statement><feedback><p>You know the length of the candle when you call the function, so it is an input.</p></feedback></choice>
+				</choices>
+			</task>
+
+			<task label="functions-rq-3">
+				<statement>
+					<p>
+						This function is saved as <c>trip_fuel.m</c>:
+					</p>
+					<program language="matlab">
+						function liters = trip_fuel(km, per100)
+						    liters = km / 100 * per100;
+						end
+					</program>
+					<p>
+						You type <pf>trip_fuel</pf> in the Command Window, and MATLAB answers <c>Not enough input arguments.</c> What went wrong?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p>The call gives no values for <pf>km</pf> and <pf>per100</pf>.</p></statement><feedback><p>Correct. Put the values in parentheses, as in <pf>trip_fuel(250, 6)</pf>.</p></feedback></choice>
+					<choice><statement><p>The file name does not match the name in the header.</p></statement><feedback><p>The two names match. MATLAB found the function and started it, and then it needed a value for <pf>km</pf>.</p></feedback></choice>
+					<choice><statement><p>You have to store values in <pf>km</pf> and <pf>per100</pf> in your Workspace first.</p></statement><feedback><p>That would not help. A function does not see the variables in your Workspace. It gets its values from the call.</p></feedback></choice>
+					<choice><statement><p>The file needs <pf>clear;</pf> on its first line.</p></statement><feedback><p>That is for scripts. A function file starts with the header.</p></feedback></choice>
+				</choices>
+			</task>
+
+			<task label="functions-rq-4">
+				<statement>
+					<p>
+						A barrel loses 3 liters each minute. This function is saved in its own file:
+					</p>
+					<program language="matlab">
+						function left = water_left(start, minutes)
+						    left = start - 3 * minutes;
+						end
+					</program>
+					<p>
+						Then you run these commands:
+					</p>
+					<program language="matlab">
+						minutes = 10;
+						start = 50;
+						w = water_left(minutes, start);
+					</program>
+					<p>
+						What is the value of <pf>w</pf>? <fillin mode="number" answer="-140" width="6"/>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The first value in the call, 10, goes to <pf>start</pf>, so the function computes 10 - 3 * 50. A barrel cannot hold -140 liters, which tells you that the call is wrong.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="20"/>
+							<feedback><p>That is <pf>water_left(start, minutes)</pf>. The names in your Workspace do not matter to the function. It takes the values in order.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Which number does the function receive first? Use it for <pf>start</pf>.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+
+			<task label="functions-rq-5">
+				<statement correct="no"><p>A variable in a call must have the same name as the input in the header.</p></statement>
+				<feedback><p>False. The function receives the value, not the name. The order decides which input gets it.</p></feedback>
+			</task>
+
+			<task label="functions-rq-6">
+				<statement>
+					<p>
+						This function counts the whole pieces that you can cut from a rope:
+					</p>
+					<program language="matlab">
+						function pieces = cut_rope(ropeLength, pieceLength)
+						    pieces = floor(ropeLength / pieceLength);
+						end
+					</program>
+					<p>
+						You run <pf>a = 10;</pf> and then <pf>n = cut_rope(2 * a, a - 4);</pf>. What is the value of <pf>n</pf>? <fillin mode="number" answer="3" width="6"/>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. MATLAB works out both inputs first. The function receives 20 and 6.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="2"/>
+							<feedback><p>Both inputs are calculations. The second one is not 10. It is <pf>a - 4</pf>.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>First work out <pf>2 * a</pf> and <pf>a - 4</pf>. Then follow the body with these two numbers. What does <pf>floor</pf> do?</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+
+			<task label="functions-rq-7">
+				<statement>
+					<p>
+						This function is saved in its own file:
+					</p>
+					<program language="matlab">
+						function piece = cut_board(len)
+						    len = len - 1;      % the saw removes 1 cm
+						    piece = len / 2;
+						end
+					</program>
+					<p>
+						In an empty Workspace, you run <pf>len = 21;</pf> and then <pf>half = cut_board(len);</pf>. What does your Workspace hold now?
+					</p>
+					<p>
+						<ul>
+							<li><pf>len</pf> is <fillin mode="number" answer="21" width="6"/></li>
+							<li><pf>half</pf> is <fillin mode="number" answer="10" width="6"/></li>
+						</ul>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The function received a copy of the 21. It changed its own <pf>len</pf>, not yours.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="20"/>
+							<feedback><p>The <pf>len</pf> inside the function became 20. Yours is in another workspace.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Which of the commands that you ran stores something in <pf>len</pf>?</p></feedback>
+						</test>
+					</evaluate>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. Inside the function, 21 - 1 is 20, and half of that is 10.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="10.5"/>
+							<feedback><p>You left out the first line of the body, which subtracts 1.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Follow the body line by line. It starts with <pf>len</pf> equal to 21.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+
+			<task label="functions-rq-8">
+				<statement>
+					<p>
+						A fence needs one post more than it has sections. These two functions are saved in files of their own:
+					</p>
+					<program language="matlab">
+						function posts = fence_posts(sections)
+						    posts = sections + 1;
+						end
+					</program>
+					<program language="matlab">
+						function show_posts(sections)
+						    fprintf('%i posts\n', sections + 1)
+						end
+					</program>
+					<p>
+						A script needs the number of posts for two fences together, with 4 and 6 sections. Which line works?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p><pf>total = fence_posts(4) + fence_posts(6)</pf></p></statement><feedback><p>Correct. The calls return 5 and 7, and MATLAB adds them.</p></feedback></choice>
+					<choice><statement><p><pf>total = show_posts(4) + show_posts(6)</pf></p></statement><feedback><p><pf>show_posts</pf> prints a line but returns nothing, so there is no number to add. MATLAB stops with <c>Too many output arguments.</c></p></feedback></choice>
+					<choice><statement><p>You can add the calls of either function, because both compute <pf>sections + 1</pf>.</p></statement><feedback><p>Text on the screen is for you to read. Only an output can be used in the next calculation.</p></feedback></choice>
+					<choice><statement><p>No line can do this, because a call has to stand on a line of its own.</p></statement><feedback><p>A call can stand wherever a number can, as in <pf>sqrt(9) + sqrt(16)</pf>.</p></feedback></choice>
+				</choices>
+			</task>
+
+			<task label="functions-rq-9">
+				<statement>
+					<p>
+						This function counts the full pages in a photo album and the photos left over:
+					</p>
+					<program language="matlab">
+						function [pages, loose] = album(photos, perPage)
+						    pages = floor(photos / perPage);
+						    loose = mod(photos, perPage);
+						end
+					</program>
+					<p>
+						Give the value of the last variable after each call.
+					</p>
+					<p>
+						<ul>
+							<li><pf>[p, r] = album(50, 8);</pf> <nbsp/> <pf>r</pf> is <fillin mode="number" answer="2" width="6"/></li>
+							<li><pf>n = album(50, 8);</pf> <nbsp/> <pf>n</pf> is <fillin mode="number" answer="6" width="6"/></li>
+							<li><pf>[~, m] = album(33, 8);</pf> <nbsp/> <pf>m</pf> is <fillin mode="number" answer="1" width="6"/></li>
+						</ul>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The second name receives the second output, <pf>loose</pf>.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="6"/>
+							<feedback><p>That is <pf>pages</pf>, the first output. It goes to <pf>p</pf>.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Work out <pf>pages</pf> and <pf>loose</pf> on paper. Then see which one the name receives.</p></feedback>
+						</test>
+					</evaluate>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. With one name on the left, you get the first output.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="2"/>
+							<feedback><p>With one name on the left, you get the first output, not the last.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Work out <pf>pages</pf> and <pf>loose</pf> on paper. Then see which one the name receives.</p></feedback>
+						</test>
+					</evaluate>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The tilde skips <pf>pages</pf>, so <pf>m</pf> receives <pf>loose</pf>.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="4"/>
+							<feedback><p>That is <pf>pages</pf>, the output that the tilde skips.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Work out <pf>pages</pf> and <pf>loose</pf> on paper. Then see which one the name receives.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+
+			<task label="functions-rq-10">
+				<statement><p>A function <pf>f</pf> has two outputs, and you need only the second. What do you type?</p></statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p><pf>[~, b] = f(x)</pf></p></statement><feedback><p>Correct. The tilde stands in the place of the output that you do not want.</p></feedback></choice>
+					<choice><statement><p><pf>[b, ~] = f(x)</pf></p></statement><feedback><p>This keeps the first output and skips the second.</p></feedback></choice>
+					<choice><statement><p><pf>b = f(x)</pf></p></statement><feedback><p>This stores the first output in <pf>b</pf>.</p></feedback></choice>
+					<choice><statement><p><pf>[_, b] = f(x)</pf></p></statement><feedback><p>An underscore cannot stand alone. The symbol for a skipped output is the tilde, <pf>~</pf>.</p></feedback></choice>
+				</choices>
+			</task>
+
+			<task label="functions-rq-11">
+				<statement>
+					<p>
+						One can of soda has 39 grams of sugar, and a teaspoon holds 4 grams. This function is saved in its own file:
+					</p>
+					<program language="matlab">
+						function [grams, spoons] = sugar_in(cans)
+						    grams = 39 * cans;
+						    grams / 4;
+						end
+					</program>
+					<p>
+						The call <pf>[g, s] = sugar_in(2)</pf> stops with an error. MATLAB says that the output <pf>spoons</pf> has no value. What repairs it?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p>Change the third line to <pf>spoons = grams / 4;</pf></p></statement><feedback><p>Correct. The third line computed 19.5 but did not store it in <pf>spoons</pf>. Every output in the header needs a line that gives it a value.</p></feedback></choice>
+					<choice><statement><p>Remove the semicolon on the third line.</p></statement><feedback><p>Then you would see <c>ans = 19.5000</c>, and the error would still follow. Showing a value does not return it.</p></feedback></choice>
+					<choice><statement><p>Call it with <pf>[grams, spoons] = sugar_in(2)</pf>.</p></statement><feedback><p>You can choose the names on the left of a call. The problem is inside the function, which never gives <pf>spoons</pf> a value.</p></feedback></choice>
+					<choice><statement><p>Type <pf>spoons = 0</pf> in the Command Window first.</p></statement><feedback><p>A function does not see the variables in your Workspace.</p></feedback></choice>
+				</choices>
+			</task>
+
+			<task label="functions-rq-12">
+				<statement><p>Drag each description to the kind of file that it fits.</p></statement>
+				<feedback>
+					<p>A script works in your Workspace. A function gets its values from the call and works in a workspace of its own.</p>
+				</feedback>
+				<cardsort>
+					<match>
+						<premise>Its variables stay in your Workspace after it runs.</premise>
+						<premise>You start it with the <q>Run</q> button.</premise>
+						<response>Script</response>
+					</match>
+					<match>
+						<premise>It receives its values in the parentheses of a call.</premise>
+						<premise>Its first line is a header.</premise>
+						<response>Function</response>
+					</match>
+				</cardsort>
+			</task>
+
+			<task label="functions-rq-13">
+				<statement><p>Where do you save a function file so that MATLAB finds it?</p></statement>
+				<choices randomize="yes">
+					<choice correct="yes"><statement><p>In the current folder, or in a folder on the MATLAB path</p></statement><feedback><p>Correct. These are the places where MATLAB looks for the name that you type.</p></feedback></choice>
+					<choice><statement><p>In any folder on your computer, as long as the name is right</p></statement><feedback><p>MATLAB does not search the whole computer. It looks in the current folder and in the folders on its path.</p></feedback></choice>
+					<choice><statement><p>In any folder inside the current folder</p></statement><feedback><p>MATLAB looks in the current folder itself. It looks in the folders inside it only if they are on the path.</p></feedback></choice>
+					<choice><statement><p>In the Workspace</p></statement><feedback><p>The Workspace holds variables, not files. Save the function file in the current folder.</p></feedback></choice>
+				</choices>
+			</task>
+
+			<task label="functions-rq-14">
+				<statement correct="yes"><p>In this book, every function closes with the keyword <pf>end</pf>.</p></statement>
+				<feedback><p>True. MATLAB accepts some function files without it, but <pf>end</pf> shows where the function stops.</p></feedback>
+			</task>
+		</exercise>
+	</reading-questions>
+
+	<exercises xml:id="functions-sec-exercises" label="functions-sec-exercises">
+
+		<introduction>
+			<p>
+				In MATLAB, save each function in a file of its own, and type the calls in the Command Window.
+			</p>
+			<p>
+				In a code cell on this page, keep <pf>clear;</pf> on the first line. Type the function below it, and the calls below the function. Leave <pf>clc</pf> out of a cell. The expected results are the ones MATLAB shows. The cells may show fewer digits.
+			</p>
+			<aside>
+				<title>More Than One Function in a File</title>
+
+			<p>
+				A MATLAB script can contain functions too, and a function file can contain more functions below the first one. They are called <term>local functions</term>, and only the code in that file can use them. A script file then needs a name that none of its functions has. In this chapter, each function has a file of its own.
 			</p>
 		</aside>
+		</introduction>
 
-		<p>
-			Inside the function, you can use the input variables to perform calculations and assign values to the output variable.
-			When the function is called, MATLAB executes the commands in the function file and returns the output value.
-			Unlike scripts, intermediate variables stay inside the function unless you return them.
-		</p>
-
-		<p>
-			To call this function, provide two input values inside parentheses.
-			For example, to compute the perimeter of a rectangle with side lengths 4 and 7, type:
-		</p>
-
-		<program language="matlab">
-			<code>
-				p = rectangle_perimeter(4, 7)	% returns 22 &amp; stores it in p
-			</code>
-		</program>
-
-		<p>
-			MATLAB will run the commands inside the function, using the input values you provided (<pf>4</pf> and <pf>7</pf>) to compute the output value (<pf>22</pf>).
-			The result is then returned to the Command Window and stored in the variable <pf>p</pf>.
-		</p>
-
-		<example xml:id="example-function-two-inputs-one-output">
-			<title>Two Inputs, One Output</title>
+		<exercise xml:id="functions-cp-trace-the-calls" label="functions-cp-trace-the-calls">
+			<title>Trace the Calls</title>
 			<statement>
 				<p>
-					A function can accept more than one input.
-					Here is a function that computes the perimeter of a rectangle given its two side lengths.
+					This function is saved in its own file:
 				</p>
 				<program language="matlab">
-					<code>
-						function perimeter = rectangle_perimeter(side1, side2)
-
-							% Use the inputs (side1 and side2)
-							% to compute the output (perimeter)
-							perimeter = 2 * side1 + 2 * side2;
-
-						end
-					</code>
-				</program>
-				<p>
-					The first line is the <term>function header</term>: it declares the function name (<pf>rectangle_perimeter</pf>), the inputs (<pf>side1</pf>, <pf>side2</pf>), and the output (<pf>perimeter</pf>).
-					Save the file as <pf>rectangle_perimeter.m</pf> so that MATLAB can find it.
-				</p>
-				<p>
-					To call this function with side lengths 4 and 7:
-				</p>
-				<program language="matlab">
-					<code>
-						p = rectangle_perimeter(4, 7)   % returns 22 and stores it in p
-					</code>
-				</program>
-			</statement>
-		</example>
-	</subsection>
-
-	<subsection xml:id="two-inputs-two-outputs">
-		<title>Two Inputs, Two Outputs</title>
-
-		<p>
-			Functions can return multiple outputs.
-			To specify multiple outputs, list them in square brackets in the function header.
-			Here is an example of a function that computes both the perimeter and area of a rectangle given the lengths of its two sides.
-		</p>
-
-		<listing>
-			<title>MATLAB Function with 2 Inputs and 2 Outputs</title>
-			<program language="matlab">
-				<code>
-					function [perimeter, area] = rectangle_properties(side1, side2)
-
-						% Use the inputs (side1 and side2) 
-						% to compute the outputs (perimeter and area)
-						perimeter = 2 * side1 + 2 * side2;
-						area = side1 * side2;
-
+					function y = next_term(x)
+					    y = 3 * x - 1;
 					end
-				</code>
-			</program>
-		</listing>
-
-		<p>
-			To call this function and capture both outputs, use square brackets on the left side of the assignment.
-			For example, to compute the perimeter and area of a rectangle with side lengths 4 and 7, type:
-		</p>
-
-		<program language="matlab">
-			<code>
-				[p, a] = rectangle_properties(4, 7)	% returns p = 22 and a = 28
-			</code>
-		</program>
-
-		<p>
-			MATLAB will run the commands inside the function, using the input values you provided (<pf>4</pf> and <pf>7</pf>) to compute the output values (<pf>22</pf> and <pf>28</pf>).
-			The results are then returned to the Command Window and stored in the variables <pf>p</pf> and <pf>a</pf>.
-		</p>
-
-		<aside>
-			<title>Ignoring Outputs</title>
-			<p>
-				If you only want some of the outputs from a function, you can ignore the others by using a tilde (<pf>~</pf>) as a placeholder.
-				For example, to compute only the area of a rectangle and ignore the perimeter, type:
-			</p>
-			<program language="matlab">
-				<code>
-					% returns a = 28, ignores perimeter
-					[~, a] = rectangle_properties(4, 7)
-				</code>
-			</program>
-		</aside>
-
-		<example xml:id="example-function-two-inputs-two-outputs">
-			<title>Two Inputs, Two Outputs</title>
-			<statement>
-				<p>
-					Functions can return multiple outputs.
-					List them in square brackets in the function header.
-					The function below computes both the perimeter and area of a rectangle.
-				</p>
-				<program language="matlab">
-					<code>
-						function [perimeter, area] = rectangle_properties(side1, side2)
-
-							% Use the inputs (side1 and side2)
-							% to compute the outputs (perimeter and area)
-							perimeter = 2 * side1 + 2 * side2;
-							area = side1 * side2;
-
-						end
-					</code>
 				</program>
 				<p>
-					Capture both outputs using square brackets on the left side:
+					Then you run these commands:
 				</p>
 				<program language="matlab">
-					<code>
-						[p, a] = rectangle_properties(4, 7)   % returns p = 22 and a = 28
-					</code>
+					a = next_term(2);
+					b = next_term(a);
+					c = next_term(next_term(1));
 				</program>
 				<p>
-					If you only need one output, use a tilde (<pf>~</pf>) to ignore the other:
+					What do <pf>a</pf>, <pf>b</pf>, and <pf>c</pf> hold at the end? Work it out on paper first.
 				</p>
-				<program language="matlab">
-					<code>
-						% returns a = 28, ignores perimeter
-						[~, a] = rectangle_properties(4, 7)
-					</code>
-				</program>
-			</statement>
-		</example>
-	</subsection>
-
-	<reading-questions xml:id="functions-reading-questions" label="functions-reading-questions">
-		<title>📖 Reading Questions</title>
-
-		<exercise label="chk-functions-call-syntax">
-			<statement><p>Which of the following correctly calls a function <pf>f</pf> with three inputs?</p></statement>
-			<choices>
-				<choice>
-					<statement><p><pf>f = 2, 3, 4</pf></p></statement>
-					<feedback><p>This assigns the value 2 to <pf>f</pf>; it is not a function call.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>f(2; 3; 4)</pf></p></statement>
-					<feedback><p>Semicolons separate rows in a matrix, not function arguments.</p></feedback>
-				</choice>
-				<choice correct="yes">
-					<statement><p><pf>f(2, 3, 4)</pf></p></statement>
-					<feedback><p>Correct. Function inputs are listed inside parentheses and separated by commas.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>f = (2, 3, 4)</pf></p></statement>
-					<feedback><p>This is not valid MATLAB syntax.</p></feedback>
-				</choice>
-			</choices>
-		</exercise>
-
-		<exercise label="chk-functions-script-vs-function">
-			<statement><p>True or False: A script can call a function you wrote (e.g., <pf>coin_total</pf>), as long as the function file is in the Current Folder or on the MATLAB path.</p></statement>
-			<choices>
-				<choice correct="yes">
-					<statement><p>True</p></statement>
-					<feedback><p>Correct. This is one of the main benefits of functions: they simplify scripts by packaging common computations.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p>False</p></statement>
-					<feedback><p>Scripts can call functions as long as MATLAB can find the function file.</p></feedback>
-				</choice>
-			</choices>
-		</exercise>
-
-		<exercise label="rq-functions-purpose">
-			<statement>
-				<p>A MATLAB function is most useful when you want to:</p>
-			</statement>
-			<choices randomize="yes">
-				<choice>
-					<statement><p>clear the Command Window automatically</p></statement>
-					<feedback><p>That is done with <pf>clc</pf>, not a function you write.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p>store a long list of comments</p></statement>
-					<feedback><p>Comments describe code but do not execute; this is not the purpose of a function.</p></feedback>
-				</choice>
-				<choice correct="yes">
-					<statement><p>create a reusable tool that takes inputs and returns outputs</p></statement>
-					<feedback><p>Correct. Functions encapsulate computations so you can call them repeatedly with different inputs.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p>avoid using variables</p></statement>
-					<feedback><p>Functions use variables heavily; both for inputs and intermediate calculations.</p></feedback>
-				</choice>
-			</choices>
-		</exercise>
-
-		<exercise label="rq-functions-file-name-match">
-			<statement correct="yes">
-				<p>If a function is named <pf>coin_total</pf>, then its file should be saved as <pf>coin_total.m</pf>.</p>
-			</statement>
-			<feedback>
-				<p>Matching the file name to the function name prevents "function not found" errors.</p>
-			</feedback>
-		</exercise>
-
-		<exercise label="rq-functions-private-workspace">
-			<statement correct="no">
-				<p>Variables created inside a function automatically appear in the Workspace after the function finishes.</p>
-			</statement>
-			<feedback>
-				<p>A function uses its own private workspace, so its internal variables do not become Workspace variables.</p>
-			</feedback>
-		</exercise>
-
-		<exercise label="rq-functions-call-three-inputs">
-			<statement>
-				<p>Which of the following is a valid function call with three inputs?</p>
-			</statement>
-			<choices randomize="yes">
-				<choice><statement><p><pf>f = 2, 3, 4</pf></p></statement><feedback><p>This is an assignment, not a function call.</p></feedback></choice>
-				<choice><statement><p><pf>f(2; 3; 4)</pf></p></statement><feedback><p>Semicolons are not used to separate function arguments.</p></feedback></choice>
-				<choice correct="yes"><statement><p><pf>f(2, 3, 4)</pf></p></statement><feedback><p>Correct. Inputs are listed inside parentheses separated by commas.</p></feedback></choice>
-				<choice><statement><p><pf>f = (2, 3, 4)</pf></p></statement><feedback><p>This is not valid MATLAB syntax.</p></feedback></choice>
-			</choices>
-		</exercise>
-
-		<exercise label="rq-functions-two-output-syntax">
-			<statement>
-				<p>To store two outputs from a function, you should write:</p>
-			</statement>
-			<choices randomize="yes">
-				<choice><statement><p><pf>a, b = f(x)</pf></p></statement><feedback><p>This is not valid MATLAB syntax.</p></feedback></choice>
-				<choice><statement><p><pf>(a, b) = f(x)</pf></p></statement><feedback><p>Parentheses are not used on the left side for capturing outputs.</p></feedback></choice>
-				<choice correct="yes"><statement><p><pf>[a, b] = f(x)</pf></p></statement><feedback><p>Correct. Square brackets on the left side capture multiple outputs.</p></feedback></choice>
-				<choice><statement><p><pf>a = f(x), b</pf></p></statement><feedback><p>This does not capture both outputs correctly.</p></feedback></choice>
-			</choices>
-		</exercise>
-
-		<exercise label="rq-functions-header-output-symbol">
-			<statement>
-				<p>In the header <pf>function y = f(x)</pf>, which symbol represents the output?</p>
-			</statement>
-			<choices randomize="yes">
-				<choice><statement><p><pf>f</pf></p></statement><feedback><p><pf>f</pf> is the function name.</p></feedback></choice>
-				<choice><statement><p><pf>x</pf></p></statement><feedback><p><pf>x</pf> is the input.</p></feedback></choice>
-				<choice correct="yes"><statement><p><pf>y</pf></p></statement><feedback><p>Correct. The output variable appears between <pf>function</pf> and the <pf>=</pf>.</p></feedback></choice>
-				<choice><statement><p><pf>function</pf></p></statement><feedback><p><pf>function</pf> is the keyword that begins every function definition.</p></feedback></choice>
-			</choices>
-		</exercise>
-
-		<exercise label="rq-functions-calling-from-script">
-			<statement correct="yes">
-				<p>A script can call a function you wrote (for example, <pf>coin_total</pf>), as long as the function file is available in the Current Folder or on the path.</p>
-			</statement>
-			<feedback>
-				<p>This is one of the main benefits of functions: they simplify scripts by packaging common computations.</p>
-			</feedback>
-		</exercise>
-
-		<exercise label="rq-functions-tilde-ignore">
-			<statement>
-				<p>If a function returns two outputs but you only need the second one, you can write:</p>
-			</statement>
-			<choices randomize="yes">
-				<choice correct="yes"><statement><p><pf>[~, b] = f(x)</pf></p></statement><feedback><p>Correct. The tilde <pf>~</pf> is a placeholder that discards the unwanted output.</p></feedback></choice>
-				<choice><statement><p><pf>[_, b] = f(x)</pf></p></statement><feedback><p>Underscore is not used as a placeholder in MATLAB; use <pf>~</pf> instead.</p></feedback></choice>
-				<choice><statement><p><pf>b = f(x)</pf></p></statement><feedback><p>This only captures the first output, not the second.</p></feedback></choice>
-				<choice><statement><p><pf>[null, b] = f(x)</pf></p></statement><feedback><p><pf>null</pf> is not the placeholder for ignored outputs in MATLAB.</p></feedback></choice>
-			</choices>
-		</exercise>
-
-		<exercise label="rq-functions-script-vs-function-workspace">
-			<statement>
-				<p>Drag each description to the correct concept.</p>
-			</statement>
-			<feedback>
-				<p>Scripts and functions both run top-to-bottom, but functions emphasize reusable input/output behavior and a separate workspace.</p>
-			</feedback>
-			<cardsort>
-				<match>
-					<premise>Uses the base workspace</premise>
-					<premise>Often written as a one-time recipe</premise>
-					<response>Script</response>
-				</match>
-				<match>
-					<premise>Has its own private workspace</premise>
-					<premise>Designed for reuse with many inputs</premise>
-					<response>Function</response>
-				</match>
-			</cardsort>
-		</exercise>
-
-		<exercise label="rq-functions-where-to-save">
-			<statement>
-				<p>For MATLAB to find your function when you call it, where should you save the <pf>.m</pf> file?</p>
-			</statement>
-			<choices randomize="yes">
-				<choice correct="yes"><statement><p>In the Current Folder or in a folder on the MATLAB path</p></statement><feedback><p>Correct. MATLAB searches the Current Folder and the path when resolving function names.</p></feedback></choice>
-				<choice><statement><p>In the Documents folder</p></statement><feedback><p>MATLAB does not automatically search the Documents folder unless it is on the path.</p></feedback></choice>
-				<choice><statement><p>In any folder on your computer</p></statement><feedback><p>MATLAB only searches the Current Folder and folders listed on the path.</p></feedback></choice>
-				<choice><statement><p>In the same folder as MATLAB itself</p></statement><feedback><p>You should not place your files in the MATLAB installation directory.</p></feedback></choice>
-			</choices>
-		</exercise>
-
-		<exercise label="rq-functions-fail-a-zero">
-			<statement>
-				<p>Fill in the blank: The quadratic formula function <pf>[x1,x2] = quadratic(a,b,c)</pf> will not work correctly (it divides by zero and produces Inf or NaN) when <pf>a</pf> equals <fillin mode="number" answer="0"/>.</p>
+				<p>
+					<ul>
+						<li><pf>a</pf> is <fillin mode="number" answer="5" width="6"/></li>
+						<li><pf>b</pf> is <fillin mode="number" answer="14" width="6"/></li>
+						<li><pf>c</pf> is <fillin mode="number" answer="5" width="6"/></li>
+					</ul>
+				</p>
 			</statement>
 			<evaluation>
 				<evaluate>
-					<test><numcmp use-answer="yes"/><feedback><p>When <pf>a = 0</pf>, the formula divides by <m>2a = 0</m>, which is mathematically undefined. In MATLAB, this division by zero returns special values like <pf>Inf</pf> or <pf>NaN</pf> (often with a warning), so a robust quadratic function should detect this case with a conditional statement and handle it separately.</p></feedback></test>
-					<test><strcmp>.*</strcmp><feedback><p>Incorrect. Look at the denominator of the quadratic formula: which value of <pf>a</pf> makes it zero?</p></feedback></test>
+					<test correct="yes">
+						<numcmp use-answer="yes"/>
+						<feedback><p>Correct. The function computes 3 * 2 - 1.</p></feedback>
+					</test>
+					<test>
+						<strcmp>.*</strcmp>
+						<feedback><p>Inside the function, <pf>x</pf> is 2.</p></feedback>
+					</test>
+				</evaluate>
+				<evaluate>
+					<test correct="yes">
+						<numcmp use-answer="yes"/>
+						<feedback><p>Correct. The second call receives the value of <pf>a</pf>, which is 5.</p></feedback>
+					</test>
+					<test>
+						<numcmp value="5"/>
+						<feedback><p>That is <pf>a</pf>. The second call uses it as the input.</p></feedback>
+					</test>
+					<test>
+						<strcmp>.*</strcmp>
+						<feedback><p>The second call receives the value of <pf>a</pf>.</p></feedback>
+					</test>
+				</evaluate>
+				<evaluate>
+					<test correct="yes">
+						<numcmp use-answer="yes"/>
+						<feedback><p>Correct. The inner call returns 2, and the outer call receives this 2.</p></feedback>
+					</test>
+					<test>
+						<numcmp value="2"/>
+						<feedback><p>That is what the inner call returns. The outer call uses it as the input.</p></feedback>
+					</test>
+					<test>
+						<strcmp>.*</strcmp>
+						<feedback><p>Start with the inner call, <pf>next_term(1)</pf>. The outer call receives its result.</p></feedback>
+					</test>
 				</evaluate>
 			</evaluation>
-		</exercise>
-
-		<exercise label="rq-functions-end-keyword">
-			<statement correct="yes">
-				<p>Every MATLAB function definition should conclude with the keyword <pf>end</pf>.</p>
-			</statement>
-			<feedback>
-				<p>While MATLAB can sometimes infer the end of a function from the file boundary, using <pf>end</pf> explicitly is required when multiple functions appear in one file and is considered best practice.</p>
-			</feedback>
-		</exercise>
-
-	</reading-questions>
-
-	<subsection xml:id="subsec-functions-exercises">
-		<title>🧑🏻‍💻 Exercises</title>
-
-		<exercise xml:id="act-functions-trace" label="act-functions-trace">
-			<title>Trace a Function</title>
-			<statement>
-				<p>
-					Run the code below and trace through it manually before pressing Evaluate.
-					Predict what value is printed.
-				</p>
-				<sage language="octave">
-					<input>
-						%─── TYPE YOUR CODE HERE ───%
-						function result = double_it(x)
-							result = 2 * x;
-						end
-
-						y = double_it(7);
-						fprintf('y = %d\n', y);
-					</input>
-				</sage>
-			</statement>
 			<solution component="example-solution">
-				<p>The function doubles its input, so <pf>double_it(7)</pf> returns <m>2 \times 7 = 14</m>. The output is <pf>y = 14</pf>.</p>
+				<p>
+					The first call computes <m>3 \cdot 2 - 1 = 5</m>, and the second <m>3 \cdot 5 - 1 = 14</m>. In the last line, the inner call computes <m>3 \cdot 1 - 1 = 2</m>, and the outer call computes <m>3 \cdot 2 - 1 = 5</m>.
+				</p>
 			</solution>
 		</exercise>
 
-		<exercise xml:id="act-functions-modify" label="act-functions-modify">
-			<title>Modify a Function</title>
+		<exercise xml:id="functions-cp-there-and-back" label="functions-cp-there-and-back">
+			<title>There and Back</title>
 			<statement>
 				<p>
-					The function below computes the area of a square.
-					Modify it so that it instead returns both the area <em>and</em> the perimeter.
+					This function is saved in its own file:
+				</p>
+				<program language="matlab">
+					function gallons = trip_gallons(miles, milesPerGallon)
+					    gallons = miles / milesPerGallon;
+					end
+				</program>
+				<p>
+					The way to the coast is 90 miles, and you drive there and back. In an empty Workspace, you run:
+				</p>
+				<program language="matlab">
+					miles = 90;
+					needed = trip_gallons(2 * miles, 30);
+				</program>
+				<p>
+					<ul>
+						<li>While the function runs, its own <pf>miles</pf> is <fillin mode="number" answer="180" width="6"/></li>
+						<li>After the call, <pf>miles</pf> in your Workspace is <fillin mode="number" answer="90" width="6"/></li>
+						<li>After the call, <pf>needed</pf> is <fillin mode="number" answer="6" width="6"/></li>
+						<li>The number of variables in your Workspace is <fillin mode="number" answer="2" width="6"/></li>
+					</ul>
+				</p>
+			</statement>
+			<evaluation>
+				<evaluate>
+					<test correct="yes">
+						<numcmp use-answer="yes"/>
+						<feedback><p>Correct. MATLAB works out 2 * 90 and copies the result into the first input.</p></feedback>
+					</test>
+					<test>
+						<numcmp value="90"/>
+						<feedback><p>The call does not pass <pf>miles</pf>. It passes <pf>2 * miles</pf>.</p></feedback>
+					</test>
+					<test>
+						<strcmp>.*</strcmp>
+						<feedback><p>The first input receives the value of <pf>2 * miles</pf>.</p></feedback>
+					</test>
+				</evaluate>
+				<evaluate>
+					<test correct="yes">
+						<numcmp use-answer="yes"/>
+						<feedback><p>Correct. The function has its own <pf>miles</pf>, and yours does not change.</p></feedback>
+					</test>
+					<test>
+						<numcmp value="180"/>
+						<feedback><p>That is the function's own <pf>miles</pf>. Yours is in another workspace.</p></feedback>
+					</test>
+					<test>
+						<strcmp>.*</strcmp>
+						<feedback><p>Only the first of your two commands stores something in your <pf>miles</pf>.</p></feedback>
+					</test>
+				</evaluate>
+				<evaluate>
+					<test correct="yes">
+						<numcmp use-answer="yes"/>
+						<feedback><p>Correct. The function computes 180 / 30.</p></feedback>
+					</test>
+					<test>
+						<numcmp value="3"/>
+						<feedback><p>That is the gas for one way. The function receives the miles for both ways.</p></feedback>
+					</test>
+					<test>
+						<strcmp>.*</strcmp>
+						<feedback><p>Use the two values that the function receives.</p></feedback>
+					</test>
+				</evaluate>
+				<evaluate>
+					<test correct="yes">
+						<numcmp use-answer="yes"/>
+						<feedback><p>Correct. They are <pf>miles</pf> and <pf>needed</pf>.</p></feedback>
+					</test>
+					<test>
+						<strcmp>.*</strcmp>
+						<feedback><p>Count only the variables that your own two commands store. The function's variables are gone.</p></feedback>
+					</test>
+				</evaluate>
+			</evaluation>
+			<solution component="example-solution">
+				<p>
+					Inside the function, <pf>miles</pf> is 180. In your Workspace, <pf>miles</pf> stays 90, and <pf>needed</pf> is 6. There are two variables, because <pf>milesPerGallon</pf> and <pf>gallons</pf> were in the function's workspace.
+				</p>
+			</solution>
+		</exercise>
+
+		<exercise xml:id="functions-cp-use-a-function-without-its-body" label="functions-cp-use-a-function-without-its-body">
+			<title>Use a Function Without Its Body</title>
+			<statement>
+				<p>
+					You see only the first two lines of a function:
+				</p>
+				<program language="matlab">
+					function [rows, lastRow] = seat_rows(guests, perRow)
+					    % Rows of chairs, and how many guests sit in the last
+				</program>
+				<p>
+					<ol>
+						<li>How many values does a call need?</li>
+						<li>You have 50 guests and put 8 chairs in each row. Write a call that stores both outputs.</li>
+						<li>You need only the number of rows. Write a shorter call.</li>
+					</ol>
+				</p>
+			</statement>
+			<solution component="example-solution">
+				<p>
+					<ol>
+						<li>Two, the number of guests and the number of chairs in a row, in this order.</li>
+						<li><pf>[r, last] = seat_rows(50, 8)</pf>. You can choose other names on the left.</li>
+						<li><pf>r = seat_rows(50, 8)</pf>. The number of rows is the first output, so you need no tilde.</li>
+					</ol>
+				</p>
+			</solution>
+		</exercise>
+
+		<exercise xml:id="functions-cp-repair-a-function" label="functions-cp-repair-a-function">
+			<title>Repair a Function</title>
+
+			<task label="functions-cp-always-the-same-answer">
+				<title>Always the Same Answer</title>
+				<statement>
+					<p>
+						Each flower pot needs half a liter of water. This function returns 4 for every number of pots. For 20 pots, it should return 10. Say what is wrong, and repair it.
+					</p>
+					<sage language="octave">
+						<input>
+							clear;
+							function liters = pot_water(pots)
+							    pots = 8;
+							    liters = 0.5 * pots;
+							end
+
+							pot_water(20)
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<p>
+						The call stores 20 in <pf>pots</pf>, and the first line of the body replaces it with 8. An input already has its value when the body starts. Delete the line:
+					</p>
+					<program language="matlab">
+						function liters = pot_water(pots)
+						    liters = 0.5 * pots;
+						end
+					</program>
+				</solution>
+			</task>
+
+			<task label="functions-cp-a-value-the-function-cannot-see">
+				<title>A Value the Function Cannot See</title>
+				<statement>
+					<p>
+						Water flows into a tub at 8 liters per minute. The call should compute how long it takes to fill 120 liters, but it stops with an error. Why does the function not find <pf>perMinute</pf>? Repair the header and the call.
+					</p>
+					<sage language="octave">
+						<input>
+							clear;
+							function minutes = fill_time(liters)
+							    minutes = liters / perMinute;
+							end
+
+							perMinute = 8;
+							fill_time(120)
+						</input>
+					</sage>
+				</statement>
+				<solution component="example-solution">
+					<p>
+						The variable <pf>perMinute</pf> is in your Workspace, and the function sees only its own. A value that the function needs has to come in as an input:
+					</p>
+					<program language="matlab">
+						function minutes = fill_time(liters, perMinute)
+						    minutes = liters / perMinute;
+						end
+					</program>
+					<p>
+						The call <pf>fill_time(120, 8)</pf> returns 15.
+					</p>
+				</solution>
+			</task>
+		</exercise>
+
+		<exercise xml:id="functions-cp-add-a-second-output" label="functions-cp-add-a-second-output">
+			<title>Add a Second Output</title>
+			<statement>
+				<p>
+					This function converts a height in feet and inches to centimeters. Change it so that it returns the height in meters as a second output, and store both outputs in the call. For 5 feet and 10 inches, the results are 177.8000 and 1.7780.
 				</p>
 				<sage language="octave">
 					<input>
-						% Starter code; modify the function below
-						function area = square_area(side)
-							area = side^2;
+						clear;
+						function cm = height_cm(feet, inches)
+						    cm = 2.54 * (12 * feet + inches);
 						end
 
-						%─── TYPE YOUR CODE HERE ───%
-						% Change the function to also return the perimeter
-						% Then call it and print both results
+						c = height_cm(5, 10)
 					</input>
 				</sage>
 			</statement>
 			<solution component="example-solution">
+				<p>
+					The function:
+				</p>
 				<program language="matlab">
-					function [area, perimeter] = square_area(side)
-						area = side^2;
-						perimeter = 4 * side;
+					function [cm, meters] = height_cm(feet, inches)
+					    cm = 2.54 * (12 * feet + inches);
+					    meters = cm / 100;
 					end
-
-					[a, p] = square_area(5);
-					fprintf('Area = %g, Perimeter = %g\n', a, p);
+				</program>
+				<p>
+					The call:
+				</p>
+				<program language="matlab">
+					[c, m] = height_cm(5, 10)
 				</program>
 			</solution>
 		</exercise>
 
-		<exercise xml:id="act-functions-write-scratch" label="act-functions-write-scratch">
-			<title>Write a Function from Scratch</title>
+		<exercise xml:id="functions-cp-rain-from-a-roof" label="functions-cp-rain-from-a-roof">
+			<title>Rain From a Roof</title>
 			<statement>
 				<p>
-					Write a function named <pf>bmi</pf> that computes body mass index given a person's weight (kg) and height (m).
-					The formula is: <m>\text{BMI} = \frac{\text{weight}}{\text{height}^2}</m>.
-					Then call it with <pf>weight = 70</pf> and <pf>height = 1.75</pf> and print the result with two decimal places.
+					When 1 millimeter of rain falls on 1 square meter, that is 1 liter of water. A barrel collects 90% of the rain that falls on a roof. Write a function named <pf>roof_water</pf> with two inputs, the area of the roof in square meters and the rain in millimeters. It returns the liters in the barrel.
+				</p>
+				<p>
+					Test it: <pf>roof_water(120, 15)</pf> gives 1620, and <pf>roof_water(80, 2.5)</pf> gives 180.
 				</p>
 				<sage language="octave">
 					<input>
+						clear;
 						%─── TYPE YOUR CODE HERE ───%
-						
+
 						%───────────────────────────%
 					</input>
 				</sage>
 			</statement>
 			<solution component="example-solution">
+				<p>
+					The function, saved as <c>roof_water.m</c>:
+				</p>
 				<program language="matlab">
-					function b = bmi(weight, height)
-						b = weight / height^2;
+					function liters = roof_water(roofArea, rain)
+					    % Liters of water collected from a roof
+					    liters = 0.9 * roofArea * rain;
 					end
-
-					result = bmi(70, 1.75);
-					fprintf('BMI = %.2f\n', result);
+				</program>
+				<p>
+					The tests:
+				</p>
+				<program language="matlab">
+					roof_water(120, 15)
+					roof_water(80, 2.5)
 				</program>
 			</solution>
 		</exercise>
 
-		<exercise xml:id="act-functions-hello-greet" label="act-functions-hello-greet">
-			<title>Hello Function</title>
+		<exercise xml:id="functions-cp-fence-panels" label="functions-cp-fence-panels">
+			<title>Fence Panels</title>
 			<statement>
 				<p>
-					Write a function named <pf>hello</pf> that accepts one input (<pf>name</pf>) and displays a greeting such as <pf>'Hello Alice, nice to meet you!'</pf>.
-					Test it with a name of your choice.
+					This script computes how many panels a fence needs, and how much you cut off the last one:
+				</p>
+				<program language="matlab">
+					clear;
+					fence = 20;       % meters
+					panel = 2.4;
+					panels = ceil(fence / panel);
+					cut = panels * panel - fence;
+					fprintf('%i panels, cut off %.1f m\n', panels, cut)
+				</program>
+				<p>
+					Turn it into a function named <pf>fence_panels</pf>. The lengths of the fence and of one panel are the inputs. The number of panels and the length that you cut off are the outputs. The function does not print anything.
+				</p>
+				<p>
+					Test it: for a fence of 20 meters and panels of 2.4 meters, the outputs are 9 and 1.6000. For 12 and 2, they are 6 and 0.
 				</p>
 				<sage language="octave">
 					<input>
+						clear;
 						%─── TYPE YOUR CODE HERE ───%
-						
+
+						%───────────────────────────%
+					</input>
+				</sage>
+			</statement>
+			<solution component="example-solution">
+				<p>
+					The function, saved as <c>fence_panels.m</c>:
+				</p>
+				<program language="matlab">
+					function [panels, cut] = fence_panels(fence, panel)
+					    % Panels for a fence, and meters cut off the last
+					    panels = ceil(fence / panel);
+					    cut = panels * panel - fence;
+					end
+				</program>
+				<p>
+					The tests:
+				</p>
+				<program language="matlab">
+					[n, c] = fence_panels(20, 2.4)
+					[n, c] = fence_panels(12, 2)
+				</program>
+			</solution>
+		</exercise>
+
+		<exercise xml:id="functions-cp-hello-function" label="functions-cp-hello-function">
+			<title>Hello Function</title>
+			<statement>
+				<p>
+					Write a function named <pf>hello</pf> that has one input, <pf>name</pf>, and no output. The call <pf>hello('Alice')</pf> prints:
+				</p>
+				<pre>
+				Hello Alice, nice to meet you!
+				</pre>
+				<p>
+					Try it with your own name. Then type <pf>x = hello('Alice')</pf>. What does MATLAB answer, and why?
+				</p>
+				<sage language="octave">
+					<input>
+						clear;
+						%─── TYPE YOUR CODE HERE ───%
+
 						%───────────────────────────%
 					</input>
 				</sage>
@@ -722,14 +1677,13 @@
 			<solution component="example-solution">
 				<program language="matlab">
 					function hello(name)
-						fprintf('Hello %s, nice to meet you!\n', name);
+					    fprintf('Hello %s, nice to meet you!\n', name)
 					end
-
-					hello('Alice');
 				</program>
+				<p>
+					The command <pf>x = hello('Alice')</pf> stops with <c>Too many output arguments.</c> The header names no output, so there is no value to store in <pf>x</pf>.
+				</p>
 			</solution>
 		</exercise>
-
-	</subsection>
-
+	</exercises>
 </section>

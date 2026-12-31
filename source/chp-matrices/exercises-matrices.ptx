@@ -1,10 +1,88 @@
-<exercises xml:id="matrices-coding-exercises" label="matrices-coding-exercises">
+<exercises xml:id="matrices-chp-exercises" label="matrices-chp-exercises">
 	<title>💻 Coding Exercises</title>
 
-	<exercise label="matrices-coding-exercise-1">
+	<introduction>
+		<assemblage xml:id="matrices-takeaways">
+			<title>🗝️ Key Takeaways</title>
+			<p>
+				<dl width="narrow">
+					<li>
+						<title>Matrices</title>
+						<p>
+							A matrix is a two-dimensional collection of numbers arranged in rows and columns. Other languages call the same idea a <q>2D array.</q> A vector is the special case of a matrix with one row or one column.
+						</p>
+					</li>
+					<li>
+						<title>Building Matrices</title>
+						<p>
+							<ul marker="square">
+								<li>Bracket literals (e.g., <pf>[1, 2; 3, 4]</pf>) with semicolons separating rows. Every row must have the same number of columns.</li>
+								<li><pf>zeros(m, n)</pf> and <pf>ones(m, n)</pf> for placeholder matrices of a known shape.</li>
+							</ul>
+						</p>
+					</li>
+					<li>
+						<title>Indexing</title>
+						<p>
+							Use <pf>A(i, j)</pf> to access the value at row <pf>i</pf>, column <pf>j</pf>. The order is always row first, then column. The <pf>end</pf> keyword works in either slot, referring to the last row or the last column.
+						</p>
+					</li>
+					<li>
+						<title>Size</title>
+						<p>
+							Use <pf>size(A)</pf> to get a two-element vector containing the number of rows and columns, or <pf>size(A, 1)</pf> and <pf>size(A, 2)</pf> to get them individually. Prefer <pf>size</pf> over <pf>length</pf> for matrices, since <pf>length</pf> returns the larger dimension and is rarely what you want.
+						</p>
+					</li>
+					<li>
+						<title>Slicing</title>
+						<p>
+							The standalone colon <pf>:</pf> means <q>every position along this dimension.</q>
+							<ul marker="square">
+								<li><pf>A(i, :)</pf>; the entire <pf>i</pf>th row.</li>
+								<li><pf>A(:, j)</pf>; the entire <pf>j</pf>th column.</li>
+								<li><pf>A(1:2, 2:3)</pf>; a rectangular block.</li>
+							</ul>
+						</p>
+					</li>
+					<li>
+						<title>Modifying Matrices</title>
+						<p>
+							<ul marker="square">
+								<li><pf>A(i, j) = newval</pf>; change a single element.</li>
+								<li><pf>A(i, :) = rowvec</pf> or <pf>A(:, j) = colvec</pf>; replace a whole row or column.</li>
+								<li><pf>A(i, :) = []</pf> or <pf>A(:, j) = []</pf>; delete a whole row or column. Single elements and interior blocks cannot be deleted, because the matrix must stay rectangular.</li>
+							</ul>
+						</p>
+					</li>
+					<li>
+						<title>Arithmetic</title>
+						<p>
+							Operators and built-in functions work on whole matrices the same way they worked on whole vectors. Scalar<ndash/>matrix operations apply to every element. Element-wise operations on two matrices use plain <pf>+</pf> and <pf>-</pf>, but require the dot for <pf>.*</pf>, <pf>./</pf>, and <pf>.^</pf>. The plain versions <pf>*</pf>, <pf>/</pf>, and <pf>^</pf> are reserved for matrix multiplication and related linear-algebra operations, which you will see in math classes.
+						</p>
+					</li>
+					<li>
+						<title>Matrices and Loops</title>
+						<p>
+							Three patterns, in order from simplest to most general:
+							<ul marker="square">
+								<li><em>Vectorization</em>; no loops at all. Reach for this first whenever the calculation can be expressed as a single matrix expression.</li>
+								<li><em>Single loop with slicing</em>; when each row or column needs an irregular operation but the per-row or per-column work can be written as a vector expression. Walk the row index and use <pf>A(i, :)</pf>; or walk the column index and use <pf>A(:, j)</pf>.</li>
+								<li><em>Nested loop</em>; outer loop over rows, inner loop over columns, accessing <pf>A(i, j)</pf>. Use this when both dimensions genuinely need independent element-by-element control. The inner index changes fastest.</li>
+							</ul>
+						</p>
+						<p>
+							Preallocate result matrices with <pf>zeros(m, n)</pf> before any loop that builds one; the cost of growing a matrix one element at a time is much worse than for a vector.
+						</p>
+					</li>
+				</dl>
+			</p>
+		</assemblage>
+	</introduction>
+
+	<exercise label="matrices-ce-creating-and-indexing">
 		<title>Creating and Indexing Matrices</title>
 
-		<task label="matrices-coding-cornerValues">
+		<task label="matrices-ce-corner-values">
 			<statement>
 				<p>
 					Write a function <pf>cornerValues</pf> that takes a matrix <pf>A</pf> and returns its four corner values as four separate outputs: top-left, top-right, bottom-left, and bottom-right, in that order.
@@ -79,7 +157,7 @@
 			<!-- private-solution: matrices-coding-exercises.1 -->
 		</task>
 
-		<task label="matrices-coding-getRow">
+		<task label="matrices-ce-get-row">
 			<statement>
 				<p>
 					Write a function <pf>getRow</pf> that takes a matrix <pf>A</pf> and a row index <pf>i</pf>, and returns the <pf>i</pf>th row of <pf>A</pf> as a row vector.
@@ -133,7 +211,7 @@
 			<!-- private-solution: matrices-coding-exercises.2 -->
 		</task>
 
-		<task label="matrices-coding-getColumn">
+		<task label="matrices-ce-get-column">
 			<statement>
 				<p>
 					Write a function <pf>getColumn</pf> that takes a matrix <pf>A</pf> and a column index <pf>j</pf>, and returns the <pf>j</pf>th column of <pf>A</pf> as a column vector.
@@ -187,7 +265,7 @@
 			<!-- private-solution: matrices-coding-exercises.3 -->
 		</task>
 
-		<task label="matrices-coding-centerBlock">
+		<task label="matrices-ce-center-block">
 			<statement>
 				<p>
 					Write a function <pf>centerBlock</pf> that takes a matrix <pf>A</pf> with at least 4 rows and at least 4 columns, and returns the middle 2-by-2 block. The middle block consists of the two middle rows and the two middle columns.
@@ -238,7 +316,7 @@
 			<!-- private-solution: matrices-coding-exercises.4 -->
 		</task>
 
-		<task label="matrices-coding-replaceRow">
+		<task label="matrices-ce-replace-row">
 			<statement>
 				<p>
 					Write a function <pf>replaceRow</pf> that takes a matrix <pf>A</pf>, a row index <pf>i</pf>, and a row vector <pf>newrow</pf>, and returns a new matrix with row <pf>i</pf> of <pf>A</pf> replaced by <pf>newrow</pf>. All other rows should remain unchanged.
@@ -301,7 +379,7 @@
 			<!-- private-solution: matrices-coding-exercises.5 -->
 		</task>
 
-		<task label="matrices-coding-zeroOutColumn">
+		<task label="matrices-ce-zero-out-column">
 			<statement>
 				<p>
 					Write a function <pf>zeroOutColumn</pf> that takes a matrix <pf>A</pf> and a column index <pf>j</pf>, and returns a new matrix where every entry of column <pf>j</pf> has been set to zero. All other columns should remain unchanged.
@@ -358,7 +436,7 @@
 			<!-- private-solution: matrices-coding-exercises.6 -->
 		</task>
 
-		<task label="matrices-coding-removeRow">
+		<task label="matrices-ce-remove-row">
 			<statement>
 				<p>
 					Write a function <pf>removeRow</pf> that takes a matrix <pf>A</pf> and a row index <pf>i</pf>, and returns a new matrix with row <pf>i</pf> removed. All rows below row <pf>i</pf> should shift up by one.
@@ -417,7 +495,7 @@
 			<!-- private-solution: matrices-coding-exercises.7 -->
 		</task>
 
-		<task label="matrices-coding-reshapeToRows">
+		<task label="matrices-ce-reshape-to-rows">
 			<statement>
 				<p>
 					MATLAB provides a built-in function <pf>reshape</pf> that takes a vector (or matrix) and rearranges its values into a different shape. The call <pf>reshape(v, m, n)</pf> takes the values in <pf>v</pf> and lays them out in an <pf>m</pf>-by-<pf>n</pf> matrix, filling the new matrix one column at a time, top to bottom, then left to right. The total number of values must match: <pf>length(v)</pf> must equal <pf>m * n</pf>.
@@ -481,7 +559,7 @@
 			<!-- private-solution: matrices-coding-exercises.8 -->
 		</task>
 
-		<task label="matrices-coding-flipMatrix">
+		<task label="matrices-ce-flip-matrix">
 			<statement>
 				<p>
 					Back in the vectors chapter, you saw the transpose operator <pf>'</pf>, which flipped a row vector into a column vector and vice versa. On a matrix, the same operator does something more interesting: it flips the matrix across its diagonal, so that rows become columns and columns become rows. The element at position <pf>(i, j)</pf> in the original matrix ends up at position <pf>(j, i)</pf> in the result.
@@ -545,10 +623,10 @@
 
 	</exercise>
 
-	<exercise label="matrices-coding-exercise-2">
+	<exercise label="matrices-ce-arithmetic">
 		<title>Matrix Arithmetic</title>
 
-		<task label="matrices-coding-scaleMatrix">
+		<task label="matrices-ce-scale-matrix">
 			<statement>
 				<p>
 					Write a function <pf>scaleMatrix</pf> that takes a matrix <pf>A</pf> and a scalar <pf>k</pf>, and returns a new matrix where every element of <pf>A</pf> has been multiplied by <pf>k</pf>. Do not use a loop.
@@ -607,7 +685,7 @@
 			<!-- private-solution: matrices-coding-exercises.10 -->
 		</task>
 
-		<task label="matrices-coding-shiftMatrix">
+		<task label="matrices-ce-shift-matrix">
 			<statement>
 				<p>
 					Write a function <pf>shiftMatrix</pf> that takes a matrix <pf>A</pf> and a scalar <pf>s</pf>, and returns a new matrix where <pf>s</pf> has been added to every element of <pf>A</pf>. Do not use a loop.
@@ -662,7 +740,7 @@
 			<!-- private-solution: matrices-coding-exercises.11 -->
 		</task>
 
-		<task label="matrices-coding-elementwiseProduct">
+		<task label="matrices-ce-elementwise-product">
 			<statement>
 				<p>
 					Write a function <pf>elementwiseProduct</pf> that takes two matrices <pf>A</pf> and <pf>B</pf> of the same shape, and returns a new matrix whose elements are the element-by-element products: the entry at position <pf>(i, j)</pf> of the result is <pf>A(i, j) * B(i, j)</pf>. Do not use a loop.
@@ -721,7 +799,7 @@
 			<!-- private-solution: matrices-coding-exercises.12 -->
 		</task>
 
-		<task label="matrices-coding-matrixSquare">
+		<task label="matrices-ce-matrix-square">
 			<statement>
 				<p>
 					Write a function <pf>matrixSquare</pf> that takes a matrix <pf>A</pf> and returns a new matrix where every element of <pf>A</pf> has been squared. Do not use a loop.
@@ -775,7 +853,7 @@
 			<!-- private-solution: matrices-coding-exercises.13 -->
 		</task>
 
-		<task label="matrices-coding-absDifference">
+		<task label="matrices-ce-abs-difference">
 			<statement>
 				<p>
 					Write a function <pf>absDifference</pf> that takes two matrices <pf>A</pf> and <pf>B</pf> of the same shape, and returns a new matrix containing the absolute value of the element-wise difference between them: the entry at position <pf>(i, j)</pf> of the result is <m>|A(i, j) - B(i, j)|</m>. Do not use a loop.
@@ -833,7 +911,7 @@
 			<!-- private-solution: matrices-coding-exercises.14 -->
 		</task>
 
-		<task label="matrices-coding-normalizeByMax">
+		<task label="matrices-ce-normalize-by-max">
 			<statement>
 				<p>
 					Write a function <pf>normalizeByMax</pf> that takes a matrix <pf>A</pf> and returns a new matrix where every element has been divided by the largest element of <pf>A</pf>. After this transformation, the largest element of the result should be exactly <pf>1</pf>, and every other element should be a fraction between 0 and 1 (assuming all entries of <pf>A</pf> are non-negative).
@@ -890,7 +968,7 @@
 			<!-- private-solution: matrices-coding-exercises.15 -->
 		</task>
 
-		<task label="matrices-coding-normalizeBy">
+		<task label="matrices-ce-normalize-by">
 			<statement>
 				<p>
 					When a matrix represents data with a known upper bound <mdash/> for example, pixel brightnesses on a 0-to-255 scale <mdash/> it is often useful to <term>normalize</term> the data by dividing every entry by that upper bound. The result is a matrix whose values lie between 0 and 1.
@@ -952,10 +1030,10 @@
 
 	</exercise>
 
-	<exercise label="matrices-coding-exercise-3">
+	<exercise label="matrices-ce-loops">
 		<title>Matrices and Loops</title>
 
-		<task label="matrices-coding-rowSums">
+		<task label="matrices-ce-row-sums">
 			<statement>
 				<p>
 					Write a function <pf>rowSums</pf> that takes a matrix <pf>A</pf> and returns a column vector containing the sum of each row of <pf>A</pf>. The result should have one entry per row of the input. Use a single loop with slicing <mdash/> do not use a nested loop.
@@ -1013,7 +1091,7 @@
 			<!-- private-solution: matrices-coding-exercises.17 -->
 		</task>
 
-		<task label="matrices-coding-columnMaxes">
+		<task label="matrices-ce-column-maxes">
 			<statement>
 				<p>
 					Write a function <pf>columnMaxes</pf> that takes a matrix <pf>A</pf> and returns a row vector containing the maximum value of each column of <pf>A</pf>. The result should have one entry per column of the input. Use a single loop with slicing <mdash/> do not use a nested loop.
@@ -1067,7 +1145,7 @@
 			<!-- private-solution: matrices-coding-exercises.18 -->
 		</task>
 
-		<task label="matrices-coding-rowMeans">
+		<task label="matrices-ce-row-means">
 			<statement>
 				<p>
 					Write a function <pf>rowMeans</pf> that takes a matrix <pf>A</pf> and returns a column vector containing the mean (arithmetic average) of each row of <pf>A</pf>. The result should have one entry per row of the input. Use a single loop with slicing.
@@ -1124,7 +1202,7 @@
 			<!-- private-solution: matrices-coding-exercises.19 -->
 		</task>
 
-		<task label="matrices-coding-scaleRows">
+		<task label="matrices-ce-scale-rows">
 			<statement>
 				<p>
 					Write a function <pf>scaleRows</pf> that takes a matrix <pf>A</pf> and a column vector <pf>scales</pf> with one entry per row of <pf>A</pf>, and returns a new matrix where each row of <pf>A</pf> has been multiplied by the corresponding entry of <pf>scales</pf>. The first row of the result is <pf>scales(1) * A(1, :)</pf>, the second row is <pf>scales(2) * A(2, :)</pf>, and so on. Use a single loop with slicing.
@@ -1183,7 +1261,7 @@
 			<!-- private-solution: matrices-coding-exercises.20 -->
 		</task>
 
-		<task label="matrices-coding-multiplicationTable">
+		<task label="matrices-ce-multiplication-table">
 			<statement>
 				<p>
 					Write a function <pf>multiplicationTable</pf> that takes a positive integer <pf>n</pf> and returns an <pf>n</pf>-by-<pf>n</pf> matrix where the entry at row <pf>i</pf>, column <pf>j</pf> is <pf>i * j</pf>. The result is the standard multiplication table you would learn in elementary school. Use a nested loop and preallocate the result with <pf>zeros</pf>.
@@ -1240,7 +1318,7 @@
 			<!-- private-solution: matrices-coding-exercises.21 -->
 		</task>
 
-		<task label="matrices-coding-additionTable">
+		<task label="matrices-ce-addition-table">
 			<statement>
 				<p>
 					Write a function <pf>additionTable</pf> that takes a positive integer <pf>n</pf> and returns an <pf>n</pf>-by-<pf>n</pf> matrix where the entry at row <pf>i</pf>, column <pf>j</pf> is <pf>i + j</pf>. Use a nested loop and preallocate the result with <pf>zeros</pf>.
@@ -1292,7 +1370,7 @@
 			<!-- private-solution: matrices-coding-exercises.22 -->
 		</task>
 
-		<task label="matrices-coding-distanceTable">
+		<task label="matrices-ce-distance-table">
 			<statement>
 				<p>
 					Suppose you have <m>n</m> points in the plane, with their <m>x</m>-coordinates in one vector and their <m>y</m>-coordinates in another. The <term>distance table</term> for these points is the <m>n</m>-by-<m>n</m> matrix where the entry at row <m>i</m>, column <m>j</m> is the straight-line distance between point <m>i</m> and point <m>j</m>:
@@ -1356,7 +1434,7 @@
 			<!-- private-solution: matrices-coding-exercises.23 -->
 		</task>
 
-		<task label="matrices-coding-countAboveThreshold">
+		<task label="matrices-ce-count-above-threshold">
 			<statement>
 				<p>
 					Write a function <pf>countAboveThreshold</pf> that takes a matrix <pf>A</pf> and a threshold <pf>t</pf>, and returns the number of elements of <pf>A</pf> that are strictly greater than <pf>t</pf>. Use a nested loop.
@@ -1416,7 +1494,7 @@
 			<!-- private-solution: matrices-coding-exercises.24 -->
 		</task>
 
-		<task label="matrices-coding-indexOfLargest">
+		<task label="matrices-ce-index-of-largest">
 			<statement>
 				<p>
 					Write a function <pf>indexOfLargest</pf> that takes a matrix <pf>A</pf> and returns the row and column index of its largest element as two separate outputs. If the largest value appears more than once, return the position of the first occurrence in row-major order <mdash/> that is, the one MATLAB would visit first when walking row by row, left to right. Use a nested loop.
@@ -1481,7 +1559,7 @@
 			<!-- private-solution: matrices-coding-exercises.25 -->
 		</task>
 
-		<task label="matrices-coding-replaceNegativesMatrix">
+		<task label="matrices-ce-replace-negatives-matrix">
 			<statement>
 				<p>
 					Write a function <pf>replaceNegativesMatrix</pf> that takes a matrix <pf>A</pf> and a value <pf>newval</pf>, and returns a new matrix where every negative element of <pf>A</pf> has been replaced by <pf>newval</pf>. Non-negative elements should be left alone. Use a nested loop.
@@ -1544,7 +1622,7 @@
 			<!-- private-solution: matrices-coding-exercises.26 -->
 		</task>
 
-		<task label="matrices-coding-mySumMatrix">
+		<task label="matrices-ce-my-sum-matrix">
 			<statement>
 				<p>
 					Write a function <pf>mySumMatrix</pf> that takes a matrix <pf>A</pf> and returns the sum of all its elements. Use a nested loop and an accumulator. The point of this exercise is to understand how a reduction over a matrix works by building one yourself, so do not use the built-in <pf>sum</pf> function <mdash/> write the loop by hand.
@@ -1598,7 +1676,7 @@
 			<!-- private-solution: matrices-coding-exercises.27 -->
 		</task>
 
-		<task label="matrices-coding-elementwiseProductLoop">
+		<task label="matrices-ce-elementwise-product-loop">
 			<statement>
 				<p>
 					Earlier in this exercise set, you wrote <pf>elementwiseProduct</pf> using the dot operator <pf>.*</pf> with no loop at all. Now write a function <pf>elementwiseProductLoop</pf> that takes two matrices <pf>A</pf> and <pf>B</pf> of the same shape and returns the same result <mdash/> the element-by-element product <mdash/> but using a nested loop. Preallocate the result with <pf>zeros</pf>.
@@ -1662,7 +1740,7 @@
 
 	</exercise>
 
-	<exercisegroup xml:id="exercises-arrays">
+	<exercisegroup xml:id="matrices-ce-mixed">
 		<title>💻 From Merged Version</title>
 
 		<introduction>
@@ -1672,7 +1750,7 @@
 		</introduction>
 
 
-			<exercise label="hw-random-walk-a">
+			<exercise label="matrices-ce-random-walk">
 				<title>Random Walk to a Boundary</title>
 				<statement>
 					<p>
@@ -1770,7 +1848,7 @@
 				<!-- private-solution: exercises-arrays.1 -->
 			</exercise>
 
-			<exercise label="hw-guessing-game-a">
+			<exercise label="matrices-ce-guessing-game">
 				<title>Number Guessing Game</title>
 				<statement>
 					<p>
@@ -1844,7 +1922,7 @@
 				<!-- private-solution: exercises-arrays.2 -->
 			</exercise>
 
-			<exercise label="hw-guessing-game-c">
+			<exercise label="matrices-ce-guessing-game-limited">
 				<title>Limited Guesses</title>
 				<statement>
 					<p>
@@ -1924,7 +2002,7 @@
 				<!-- private-solution: exercises-arrays.3 -->
 			</exercise>
 
-			<exercise label="hw-mental-math-a">
+			<exercise label="matrices-ce-mental-math-multiplication">
 				<title>Multiplication Streak</title>
 				<statement>
 					<p>
@@ -1994,7 +2072,7 @@
 				<!-- private-solution: exercises-arrays.4 -->
 			</exercise>
 
-			<exercise label="hw-mental-math-b">
+			<exercise label="matrices-ce-mental-math-mixed">
 				<title>Mixed Operations Streak</title>
 				<statement>
 					<p>
@@ -2074,7 +2152,7 @@
 				<!-- private-solution: exercises-arrays.5 -->
 			</exercise>
 
-			<exercise label="hw-rps-a">
+			<exercise label="matrices-ce-rps-round">
 				<title>Rock, Paper, Scissors Round</title>
 				<statement>
 					<p>
@@ -2146,7 +2224,7 @@
 				<!-- private-solution: exercises-arrays.6 -->
 			</exercise>
 
-			<exercise label="hw-rps-b">
+			<exercise label="matrices-ce-rps-first-to-3">
 				<title>Rock, Paper, Scissors First to 3 Wins</title>
 				<statement>
 					<p>
@@ -2232,7 +2310,7 @@
 				<!-- private-solution: exercises-arrays.7 -->
 			</exercise>
 
-			<exercise label="hw-rps-c">
+			<exercise label="matrices-ce-rps-statistics">
 				<title>Rock, Paper, Scissors Match Statistics</title>
 				<statement>
 					<p>
@@ -2324,7 +2402,7 @@
 				<!-- private-solution: exercises-arrays.8 -->
 			</exercise>
 
-			<exercise label="hw-change-machine-a">
+			<exercise label="matrices-ce-counting-quarters">
 				<title>Counting Quarters</title>
 				<statement>
 					<p>
@@ -2392,7 +2470,7 @@
 				<!-- private-solution: exercises-arrays.9 -->
 			</exercise>
 
-			<exercise label="hw-password-a">
+			<exercise label="matrices-ce-pin-check">
 				<title>PIN Check with Repeated Guesses</title>
 				<statement>
 					<p>
@@ -2466,7 +2544,7 @@
 				<!-- private-solution: exercises-arrays.10 -->
 			</exercise>
 
-			<exercise label="hw-password-b">
+			<exercise label="matrices-ce-pin-lockout">
 				<title>PIN Lockout After Three Strikes</title>
 				<statement>
 					<p>
@@ -2546,7 +2624,7 @@
 				<!-- private-solution: exercises-arrays.11 -->
 			</exercise>
 
-		<exercise label="hw-temperature-data">
+		<exercise label="matrices-ce-temperature-data">
 			<title>Temperature Data Analysis</title>
 			<statement>
 				<p>
@@ -2562,7 +2640,7 @@
 			<!-- private-solution: exercises-arrays.12 -->
 		</exercise>
 
-		<exercise label="hw-grading-students">
+		<exercise label="matrices-ce-grading-students">
 			<title>Grading Multiple Students</title>
 			<statement>
 				<p>
@@ -2584,7 +2662,7 @@
 			<!-- private-solution: exercises-arrays.13 -->
 		</exercise>
 
-		<exercise label="hw-vector-operations">
+		<exercise label="matrices-ce-vector-operations">
 			<title>Vector Operations</title>
 			<statement>
 				<p>
@@ -2599,7 +2677,7 @@
 			<!-- private-solution: exercises-arrays.14 -->
 		</exercise>
 
-		<exercise label="hw-matrix-construction">
+		<exercise label="matrices-ce-matrix-construction">
 			<title>Matrix Construction</title>
 			<statement>
 				<p>
@@ -2615,7 +2693,7 @@
 			<!-- private-solution: exercises-arrays.15 -->
 		</exercise>
 
-		<exercise label="hw-data-filtering">
+		<exercise label="matrices-ce-data-filtering">
 			<title>Data Filtering</title>
 			<statement>
 				<p>
@@ -2630,7 +2708,7 @@
 			<!-- private-solution: exercises-arrays.16 -->
 		</exercise>
 
-		<exercise label="hw-array-reshaping">
+		<exercise label="matrices-ce-array-reshaping">
 			<title>Array Reshaping Challenge</title>
 			<statement>
 				<p>
@@ -2645,7 +2723,7 @@
 			<!-- private-solution: exercises-arrays.17 -->
 		</exercise>
 
-		<exercise label="hw-function-evaluation">
+		<exercise label="matrices-ce-function-evaluation">
 			<title>Function Evaluation</title>
 			<statement>
 				<p>
@@ -2660,7 +2738,7 @@
 			<!-- private-solution: exercises-arrays.18 -->
 		</exercise>
 
-		<exercise label="hw-comparing-arrays">
+		<exercise label="matrices-ce-comparing-arrays">
 			<title>Comparing Arrays</title>
 			<statement>
 				<p>
@@ -2684,7 +2762,7 @@
 			<!-- private-solution: exercises-arrays.19 -->
 		</exercise>
 
-		<exercise xml:id="coding-for-loop-snakeEyesCount" label="coding-for-loop-snakeEyesCount">
+		<exercise xml:id="matrices-ce-snake-eyes-count" label="matrices-ce-snake-eyes-count">
 			<statement>
 				<p>
 					Write a function named <pf>snakeEyesCount</pf> that counts the number of times you roll two <pf>1</pf>'s in a row in <pf>n</pf> rolls.
@@ -2730,7 +2808,7 @@
 			</statement>
 		</exercise>
 
-				<exercise label="hw-while-factorization">
+				<exercise label="matrices-ce-integer-factorization">
 					<title>Integer Factorization by Trial Division</title>
 					<statement>
 						<p>

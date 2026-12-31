@@ -6,68 +6,204 @@
 		<title>Creating and Using Variables</title>
 
 		<p>
-			A <term>variable</term> in MATLAB is a named location in memory that stores a value.
-			Variables allow you to save data so that it can be reused, modified, and combined with
-			other data as a program runs. Every calculation you perform in the
-			<xref ref="subsec-cmdwin" text="custom">Command Window</xref> produces values,
-			and variables allow you to store those values for later use.
+			Suppose you computed the area of a triangle and need it again in the next three commands. You could type the number each time. It is easier to give it a name, such as <pf>area</pf>, and use the name. A name for a stored value is called a <term>variable</term>.
 		</p>
 
 		<p>
-			At any moment, MATLAB keeps track of all defined variables in an internal memory area
-			called the <term>workspace</term>. You can view these variables in the Workspace panel
-			of the <xref ref="subsec-matlab-desktop" text="custom">MATLAB Desktop</xref>.
+			MATLAB keeps all variables in the <term>workspace</term>. The Workspace panel of the
+			<xref ref="subsec-matlab-desktop" text="custom">MATLAB Desktop</xref> lists them, and any
+			command in the <xref ref="subsec-cmdwin" text="custom">Command Window</xref> can use them.
 		</p>
 
-		<assemblage xml:id="assemblage-variables">
+		<assemblage xml:id="variables-box-assignment">
 			<title>Variable Assignment in MATLAB</title>
 
-		  <p>
-	      You create a variable using the <term>assignment operator</term>, written as
-	      <c>=</c>.
-	    </p>
+			<p>
+				You create a variable with the <term>assignment operator</term> <pf>=</pf>:
+			</p>
 
-			<p>Syntax: <pf>variable_name = expression</pf></p>
-
-	    <p>
-	      When MATLAB executes an assignment:
-	      <ul>
-	        <li>The expression on the right-hand side is evaluated first.</li>
-	        <li>The resulting value is stored under the name on the left-hand side.</li>
-	      </ul>
-	      The variable name appears in the Workspace after the line runs.
-	    </p>
+			<program language="matlab">
+				variable_name = expression
+			</program>
 
 			<p>
-				Naming Variables:
+				When MATLAB runs this line:
+				<ol>
+					<li>It evaluates the expression on the right-hand side.</li>
+					<li>It stores the resulting value under the name on the left-hand side.</li>
+				</ol>
+				Read <pf>=</pf> as <q>gets</q>: the line <pf>x = 5</pf> says <q>x gets 5</q>. If the name already exists, the new value replaces the old one.
+			</p>
+
+			<p>
+				A variable name must:
 				<ul marker="square">
-					<li>Variable names must start with a letter, may contain letters, digits, and underscores, and cannot be a MATLAB keyword.</li>
-					<li>Names are case-sensitive: <pf>Area</pf> and <pf>area</pf> are different variables.</li>
+					<li>start with a letter,</li>
+					<li>contain only letters, digits, and underscores, and</li>
+					<li>not be a <term>keyword</term>, one of the <xref ref="variables-tab-keywords" text="custom">20 words</xref> that MATLAB keeps for its own use, such as <pf>if</pf> and <pf>end</pf>.</li>
 				</ul>
 			</p>
 
 			<p>
-				MATLAB imposes specific rules on variable names:
+				Names are case-sensitive, so <pf>Area</pf> and <pf>area</pf> are different variables.
+			</p>
+		</assemblage>
+
+		<example xml:id="variables-ex-basic-assignment">
+			<title>Basic Variable Assignment</title>
+			<statement>
+				<p>
+					Store 1 in <pf>a</pf> and 7.8 in <pf>b</pf>, and hide the output of the second line.
+				</p>
+
+				<program language="matlab">
+					<code>
+						a = 1
+						b = 7.8;
+					</code>
+				</program>
+
+				<p>
+					After running these commands:
+					<ul marker="square">
+						<li>Both <pf>a</pf> and <pf>b</pf> appear in the Workspace with their assigned values.</li>
+						<li>The Command Window shows only <c>a = 1</c>, because the second line ends with a semicolon.</li>
+					</ul>
+				</p>
+			</statement>
+		</example>
+
+		<p>
+			To use a stored value in a calculation, type the variable's name. The variable must exist first, so the line that creates it comes before the line that uses it.
+		</p>
+
+		<example xml:id="variables-ex-multiple">
+			<title>Using Multiple Variables in a Computation</title>
+			<statement>
+				<p>
+					A triangle has a base of 4 and a height of 10.
+					Store each measurement in a variable and compute the area.
+				</p>
+
+				<program language="matlab">
+					<code>
+						base   = 4;
+						height = 10;
+						area   = 0.5 * base * height
+					</code>
+				</program>
+
+				<p>
+					Running these commands displays <c>area = 20</c>.
+				</p>
+			</statement>
+		</example>
+
+		<exercise label="variables-ckpt-valid-names">
+			<title>Valid Variable Names</title>
+			<statement>
+				<p>Select all the <em>valid</em> variable names.</p>
+			</statement>
+		
+			<areas>
+				<tabular>
+					<row>
+						<cell><area correct="yes"><pf>x6</pf></area></cell>
+						<cell><area correct="no"> <pf>6x</pf></area></cell>
+						<cell><area correct="yes"><pf>x_6</pf></area></cell>
+						<cell><area correct="no"> <pf>x.6</pf></area></cell>
+					</row>
+					<row>
+						<cell><area correct="no"> <pf>_lastValue</pf></area></cell>
+						<cell><area correct="yes"><pf>lastValue_</pf></area></cell>
+						<cell><area correct="yes"><pf>n_factorial</pf></area></cell>
+						<cell><area correct="no"> <pf>n!</pf></area></cell>
+					</row>
+					<row>
+						<cell><area correct="yes"><pf>iskeyword</pf></area></cell>
+						<cell><area correct="yes"><pf>pi</pf></area></cell>
+						<cell><area correct="no"> <pf>end</pf></area></cell>
+						<cell/>
+					</row>
+				</tabular>
+			</areas>
+			<feedback>
+				<p>
+					A name starts with a letter and continues with letters, digits, or underscores. So <pf>6x</pf> and <pf>_lastValue</pf> fail at the first character, <pf>x.6</pf> and <pf>n!</pf> contain a character that is not allowed, and <pf>end</pf> is a keyword.
+				</p>
+			</feedback>
+		</exercise>
+
+		<p>
+			The names <pf>pi</pf> and <pf>iskeyword</pf> follow the rules, but do not use them. MATLAB already uses <pf>pi</pf> for the number <m>\pi</m> and <pf>iskeyword</pf> for the command that lists the keywords. After <pf>pi = 3</pf>, MATLAB uses 3 for <pf>pi</pf> until you type <pf>clear pi</pf>. The same happens to a function if you use its name, such as <pf>sqrt</pf>, for a variable. MATLAB also has functions named <pf>area</pf>, <pf>height</pf>, and <pf>width</pf>. This book does not need them, so it uses the names for variables.
+		</p>
+
+		<p>
+			Choose names that say what the value means. A reader who sees <pf>tankCapacity</pf> knows what the number is for. A reader who sees <pf>x</pf> has to guess, and next week that reader will be you.
+		</p>
+
+		<example xml:id="variables-ex-naming">
+			<title>Valid and Descriptive Variable Names</title>
+			<statement>
+				<p>
+					The following code uses descriptive names to compute the total cost of a
+					full tank of gas.
+				</p>
+
+				<program language="matlab">
+					<code>
+						pricePerGallon = 3.11;
+						tankCapacity   = 15;
+						fullTankCost   = pricePerGallon * tankCapacity
+					</code>
+				</program>
+
+				<p>
+					The result is <c>fullTankCost = 46.6500</c>. Each name starts with a letter, uses only letters and digits, and says what the value means.
+				</p>
+
+				<p>
+					The following names are <em>invalid</em> and cause an error:
+					<ul marker="square">
+						<li><pf>3sides</pf> starts with a digit.</li>
+						<li><pf>tank-capacity</pf> contains a hyphen, which MATLAB reads as a minus sign.</li>
+						<li><pf>end</pf> is a keyword.</li>
+					</ul>
+				</p>
+			</statement>
+		</example>
+
+		<paragraphs xml:id="variables-check-a-name">
+			<title>Is This Name Valid?</title>
+
+			<p>
+				Decide first, then see which rules the name passes. You can also type names of your own.
+			</p>
+
+			<interactive xml:id="variables-viz-variable-names" label="variables-viz-variable-names" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/names.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="2:1" dark-mode-enabled="yes">
+				<shortdescription>Type a variable name, decide if it is valid, and see which naming rules it passes.</shortdescription>
+				<slate xml:id="variables-viz-variable-names-slate" surface="div"/>
+				<script>
+					Names.mount('variables-viz-variable-names-slate', {
+					  names: ['2ndScore', 'total cost', 'tank-capacity', 'tank_capacity', 'end', 'pi']
+					});
+				</script>
+			</interactive>
+
+			<p>
 				<ol>
-					<li><p>The name must start with a letter.</p></li>
-					<li><p>It may contain letters, digits, and underscores.</p></li>
-					<li><p>It cannot be a MATLAB keyword.</p></li>
-					<li><p>It cannot exceed 2048 characters.</p></li>
+					<li>Repair <pf>2ndScore</pf> in two different ways. Are both of your names valid?</li>
+					<li>Find a name that is valid but that you should not use.</li>
 				</ol>
 			</p>
+		</paragraphs>
 
-			<p>
-				Things to note about MATLAB variables:
-				<ul marker="square">
-					<li>Variable names are case sensitive, so <pf>A</pf> and <pf>a</pf> are different variables.</li>
-					<li>There are <xref ref="matlab-keywords" text="custom">20 keywords</xref> that can be listed with the <pf>iskeyword</pf> command.</li>
-				</ul>
-			</p>
+		<p>
+			None of the words in this table can be a variable name. Type <pf>iskeyword</pf> to list them in MATLAB.
+		</p>
 
-		</assemblage>
-	
-		<table xml:id="matlab-keywords">
-			<title>MATLAB keywords listed from <pf>iskeyword</pf></title>
+		<table xml:id="variables-tab-keywords">
+			<title>The 20 MATLAB keywords</title>
 			<tabular>
 				<row>
 					<cell><pf>function</pf></cell>
@@ -99,47 +235,136 @@
 				</row>
 			</tabular>
 		</table>
+	</subsection>
 
-		<exercise label="vars-chkpt-4">
-			<statement>
-				<p>Select all the <em>valid</em> variable names.</p>
-			</statement>
-		
-			<areas>
-				<tabular>
-					<row>
-						<cell><area correct="yes"><pf>x6</pf></area></cell><cell/>
-						<cell><area correct="no"> <pf>6x</pf></area></cell><cell/>
-						<cell><area correct="yes"><pf>x_6</pf></area></cell><cell/>
-						<cell><area correct="no"> <pf>x.6</pf></area></cell>
-					</row>
-					<row>
-						<cell><area correct="no"> <pf>_lastValue</pf></area></cell><cell/>
-						<cell><area correct="yes"><pf>lastValue_</pf></area></cell><cell/>
-						<cell><area correct="yes"><pf>n_factorial</pf></area></cell><cell/>
-						<cell><area correct="no"> <pf>n!</pf></area></cell>
-					</row>
-					<row>
-						<cell><area correct="yes"><pf>iskeyword</pf></area></cell><cell/>
-						<cell><area correct="yes"><pf>pi</pf></area></cell><cell/>
-						<cell><area correct="no"> <pf>end</pf></area></cell><cell/>
-						<cell/>
-					</row>
-					<row><cell colspan="7"><m/></cell></row>
-				</tabular>
-			</areas>
-		</exercise>
+	<subsection xml:id="subsec-variables-change">
+		<title>Changing a Variable</title>
 
 		<p>
-			Ending a command with a semicolon suppresses output in the Command Window, but still
-			creates the variable.
-			This keeps intermediate calculations from cluttering your screen.
+			You can give a variable a new value at any time. Suppose you have stored <pf>base</pf>, <pf>height</pf>, and <pf>area</pf> for a triangle, and the next command is <pf>base = height;</pf>. Which variables change?
 		</p>
 
-		<exercise label="vars-struct-ckpts">
+		<paragraphs xml:id="variables-step-through">
+			<title>Step Through an Assignment</title>
+
+			<p>
+				The program below runs one line at a time. For each line, MATLAB reads the right side, computes one value, and stores it under the name on the left. Before line 4 runs, say what you think will happen.
+			</p>
+
+			<interactive xml:id="variables-viz-assignment" label="variables-viz-assignment" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/tracer.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+				<shortdescription>Steps through a short program one line at a time and shows the value of every variable.</shortdescription>
+				<slate xml:id="variables-viz-assignment-slate" surface="div"/>
+				<script>
+					Tracer.mount('variables-viz-assignment-slate', {
+					  programs: [
+					    { title: 'Triangle',
+					      code: 'base = 4;\nheight = 10;\narea = 0.5 * base * height\nbase = height;',
+					      ask: { 4: { changes: true, value: 'base' } },
+					      traps: { base: { 4: '`base` held 4 until now. Line 4 stores a new value in it.' } },
+					      after: '`area` is still 20. To get the new area, MATLAB has to run line 3 again.' },
+					    { title: 'Count up',
+					      code: 'n = 7;\nn = n + 1',
+					      ask: { 2: { value: 'n' } },
+					      traps: { n: { 7: 'MATLAB reads the old value, 7, adds 1, and stores the result in the same variable.' } },
+					      after: 'Each time line 2 runs, `n` grows by 1. If the same line ran once more, `n` would hold 9.' },
+					    { title: 'Copy',
+					      code: 'a = 3;\nb = a;\na = 8;',
+					      ask: { 3: { changes: true, value: 'b' } },
+					      traps: { b: { 8: 'Line 2 copied the number 3 into `b`. It did not connect `b` to `a`.' } },
+					      after: '`b` keeps its copy of the 3, whatever happens to `a`.' },
+					    { title: 'Swap attempt',
+					      code: 'x = 2;\ny = 9;\nx = y;\ny = x;',
+					      ask: { 4: { value: 'y' } },
+					      traps: { y: { 2: 'Line 3 replaced the 2 in `x`. When line 4 reads `x`, it finds 9.' } },
+					      after: 'Both variables hold 9, so this did not swap them.' },
+					    { title: 'Too early',
+					      code: 'width = 5;\narea = width * depth\ndepth = 2;',
+					      ask: { 2: { question: 'What happens at line 2?', answers: ['`area` becomes 10', 'MATLAB stops with an error'], right: 1,
+					        because: ['MATLAB runs one line at a time, from the top. It has not seen line 3 yet.', 'No line has stored anything in `depth` yet.'] } } }
+					  ]
+					});
+				</script>
+			</interactive>
+
+			<p>
+				Use the other programs to answer these questions:
+				<ol>
+					<li>In <em>Copy</em>, why does <pf>b</pf> not follow <pf>a</pf>? Click <q>Write your own</q>, and move one line so that <pf>b</pf> ends with the value 8. Then click <q>Use this program</q> and run it.</li>
+					<li>In <em>Swap attempt</em>, on which line is the value 2 lost?</li>
+					<li>In <em>Too early</em>, move one line so that the program runs to the end.</li>
+				</ol>
+			</p>
+		</paragraphs>
+
+		<paragraphs xml:id="variables-values-not-formulas">
+			<title>A Variable Stores a Value, Not a Formula</title>
+
+			<p>
+				This table follows the triangle program and then computes the area once more. The value that each line stores is in bold. A dash means that the variable does not exist yet.
+			</p>
+
+			<tabular halign="left" top="minor" bottom="minor">
+				<row header="yes" bottom="minor">
+					<cell>Line</cell>
+					<cell halign="center"><pf>base</pf></cell>
+					<cell halign="center"><pf>height</pf></cell>
+					<cell halign="center"><pf>area</pf></cell>
+				</row>
+				<row>
+					<cell><pf>base = 4;</pf></cell>
+					<cell halign="center"><alert>4</alert></cell>
+					<cell halign="center"><mdash/></cell>
+					<cell halign="center"><mdash/></cell>
+				</row>
+				<row>
+					<cell><pf>height = 10;</pf></cell>
+					<cell halign="center">4</cell>
+					<cell halign="center"><alert>10</alert></cell>
+					<cell halign="center"><mdash/></cell>
+				</row>
+				<row>
+					<cell><pf>area = 0.5 * base * height</pf></cell>
+					<cell halign="center">4</cell>
+					<cell halign="center">10</cell>
+					<cell halign="center"><alert>20</alert></cell>
+				</row>
+				<row>
+					<cell><pf>base = height;</pf></cell>
+					<cell halign="center"><alert>10</alert></cell>
+					<cell halign="center">10</cell>
+					<cell halign="center">20</cell>
+				</row>
+				<row>
+					<cell><pf>area = 0.5 * base * height</pf></cell>
+					<cell halign="center">10</cell>
+					<cell halign="center">10</cell>
+					<cell halign="center"><alert>50</alert></cell>
+				</row>
+			</tabular>
+
+			<p>
+				The line <pf>base = height;</pf> copies the value of <pf>height</pf>, which is 10, into <pf>base</pf>. The area is still 20 after that line. When MATLAB ran the first <pf>area</pf> line, it worked out the number 20 and stored that number. It did not store the formula. The area changes only when an <pf>area = ...</pf> line runs again.
+			</p>
+
+			<p>
+				Predict the two values that this program shows, then press the button.
+			</p>
+
+			<sage language="octave">
+				<input>
+					price = 20;
+					tax = 0.08 * price;
+					price = 50;
+					price
+					tax
+				</input>
+			</sage>
+		</paragraphs>
+
+		<exercise label="variables-ckpt-assignment">
 			<title>Understanding Variables</title>
 
-			<task label="vars-struct-ckpt-1">
+			<task label="variables-ckpt-assignment-a">
 				<statement correct="no">
 					<p>
 						In MATLAB, the symbol <c>=</c> means the same thing as in a math equation.
@@ -147,14 +372,14 @@
 				</statement>
 				<feedback>
 						<p>
-								In MATLAB, <c>=</c> is the <em>assignment operator</em>. It instructs MATLAB to
+								False. In MATLAB, <c>=</c> is the <em>assignment operator</em>. It instructs MATLAB to
 								evaluate the right-hand side and store the result under the left-hand name. It
 								does not represent a mathematical equality.
 						</p>
 				</feedback>
 			</task>
 
-			<task label="vars-struct-ckpt-2">
+			<task label="variables-ckpt-assignment-b">
 					<statement>
 							<p>
 									What happens when you end a MATLAB assignment statement with a semicolon?
@@ -174,13 +399,13 @@
 									<feedback><p>The expression is fully evaluated; the semicolon only suppresses display.</p></feedback>
 							</choice>
 							<choice correct="no">
-									<statement><p>The assignment applies only to the current session and is not saved.</p></statement>
-									<feedback><p>Variables persist in the workspace until cleared or MATLAB is closed, regardless of semicolons.</p></feedback>
+									<statement><p>MATLAB waits for the next line before it runs the assignment.</p></statement>
+									<feedback><p>The assignment runs as soon as you press <kbd>Enter</kbd>. The semicolon only hides the output.</p></feedback>
 							</choice>
 					</choices>
 			</task>
 
-			<task label="vars-struct-ckpt-3">
+			<task label="variables-ckpt-assignment-c">
 					<statement>
 							<p>
 								After running 
@@ -195,7 +420,7 @@
 								<code>base = 10;</code>
 							</program>
 							<p>
-								What is the new value of <pf>area</pf>?
+								What happens to the value of <pf>area</pf>?
 							</p>
 					</statement>
 					<choices randomize="yes">
@@ -219,99 +444,63 @@
 			</task>
 		</exercise>
 
-		<example xml:id="example-variables-basic-assignment">
-			<title>Basic Variable Assignment</title>
+		<example xml:id="variables-ex-update">
+			<title>Updating a Variable</title>
 			<statement>
 				<p>
-					Define the variables <pf>a</pf> and <pf>b</pf> with values <pf>1</pf> and
-					<pf>7.8</pf>, and suppress the output of <pf>b</pf>.
+					A game score starts at 20, and the player earns 5 points.
 				</p>
 
 				<program language="matlab">
 					<code>
-						a = 1
-						b = 7.8;
+						score = 20;
+						score = score + 5
 					</code>
 				</program>
 
 				<p>
-					After running these commands:
-					<ul marker="square">
-						<li>Both <pf>a</pf> and <pf>b</pf> appear in the Workspace with their assigned values.</li>
-						<li>Only the value of <pf>a</pf> is printed in the Command Window because <pf>b</pf> ends with a semicolon.</li>
-					</ul>
+					This displays <c>score = 25</c>. As an equation in algebra, <m>s = s + 5</m> has no solution. As a MATLAB command, it is an instruction with two steps:
+					<ol>
+						<li>Evaluate the right side with the current value of <pf>score</pf>. That gives 20 + 5, which is 25.</li>
+						<li>Store 25 under the name on the left. The old value, 20, is gone.</li>
+					</ol>
+				</p>
+
+				<p>
+					The left side says where to store the result, so in this chapter it is always one variable name. Lines such as <pf>25 = score</pf> and <pf>score + 5 = 25</pf> are errors. MATLAB answers <c>Incorrect use of '=' operator.</c> It does not solve equations for you this way.
 				</p>
 			</statement>
 		</example>
 
-		<p>
-			Variables are typically used to build expressions that depend on previously defined
-			values. This lets you update one input and quickly recompute the output.
-		</p>
-
-		<example xml:id="example-variables-multiple">
-			<title>Using Multiple Variables in a Computation</title>
-			<statement>
-				<p>
-					A triangle has a base of <pf>4</pf> and a height of <pf>10</pf>.
-					Store each measurement in a variable and compute the area.
-				</p>
-
-				<program language="matlab">
-					<code>
-						base   = 4;
-						height = 10;
-						area   = 0.5 * base * height
-					</code>
-				</program>
-
-				<p>
-					Running these commands displays <pf>area = 20</pf>.
-				</p>
-
-				<p>
-					Variables can be reassigned at any time. When this happens, the previous value is
-					overwritten. For example, running the command
-				</p>
-
-				<program language="matlab">
-					<code>
-						base = height;
-					</code>
-				</program>
-
-				<p>
-					assigns <pf>base</pf> to the value of <pf>height</pf> (10).
-					The values of <pf>height</pf> and <pf>area</pf> are unchanged.
-				</p>
-			</statement>
-		</example>
-
-		<exercise label="vars-chkpts">
-			<task label="vars-chkpt-2">
+		<exercise label="variables-ckpt-reassignment">
+			<title>Values After Reassignment</title>
+			<task label="variables-ckpt-reassignment-a">
 				<statement>
 					<p>
-						After computing a variable using other variables, why does changing one of those original variables not automatically update the result?
+						Which command stores the sum of 3 and 4 in a variable named <pf>total</pf>?
 					</p>
 				</statement>
-
 				<choices randomize="yes">
 					<choice correct="yes">
-						<statement><p>MATLAB stores the computed value, not the formula used to compute it.</p></statement>
+						<statement><p><pf>total = 3 + 4</pf></p></statement>
+						<feedback><p>Correct. The name goes on the left, and the expression that produces the value goes on the right.</p></feedback>
 					</choice>
-					<choice correct="no">
-						<statement><p>MATLAB only updates variables when semicolons are omitted.</p></statement>
+					<choice>
+						<statement><p><pf>3 + 4 = total</pf></p></statement>
+						<feedback><p>This is an error. In algebra you can swap the two sides. In MATLAB the left side must be the name that receives the value.</p></feedback>
 					</choice>
-					<choice correct="no">
-						<statement><p>MATLAB prevents dependent variables from changing.</p></statement>
+					<choice>
+						<statement><p><pf>3 + 4</pf></p></statement>
+						<feedback><p>MATLAB computes 7, but with no name given it stores the result in <pf>ans</pf>.</p></feedback>
 					</choice>
-					<choice correct="no">
-						<statement><p>MATLAB assumes variables represent algebraic equations.</p></statement>
+					<choice>
+						<statement><p><pf>Total = 3 + 4</pf></p></statement>
+						<feedback><p>This creates a variable named <pf>Total</pf>. Names are case-sensitive, so <pf>total</pf> still does not exist.</p></feedback>
 					</choice>
 				</choices>
 			</task>
 
-			<task label="vars-chkpt-3">
+			<task label="variables-ckpt-reassignment-b">
 				<statement>
 					<p>
 						Suppose you run the following commands in MATLAB:
@@ -342,69 +531,77 @@
 
 					<p>
 						<ul>
-							<li><pf>base = </pf> <fillin mode="number" answer="4"/></li>
-							<li><pf>height = </pf> <fillin mode="number" answer="6"/></li>
-							<li><pf>area = </pf> <fillin mode="number" answer="20"/></li>
+							<li><pf>base</pf> is <fillin mode="number" answer="4"/></li>
+							<li><pf>height</pf> is <fillin mode="number" answer="6"/></li>
+							<li><pf>area</pf> is <fillin mode="number" answer="20"/></li>
 						</ul>
 					</p>
 				</statement>
 
 				<evaluation>
 					<evaluate>
-						<test><numcmp use-answer="yes"/></test>
-						<test><strcmp>.*</strcmp><feedback><p>Incorrect</p></feedback></test>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. Both new lines store something in <pf>height</pf>, so <pf>base</pf> does not change.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p><pf>base</pf> appears only on the right side of the new commands. Reading a variable does not change it.</p></feedback>
+						</test>
 					</evaluate>
 					<evaluate>
-						<test><numcmp use-answer="yes"/></test>
-						<test><strcmp>.*</strcmp><feedback><p>Incorrect</p></feedback></test>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The last line that stores a value in <pf>height</pf> stores 6.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="4"/>
+							<feedback><p><pf>height</pf> was 4 for one line. The next line stored 6 in it.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="10"/>
+							<feedback><p>Both new lines store something in <pf>height</pf>, so the 10 is gone.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Look for the last line that stores a value in <pf>height</pf>.</p></feedback>
+						</test>
 					</evaluate>
 					<evaluate>
-						<test><numcmp use-answer="yes"/></test>
-						<test><strcmp>.*</strcmp><feedback><p>Incorrect</p></feedback></test>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. No later line stores anything in <pf>area</pf>.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="12"/>
+							<feedback><p>12 is what you would get by computing the area again with <pf>height = 6</pf>. No command did that, so <pf>area</pf> keeps its value.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Compute <pf>0.5 * 4 * 10</pf>. No later line stores anything in <pf>area</pf>.</p></feedback>
+						</test>
 					</evaluate>
 				</evaluation>
 			</task>
 		</exercise>
 
-		<p>
-			In practice, variable names should clearly describe the data they store.
-			Descriptive names improve readability and reduce errors.
-		</p>
-
-		<p>
-			Once you begin writing scripts, good names make your code easier to read later and share with others.
-		</p>
-
-		<example xml:id="example-variables-naming">
-			<title>Valid and Descriptive Variable Names</title>
+		<example xml:id="variables-ex-case">
+			<title>One Name or Two?</title>
 			<statement>
 				<p>
-					The following code uses descriptive names to compute the total cost of a
-					full tank of gas.
+					Someone wants to raise a price from 10 to 12 and compute the cost of three items:
 				</p>
 
 				<program language="matlab">
 					<code>
-						pricePerGallon = 3.11;
-						tankCapacity   = 15;
-						fullTankCost   = pricePerGallon * tankCapacity
+						price = 10;
+						Price = 12;
+						total = price * 3
 					</code>
 				</program>
 
 				<p>
-					Each name starts with a letter, uses only letters and digits (mixed case),
-					avoids MATLAB keywords and clearly describes the stored value.
-					Compare this to naming the variables <pf>x</pf>, <pf>y</pf>, <pf>z</pf>:
-					the descriptive version is far easier to read and debug.
-				</p>
-
-				<p>
-					The following names are <em>invalid</em> and cause an error:
-					<ul marker="square">
-						<li><pf>3sides</pf>; starts with a digit.</li>
-						<li><pf>tank-capacity</pf>; contains a hyphen (interpreted as minus).</li>
-						<li><pf>end</pf>; is a reserved MATLAB keyword.</li>
-					</ul>
+					This displays <c>total = 30</c>, not 36. The second line did not change <pf>price</pf>. It created a new variable, <pf>Price</pf>. MATLAB gives no warning, but the Workspace panel lists both names. When a result looks wrong, look at the Workspace panel first.
 				</p>
 			</statement>
 		</example>
@@ -412,10 +609,10 @@
 
 	<reading-questions xml:id="variables-reading-quiz" label="variables-reading-quiz">
 		<title>📖 Reading Quiz</title>
-		<exercise label="vars-quiz-questions">
+		<exercise label="variables-rq">
 			<title>Variable Concepts</title>
 
-			<task label="rq-command-window-8">
+			<task label="variables-rq-1">
 				<statement>
 					<p>
 						A student types the following:
@@ -430,7 +627,7 @@
 				<choices randomize="yes">
 					<choice correct="yes">
 						<statement><p>The variable <pf>result</pf> is created with value 24, but nothing is displayed in the Command Window.</p></statement>
-						<feedback><p>Correct. The semicolon suppresses output. The variable is created and stored, but the display is silent.</p></feedback>
+						<feedback><p>Correct. The semicolon hides the output. The variable is still created and stored.</p></feedback>
 					</choice>
 					<choice>
 						<statement><p>The variable <pf>result</pf> is not created because of the semicolon.</p></statement>
@@ -448,7 +645,7 @@
 			</task>
 
 			<!-- Q1 MC -->
-			<task label="vars-rq-1">
+			<task label="variables-rq-2">
 				<statement>
 					<p>Which of the following is a valid MATLAB variable name?</p>
 				</statement>
@@ -473,10 +670,10 @@
 			</task>
 
 			<!-- Q2 MC -->
-			<task label="vars-rq-2">
+			<task label="variables-rq-3">
 				<statement>
 					<p>
-						After running the two lines below, what is the value of <pf>result</pf>?
+						After running the three lines below, what is the value of <pf>result</pf>?
 					</p>
 					<program language="matlab">
 	<code>
@@ -488,15 +685,15 @@
 				</statement>
 				<choices randomize="yes">
 					<choice correct="yes">
-						<statement><p><pf>12</pf></p></statement>
+						<statement><p>12</p></statement>
 						<feedback><p>Correct! <pf>result</pf> was computed when <pf>x = 4</pf>. Changing <pf>x</pf> afterward has no effect.</p></feedback>
 					</choice>
 					<choice correct="no">
-						<statement><p><pf>30</pf></p></statement>
+						<statement><p>30</p></statement>
 						<feedback><p>MATLAB does not recompute <pf>result</pf> when <pf>x</pf> changes later.</p></feedback>
 					</choice>
 					<choice correct="no">
-						<statement><p><pf>10</pf></p></statement>
+						<statement><p>10</p></statement>
 						<feedback><p><pf>result</pf> stores the product <pf>x * 3</pf> evaluated at the time of the assignment.</p></feedback>
 					</choice>
 					<choice correct="no">
@@ -507,7 +704,7 @@
 			</task>
 
 			<!-- Q3 MC -->
-			<task label="vars-rq-3">
+			<task label="variables-rq-4">
 				<statement>
 					<p>What is the purpose of the MATLAB workspace?</p>
 				</statement>
@@ -525,14 +722,14 @@
 						<feedback><p>That is the role of the Command Window itself, not the workspace panel.</p></feedback>
 					</choice>
 					<choice correct="no">
-						<statement><p>It manages MATLAB's toolbox licenses.</p></statement>
-						<feedback><p>License management is handled elsewhere. The workspace stores variables.</p></feedback>
+						<statement><p>It shows the files in the current folder.</p></statement>
+						<feedback><p>That is the Files panel. The workspace holds variables, which are in memory and not on disk.</p></feedback>
 					</choice>
 				</choices>
 			</task>
 
 			<!-- Q4 MC -->
-			<task label="vars-rq-4">
+			<task label="variables-rq-5">
 				<statement>
 					<p>Which command lists all MATLAB reserved keywords?</p>
 				</statement>
@@ -557,35 +754,34 @@
 			</task>
 
 			<!-- Q5 MC -->
-			<task label="vars-rq-5">
+			<task label="variables-rq-6">
 				<statement>
 					<p>
-						Which of the following best describes <em>why</em> descriptive variable names are
-						recommended?
+						You need a variable for the top speed of a car. Which name is the best choice?
 					</p>
 				</statement>
 				<choices randomize="yes">
 					<choice correct="yes">
-						<statement><p>They make code easier to read, understand, and debug.</p></statement>
-						<feedback><p>Correct! Names like <pf>tankRadius</pf> immediately convey meaning; names like <pf>r</pf> do not.</p></feedback>
+						<statement><p><pf>topSpeed</pf></p></statement>
+						<feedback><p>Correct. It follows the naming rules, and a reader can tell what it holds.</p></feedback>
 					</choice>
-					<choice correct="no">
-						<statement><p>They make MATLAB execute code faster.</p></statement>
-						<feedback><p>Variable name length has no effect on execution speed.</p></feedback>
+					<choice>
+						<statement><p><pf>ts</pf></p></statement>
+						<feedback><p>This is a valid name, but a reader has to guess what it means.</p></feedback>
 					</choice>
-					<choice correct="no">
-						<statement><p>They prevent accidental reassignment of variables.</p></statement>
-						<feedback><p>MATLAB does not restrict reassignment based on name style.</p></feedback>
+					<choice>
+						<statement><p><pf>top speed</pf></p></statement>
+						<feedback><p>A name cannot contain a space. Join the words, as in <pf>topSpeed</pf> or <pf>top_speed</pf>.</p></feedback>
 					</choice>
-					<choice correct="no">
-						<statement><p>They allow MATLAB to auto-generate documentation.</p></statement>
-						<feedback><p>MATLAB does not automatically generate documentation from variable names.</p></feedback>
+					<choice>
+						<statement><p><pf>top-speed</pf></p></statement>
+						<feedback><p>MATLAB reads the hyphen as a minus sign, so this means <pf>top</pf> minus <pf>speed</pf>. Use an underscore or a capital letter.</p></feedback>
 					</choice>
 				</choices>
 			</task>
 
 			<!-- Q6 MC -->
-			<task label="vars-rq-6">
+			<task label="variables-rq-7">
 				<statement>
 					<p>
 						Are <pf>Temperature</pf> and <pf>temperature</pf> the same variable in MATLAB?
@@ -611,41 +807,56 @@
 				</choices>
 			</task>
 
-			<!-- Q7 T/F -->
-			<task label="vars-rq-7">
-				<statement correct="yes">
+			<!-- Q7 MC -->
+			<task label="variables-rq-8">
+				<statement>
 					<p>
-						A variable created with a semicolon at the end of the line still appears in
-						the MATLAB workspace.
+						A student types these two lines:
+					</p>
+					<program language="matlab">
+						Radius = 4;
+						area = pi * radius^2
+					</program>
+					<p>
+						MATLAB answers <c>Unrecognized function or variable 'radius'.</c> What is wrong?
 					</p>
 				</statement>
-				<feedback>
-					<p>
-						True. The semicolon only suppresses Command Window output; the variable is
-						fully created and stored in the workspace.
-					</p>
-				</feedback>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>The value is stored in <pf>Radius</pf>, not in <pf>radius</pf>.</p></statement>
+						<feedback><p>Correct. Names are case-sensitive, so these are two different names. Use the same spelling in both lines.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The semicolon kept MATLAB from storing <pf>Radius</pf>.</p></statement>
+						<feedback><p>A semicolon only hides the output. <pf>Radius</pf> is in the workspace with the value 4.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The variable <pf>pi</pf> has no value yet.</p></statement>
+						<feedback><p><pf>pi</pf> is built in. The message names the word that causes the problem, and that word is <pf>radius</pf>.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The name <pf>radius</pf> breaks a naming rule.</p></statement>
+						<feedback><p><pf>radius</pf> is a valid name. The message says that nothing with that name exists.</p></feedback>
+					</choice>
+				</choices>
 			</task>
 
 			<!-- Q8 T/F -->
-			<task label="vars-rq-8">
+			<task label="variables-rq-9">
 				<statement correct="no">
 					<p>
-						In MATLAB, writing <pf>area = base * height</pf> creates a dynamic link so
-						that <pf>area</pf> updates automatically whenever <pf>base</pf> or
-						<pf>height</pf> changes.
+						The line <pf>n = n + 1</pf> always causes an error, because no number equals itself plus 1.
 					</p>
 				</statement>
 				<feedback>
 					<p>
-						False. MATLAB evaluates the right-hand side once at the time of the assignment
-						and stores the resulting number. No dynamic link is maintained.
+						False. In MATLAB, <pf>=</pf> means store. The line takes the value in <pf>n</pf>, adds 1, and stores the result back in <pf>n</pf>. It is an error only if <pf>n</pf> does not exist yet.
 					</p>
 				</feedback>
 			</task>
 
 			<!-- Q9 T/F -->
-			<task label="vars-rq-9">
+			<task label="variables-rq-10">
 				<statement correct="no">
 					<p>
 						A variable name in MATLAB can begin with an underscore.
@@ -660,48 +871,138 @@
 			</task>
 
 			<!-- Q10 Fill-in -->
-			<task label="vars-rq-10">
+			<task label="variables-rq-11">
 				<statement>
 					<p>
-						After running the three commands below, what value is stored in <pf>p</pf>?
-						Enter the number only.
+						What does each variable hold after these four lines run? Keep a list of both values, and update it after each line.
 					</p>
 					<program language="matlab">
-						<code>
-							p = 5;
-							q = p + 3;
-							p = 2;
-						</code>
+						x = 5;
+						y = x + 2;
+						x = y * 2;
+						y = y - 1;
 					</program>
-					<p><fillin mode="number" answer="2"/></p>
+					<p>
+						<ul>
+							<li><pf>x</pf> is <fillin mode="number" answer="14"/></li>
+							<li><pf>y</pf> is <fillin mode="number" answer="6"/></li>
+						</ul>
+					</p>
 				</statement>
 				<evaluation>
 					<evaluate>
-						<test><numcmp use-answer="yes"/></test>
-						<test><strcmp>.*</strcmp><feedback><p>Incorrect. The last assignment <pf>p = 2</pf> overwrites the earlier value.</p></feedback></test>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. When the third line runs, <pf>y</pf> holds 7, so <pf>x</pf> becomes 14.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="10"/>
+							<feedback><p>You doubled the old <pf>x</pf>. The third line doubles <pf>y</pf>, which holds 7.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="5"/>
+							<feedback><p>The third line stores a new value in <pf>x</pf>.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="12"/>
+							<feedback><p>You used the final value of <pf>y</pf>. When the third line runs, <pf>y</pf> still holds 7.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Find <pf>y</pf> after the second line, then double it.</p></feedback>
+						</test>
+					</evaluate>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The new <pf>x</pf> does not change <pf>y</pf>. The last line subtracts 1 from the 7 that <pf>y</pf> holds.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="7"/>
+							<feedback><p>That is <pf>y</pf> after the second line. The last line changes it.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="15"/>
+							<feedback><p>You computed <pf>x + 2</pf> again with the new <pf>x</pf>. MATLAB does not do that. <pf>y</pf> holds 7 until the last line.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="13"/>
+							<feedback><p>You subtracted 1 from <pf>x</pf>. The last line uses <pf>y</pf>.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p><pf>y</pf> is 5 + 2 after the second line. Only the last line changes it.</p></feedback>
+						</test>
 					</evaluate>
 				</evaluation>
 			</task>
 		</exercise>
 	</reading-questions>
 
-	<exercises xml:id="variables-coding-practice" label="variables-coding-practice">
-		<title>🧑🏻‍💻 Coding Practice</title>
+	<exercises xml:id="variables-sec-exercises" label="variables-sec-exercises">
+		<introduction>
+			<p>
+				Do these tasks in MATLAB, or in the code cells on this page. The cells run Octave, and they may show fewer digits than MATLAB. The expected results are the ones MATLAB shows.
+			</p>
+			<p>
+				Treat each cell as a fresh start. Type every variable that a cell needs in that same cell.
+			</p>
+		</introduction>
 
-		<exercise label="vars-practice">
+		<exercise label="variables-cp-total-bill" language="octave" indentation="hide">
+			<title>Total Bill</title>
+			<statement>
+				<p>
+					A restaurant bill is 40 dollars, and you add a tip of 20 percent. Put the blocks in order so that the last line displays <c>total = 48</c>. One block offers two versions of a line. Choose the one that works.
+				</p>
+			</statement>
+			<blocks>
+				<block><cline>bill = 40;</cline></block>
+				<block>
+					<choice correct="yes"><cline>tip = 0.20 * bill;</cline></choice>
+					<choice><cline>tip = 0.20 * total;</cline></choice>
+				</block>
+				<block><cline>total = bill + tip</cline></block>
+			</blocks>
+			<solution component="example-solution">
+				<program language="matlab">
+					bill = 40;
+					tip = 0.20 * bill;
+					total = bill + tip
+				</program>
+				<p>
+					A line can use only names that already have a value. The <pf>tip</pf> line needs <pf>bill</pf>, and the <pf>total</pf> line needs both. The other version of the <pf>tip</pf> line reads <pf>total</pf> before any line has stored it, so MATLAB would report an error.
+				</p>
+			</solution>
+		</exercise>
+
+		<exercise label="variables-cp-practice">
 			<title>Working With Variables</title>
-			
-			<task label="vars-practice-1">
+
+			<introduction>
+				<p>
+					In task (b), enter your predictions first. Then type the lines in this cell and run them to check. The other tasks have their own cells.
+				</p>
+				<sage language="octave">
+					<input>
+						%─── TYPE YOUR CODE HERE ───%
+
+						%───────────────────────────%
+					</input>
+				</sage>
+			</introduction>
+
+			<task label="variables-cp-assigning-and-displaying-variables">
 				<title>Assigning and Displaying Variables</title>
 				<statement>
 					<p>
 						In the code cell below, create three variables:
 						<ul>
-								<li><pf>x</pf> with value <pf>5</pf></li>
-								<li><pf>y</pf> with value <pf>-2.5</pf> (suppressed)</li>
-								<li><pf>z</pf> equal to <pf>x + y</pf> (displayed)</li>
+								<li><pf>x</pf> with value 5, with its output shown</li>
+								<li><pf>y</pf> with value <m>-2.5</m>, with its output hidden</li>
+								<li><pf>z</pf> equal to <pf>x + y</pf>, with its output shown</li>
 						</ul>
-						Verify that <pf>z</pf> displays as <pf>2.5</pf>.
+						MATLAB should show <c>x = 5</c> and <c>z = 2.5000</c>.
 					</p>
 					<sage language="octave">
 						<input>
@@ -722,94 +1023,199 @@ z = x + y
 				</solution>
 			</task>
 
-			<task label="vars-practice-2">
+			<task label="variables-cp-reassigning-a-variable">
 				<title>Reassigning a Variable</title>
 				<statement>
 					<p>
-						Run the following sequence and predict each displayed value before checking:
+						Enter the value of <pf>n</pf> after each of these lines runs.
+					</p>
+					<program language="matlab">
+						n = 10
+						n = n + 5
+						n = n * 2
+					</program>
+					<p>
+						<ul>
+							<li>First line: <fillin mode="number" answer="10"/></li>
+							<li>Second line: <fillin mode="number" answer="15"/></li>
+							<li>Third line: <fillin mode="number" answer="30"/></li>
+						</ul>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The first line stores 10.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>The first line stores the number on its right side.</p></feedback>
+						</test>
+					</evaluate>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. 10 + 5 is 15, and 15 replaces the 10.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="5"/>
+							<feedback><p>The line adds 5 to the value that <pf>n</pf> already has. It does not store 5.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="10"/>
+							<feedback><p>The right side is 10 + 5. The result replaces the old value of <pf>n</pf>.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Add 5 to the value that <pf>n</pf> has after the first line.</p></feedback>
+						</test>
+					</evaluate>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The third line doubles 15.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="20"/>
+							<feedback><p>You doubled the first value. When the third line runs, <pf>n</pf> holds 15.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Double the value that <pf>n</pf> has after the second line.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+				<solution component="example-solution">
+					<p>
+						The values are 10, 15, and 30. Each line reads the value that <pf>n</pf> has at that moment and replaces it with a new one.
+					</p>
+				</solution>
+			</task>
+
+			<task label="variables-cp-area-and-circumference-of-a-circle">
+				<title>Area and Circumference of a Circle</title>
+				<statement>
+					<p>
+						Write commands that do the following:
 						<ol>
-							<li>Assign <pf>n = 10</pf> (display it).</li>
-							<li>Assign <pf>n = n + 5</pf> (display it).</li>
-							<li>Assign <pf>n = n * 2</pf> (display it).</li>
+							<li>Create a variable <pf>radius</pf> with value 5. Hide the output.</li>
+							<li>Create a variable <pf>area</pf> equal to <m>\pi r^2</m>. Hide the output.</li>
+							<li>Create a variable <pf>circumference</pf> equal to <m>2\pi r</m>. Hide the output.</li>
+							<li>Show the values of <pf>area</pf> and <pf>circumference</pf>.</li>
 						</ol>
 					</p>
 					<sage language="octave">
 						<input>
 							%─── TYPE YOUR CODE HERE ───%
-							
+
 							%───────────────────────────%
 						</input>
 					</sage>
+					<p>
+						Expected: <c>area = 78.5398</c> and <c>circumference = 31.4159</c>
+					</p>
 				</statement>
 				<solution component="example-solution">
-						<program language="matlab">
-<code>
-n = 10
-n = n + 5
-n = n * 2
-</code>
-						</program>
-						<p>Expected output: <pf>10</pf>, then <pf>15</pf>, then <pf>30</pf>.</p>
+					<program language="matlab">
+						radius = 5;
+						area = pi * radius^2;
+						circumference = 2 * pi * radius;
+						area
+						circumference
+					</program>
 				</solution>
 			</task>
 
-			<task label="vars-practice-3">
-				<title>Descriptive Names and Workspace</title>
+			<task label="variables-cp-descriptive-names">
+				<title>Descriptive Names</title>
 				<statement>
 					<p>
-						A cylindrical water tank has a radius of <pf>1.2</pf> meters and a height of
-						<pf>3.5</pf> meters. Using descriptive variable names, compute its volume
-						<m>V = \pi r^2 h</m>. Use <pf>pi</pf> for <m>\pi</m>.
+						A taxi ride costs 4.50 dollars to start, plus 2.25 dollars for each mile. Choose descriptive names for the starting fee, the price per mile, and the number of miles. Then compute the cost of an 8 mile ride, store it in a variable, and display it.
 					</p>
 					<sage language="octave">
 						<input>
 							%─── TYPE YOUR CODE HERE ───%
-							
+
 							%───────────────────────────%
 						</input>
 					</sage>
+					<p>
+						Expected: a value of <c>22.5000</c>
+					</p>
 				</statement>
 				<solution component="example-solution">
-						<program language="matlab">
-<code>
-radius = 1.2;
-height = 3.5;
-volume = pi * radius^2 * height
-</code>
-						</program>
+					<program language="matlab">
+						startFee = 4.50;
+						pricePerMile = 2.25;
+						miles = 8;
+						rideCost = startFee + pricePerMile * miles
+					</program>
+					<p>
+						Your names can differ. Check that a reader could tell what each number means without seeing the problem.
+					</p>
 				</solution>
 			</task>
 
-			<task label="vars-practice-4">
-				<title>Swap Two Variables</title>
+			<task label="variables-cp-find-the-bug">
+				<title>Find the Bug</title>
 				<statement>
 					<p>
-						Given <pf>a = 3</pf> and <pf>b = 7</pf>, write code that swaps their values
-						so that afterwards <pf>a = 7</pf> and <pf>b = 3</pf>.
-						You will need a temporary variable.
+						A student has test scores of 80, 90, and 100 and wants the average. This code runs without an error, but the result cannot be right.
 					</p>
 					<sage language="octave">
 						<input>
-							%─── TYPE YOUR CODE HERE ───%
-							
-							%───────────────────────────%
+							score1 = 80;
+							score2 = 90;
+							score3 = 100;
+							averageScore = score1 + score2 + score3 / 3
 						</input>
 					</sage>
+					<p>
+						<ol>
+							<li>Before you run it, say between which two numbers the average must lie.</li>
+							<li>Run the code. How can you tell that the result is wrong?</li>
+							<li>Repair the last line. The result should be <c>averageScore = 90</c>.</li>
+						</ol>
+					</p>
 				</statement>
 				<solution component="example-solution">
-						<program language="matlab">
-<code>
-a = 3;
-b = 7;
-temp = a;
-a = b;
-b = temp;
-a
-b
-</code>
-						</program>
+					<program language="matlab">
+						averageScore = (score1 + score2 + score3) / 3
+					</program>
+					<p>
+						An average lies between the smallest and the largest score, so 203.33 is impossible. MATLAB divides before it adds, so only <pf>score3</pf> was divided by 3. The parentheses make the sum come first.
+					</p>
+					<p>
+						MATLAB reports an error only when it cannot run a command. Checking whether the answer makes sense is up to you.
+					</p>
 				</solution>
 			</task>
+		</exercise>
+
+		<exercise label="variables-cp-swap-two-variables" language="octave" indentation="hide">
+			<title>Swap Two Variables</title>
+			<statement>
+				<p>
+					You have <pf>a = 3</pf> and <pf>b = 7</pf> and want to swap the two values. The lines <pf>a = b;</pf> and <pf>b = a;</pf> leave both variables at 7, because the first one replaces the 3. Put the blocks in order so that <pf>a</pf> ends up as 7 and <pf>b</pf> as 3. One block is not needed.
+				</p>
+			</statement>
+			<blocks>
+				<block><cline>temp = a;</cline></block>
+				<block><cline>a = b;</cline></block>
+				<block><cline>b = temp;</cline></block>
+				<block correct="no"><cline>b = a;</cline></block>
+			</blocks>
+			<solution component="example-solution">
+				<program language="matlab">
+					temp = a;
+					a = b;
+					b = temp;
+				</program>
+				<p>
+					The variable <pf>temp</pf> keeps a copy of the 3 before <pf>a = b;</pf> replaces it.
+				</p>
+			</solution>
 		</exercise>
 
 	</exercises>

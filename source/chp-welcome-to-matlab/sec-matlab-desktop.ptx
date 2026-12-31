@@ -5,64 +5,57 @@
 		<title>Panels and Layout</title>
 
 		<p>
-			MATLAB is more than a calculator. It is a full computing environment designed to help you explore mathematics, write programs, and manage data. To use MATLAB effectively, you need to understand the main parts of the MATLAB Desktop and how each panel supports your workflow.
+			When you open MATLAB, its window is divided into panels, and each panel has one job. The figure labels the four that you will use in this book.
 		</p>
 
-		<assemblage xml:id="matlab-desktop-panels">
-			<title>MATLAB Desktop Panels</title>
-
-			<p>
-				When MATLAB opens, the screen is divided into panels. Although the layout can be customized, the following four components are essential:
-				<dl width="narrow">
-					<li>
-						<title>Files</title>
-						<p>
-							Shows the <term>current working directory</term>. Files you create or save are placed here by default.
-						</p>
-					</li>
-					<li xml:id="command-window">
-						<title>Command Window</title>
-						<p>
-							The <term>Command Window</term> is where you enter commands at the prompt <pf>&gt;&gt;</pf>. MATLAB evaluates each command when you press <kbd>Enter</kbd>.
-						</p>
-					</li>
-					<li>
-						<title>Workspace</title>
-						<p>
-							The <term>workspace</term> displays variables currently stored in memory, including their names, sizes, and values.
-						</p>
-					</li>
-					<li>
-						<title>Editor</title>
-						<p>
-							The <term>Editor</term> is used to write, edit, and save MATLAB scripts and functions.
-						</p>
-					</li>
-				</dl>
-			</p>
-
-			<p>
-				Key rules:
-				<ul marker="square">
-					<li>You type commands in the Command Window and see results there immediately.</li>
-					<li>Variables created in the Command Window appear automatically in the Workspace.</li>
-					<li>The Editor is used for writing longer programs that you save and run as files.</li>
-					<li>The layout can be customized by dragging, hiding, or docking panels.</li>
-				</ul>
-			</p>
-		</assemblage>
-
 		<figure>
-			<caption>Main components of the MATLAB Desktop.</caption>
+			<caption>The MATLAB Desktop with the Editor open. When you first start MATLAB, you see only the other three panels.</caption>
 			<image source="figures/matlab-desktop.png">
 				<shortdescription>The MATLAB Desktop: Files at the top left, Workspace below it, the Editor in the middle, and the Command Window on the right.</shortdescription>
 			</image>
 		</figure>
 
-		<exercise label="desktop-reading-ckpt-1">
+		<assemblage xml:id="matlab-desktop-box-panels">
+			<title>The Four Main Panels</title>
+
+			<p>
+				<dl width="narrow">
+					<li>
+						<title>Files</title>
+						<p>
+							Shows the files in the <term>current working directory</term>, the folder where MATLAB saves and looks for your work. Use it to find and open saved files.
+						</p>
+					</li>
+					<li xml:id="matlab-desktop-command-window">
+						<title>Command Window</title>
+						<p>
+							The <term>Command Window</term> is where you type commands at the prompt <pf>&gt;&gt;</pf>. MATLAB runs a command when you press <kbd>Enter</kbd> and shows the result below it. The command <pf>clc</pf> clears the text in this panel. You will use this panel for most of this chapter.
+						</p>
+					</li>
+					<li>
+						<title>Workspace</title>
+						<p>
+							A <term>variable</term> is a name for a stored value. The <term>workspace</term> is the set of variables that MATLAB holds in memory, and this panel lists them with their names, sizes, and values. If you type <pf>x = 5</pf> in the Command Window, the name <pf>x</pf> appears here with the value 5. The command <pf>clear</pf> removes the variables.
+						</p>
+					</li>
+					<li>
+						<title>Editor</title>
+						<p>
+							The <term>Editor</term> is where you write longer programs, called scripts and functions, and save them as files. It appears when you create or open a file.
+						</p>
+					</li>
+				</dl>
+			</p>
+		</assemblage>
+
+		<p>
+			You can hide a panel to make room for the others, or move it to another part of the window. <xref ref="matlab-desktop-cp-customize-layout" text="type-global"/> at the end of this section shows you how. Hiding a panel changes only the view. Your variables stay in memory, and your files stay on disk.
+		</p>
+
+		<exercise label="matlab-desktop-ckpt-panels">
 			<title>Desktop Panels</title>
 
-			<task label="desktop-reading-ckpt-1a">
+			<task label="matlab-desktop-ckpt-panels-a">
 				<statement>
 					<p>
 						Which MATLAB panel shows the variables currently stored in memory?
@@ -88,7 +81,7 @@
 				</choices>
 			</task>
 
-			<task label="desktop-reading-ckpt-1b">
+			<task label="matlab-desktop-ckpt-panels-b">
 				<statement correct="yes">
 					<p>
 						The Command Window is where you enter commands and see their output immediately.
@@ -96,12 +89,12 @@
 				</statement>
 				<feedback>
 					<p>
-						Correct. The Command Window is the interactive interface where you type commands at the <pf>&gt;&gt;</pf> prompt and MATLAB displays the results.
+						True. The Command Window is the interactive interface where you type commands at the <pf>&gt;&gt;</pf> prompt and MATLAB displays the results.
 					</p>
 				</feedback>
 			</task>
 
-			<task label="desktop-reading-ckpt-1c">
+			<task label="matlab-desktop-ckpt-panels-c">
 				<statement>
 					<p>
 						Which panel is used to write and save longer MATLAB programs?
@@ -129,78 +122,212 @@
 
 		</exercise>
 
-		<p>
-			When you first open MATLAB, you see a multi-panel layout. Here is a summary of what each panel is used for and when you will use it:
-		</p>
+		<paragraphs xml:id="matlab-desktop-clc-and-clear">
+			<title>Two Commands That Clear</title>
 
-		<tabular halign="left" top="minor" bottom="minor" left="minor" right="minor">
-			<col width="20%"/>
-			<col width="40%"/>
-			<col width="40%"/>
-			<row header="yes">
-				<cell><p>Panel</p></cell>
-				<cell><p>What it shows</p></cell>
-				<cell><p>When you use it</p></cell>
-			</row>
-			<row>
-				<cell><p>Files</p></cell>
-				<cell><p>Files in the current working directory</p></cell>
-				<cell><p>When opening, saving, or organizing scripts</p></cell>
-			</row>
-			<row>
-				<cell><p>Command Window</p></cell>
-				<cell><p>Interactive prompt <pf>&gt;&gt;</pf> and output</p></cell>
-				<cell><p>For quick calculations and running commands</p></cell>
-			</row>
-			<row>
-				<cell><p>Workspace</p></cell>
-				<cell><p>All variables currently in memory</p></cell>
-				<cell><p>To check what values are stored</p></cell>
-			</row>
-			<row>
-				<cell><p>Editor</p></cell>
-				<cell><p>Script and function files</p></cell>
-				<cell><p>When writing programs longer than one line</p></cell>
-			</row>
-		</tabular>
+			<p>
+				The Command Window is a record of what was printed. The workspace is what MATLAB remembers. Each has its own command:
+			</p>
 
-		<example xml:id="ex-desktop-customization">
-			<title>Customizing the Layout</title>
+			<tabular halign="left" top="minor" bottom="minor">
+				<col width="20%"/>
+				<col width="38%"/>
+				<col width="42%"/>
+				<row header="yes" bottom="minor">
+					<cell>Command</cell>
+					<cell><p>Command Window</p></cell>
+					<cell><p>Workspace</p></cell>
+				</row>
+				<row>
+					<cell><pf>clc</pf></cell>
+					<cell><p>all text disappears</p></cell>
+					<cell><p>no change</p></cell>
+				</row>
+				<row>
+					<cell><pf>clear</pf></cell>
+					<cell><p>the text stays</p></cell>
+					<cell><p>all variables are removed</p></cell>
+				</row>
+				<row>
+					<cell><pf>clear x</pf></cell>
+					<cell><p>the text stays</p></cell>
+					<cell><p>only <pf>x</pf> is removed</p></cell>
+				</row>
+			</tabular>
 
-			<statement>
+			<p>
+				If you use a variable after you remove it, MATLAB answers <c>Unrecognized function or variable 'x'.</c> None of these commands deletes a file.
+			</p>
+		</paragraphs>
+
+		<exercise xml:id="matlab-desktop-ckpt-which-panel" label="matlab-desktop-ckpt-which-panel">
+			<title>Which Panel Changes?</title>
+
+			<introduction>
 				<p>
-					The MATLAB Desktop is customizable. Panels can be shown, hidden, or rearranged to suit your workflow.
+					The model below has the same four panels. Follow its seven steps. The number of the current step also marks the place where you press or type. Before a command runs, predict what it will do. To <term>print</term> a result means to show it in the Command Window. In the file <c>triangle.m</c>, a semicolon at the end of a line hides the result of that line.
 				</p>
 
-				<figure>
-					<caption>Toggling panels on and off in the MATLAB Desktop.</caption>
-					<image source="figures/desktoplayout.gif">
-						<shortdescription>Animation: sidebar icons show and hide the Files and Workspace panels, and Workspace is moved to the right side and back.</shortdescription>
-					</image>
-				</figure>
+				<interactive xml:id="matlab-desktop-viz-panels" label="matlab-desktop-viz-panels" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/desktop.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="5:6" dark-mode-enabled="yes">
+					<shortdescription>A practice MATLAB desktop. Seven numbered steps run commands and a file, clear the screen, and remove the variables. After each step, the model shows which panels changed.</shortdescription>
+					<slate xml:id="matlab-desktop-viz-panels-slate" surface="div"/>
+					<script>
+						Desktop.mount('matlab-desktop-viz-panels-slate', {
+						  commands: ['x = 8', '2 + 3', 'clc', 'clear'],
+						  files: { 'triangle.m': 'base = 4;\nheight = 10;\narea = 0.5 * base * height' },
+						  steps: [
+						    { name: 'Run x = 8', say: 'Press `x = 8`. Then predict what it will change.', press: 'x = 8' },
+						    { name: 'Run 2 + 3', say: 'Press `2 + 3` and predict again.', press: '2 + 3' },
+						    { name: 'Run clc', say: 'Press `clc`. Which panel will change?', press: 'clc' },
+						    { name: 'Open a file', say: 'In the Files panel, press `triangle.m`.', open: 'triangle.m' },
+						    { name: 'Run the file', say: 'In the Editor, press Run triangle.m.', run: 'triangle.m' },
+						    { name: 'Type area', say: 'After `>>`, type `area` and press Enter.', type: 'area' },
+						    { name: 'Run clear', say: 'Press `clear`. Which panel will change now?', press: 'clear' }
+						  ],
+						  finish: 'Now answer the questions below. To see a step again, press Start over.'
+						});
+					</script>
+				</interactive>
+			</introduction>
 
-				<p>
-					To modify the layout:
-					<ul marker="square">
-						<li>Use the sidebars on the left, right, and bottom to show or hide panels.</li>
-						<li>Drag a panel's title bar to reposition it.</li>
-						<li>Use the <q>Open more panels</q> button to access additional tools.</li>
-					</ul>
-				</p>
+			<task label="matlab-desktop-ckpt-which-panel-a">
+				<statement>
+					<p>
+						In step 2, the command <pf>2 + 3</pf> did not give its result a name. Under what name does the Workspace list the 5?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p><pf>ans</pf></p></statement>
+						<feedback><p>Correct. MATLAB stores a result without a name in <pf>ans</pf>, short for <q>answer</q>.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>x</pf></p></statement>
+						<feedback><p>The Workspace listed <pf>x</pf> with the 8 from step 1, and step 2 did not change it.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>2 + 3</pf></p></statement>
+						<feedback><p>The Workspace lists names, not calculations. The 5 needs a name.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It is not listed.</p></statement>
+						<feedback><p>Step 2 added a row that holds 5. Press <q>Start over</q> and look at the Workspace after step 2.</p></feedback>
+					</choice>
+				</choices>
+			</task>
 
-				<p>
-					For this chapter, the Command Window is the most important panel. You will use it to enter commands interactively.
-				</p>
-			</statement>
-		</example>
+			<task label="matlab-desktop-ckpt-which-panel-b">
+				<statement>
+					<p>
+						In step 4, you opened <c>triangle.m</c>. Which panel changed?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>Editor</p></statement>
+						<feedback><p>Correct. The Editor shows the commands in the file. None of them has run yet.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Workspace</p></statement>
+						<feedback><p>Opening a file does not run it, so no variable is stored.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Command Window</p></statement>
+						<feedback><p>Opening a file does not run it, so nothing is printed.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>All four panels</p></statement>
+						<feedback><p>Opening a file only shows its text. Press <q>Start over</q> and look for the word <q>changed</q> after step 4.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="matlab-desktop-ckpt-which-panel-c">
+				<statement>
+					<p>
+						In step 5, the file stored three variables but printed only <pf>area</pf>. Why?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>The first two lines end with a semicolon.</p></statement>
+						<feedback><p>Correct. A semicolon hides the result of its line. The variable is still stored.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>MATLAB prints only the last line of a file.</p></statement>
+						<feedback><p>MATLAB prints the result of every line that has no semicolon at its end. Compare the three lines in the Editor.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The first two lines did not run.</p></statement>
+						<feedback><p>After step 5, the Workspace listed <pf>base</pf> and <pf>height</pf>, so both lines ran.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The Command Window has room for one result only.</p></statement>
+						<feedback><p>The Command Window can show many results, and you can scroll in it. Compare the three lines in the Editor.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="matlab-desktop-ckpt-which-panel-d">
+				<statement>
+					<p>
+						In step 6, you typed <pf>area</pf>. What did that change?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>Only the Command Window</p></statement>
+						<feedback><p>Correct. Typing the name of a variable prints its value. It does not store anything.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Only the Workspace</p></statement>
+						<feedback><p>The value of <pf>area</pf> was printed, and the Workspace listed the same variables as before.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The Command Window and the Workspace</p></statement>
+						<feedback><p>The value was printed. Nothing was stored, because <pf>area</pf> already had that value.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Neither of them</p></statement>
+						<feedback><p>The Command Window printed the value of <pf>area</pf>. Its last lines still show it.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="matlab-desktop-ckpt-which-panel-e">
+				<statement>
+					<p>
+						You stored 8 in <pf>x</pf> in step 1. After step 7, you type <pf>x</pf> and press <kbd>Enter</kbd>. What happens? Decide first, then try it in the model.
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>MATLAB shows an error message.</p></statement>
+						<feedback><p>Correct. The variable <pf>x</pf> stayed when you ran <pf>clc</pf> in step 3, but <pf>clear</pf> removed it in step 7.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>MATLAB prints 8.</p></statement>
+						<feedback><p>That was true until step 7. Look at the Workspace now. It is empty.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>MATLAB prints 0.</p></statement>
+						<feedback><p><pf>clear</pf> does not set a variable to 0. It removes the variable, name and value.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Nothing happens.</p></statement>
+						<feedback><p>MATLAB prints something after this command. Try it in the model and read the message.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+		</exercise>
 	</subsection>
 
 	<reading-questions xml:id="matlab-desktop-reading-quiz" label="matlab-desktop-reading-quiz">
 		<title>📖 Reading Quiz</title>
-		<exercise label="matlab-desktop-quiz-questions">
+		<exercise label="matlab-desktop-rq">
 			<title>MATLAB Desktop Basics</title>
 
-			<task label="rq-matlab-desktop-1">
+			<task label="matlab-desktop-rq-1">
 				<statement>
 					<p>
 						What prompt symbol appears in the Command Window, indicating MATLAB is ready for input?
@@ -226,7 +353,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-matlab-desktop-2">
+			<task label="matlab-desktop-rq-2">
 				<statement correct="yes">
 					<p>
 						Variables created in the Command Window appear automatically in the Workspace panel.
@@ -234,12 +361,12 @@
 				</statement>
 				<feedback>
 					<p>
-						Correct. Any variable you define, whether in the Command Window or by running a script, is tracked in the Workspace.
+						True. Any variable you define, whether in the Command Window or by running a script, is tracked in the Workspace.
 					</p>
 				</feedback>
 			</task>
 
-			<task label="rq-matlab-desktop-3">
+			<task label="matlab-desktop-rq-3">
 				<statement>
 					<p>
 						Which panel shows the files and folders in your current working directory?
@@ -248,7 +375,7 @@
 				<choices randomize="yes">
 					<choice correct="yes">
 						<statement><p>Files</p></statement>
-						<feedback><p>Correct. The Files panel (also called the Current Folder panel) shows the contents of the active working directory.</p></feedback>
+						<feedback><p>Correct. The Files panel shows the contents of the current working directory. Older versions of MATLAB call it the Current Folder panel.</p></feedback>
 					</choice>
 					<choice>
 						<statement><p>Workspace</p></statement>
@@ -265,85 +392,59 @@
 				</choices>
 			</task>
 
-			<task label="rq-matlab-desktop-4">
-				<statement correct="no">
-					<p>
-						The MATLAB Desktop layout cannot be changed; all panels are fixed in place.
-					</p>
-				</statement>
-				<feedback>
-					<p>
-						Incorrect. The MATLAB Desktop is fully customizable. Panels can be shown, hidden, moved, and docked to suit your workflow.
-					</p>
-				</feedback>
-			</task>
-
-			<task label="rq-matlab-desktop-5">
+			<task label="matlab-desktop-rq-4">
 				<statement>
 					<p>
-						A student types <pf>x = 5</pf> in the Command Window and presses <kbd>Enter</kbd>. In which panel will the variable <pf>x</pf> immediately appear?
+						A student types <pf>x = 7</pf> in the Command Window and presses <kbd>Enter</kbd>. Where can the student see the value of <pf>x</pf>?
 					</p>
 				</statement>
 				<choices randomize="yes">
 					<choice correct="yes">
-						<statement><p>Workspace</p></statement>
-						<feedback><p>Correct. After executing any assignment, the variable appears in the Workspace where you can see its name, size, and value.</p></feedback>
+						<statement><p>In the Command Window and in the Workspace panel.</p></statement>
+						<feedback><p>Correct. The Command Window prints the result, and the Workspace panel lists <pf>x</pf> with its value.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>Editor</p></statement>
-						<feedback><p>The Editor shows program code, not live variable values. Variable tracking happens in the Workspace.</p></feedback>
+						<statement><p>Only in the Command Window.</p></statement>
+						<feedback><p>It does appear there, but the Workspace panel also lists every variable in memory.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>Files</p></statement>
-						<feedback><p>The Files panel shows files on disk. In-memory variables appear in the Workspace.</p></feedback>
+						<statement><p>In the Files panel.</p></statement>
+						<feedback><p>The Files panel shows what is saved on disk. The variable <pf>x</pf> is in memory.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>Command History</p></statement>
-						<feedback><p>The Command History records past commands, not variable values. Variables appear in the Workspace.</p></feedback>
+						<statement><p>Nowhere, until the student saves a file.</p></statement>
+						<feedback><p>Saving is for programs written in the Editor. A command runs as soon as you press <kbd>Enter</kbd>.</p></feedback>
 					</choice>
 				</choices>
 			</task>
 
-			<task label="rq-matlab-desktop-6">
+			<task label="matlab-desktop-rq-5">
 				<statement>
 					<p>
-						What is the primary purpose of the Editor panel?
+						You close MATLAB and open it again the next day. Which of these is still there?
 					</p>
 				</statement>
 				<choices randomize="yes">
 					<choice correct="yes">
-						<statement><p>To write, edit, and save MATLAB scripts and functions.</p></statement>
-						<feedback><p>Correct. The Editor is designed for authoring program files, not for one-off interactive commands.</p></feedback>
+						<statement><p>A file you saved from the Editor.</p></statement>
+						<feedback><p>Correct. The file is on disk, so it is still there.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>To display variables and their values.</p></statement>
-						<feedback><p>That is the role of the Workspace panel, not the Editor.</p></feedback>
+						<statement><p>The variables listed in the Workspace panel.</p></statement>
+						<feedback><p>Variables are in memory, and memory is emptied when MATLAB closes.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>To browse files in the current directory.</p></statement>
-						<feedback><p>That is the role of the Files panel. The Editor is for writing code.</p></feedback>
+						<statement><p>The results printed in the Command Window.</p></statement>
+						<feedback><p>A new session starts with an empty Command Window. The results were never saved to a file.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>To enter quick one-line calculations.</p></statement>
-						<feedback><p>Quick calculations are done in the Command Window. The Editor is for longer programs saved as files.</p></feedback>
+						<statement><p>Nothing. MATLAB starts empty each time.</p></statement>
+						<feedback><p>Memory starts empty, but files on disk stay, and that includes a program you saved.</p></feedback>
 					</choice>
 				</choices>
 			</task>
 
-			<task label="rq-matlab-desktop-7">
-				<statement correct="no">
-					<p>
-						The Workspace panel is only visible when you are running a script.
-					</p>
-				</statement>
-				<feedback>
-					<p>
-						Incorrect. The Workspace is visible at all times by default. It updates whenever you create or modify variables, whether from the Command Window or from a running script.
-					</p>
-				</feedback>
-			</task>
-
-			<task label="rq-matlab-desktop-8">
+			<task label="matlab-desktop-rq-6">
 				<statement>
 					<p>
 						What do you press to execute a command you have typed in the Command Window?
@@ -369,7 +470,7 @@
 				</choices>
 			</task>
 
-			<task label="rq-matlab-desktop-9">
+			<task label="matlab-desktop-rq-7">
 				<statement correct="yes">
 					<p>
 						The Files panel and the Workspace panel serve different purposes: Files shows what is on disk, while Workspace shows what is in memory.
@@ -377,48 +478,70 @@
 				</statement>
 				<feedback>
 					<p>
-						Correct. The Files panel browses saved files on your computer, while the Workspace tracks variables currently loaded into MATLAB's memory.
+						True. The Files panel browses saved files on your computer, while the Workspace tracks variables currently loaded into MATLAB's memory.
 					</p>
 				</feedback>
 			</task>
 
-			<task label="rq-matlab-desktop-10">
+			<task label="matlab-desktop-rq-8">
 				<statement>
 					<p>
-						A student wants to hide the Workspace panel to get more screen space. How can they do this?
+						You hide the Workspace panel to get more screen space. What happens to your variables?
 					</p>
 				</statement>
 				<choices randomize="yes">
 					<choice correct="yes">
-						<statement><p>Drag or close the panel using the desktop customization tools.</p></statement>
-						<feedback><p>Correct. The MATLAB Desktop allows panels to be hidden, moved, or docked using the sidebar controls and drag-and-drop.</p></feedback>
+						<statement><p>They stay in memory, and you can still use them.</p></statement>
+						<feedback><p>Correct. The panel is only a view of the workspace. Click its icon in the sidebar to show it again.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>Type <pf>hide workspace</pf> in the Command Window.</p></statement>
-						<feedback><p>There is no such command. Panel visibility is controlled through the desktop interface.</p></feedback>
+						<statement><p>They are deleted.</p></statement>
+						<feedback><p>Hiding a panel changes only the layout. The variables are still in memory.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>Restart MATLAB without the Workspace loaded.</p></statement>
-						<feedback><p>Restarting does not change the panel layout. Use the desktop customization tools instead.</p></feedback>
+						<statement><p>They move to the Files panel.</p></statement>
+						<feedback><p>The Files panel shows what is on disk. Variables are in memory.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p>The Workspace cannot be hidden.</p></statement>
-						<feedback><p>Any panel in MATLAB can be hidden or rearranged using the desktop layout tools.</p></feedback>
+						<statement><p>They are saved to a file.</p></statement>
+						<feedback><p>MATLAB does not save variables unless you ask it to.</p></feedback>
 					</choice>
 				</choices>
 			</task>
 
-			<task label="desktop-activity-match-panels">
+			<task label="matlab-desktop-rq-9">
+				<statement>
+					<p>
+						What is the difference between <pf>clear</pf> and <pf>clc</pf>?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p><pf>clear</pf> removes variables from the workspace; <pf>clc</pf> clears the Command Window display.</p></statement>
+						<feedback><p>Correct. These are two different cleanup operations. <pf>clear</pf> affects memory; <pf>clc</pf> affects the screen.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>clc</pf> removes variables from the workspace; <pf>clear</pf> clears the Command Window display.</p></statement>
+						<feedback><p>These are reversed. <pf>clear</pf> removes variables; <pf>clc</pf> clears the display.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Both commands do the same thing: they remove all variables from memory.</p></statement>
+						<feedback><p>They are not the same. <pf>clear</pf> removes variables; <pf>clc</pf> only clears the visual display.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Both commands clear the Command Window display without affecting variables.</p></statement>
+						<feedback><p>Only <pf>clc</pf> clears the display. <pf>clear</pf> removes variables from memory.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="matlab-desktop-rq-10">
 				<title>Match the Panel to Its Purpose</title>
 
 				<statement>
 					<p>
-						Drag each scenario to the MATLAB Desktop panel it describes.
+						Drag each scenario to the MATLAB Desktop panel you would use. A panel may match more than one scenario.
 					</p>
-					<sidebyside widths="52% 48%">
-						<p><m>\color{RoyalBlue}\small\text{Scenario}\ ⤵︎ </m></p>
-						<p><m>\color{BurntOrange}\small\text{MATLAB Desktop Panel}\ ⤵︎</m></p>
-					</sidebyside>
 				</statement>
 
 				<cardsort>
@@ -434,13 +557,14 @@
 					</match>
 
 					<match>
-						<premise>You want to quickly see the value of <pf>sqrt(1404)</pf>.</premise>
+						<premise>You want to read the error message that your last command caused.</premise>
 						<premise>You type <pf>2 + 3</pf> and immediately see <c>ans = 5</c> appear below.</premise>
 						<response>Command Window</response>
 					</match>
 
 					<match>
-						<response>Current Folder</response>
+						<premise>You want to find a script that you saved yesterday.</premise>
+						<response>Files</response>
 					</match>
 
 				</cardsort>
@@ -450,67 +574,121 @@
 		</exercise>
 	</reading-questions>
 
-	<exercises xml:id="matlab-desktop-coding-practice" label="matlab-desktop-coding-practice">
-		<title>🧑🏻‍💻 Coding Practice</title>
+	<exercises xml:id="matlab-desktop-sec-exercises" label="matlab-desktop-sec-exercises">
 
-		<exercise label="desktop-ex-explore-panels">
+		<exercise xml:id="matlab-desktop-cp-customize-layout" label="matlab-desktop-cp-customize-layout">
+			<title>Customize and Restore the Layout</title>
+
+			<introduction>
+				<p>
+					The narrow strips of icons along the edges of the MATLAB window are the sidebars. Watch the video, then try the steps below it in MATLAB on your computer.
+				</p>
+
+				<figure>
+					<caption>Changing the layout (48 seconds). The sidebar icons hide and show the Files and Workspace panels, the Workspace panel moves to the right side and back, and the <q>Open more panels</q> button opens the Debugger.</caption>
+					<video label="matlab-desktop-video-layout" source="figures/desktoplayout.mp4" preview="figures/desktoplayout-start.png" width="100%" aspect="952:474"/>
+				</figure>
+			</introduction>
+
+			<task label="matlab-desktop-cp-customize-layout-a">
+				<title>Hide the Workspace panel</title>
+				<statement>
+					<p>
+						Hide the Workspace panel by clicking its icon in the sidebar. Files and Workspace start as a pair, with one box around their two icons, so the Files panel may close with it. Click the icon again to show them. <em>When done, click <q>Check Me</q> and go to the next tab.</em>
+					</p>
+				</statement>
+				<areas/>
+			</task>
+
+			<task label="matlab-desktop-cp-customize-layout-b">
+				<title>Move the Command Window</title>
+				<statement>
+					<p>
+						Drag the Command Window by its title bar to a different position.
+					</p>
+				</statement>
+				<areas/>
+			</task>
+
+			<task label="matlab-desktop-cp-customize-layout-c">
+				<title>Open More Panels</title>
+				<statement>
+					<p>
+						Click the <q>Open more panels</q> button, the three dots in a sidebar, and look at the other tools you can add.
+					</p>
+				</statement>
+				<areas/>
+			</task>
+
+			<task label="matlab-desktop-cp-customize-layout-d">
+				<title>Restore Layout</title>
+				<statement>
+					<p>
+						Restore the default layout. On the <q>Home</q> tab, open the <q>Layout</q> menu and select <q>Two Column (Default)</q>.
+					</p>
+				</statement>
+				<areas/>
+				<!-- private-solution: matlab-desktop-coding-exercises.4 -->
+			</task>
+		</exercise>
+
+		<exercise label="matlab-desktop-cp-explore-panels">
 			<title>MATLAB Desktop Activities</title>
 
 			<introduction>
 				<p>
-					These exercises guide you through interacting with each major panel of the MATLAB Desktop.
+					Do these tasks in MATLAB on your computer.
 				</p>
 			</introduction>
 
-			<task label="desktop-ex-explore-panels-a">
+			<task label="matlab-desktop-cp-explore-panels-a">
 				<statement>
 					<p>
-						Open MATLAB and identify the four main panels: Files, Command Window, Workspace, and Editor. In the Command Window, type the following and press <kbd>Enter</kbd>:
-					</p>
-					<program language="matlab">
-						x = 10
-					</program>
-					<p>
-						Verify that <pf>x</pf> appears in the Workspace panel with value <c>10</c>.
+						In the Command Window, type <pf>width = 6</pf> and press <kbd>Enter</kbd>. Then type <pf>2 + 3</pf> and press <kbd>Enter</kbd>. Look at the Workspace panel. Under what name is each result listed?
 					</p>
 				</statement>
 				<solution component="example-solution">
 					<p>
-						After typing <pf>x = 10</pf> and pressing <kbd>Enter</kbd>, the Command Window shows <c>x = 10</c> and the Workspace panel updates to list <pf>x</pf> with value <c>10</c>.
+						The value 6 is listed under <pf>width</pf>. The value 5 is listed under <pf>ans</pf>, the name MATLAB uses when you do not give one.
 					</p>
 				</solution>
 			</task>
 
-			<task label="desktop-ex-explore-panels-b">
+			<task label="matlab-desktop-cp-explore-panels-b">
 				<statement>
 					<p>
-						In the Command Window, type <pf>clear</pf> and press <kbd>Enter</kbd>. What happens to the Workspace panel?
+						Hide the Workspace panel. In the Command Window, type <pf>depth = 4</pf> and press <kbd>Enter</kbd>. Now show the Workspace panel again. Is <pf>depth</pf> listed?
 					</p>
 				</statement>
 				<solution component="example-solution">
 					<p>
-						The Workspace panel becomes empty. The <pf>clear</pf> command removes all variables from memory.
+						Yes. The panel only shows what is in memory. MATLAB stored <pf>depth</pf> while the panel was hidden.
 					</p>
 				</solution>
 			</task>
 
-			<task label="desktop-ex-explore-panels-c">
+			<task label="matlab-desktop-cp-explore-panels-c">
 				<statement>
 					<p>
-						Open the Editor panel (go to <q>Home</q> tab, click <q>New Script</q>). Type the following in the Editor, save it as <c>myFirstScript.m</c>, and run it:
-					</p>
-					<program language="matlab">
-						a = 3;
-						b = 4;
-						c = sqrt(a^2 + b^2)
-					</program>
-					<p>
-						Confirm that <pf>c</pf> appears in the Workspace with the correct value and that the output is shown in the Command Window.
+						Find the Files panel. It lists what is inside one folder. The bar above the panels shows where that folder is on your computer. The last name in the bar is the name of the folder. Write it down. If you saved a file now, where would MATLAB put it?
 					</p>
 				</statement>
 				<solution component="example-solution">
 					<p>
-						Running the script produces <c>c = 5</c> in the Command Window and adds <pf>a</pf>, <pf>b</pf>, and <pf>c</pf> to the Workspace. This illustrates how the Editor and Command Window work together.
+						In the folder whose name you wrote down. It is the current working directory, and the Files panel lists its contents.
+					</p>
+				</solution>
+			</task>
+
+			<task label="matlab-desktop-cp-explore-panels-d">
+				<statement>
+					<p>
+						Type <pf>clear depth</pf> and press <kbd>Enter</kbd>. Then type <pf>depth</pf> and press <kbd>Enter</kbd>. Read the message. Which variables are still in the Workspace? Now type <pf>clc</pf>. Are they still there?
+					</p>
+				</statement>
+				<solution component="example-solution">
+					<p>
+						MATLAB answers <c>Unrecognized function or variable 'depth'.</c> No variable has that name now. The others, <pf>ans</pf> and <pf>width</pf>, are still there. They are also there after <pf>clc</pf>, because it clears only the text.
 					</p>
 				</solution>
 			</task>

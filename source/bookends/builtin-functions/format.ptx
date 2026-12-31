@@ -1,0 +1,111 @@
+<section xml:id="sec-format" label="sec-format">
+  <title>The format command</title>
+
+  <subsection xml:id="subsec-format">
+    <title>Using <pf>format</pf></title>
+
+    <p>
+      MATLAB stores about 16 digits of every number and usually shows 4 decimal places. The <pf>format</pf> command changes how many digits you see:
+    </p>
+
+    <assemblage xml:id="format-box-syntax">
+      <title><pf>format</pf> Syntax</title>
+      <p>
+        <ul marker="square">
+          <li><pf>format long</pf> shows about 15 decimal places.</li>
+          <li><pf>format short</pf> goes back to 4.</li>
+        </ul>
+      </p>
+      <p>
+        The setting stays on until you change it or close MATLAB. It never changes the stored number.
+      </p>
+    </assemblage>
+
+    <p>
+      Choose a number, and switch between the two formats.
+    </p>
+
+    <interactive xml:id="format-viz-short-and-long" label="format-viz-short-and-long" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/display.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="4:3" dark-mode-enabled="yes">
+      <shortdescription>Switch between format short and format long, and compare the stored number with the displayed one.</shortdescription>
+      <slate xml:id="format-viz-short-and-long-slate" surface="div"/>
+      <script>
+        Display.mount('format-viz-short-and-long-slate', {
+          numbers: ['pi', '2/3', '1234.5678', '0.00012', '12', '3.00001']
+        });
+      </script>
+    </interactive>
+
+    <p>
+      Which of the numbers looks the same in both formats? Why?
+    </p>
+
+    <example xml:id="format-ex-pi">
+      <title>Two Views of <pf>pi</pf></title>
+      <statement>
+        <p>
+          Run this cell and compare the two results:
+        </p>
+        <sage language="octave">
+          <input>
+            format long
+            pi
+
+            format short
+            pi
+          </input>
+        </sage>
+        <p>
+          <pf>format long</pf> shows <c>ans = 3.141592653589793</c>, and <pf>format short</pf> shows <c>ans = 3.1416</c>. The stored value of <pf>pi</pf> is the same both times. End with <pf>format short</pf>, or MATLAB keeps showing the long numbers.
+        </p>
+      </statement>
+    </example>
+  </subsection>
+
+  <reading-questions xml:id="format-reading-quiz" label="format-reading-quiz">
+    <title>Check Your Understanding</title>
+
+    <exercise label="format-rq">
+
+      <task label="format-rq-1">
+        <statement correct="yes">
+          <p>
+            The <pf>format</pf> command changes how numbers are displayed but does not change how they are stored internally.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            True. <pf>format</pf> is only a display setting. MATLAB stores about 16 digits either way.
+          </p>
+        </feedback>
+      </task>
+
+      <task label="format-rq-2">
+        <statement>
+          <p>
+            You typed <pf>format long</pf> an hour ago, and now MATLAB shows <c>0.333333333333333</c> for <pf>1/3</pf>. How do you go back to 4 decimal places?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p>Type <pf>format short</pf>.</p></statement>
+            <feedback><p>Correct. The setting stays on until you change it.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>Type <pf>clc</pf>.</p></statement>
+            <feedback><p><pf>clc</pf> clears the text on the screen. The next result is still shown in <pf>format long</pf>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>Type <pf>clear</pf>.</p></statement>
+            <feedback><p><pf>clear</pf> removes your variables. It does not change how numbers are shown.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>Round every number with <pf>round</pf>.</p></statement>
+            <feedback><p><pf>round</pf> changes the number itself. You only want to change what the screen shows.</p></feedback>
+          </choice>
+        </choices>
+      </task>
+    </exercise>
+
+  </reading-questions>
+
+</section>

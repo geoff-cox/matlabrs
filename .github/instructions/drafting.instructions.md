@@ -43,9 +43,10 @@ Each `<section>` follows this subsection order:
 |-------|-----------|-----------------|
 | 1 | 🧱 Structure | `subsec-TOPIC-structure` |
 | 2 | 👀 Examples | `subsec-TOPIC-examples` |
-| 3 | 🧑🏻‍💻 Practice Activities | `subsec-TOPIC-practice-activities` |
-| 4 | 📖 Reading Questions | `TOPIC-reading-questions` |
-| 5 | 💻 Coding Exercises | `TOPIC-coding-exercises` |
+| 3 | 📖 Reading Quiz | `TOPIC-reading-quiz` |
+| 4 | Section exercises, with no title | `TOPIC-sec-exercises` |
+
+The 💻 Coding Exercises are in the chapter's own file, `exercises-<slug>.ptx`, after the Key Takeaways (`<slug>-chp-exercises`).
 
 ### Structure subsection
 - Opens with an `<assemblage>` box: syntax template, key rules as `<ul marker="square">`, and terminology marked with `<term>`.
@@ -57,7 +58,8 @@ Each `<section>` follows this subsection order:
 - Show side-by-side code with `<sidebyside widths="48% 48%">` and `<stack>` children.
 - For accumulation/trace examples, show both the loop version and the expanded written-out version.
 
-### Practice Activities subsection
+### Section exercises
+- Wrap in `<exercises>`, not `<subsection>`, and give it no `<title>`.
 - **Solution visibility**: `component="example-solution"` (visible by default).
 - **Scaffolding progression**: Trace/Expand → Convert/Rewrite → Write from scratch → Parsons problems → Multi-step activities → Function-writing.
 - Use `<sage language="octave">` cells with `%─── TYPE YOUR CODE HERE ───%` markers.
@@ -71,7 +73,7 @@ Each `<section>` follows this subsection order:
 - Distractors must target plausible student misconceptions.
 - Cover: syntax recall, when-to-use decisions, tracing/output prediction, bug identification.
 
-### Coding Exercises
+### Coding Exercises (end of the chapter)
 - Wrap in `<exercises>`, not `<subsection>`.
 - **Solution visibility**: `<solution component="exercise-solution">` (hidden from students; shown in the `web-solns` build). Never a bare `<solution>`: students can see it.
 - **This repository is public, so a hidden solution is never committed.** In the source, `<!-- private-solution: KEY -->` marks where each one goes: leave those comments in place. Do not write a new exercise solution into a file you commit, and do not put it in a commit message, a pull request description, a review comment or an issue either: everything on GitHub here is public. In a private chat with the author, give the solution there; anywhere else, say only that the exercise still needs one. The author files solutions privately with `scripts/private_store.py`. Run `python3 scripts/private_store.py guard` before committing: it must say that nothing private is in the source.
