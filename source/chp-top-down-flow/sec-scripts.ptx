@@ -39,30 +39,20 @@
 
 		<paragraphs xml:id="scripts-first-script">
 			<title>Write, Save, and Run</title>
-
 			<p>
-				Do these steps in MATLAB:
-				<ol>
-					<li>
-						<p>On the <q>Home</q> tab, click <q>New Script</q>. An empty file opens in the Editor.</p>
-					</li>
-					<li>
-						<p>Type the five commands from the top of this page. Nothing runs while you type.</p>
-					</li>
-					<li>
-						<p>On the <q>Editor</q> tab, click <q>Save</q>, and name the file <c>fuelCost.m</c>. The file appears in the Files panel, which shows the files in the current working directory. MATLAB also calls this directory the current folder.</p>
-					</li>
-					<li>
-						<p>Click <q>Run</q>. The values of <pf>gallons</pf> and <pf>cost</pf> appear in the Command Window. If MATLAB says that the file is not in the current folder, click <q>Change Folder</q>.</p>
-					</li>
-					<li>
-						<p>Change 270 to 540 in the first line, and click <q>Run</q> again. Now <pf>gallons</pf> is 18 and <pf>cost</pf> is 58.5000.</p>
-					</li>
-				</ol>
+				To write a script, click <q>New Script</q> on the <q>Home</q> tab. An empty file opens in the Editor. Nothing runs while you type there.
 			</p>
-
+			<p>
+				To save it, click <q>Save</q> on the <q>Editor</q> tab, and give the file a name that ends in <c>.m</c>, such as <c>fuelCost.m</c>. The file appears in the Files panel, which shows the files in the current working directory. MATLAB also calls this directory the current folder.
+			</p>
+			<p>
+				To run it, click <q>Run</q>. The results appear in the Command Window. If MATLAB says that the file is not in the current folder, click <q>Change Folder</q>.
+			</p>
 			<p>
 				You can also run a script from the Command Window. Type its name without the <c>.m</c>, as in <pf>fuelCost</pf>, and press <kbd>Enter</kbd>. MATLAB then runs the version of the file that is saved on your computer, so click <q>Save</q> first. The <q>Run</q> button does both. It saves the file and then runs it.
+			</p>
+			<p>
+				<xref ref="scripts-cp-first-script" text="type-global"/> at the end of this section takes you through these steps in MATLAB.
 			</p>
 		</paragraphs>
 
@@ -205,49 +195,8 @@
 
 		<paragraphs xml:id="scripts-leftovers">
 			<title>Leftovers From an Earlier Run</title>
-
 			<p>
 				A script does not start with an empty Workspace. It can use variables that an earlier run left there, and then a mistake can stay hidden.
-			</p>
-
-			<p>
-				The practice window below holds a script named <c>party.m</c>. Run it once. Then press the two buttons at the top, <q>Rename packs on line 1</q> first. Each button changes the file and asks what the next run will do.
-			</p>
-
-			<interactive xml:id="scripts-viz-run-a-script" label="scripts-viz-run-a-script" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/desktop.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
-				<shortdescription>A script that you can change and run, with a Command Window and a Workspace panel.</shortdescription>
-				<slate xml:id="scripts-viz-run-a-script-slate" surface="div"/>
-				<script>
-					Desktop.mount('scripts-viz-run-a-script-slate', {
-					  files: { 'party.m': 'packs = 6;\nperPack = 8;\nrolls = packs * perPack' },
-					  edit: 'party.m',
-					  edits: [
-					    { label: 'Rename packs on line 1', needs: { packs: 6 },
-					      code: 'boxes = 10;\nperPack = 8;\nrolls = packs * perPack',
-					      question: 'Line 1 now stores 10 in `boxes`. Line 3 has not changed. What will the file do?',
-					      answers: ['Show `rolls = 80`', 'Show `rolls = 48`', 'Stop with an error'], right: 1,
-					      because: ['Line 3 still reads `packs`. The 10 went into `boxes`.',
-					        'Right. `packs` is left from the first run, and MATLAB does not warn you.',
-					        'That is what an empty Workspace would give. The first run left `packs` behind, so line 3 finds the old 6.'],
-					      expect: 'rolls =\n    48\n' },
-					    { label: 'Put clear at the top',
-					      code: 'clear\nboxes = 10;\nperPack = 8;\nrolls = packs * perPack',
-					      question: 'Now line 1 is `clear`. What will the file do?',
-					      answers: ['Show `rolls = 48`', 'Stop with an error'], right: 1,
-					      because: ['`clear` removes `packs` before line 4 reads it.',
-					        'Right. Every run now starts with an empty Workspace, so the mistake shows at once.'],
-					      expect: 'Unrecognized function or variable \'packs\'.\n\nError in party (line 4)\nrolls = packs * perPack\n' }
-					  ],
-					  goals: [{ text: 'Repair the last line so that a run shows `rolls = 80` and uses nothing from an earlier run.', vars: { rolls: 80 } }]
-					});
-				</script>
-			</interactive>
-
-			<p>
-				<ol>
-					<li>After the first change, the file shows 48 and no error. Where did the old value come from?</li>
-					<li>Repair the last line of the file and run it. Why do you not have to press <q>Restart MATLAB</q> first?</li>
-				</ol>
 			</p>
 		</paragraphs>
 
@@ -275,6 +224,101 @@
 				Both belong at the top. If <pf>clear</pf> stands further down, it removes values that the script has just stored.
 			</p>
 		</paragraphs>
+
+		<exercise label="scripts-ckpt-leftovers">
+			<title>A Mistake That Stays Hidden</title>
+
+			<introduction>
+				<p>
+					Follow the steps with the script <pf>party.m</pf>. In two of them, you say what the next run will do before it runs. Then answer the questions below the window.
+				</p>
+				<interactive xml:id="scripts-viz-run-a-script" label="scripts-viz-run-a-script" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/desktop.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+					<shortdescription>A script that you can change and run, with a Command Window and a Workspace panel.</shortdescription>
+					<slate xml:id="scripts-viz-run-a-script-slate" surface="div"/>
+					<script>
+						Desktop.mount('scripts-viz-run-a-script-slate', {
+						  files: { 'party.m': 'packs = 6;\nperPack = 8;\nrolls = packs * perPack' },
+						  edit: 'party.m',
+						  edits: [
+						    { label: 'Rename packs on line 1', needs: { packs: 6 },
+						      code: 'boxes = 10;\nperPack = 8;\nrolls = packs * perPack',
+						      question: 'Line 1 now stores 10 in `boxes`. Line 3 has not changed. What will the file do?',
+						      answers: ['Show `rolls = 80`', 'Show `rolls = 48`', 'Stop with an error'], right: 1,
+						      because: ['Line 3 still reads `packs`. The 10 went into `boxes`.',
+						        'Right. `packs` is left from the first run, and MATLAB does not warn you.',
+						        'That is what an empty Workspace would give. The first run left `packs` behind, so line 3 finds the old 6.'],
+						      expect: 'rolls =\n    48\n' },
+						    { label: 'Put clear at the top',
+						      code: 'clear\nboxes = 10;\nperPack = 8;\nrolls = packs * perPack',
+						      question: 'Now line 1 is `clear`. What will the file do?',
+						      answers: ['Show `rolls = 48`', 'Stop with an error'], right: 1,
+						      because: ['`clear` removes `packs` before line 4 reads it.',
+						        'Right. Every run now starts with an empty Workspace, so the mistake shows at once.'],
+						      expect: 'Unrecognized function or variable \'packs\'.\n\nError in party (line 4)\nrolls = packs * perPack\n' }
+						  ],
+						steps: [
+						    { name: 'Run it', say: 'Press Run. Line 3 shows `rolls`.', run: 'party.m' },
+						    { name: 'Rename packs', say: 'Press the button `Rename packs on line 1` and answer the question. The file then runs.', change: 'Rename packs on line 1' },
+						    { name: 'Add clear', say: 'Now press `Put clear at the top` and answer again.', change: 'Put clear at the top' },
+						    { name: 'Repair it', say: 'Change the last line so that a run shows `rolls = 80`. Type in the file, and press Run.', fix: { rolls: 80 } }
+						  ]
+						});
+					</script>
+				</interactive>
+			</introduction>
+
+			<task label="scripts-ckpt-leftovers-a">
+				<statement>
+					<p>
+						In step 2, the file showed 48 and no error. Where did the 6 in 6 * 8 come from?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>From the first run, which left <pf>packs</pf> in the Workspace</p></statement>
+						<feedback><p>Correct. No line of the new file stores a value in <pf>packs</pf>. Only the Workspace still has one.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>From line 1 of the file</p></statement>
+						<feedback><p>Line 1 now stores 10 in <pf>boxes</pf>. The 6 is no longer in the file.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>From the older version of the file on the disk</p></statement>
+						<feedback><p><q>Run</q> saves the file first, so MATLAB runs the new version. Look at the Workspace instead.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>MATLAB uses 6 for any name it does not know</p></statement>
+						<feedback><p>MATLAB does not guess. For a name without a value, it stops with an error, as you saw in step 3.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="scripts-ckpt-leftovers-b">
+				<statement>
+					<p>
+						In step 4, you did not have to restart MATLAB before the run. Why not?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>Line 1, <pf>clear</pf>, already removes every old variable</p></statement>
+						<feedback><p>Correct. The script empties the Workspace itself, each time it runs.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The error in step 3 removed the old variables</p></statement>
+						<feedback><p>An error stops the script. It removes nothing. The variables that were stored before it stay.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><q>Run</q> empties the Workspace</p></statement>
+						<feedback><p>It does not. That is why <pf>packs</pf> was still there in step 2.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>Old variables never matter</p></statement>
+						<feedback><p>They matter as soon as a line reads one of them, as line 3 did in step 2.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+		</exercise>
 	</subsection>
 
 	<subsection xml:id="subsec-scripts-fprintf">
@@ -378,52 +422,6 @@
 			The command only prints. It stores nothing, and it does not round the value of <pf>cost</pf> in the Workspace. A semicolon at the end of the command does not hide the text, so you can leave it off.
 		</p>
 
-		<paragraphs xml:id="scripts-fprintf-predict">
-			<title>Predict What It Prints</title>
-
-			<p>
-				For each example below, type exactly what the command prints, and say where the next prompt will stand. The result shows which value went into which placeholder. In the last three examples, the values do not fit the placeholders. Guess what MATLAB does, and then check.
-			</p>
-
-			<interactive xml:id="scripts-viz-fprintf" label="scripts-viz-fprintf" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/printer.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
-				<shortdescription>Predict the text that an fprintf command prints, then see it piece by piece.</shortdescription>
-				<slate xml:id="scripts-viz-fprintf-slate" surface="div"/>
-				<script>
-					Printer.mount('scripts-viz-fprintf-slate', {
-					  examples: [
-					    { title: 'Two values', command: "fprintf('Row %i, seat %i\\n', 7, 12)",
-					      traps: { 'Row 12, seat 7': 'The first value goes into the first placeholder.' },
-					      expect: 'Row 7, seat 12\n' },
-					    { title: 'Digits', command: "fprintf('Height: %.2f m\\n', 1.7)",
-					      traps: { 'Height: 1.7 m': 'The `.2` asks for two digits after the point, even when the last one is 0.' },
-					      expect: 'Height: 1.70 m\n' },
-					    { title: 'No \\n', command: "fprintf('Cats: %i', 3)",
-					      expect: 'Cats: 3' },
-					    { title: 'Wrong kind', command: "fprintf('Weight: %i kg\\n', 4.5)",
-					      ask: { question: 'What does it print?', answers: ['`Weight: 4 kg`', '`Weight: 4.5 kg`', '`Weight: 4.500000e+00 kg`'], right: 2,
-					        because: ['MATLAB does not drop the .5.', 'MATLAB does not print it that way.', 'Right.'] },
-					      after: '`%i` is for whole numbers. For any other number, MATLAB switches to scientific notation. The code cells in this book print 4.5 here.',
-					      expect: 'Weight: 4.500000e+00 kg\n' },
-					    { title: 'One value short', command: "fprintf('%i min %i s\\n', 5)",
-					      after: 'It never reaches the `\\n`.',
-					      expect: '5 min ' },
-					    { title: 'Extra values', command: "fprintf('Lap: %i s\\n', 58, 61, 57)",
-					      traps: { 'Lap: 58 s': 'There are two more values. MATLAB uses them too.' },
-					      expect: 'Lap: 58 s\nLap: 61 s\nLap: 57 s\n' }
-					  ],
-					  goals: ['percent', 'lines']
-					});
-				</script>
-			</interactive>
-
-			<p>
-				<ol>
-					<li>In <em>Wrong kind</em>, change one character so that the command prints <c>Weight: 4.5 kg</c>.</li>
-					<li>In <em>One value short</em>, why does the next prompt not start on a new line?</li>
-				</ol>
-			</p>
-		</paragraphs>
-
 		<paragraphs xml:id="scripts-fprintf-problems">
 			<title>When the Output Looks Wrong</title>
 
@@ -463,6 +461,108 @@
 				</tabular>
 			</table>
 		</paragraphs>
+
+		<exercise label="scripts-ckpt-predict">
+			<title>Predict What It Prints</title>
+
+			<introduction>
+				<p>
+					For each example, type exactly what the command prints, and say where the next prompt will stand. The result shows which value went into which placeholder. In the last three examples, the values do not fit the placeholders. The table above says what MATLAB does then.
+				</p>
+				<interactive xml:id="scripts-viz-fprintf" label="scripts-viz-fprintf" platform="javascript" source="interactives/mini-matlab.js interactives/machine.js interactives/viz.js interactives/printer.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+					<shortdescription>Predict the text that an fprintf command prints, then see it piece by piece.</shortdescription>
+					<slate xml:id="scripts-viz-fprintf-slate" surface="div"/>
+					<script>
+						Printer.mount('scripts-viz-fprintf-slate', {
+						  examples: [
+						    { title: 'Two values', command: "fprintf('Row %i, seat %i\\n', 7, 12)",
+						      traps: { 'Row 12, seat 7': 'The first value goes into the first placeholder.' },
+						      expect: 'Row 7, seat 12\n' },
+						    { title: 'Digits', command: "fprintf('Height: %.2f m\\n', 1.7)",
+						      traps: { 'Height: 1.7 m': 'The `.2` asks for two digits after the point, even when the last one is 0.' },
+						      expect: 'Height: 1.70 m\n' },
+						    { title: 'No \\n', command: "fprintf('Cats: %i', 3)",
+						      expect: 'Cats: 3' },
+						    { title: 'Wrong kind', command: "fprintf('Weight: %i kg\\n', 4.5)",
+						      ask: { question: 'What does it print?', answers: ['`Weight: 4 kg`', '`Weight: 4.5 kg`', '`Weight: 4.500000e+00 kg`'], right: 2,
+						        because: ['MATLAB does not drop the .5.', 'MATLAB does not print it that way.', 'Right.'] },
+						      after: '`%i` is for whole numbers. For any other number, MATLAB switches to scientific notation. The code cells in this book print 4.5 here.',
+						      expect: 'Weight: 4.500000e+00 kg\n' },
+						    { title: 'One value short', command: "fprintf('%i min %i s\\n', 5)",
+						      after: 'It never reaches the `\\n`.',
+						      expect: '5 min ' },
+						    { title: 'Extra values', command: "fprintf('Lap: %i s\\n', 58, 61, 57)",
+						      traps: { 'Lap: 58 s': 'There are two more values. MATLAB uses them too.' },
+						      expect: 'Lap: 58 s\nLap: 61 s\nLap: 57 s\n' }
+						  ],
+						  goals: ['percent', 'lines']
+						});
+					</script>
+				</interactive>
+			</introduction>
+
+			<task label="scripts-ckpt-predict-a">
+				<statement>
+					<p>
+						In <em>Wrong kind</em>, change one character so that the command prints <c>Weight: 4.5 kg</c>. Which placeholder do you need?</p><p><pf>fprintf('Weight: </pf><fillin mode="string" answer="%g" width="5"/><pf> kg\n', 4.5)</pf>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<strcmp use-answer="yes"/>
+							<feedback><p>Correct. <pf>%g</pf> prints any number, without extra zeros.</p></feedback>
+						</test>
+						<test>
+							<strcmp>%f</strcmp>
+							<feedback><p>Close. Without a number of digits, <pf>%f</pf> prints six decimals: <c>Weight: 4.500000 kg</c>.</p></feedback>
+						</test>
+						<test>
+							<strcmp>%i</strcmp>
+							<feedback><p>That is the one in the command now. It is for whole numbers.</p></feedback>
+						</test>
+						<test>
+							<strcmp>%\.1f</strcmp>
+							<feedback><p>That prints <c>Weight: 4.5 kg</c> too, but it changes more than one character. Which letter can take the place of the <pf>i</pf>?</p></feedback>
+						</test>
+						<test>
+							<strcmp>g</strcmp>
+							<feedback><p>A placeholder starts with <pf>%</pf>.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Look at the table of placeholders. You need one for a number that may have decimals.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+
+			<task label="scripts-ckpt-predict-b">
+				<statement>
+					<p>
+						In <em>One value short</em>, the command is <pf>fprintf('%i min %i s\n', 5)</pf>. Why does the next prompt not start on a new line?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>MATLAB stops at the second <pf>%i</pf>, so it never reaches the <pf>\n</pf></p></statement>
+						<feedback><p>Correct. There is no value for the second placeholder, and everything after it is left out.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The command has no semicolon</p></statement>
+						<feedback><p>A semicolon has nothing to do with it. Only <pf>\n</pf> starts a new line.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>A <pf>\n</pf> at the end of the text does nothing</p></statement>
+						<feedback><p>It starts a new line, if MATLAB gets that far. Compare the example <em>Two values</em>.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>An error stopped the command</p></statement>
+						<feedback><p>There is no error message. MATLAB printed <c>5 min </c> and was done.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+		</exercise>
 
 		<example xml:id="scripts-ex-several-results">
 			<title>Several Results in One Line</title>
@@ -538,21 +638,8 @@
 			</statement>
 		</example>
 
-		<paragraphs xml:id="scripts-fprintf-try">
-			<title>Try It</title>
-
-			<p>
-				Change this script so that it prints <c>Gas for 270 miles: 29 dollars</c>. The value of <pf>cost</pf> stays 29.25.
-			</p>
-
-			<sage language="octave">
-				<input>
-					miles = 270;
-					cost = 29.25;
-					fprintf('%i miles cost $%.2f.\n', miles, cost)
-				</input>
-			</sage>
-
+		<paragraphs xml:id="scripts-disp">
+			<title>Printing With disp</title>
 			<p>
 				To see one value or one text without a placeholder, use <pf>disp</pf>. The command <pf>disp('Done')</pf> prints <c>Done</c> and starts a new line by itself.
 			</p>
@@ -738,11 +825,6 @@
 					<choice><statement><p><pf>% depth = 1.8;</pf></p></statement><feedback><p>The <pf>%</pf> at the start of the line switches the command off. MATLAB stores nothing.</p></feedback></choice>
 				</choices>
 			</task>
-
-			<task label="scripts-rq-11">
-				<statement correct="yes"><p>A script is saved in a file whose name ends in <c>.m</c>.</p></statement>
-				<feedback><p>True. MATLAB recognizes its code files by the <c>.m</c>.</p></feedback>
-			</task>
 		</exercise>
 	</reading-questions>
 
@@ -756,6 +838,85 @@
 				Treat each cell as a fresh start, and type every variable that a cell needs in that same cell. Leave <pf>clc</pf> out of a cell. It does not work there.
 			</p>
 		</introduction>
+
+		<exercise xml:id="scripts-cp-first-script" label="scripts-cp-first-script">
+			<title>Write, Save, and Run a Script</title>
+
+			<introduction>
+				<p>
+					Do these steps in MATLAB on your computer.
+				</p>
+			</introduction>
+
+			<task label="scripts-cp-first-script-a">
+				<title>Type the Commands</title>
+				<statement>
+					<p>
+						On the <q>Home</q> tab, click <q>New Script</q>. Type the five commands from the top of this section into the empty file. Nothing runs while you type. <em>When done, click <q>Check Me</q> and go to the next tab.</em>
+					</p>
+				</statement>
+				<areas/>
+			</task>
+
+			<task label="scripts-cp-first-script-b">
+				<title>Save the File</title>
+				<statement>
+					<p>
+						On the <q>Editor</q> tab, click <q>Save</q>, and name the file <c>fuelCost.m</c>. Find the file in the Files panel.
+					</p>
+				</statement>
+				<areas/>
+			</task>
+
+			<task label="scripts-cp-first-script-c">
+				<title>Run It</title>
+				<statement>
+					<p>
+						Click <q>Run</q>. The values of <pf>gallons</pf> and <pf>cost</pf> appear in the Command Window. If MATLAB says that the file is not in the current folder, click <q>Change Folder</q>.
+					</p>
+				</statement>
+				<areas/>
+			</task>
+
+			<task label="scripts-cp-first-script-d">
+				<title>Change One Number</title>
+				<statement>
+					<p>
+						Change 270 to 540 in the first line, and click <q>Run</q> again. What is <pf>cost</pf> now? <fillin mode="number" answer="58.5" width="8"/>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. You changed one number, and MATLAB ran all five commands again.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="29.25"/>
+							<feedback><p>That is the cost for 270 miles. Change the number in the first line of the file, and click <q>Run</q> again.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="18"/>
+							<feedback><p>That is <pf>gallons</pf>. The cost is in the last line.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>The script should start with <pf>miles = 540;</pf>. The other four lines stay as they are.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+
+			<task label="scripts-cp-first-script-e">
+				<title>Run It by Name</title>
+				<statement>
+					<p>
+						Click in the Command Window, type <pf>fuelCost</pf>, and press <kbd>Enter</kbd>. The same script runs. Now type <pf>miles</pf> and press <kbd>Enter</kbd>. The script has ended, and its variables are still there.
+					</p>
+				</statement>
+				<areas/>
+			</task>
+		</exercise>
 
 		<exercise label="scripts-cp-paint-for-a-wall" language="octave" indentation="hide">
 			<title>Paint for a Wall</title>
@@ -974,6 +1135,33 @@
 					<p>
 						The commands print <c>7.250000</c>, <c>7.25</c>, <c>7.250</c>, and <c>7</c>.
 					</p>
+				</solution>
+			</task>
+
+			<task label="scripts-cp-gas-line">
+				<title>A New Text for the Same Values</title>
+				<statement>
+					<p>
+						Change this script so that it prints <c>Gas for 270 miles: 29 dollars</c>. The value of <pf>cost</pf> stays 29.25.
+					</p>
+					<sage language="octave">
+						<input>
+							miles = 270;
+							cost = 29.25;
+							fprintf('%i miles cost $%.2f.\n', miles, cost)
+						</input>
+					</sage>
+				</statement>
+				<response/>
+				<solution component="example-solution">
+					<p>
+						The <pf>%.0f</pf> asks for no digits after the point, so <pf>cost</pf> prints as 29.
+					</p>
+					<program language="matlab">
+						miles = 270;
+						cost = 29.25;
+						fprintf('Gas for %i miles: %.0f dollars\n', miles, cost)
+					</program>
 				</solution>
 			</task>
 

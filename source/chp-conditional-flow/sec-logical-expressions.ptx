@@ -1,2125 +1,1569 @@
 <section xml:id="sec-logical-expressions" label="sec-logical-expressions">
 	<title>Logical Expressions</title>
 
-	<subsection xml:id="subsec-logical-values">
-		<title>Logical Values</title>
+	<subsection xml:id="subsec-relational-operators">
+		<title>Comparing Two Numbers</title>
+
 		<p>
-			Before MATLAB can make a decision, it needs a way to represent the answer to a yes-or-no question. Those answers are called <term>logical values</term>: <pf>true</pf> and <pf>false</pf>. They are the foundation of every conditional statement you will write.
+			Your phone has 35 percent of its battery left. It switches to a power-saving mode at 20 percent or less. Has it come to that? You can ask MATLAB:
+		</p>
+
+		<sidebyside widths="58% 38%">
+			<stack>
+				<p>Commands ⤵︎</p>
+				<program language="matlab">
+					battery = 35;
+					battery &lt;= 20
+				</program>
+			</stack>
+			<stack>
+				<p>Output ⤵︎</p>
+				<pre>
+				ans =
+				  logical
+				   0
+				</pre>
+			</stack>
+		</sidebyside>
+
+		<p>
+			The answer is 0, and 0 means no. If you store 12 in <pf>battery</pf> and ask again, the answer is 1, and 1 means yes. The word <c>logical</c> says that this 0 or 1 is the answer to a question and not an amount. The code cells on this page run Octave, which leaves the word out.
 		</p>
 
 		<p>
-			So far, we've written code that runs step by step in a straight line. Real programs
-			need to react to data or user input, choosing different actions when conditions change.
+			An expression that asks a yes-or-no question is called a <term>logical expression</term>, or a <term>condition</term>. Its value is <term>true</term>, shown as 1, or <term>false</term>, shown as 0. The simplest questions compare two numbers with a <term>relational operator</term>.
 		</p>
 
-		<p>
-			MATLAB has two logical values:
-			<pf>true</pf> and <pf>false</pf>. When displayed, they often appear as <pf>logical 1</pf> and <pf>logical 0</pf>.
-			Although they behave similarly to the numeric values <pf>1</pf> and <pf>0</pf>, they are different data types.
-			Just as numbers can be stored in variables, logical values can be stored in variables as well.
-		</p>
-
-		<assemblage xml:id="logical-expressions-box-logical-values">
-			<title>Logical Values in MATLAB</title>
-
+		<assemblage xml:id="logical-expressions-box-relational">
+			<title>Relational Operators</title>
+			<tabular halign="left" top="minor" bottom="minor">
+				<col width="20%"/>
+				<col width="30%"/>
+				<col width="50%"/>
+				<row header="yes" bottom="minor">
+					<cell>Operator</cell>
+					<cell>Example</cell>
+					<cell>Question</cell>
+				</row>
+				<row bottom="minor">
+					<cell><p><pf>==</pf></p></cell>
+					<cell><p><pf>x == y</pf></p></cell>
+					<cell><p>Is <pf>x</pf> equal to <pf>y</pf>?</p></cell>
+				</row>
+				<row bottom="minor">
+					<cell><p><pf>~=</pf></p></cell>
+					<cell><p><pf>x ~= y</pf></p></cell>
+					<cell><p>Is <pf>x</pf> not equal to <pf>y</pf>?</p></cell>
+				</row>
+				<row bottom="minor">
+					<cell><p><pf>&lt;</pf></p></cell>
+					<cell><p><pf>x &lt; y</pf></p></cell>
+					<cell><p>Is <pf>x</pf> less than <pf>y</pf>?</p></cell>
+				</row>
+				<row bottom="minor">
+					<cell><p><pf>&lt;=</pf></p></cell>
+					<cell><p><pf>x &lt;= y</pf></p></cell>
+					<cell><p>Is <pf>x</pf> less than or equal to <pf>y</pf>? At most <pf>y</pf>?</p></cell>
+				</row>
+				<row bottom="minor">
+					<cell><p><pf>&gt;</pf></p></cell>
+					<cell><p><pf>x &gt; y</pf></p></cell>
+					<cell><p>Is <pf>x</pf> greater than <pf>y</pf>?</p></cell>
+				</row>
+				<row>
+					<cell><p><pf>&gt;=</pf></p></cell>
+					<cell><p><pf>x &gt;= y</pf></p></cell>
+					<cell><p>Is <pf>x</pf> greater than or equal to <pf>y</pf>? At least <pf>y</pf>?</p></cell>
+				</row>
+			</tabular>
 			<p>
-				MATLAB has two <term>logical values</term>: <pf>true</pf> and <pf>false</pf>. When displayed, they often appear as <pf>logical 1</pf> and <pf>logical 0</pf>.
-				Although they behave similarly to the numeric values <pf>1</pf> and <pf>0</pf>, they have a different data type: <pf>logical</pf> instead of <pf>double</pf>.
+				In an operator with two symbols, the equal sign comes last. MATLAB does not know <pf>=&lt;</pf> or <pf>=&gt;</pf>.
 			</p>
-
-			<program language="matlab">
-				a = true;    % logical value: true
-				b = false;   % logical value: false
-			</program>
-
-			<p>
-				Key rules:
-				<ul>
-					<li>Logical values are of type <pf>logical</pf>, not <pf>double</pf>.</li>
-					<li><pf>true</pf> and <pf>1</pf> display the same but are different data types.</li>
-					<li><pf>false</pf> and <pf>0</pf> display the same but are different data types.</li>
-					<li>Use <pf>whos</pf> to inspect variable class and memory usage.</li>
-				</ul>
-			</p>
-
 		</assemblage>
 
-		<p>
-			Just as numbers can be stored in variables, logical values can be stored in variables as well. The code below stores both numeric and logical values so you can compare them:
-		</p>
+		<paragraphs xml:id="logical-expressions-assign-or-compare">
+			<title>One Equal Sign or Two</title>
+			<p>
+				One equal sign stores a value. Two equal signs ask a question.
+			</p>
+			<program language="matlab">
+				level = 7;     % store 7 in level
+				level == 7     % is the value in level equal to 7?
+			</program>
+			<p>
+				A comparison never changes a variable. After <pf>level == 9</pf>, the value in <pf>level</pf> is still 7.
+			</p>
+		</paragraphs>
 
-		<program language="matlab">
-			a = 1;
-			b = true;
-			c = 0;
-			d = false;
+		<paragraphs xml:id="logical-expressions-calculate-first">
+			<title>Calculations in a Comparison</title>
+			<p>
+				You can compare the results of calculations. MATLAB calculates both sides first and then compares them:
+			</p>
+			<sidebyside widths="58% 38%">
+				<stack>
+					<p>Commands ⤵︎</p>
+					<program language="matlab">
+						seats = 48;
+						tickets = 45;
+						tickets + 4 &gt; seats
+					</program>
+				</stack>
+				<stack>
+					<p>Output ⤵︎</p>
+					<pre>
+					ans =
+					  logical
+					   1
+					</pre>
+				</stack>
+			</sidebyside>
+			<p>
+				The sum is 49, and 49 is greater than 48. Four more people do not fit.
+			</p>
+		</paragraphs>
 
-			fprintf("a = %g,  b = %g,  c = %g,  d = %g\n", a, b, c, d)
-		</program>
-
-		<p>
-			Running the above code, <pf>fprintf</pf> produces the following output:
-		</p>
-
-		<pre>
-			a = 1,  b = 1,  c = 0,  d = 0
-		</pre>
-
-		<p>
-			Even though <pf>a</pf> and <pf>b</pf> (and <pf>c</pf> and <pf>d</pf>) look the same, MATLAB treats them differently.
-			You can get more information using the <pf>whos</pf> command. Here is the output you should see:
-		</p>
-
-		<pre>
-			Name        Size            Bytes  Class      Attributes
-			a           1x1                 8  double
-			b           1x1                 1  logical
-			c           1x1                 8  double
-			d           1x1                 1  logical
-		</pre>
-
-		<p>
-			This shows us two differences: 
-			<dl width="wide">
-				<li><title>Class (data type)</title>
-					<p><pf>a</pf> is a <pf>double</pf>, while <pf>b</pf> is a <pf>logical</pf>.</p>
-				</li>
-				<li><title>Bytes (memory usage)</title>
-					<p><pf>a</pf> uses 8 bytes, while <pf>b</pf> uses 1 byte.</p>
-				</li>
-			</dl>
-			The <pf>double</pf> data type is meant to store numeric quantities, while the <pf>logical</pf> data type stores yes/no answers to questions.
-		</p>
-
-		<exercise xml:id="logical-expressions-ckpt-logical-values" label="logical-expressions-ckpt-logical-values">
-			<title>🤔💭 Conceptual Questions</title>
-
-			<task label="logical-expressions-ckpt-logical-values-a">
-				<statement correct="no">
-					<p>
-						In MATLAB, <pf>true</pf> and <pf>1</pf> are the same data type.
-					</p>
-				</statement>
-				<feedback>
-					<p>
-						False. While <pf>true</pf> displays as <pf>1</pf>, it is of type <pf>logical</pf>, not <pf>double</pf>. They have different data types even though they display the same way.
-					</p>
-				</feedback>
-			</task>
-
-			<task label="logical-expressions-ckpt-logical-values-b">
-				<title>Understanding Logical Values</title>
-
-				<statement>
-					<p>
-						Why is <pf>true</pf> (logical) different from <pf>1</pf> (double) in MATLAB, 
-						even though they display similarly?
-					</p>
-				</statement>
-				<choices randomize="yes">
-					<choice correct="yes">
-						<statement>
-							<p><pf>true</pf> represents a logical value, while <pf>1</pf> is numeric</p>
-						</statement>
-						<feedback>
-							<p>Correct! Logical values are designed to represent yes/no answers to questions, 
-							while numeric values represent measurements or counts.</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement>
-							<p>They are the same and can be used interchangeably</p>
-						</statement>
-						<feedback>
-							<p>Incorrect. While they behave similarly in many contexts, they are different 
-							data types with different purposes.</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement>
-							<p>Logical values are faster than numeric values</p>
-						</statement>
-						<feedback>
-							<p>Incorrect. While logical values do use less memory, the key difference is 
-							their purpose: answering yes/no questions versus storing numeric data.</p>
-						</feedback>
-					</choice>
-				</choices>
-			</task>
-			
-			<task label="logical-expressions-ckpt-logical-values-c">
-				<statement>
-					<p>
-						Which of the following correctly describes the difference between <pf>true</pf> (logical) and <pf>1</pf> (double)?
-					</p>
-				</statement>
-				<choices randomize="yes">
-					<choice correct="yes">
-						<statement>
-							<p><pf>true</pf> represents a yes/no answer; <pf>1</pf> represents a numeric quantity.</p>
-						</statement>
-						<feedback>
-							<p>Correct! Logical values are designed for yes/no answers, while numeric values represent measurements or counts.</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement>
-							<p>They are identical and can be used interchangeably in all contexts.</p>
-						</statement>
-						<feedback>
-							<p>Incorrect. While they often behave similarly, they are different data types with different purposes.</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement>
-							<p><pf>true</pf> uses more memory than <pf>1</pf>.</p>
-						</statement>
-						<feedback>
-							<p>Incorrect. A <pf>logical</pf> value uses 1 byte; a <pf>double</pf> uses 8 bytes. Logical values use <em>less</em> memory.</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement>
-							<p>MATLAB displays <pf>true</pf> as <pf>true</pf> and <pf>1</pf> as <pf>1</pf>.</p>
-						</statement>
-						<feedback>
-							<p>Incorrect. Both <pf>true</pf> and <pf>1</pf> are displayed as <pf>1</pf> when used with <pf>fprintf</pf>.</p>
-						</feedback>
-					</choice>
-				</choices>
-			</task>
-
-			<task label="logical-expressions-ckpt-logical-values-d">
-				<statement>
-					<p>
-						Which MATLAB command displays the class (data type) and memory size of all variables in the workspace?
-					</p>
-				</statement>
-				<choices randomize="yes">
-					<choice correct="yes">
-						<statement><p><pf>whos</pf></p></statement>
-						<feedback><p>Correct! <pf>whos</pf> lists every variable with its size, byte count, and class.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>disp</pf></p></statement>
-						<feedback><p><pf>disp</pf> prints the value of a variable but does not show its type or memory usage.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>class</pf></p></statement>
-						<feedback><p><pf>class</pf> returns the data type of a single variable but does not list the whole workspace.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>size</pf></p></statement>
-						<feedback><p><pf>size</pf> returns the dimensions of an array, not the data type.</p></feedback>
-					</choice>
-				</choices>
-			</task>
-		</exercise>
-
-		<example xml:id="logical-expressions-ex-logical-values-store">
-			<title>Storing and Displaying Logical Values</title>
-
+		<example xml:id="logical-expressions-ex-divides">
+			<title>Is It a Whole Number of Boxes?</title>
 			<statement>
 				<p>
-					The following example shows how logical values are stored and how they differ from numeric values when inspected with <pf>whos</pf>:
+					A box holds 12 eggs. Do 150 eggs fill whole boxes, with none left over? The function <pf>mod</pf> gives the number left over, so compare it with 0:
 				</p>
-
-				<program language="matlab">
-					isRaining = true;
-					temperature = 22;
-
-					whos isRaining temperature
-				</program>
-
+				<sidebyside widths="58% 38%">
+					<stack>
+						<p>Commands ⤵︎</p>
+						<program language="matlab">
+							eggs = 150;
+							mod(eggs, 12) == 0
+						</program>
+					</stack>
+					<stack>
+						<p>Output ⤵︎</p>
+						<pre>
+						ans =
+						  logical
+						   0
+						</pre>
+					</stack>
+				</sidebyside>
 				<p>
-					Expected output:
-				</p>
-
-				<pre>
-Name            Size    Bytes  Class      Attributes
-isRaining       1x1         1  logical
-temperature     1x1         8  double
-				</pre>
-
-				<p>
-					Notice that <pf>isRaining</pf> is of type <pf>logical</pf> and uses only 1 byte, while <pf>temperature</pf> is of type <pf>double</pf> and uses 8 bytes.
+					There are 6 eggs left over, so the answer is no. In the same way, <pf>mod(n, 2) == 0</pf> asks whether <pf>n</pf> is even.
 				</p>
 			</statement>
 		</example>
 
-		<example xml:id="logical-expressions-ex-logical-values-arithmetic">
-			<title>Logical Values in Arithmetic</title>
+		<paragraphs xml:id="logical-expressions-decimals">
+			<title>Decimals and ==</title>
+			<p>
+				Be careful with <pf>==</pf> when the numbers have decimals:
+			</p>
+			<sidebyside widths="58% 38%">
+				<stack>
+					<p>Commands ⤵︎</p>
+					<program language="matlab">
+						0.1 + 0.2 == 0.3
+					</program>
+				</stack>
+				<stack>
+					<p>Output ⤵︎</p>
+					<pre>
+					ans =
+					  logical
+					   0
+					</pre>
+				</stack>
+			</sidebyside>
+			<p>
+				MATLAB cannot store 0.1 exactly, so the sum differs from 0.3 in the 17th digit. You do not see that digit, but <pf>==</pf> compares all of them. Use <pf>==</pf> for whole numbers. For decimals, ask whether the two numbers are close enough:
+			</p>
+			<program language="matlab">
+				abs(0.1 + 0.2 - 0.3) &lt; 0.0001
+			</program>
+			<p>
+				The subtraction gives the difference between the two numbers, and <pf>abs</pf> drops a minus sign. The answer is 1, because the difference is far below 0.0001. You choose how close is close enough.
+			</p>
+		</paragraphs>
 
-			<statement>
-				<p>
-					MATLAB allows logical values to participate in arithmetic expressions, treating <pf>true</pf> as <pf>1</pf> and <pf>false</pf> as <pf>0</pf>. This can be useful for counting:
-				</p>
+		<exercise label="logical-expressions-ckpt-ask">
+			<title>Ask the Question</title>
 
-				<program language="matlab">
-					a = true;
-					b = false;
-
-					fprintf("a + b = %g\n", a + b)   % 1 + 0 = 1
-					fprintf("a * 5 = %g\n", a * 5)   % 1 * 5 = 5
-					fprintf("b * 5 = %g\n", b * 5)   % 0 * 5 = 0
-				</program>
-
-				<p>
-					While this works, keep in mind that the result of arithmetic on logical values is of type <pf>double</pf>, not <pf>logical</pf>.
-				</p>
-			</statement>
-		</example>
-
-		<exercise label="logical-expressions-ckpt-identify-values">
-			<title>Logical Value Identification</title>
-
-			<task label="logical-expressions-ckpt-identify-values-a">
+			<task label="logical-expressions-ckpt-ask-a">
 				<statement>
 					<p>
-						Without running the code, predict the output of the following:
+						A hike needs at least 3 liters of water, and <pf>water</pf> holds the number of liters you have. Which expression asks whether you have enough?
 					</p>
-					<program language="matlab">
-						x = false;
-						fprintf("x = %g\n", x)
-					</program>
 				</statement>
-				<solution component="example-solution">
-					<p>
-						Output: <pf>x = 0</pf>. The logical value <pf>false</pf> displays as <pf>0</pf> when printed with <pf>%g</pf>.
-					</p>
-				</solution>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p><pf>water &gt;= 3</pf></p></statement>
+						<feedback><p>Correct. <q>At least 3</q> includes 3 itself.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>water &gt; 3</pf></p></statement>
+						<feedback><p>This is false for exactly 3 liters, and 3 liters are enough.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>water =&gt; 3</pf></p></statement>
+						<feedback><p>The equal sign comes last. MATLAB stops at <pf>=&gt;</pf> with an error.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>water &lt;= 3</pf></p></statement>
+						<feedback><p>This asks whether you have at most 3 liters.</p></feedback>
+					</choice>
+				</choices>
 			</task>
 
-		</exercise>
-		<exercise label="logical-expressions-ckpt-logical-or-numeric">
-			<title>Recognizing Logical vs. Numeric Types</title>
-
-			<introduction>
-				<p>
-					Use the coding area below to explore how MATLAB distinguishes logical values from numeric ones.
-				</p>
-			</introduction>
-
-			<task label="logical-expressions-ckpt-logical-or-numeric-a">
+			<task label="logical-expressions-ckpt-ask-b">
 				<statement>
 					<p>
-						Define variables <pf>p = true</pf>, <pf>q = 1</pf>, <pf>r = false</pf>, and <pf>s = 0</pf>. Then run <pf>whos</pf> to inspect their types.
+						What does the second command do?
 					</p>
-					<sage language="octave">
-						<input>
-							% ==== Type your code here ====
-
-							% =============================
-						</input>
-					</sage>
-					<p>
-						Confirm that <pf>p</pf> and <pf>r</pf> have class <pf>logical</pf>, while <pf>q</pf> and <pf>s</pf> have class <pf>double</pf>.
-					</p>
-				</statement>
-				<solution component="example-solution">
 					<program language="matlab">
-						p = true;
-						q = 1;
-						r = false;
-						s = 0;
-						whos p q r s
+						score = 8;
+						score == 10
 					</program>
-				</solution>
-			</task>
-
-			<task label="logical-expressions-ckpt-logical-or-numeric-b">
-				<statement>
-					<p>
-						Add the lines <pf>fprintf("p = %g\n", p)</pf> and <pf>fprintf("q = %g\n", q)</pf>. Confirm both print <pf>1</pf> even though they have different types.
-					</p>
-					<sage language="octave">
-						<input>
-							% ==== Type your code here ====
-
-							% =============================
-						</input>
-					</sage>
 				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						p = true;
-						q = 1;
-						fprintf("p = %g\n", p)
-						fprintf("q = %g\n", q)
-					</program>
-				</solution>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>It shows 0, and <pf>score</pf> still holds 8</p></statement>
+						<feedback><p>Correct. Two equal signs ask a question, and the answer is no.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It stores 10 in <pf>score</pf></p></statement>
+						<feedback><p>That takes one equal sign. Two equal signs compare.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It stops with an error, because <pf>score</pf> is not 10</p></statement>
+						<feedback><p>A comparison that is false is not an error. Its value is 0.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>It shows 0, and <pf>score</pf> now holds 0</p></statement>
+						<feedback><p>The 0 goes into <pf>ans</pf>. A comparison does not change <pf>score</pf>.</p></feedback>
+					</choice>
+				</choices>
 			</task>
-
 		</exercise>
 	</subsection>
 
-	<subsection xml:id="subsec-relational-operators">
-		<title>Relational Operators</title>
+	<subsection xml:id="subsec-logical-values">
+		<title>True and False Are Values</title>
 
 		<p>
-			A <term>logical expression</term> is any MATLAB expression that produces a <pf>logical</pf> value, 
-			either <pf>true</pf> or <pf>false</pf>.
-			The most common logical expressions come from comparing two values. These comparisons use
-			<term>relational operators</term>.
+			The answer to a question is a value, so you can store it in a variable:
 		</p>
 
-		<assemblage xml:id="logical-expressions-box-operators">
-			<title>Logical Statements: Relational and Logical Operators</title>
-
-			<p>
-				The most common logical statements come from comparing two values using <term>relational operators</term>:
-			</p>
-
-			<tabular halign="center" top="minor" bottom="minor" left="minor" right="minor">
-				<col width="25%" halign="center"/>
-				<col width="25%" halign="center"/>
-				<col width="50%" halign="left"/>
-				<row header="yes">
-					<cell>Operator</cell>
-					<cell>Example</cell>
-					<cell>Question being asked</cell>
-				</row>
-				<row>
-					<cell><pf>==</pf></cell>
-					<cell><pf>x == y</pf></cell>
-					<cell>Is <m>\texttt{x}</m> equal to <m>\texttt{y}</m>?</cell>
-				</row>
-				<row>
-					<cell><pf>~=</pf></cell>
-					<cell><pf>x ~= y</pf></cell>
-					<cell>Is <m>\texttt{x}</m> not equal to <m>\texttt{y}</m>?</cell>
-				</row>
-				<row>
-					<cell><pf>&lt;</pf></cell>
-					<cell><pf>x &lt; y</pf></cell>
-					<cell>Is <m>\texttt{x}</m> less than <m>\texttt{y}</m>?</cell>
-				</row>
-				<row>
-					<cell><pf>&lt;=</pf></cell>
-					<cell><pf>x &lt;= y</pf></cell>
-					<cell>Is <m>\texttt{x}</m> less than or equal to <m>\texttt{y}</m>?</cell>
-				</row>
-				<row>
-					<cell><pf>&gt;</pf></cell>
-					<cell><pf>x &gt; y</pf></cell>
-					<cell>Is <m>\texttt{x}</m> greater than <m>\texttt{y}</m>?</cell>
-				</row>
-				<row>
-					<cell><pf>&gt;=</pf></cell>
-					<cell><pf>x &gt;= y</pf></cell>
-					<cell>Is <m>\texttt{x}</m> greater than or equal to <m>\texttt{y}</m>?</cell>
-				</row>
-			</tabular>
-
-			<p>
-				Logical statements can be combined using <term>logical operators</term>:
-			</p>
-
-			<tabular halign="center" top="minor" bottom="minor" left="minor" right="minor">
-				<col width="15%" halign="center"/>
-				<col width="40%" halign="center"/>
-				<col width="45%" halign="left"/>
-				<row header="yes">
-					<cell>Operator</cell>
-					<cell>Example</cell>
-					<cell>Question being asked</cell>
-				</row>
-				<row>
-					<cell><pf>~</pf></cell>
-					<cell><pf>~ans1</pf></cell>
-					<cell>Is <m>\texttt{ans1}</m> NOT true?</cell>
-				</row>
-				<row>
-					<cell><pf>&amp;</pf></cell>
-					<cell><pf>ans1 &amp; ans2</pf></cell>
-					<cell>Are BOTH <m>\texttt{ans1}</m> and <m>\texttt{ans2}</m> true?</cell>
-				</row>
-				<row>
-					<cell><pf>|</pf></cell>
-					<cell><pf>ans1 | ans2</pf></cell>
-					<cell>Is AT LEAST ONE of <m>\texttt{ans1}</m> or <m>\texttt{ans2}</m> true?</cell>
-				</row>
-			</tabular>
-
-			<p>
-				Key rules:
-				<ul>
-					<li>Use <pf>=</pf> (single) to assign a value; use <pf>==</pf> (double) to compare values.</li>
-					<li>NOT (<pf>~</pf>) is evaluated first, then AND (<pf>&amp;</pf>), then OR (<pf>|</pf>). Use parentheses to override this order.</li>
-					<li>Every logical expression produces a <pf>logical</pf> value: <pf>true</pf> or <pf>false</pf>.</li>
-					<li>Use parentheses around complex expressions to improve readability.</li>
-				</ul>
-			</p>
-
-		</assemblage>
-
-		<exercise label="logical-expressions-ckpt-relational-operators">
-
-			<task label="logical-expressions-ckpt-relational-operators-a">
-				<statement>
-					<p>
-						Which of the following statements is correct about <pf>=</pf> and <pf>==</pf>?
-					</p>
-				</statement>
-				<choices randomize="yes">
-					<choice correct="yes">
-						<statement>
-							<p><pf>x = 5</pf> assigns 5 to <pf>x</pf>, while <pf>x == 5</pf> tests whether <pf>x</pf> equals 5.</p>
-						</statement>
-						<feedback>
-							<p>Correct! Single <pf>=</pf> is for assignment; double <pf>==</pf> is for comparison.</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement>
-							<p><pf>x = 5</pf> and <pf>x == 5</pf> do the same thing.</p>
-						</statement>
-						<feedback>
-							<p>Incorrect. These operators have completely different purposes.</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement>
-							<p><pf>x == 5</pf> assigns 5 to <pf>x</pf> only if <pf>x</pf> doesn't already have a value.</p>
-						</statement>
-						<feedback>
-							<p>Incorrect. The <pf>==</pf> operator never assigns values; it only compares them.</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement>
-							<p><pf>x == 5</pf> sets <pf>x</pf> to 5 and checks if the assignment succeeded.</p>
-						</statement>
-						<feedback>
-							<p>Incorrect. <pf>==</pf> is purely a comparison operator and never assigns values.</p>
-						</feedback>
-					</choice>
-				</choices>
-			</task>
-
-			<task label="logical-expressions-ckpt-relational-operators-b">
-				<statement>
-					<p>
-						According to MATLAB's operator precedence, in what order are the logical operators <pf>~</pf>, <pf>&amp;</pf>, and <pf>|</pf> evaluated?
-					</p>
-				</statement>
-				<choices randomize="yes">
-					<choice correct="yes">
-						<statement><p>NOT first, then AND, then OR.</p></statement>
-						<feedback><p>Correct! The precedence order is <pf>~</pf>, then <pf>&amp;</pf>, then <pf>|</pf>.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p>OR first, then AND, then NOT.</p></statement>
-						<feedback><p>Incorrect. NOT has the highest precedence, not OR.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p>AND first, then NOT, then OR.</p></statement>
-						<feedback><p>Incorrect. NOT is evaluated before AND.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p>All operators have equal precedence.</p></statement>
-						<feedback><p>Incorrect. They have different precedence: NOT, then AND, then OR.</p></feedback>
-					</choice>
-				</choices>
-			</task>
-
-			<task label="logical-expressions-ckpt-relational-operators-c">
-				<statement correct="yes">
-					<p>
-						The expression <pf>~(x &gt; 10)</pf> is equivalent to <pf>x &lt;= 10</pf>.
-					</p>
-				</statement>
-				<feedback>
-					<p>
-						True. Negating "greater than" gives "less than or equal to."
-					</p>
-				</feedback>
-			</task>
-
-		</exercise>
+		<sidebyside widths="58% 38%">
+			<stack>
+				<p>Commands ⤵︎</p>
+				<program language="matlab">
+					battery = 12;
+					isLow = battery &lt;= 20;
+					fprintf('Low: %i\n', isLow)
+				</program>
+			</stack>
+			<stack>
+				<p>Output ⤵︎</p>
+				<pre>
+				Low: 1
+				</pre>
+			</stack>
+		</sidebyside>
 
 		<p>
-			Here are a few comparison examples. The parentheses are optional, but they help clarify which parts of the expression are being compared.
+			MATLAB first compares 12 with 20 and then stores the answer in <pf>isLow</pf>. A name that begins with <c>is</c> or <c>has</c> tells the reader that the variable holds true or false. You can also type the values yourself, as in <pf>hasTicket = true</pf>.
 		</p>
 
-		<example xml:id="logical-expressions-ex-relational-operators">
-			<title>Using Relational Operators</title>
+		<p>
+			Every value in MATLAB has a <term>class</term>, which says what kind of value it is. The value in <pf>isLow</pf> has the class <c>logical</c>, and an ordinary number has the class <c>double</c>. Text in single quotes has the class <c>char</c>. The command <pf>whos</pf> lists your variables with their classes:
+		</p>
 
+		<pre>
+		  Name         Size            Bytes  Class
+
+		  battery      1x1                 8  double
+		  isLow        1x1                 1  logical
+		</pre>
+
+		<example xml:id="logical-expressions-ex-count">
+			<title>Count the Yes Answers</title>
 			<statement>
 				<p>
-					The following code shows how each relational operator produces a logical result:
+					In a calculation, true counts as 1 and false counts as 0. So a sum of comparisons tells you how many of them are true. This script counts the days with more than 10 millimeters of rain:
 				</p>
-
 				<program language="matlab">
-					a = 4;
-					b = -4;
-
-					ans1 = (a == 4);    % Is a equal to 4?    Yes → true  (1)
-					ans2 = (a == b);    % Is a equal to b?    No  → false (0)
-					ans3 = (b &lt; a);    % Is b less than a?  Yes → true  (1)
-					ans4 = (a ~= b);    % Is a not equal to b? Yes → true (1)
-					ans5 = (a &gt;= 5);  % Is a &gt;= 5?      No  → false (0)
+					monday = 14;
+					tuesday = 3;
+					wednesday = 22;
+					wetDays = (monday &gt; 10) + (tuesday &gt; 10) + (wednesday &gt; 10);
+					fprintf('Wet days: %i\n', wetDays)
 				</program>
-
+				<p>
+					The sum is 1 + 0 + 1, so the script prints <c>Wet days: 2</c>. The parentheses are needed here, because MATLAB adds before it compares.
+				</p>
 			</statement>
 		</example>
 
-		<example xml:id="logical-expressions-ex-combining-logical-statements">
-			<title>Combining Logical Statements</title>
-
+		<exercise label="logical-expressions-ckpt-stored-answer">
+			<title>What Is Stored?</title>
 			<statement>
 				<p>
-					Use <pf>&amp;</pf> (AND) and <pf>|</pf> (OR) to ask multi-part questions:
+					What does <pf>result</pf> hold after these commands?
 				</p>
-
 				<program language="matlab">
-					P = 1;
-					Q = 10;
-					R = -4;
-
-					% AND examples
-					P &lt;= R &amp; P &gt; Q    % false &amp; false → 0
-					R &lt; 0 &amp; R &lt; Q    % true &amp; true  → 1
-
-					% OR examples
-					Q == R | Q == P    % false | false → 0
-					P &lt; Q | P &lt; R    % true  | false → 1
-
-					% NOT example
-					~(P &lt; Q &amp; P &lt; R)  % NOT (true &amp; false) → 1
+					x = 6;
+					result = x == 5;
 				</program>
-
-				<p>
-					The truth table for all combinations:
-				</p>
-
-				<table>
-					<title>Logical Operators Truth Table</title>
-					<tabular top="minor" bottom="minor" left="minor" right="minor">
-						<col halign="center"/>
-						<col halign="center"/>
-						<col halign="center"/>
-						<col halign="center"/>
-						<col halign="center"/>
-						<row header="yes">
-							<cell colspan="2">Logical Variables</cell>
-							<cell colspan="3">Operator Results</cell>
-						</row>
-						<row header="yes">
-							<cell><pf>ans1</pf></cell>
-							<cell><pf>ans2</pf></cell>
-							<cell><pf>ans1 &amp; ans2</pf></cell>
-							<cell><pf>ans1 | ans2</pf></cell>
-							<cell><pf>~ans1</pf></cell>
-						</row>
-						<row>
-							<cell><pf>1</pf></cell><cell><pf>1</pf></cell><cell><pf>1</pf></cell><cell><pf>1</pf></cell><cell><pf>0</pf></cell>
-						</row>
-						<row>
-							<cell><pf>1</pf></cell><cell><pf>0</pf></cell><cell><pf>0</pf></cell><cell><pf>1</pf></cell><cell><pf>0</pf></cell>
-						</row>
-						<row>
-							<cell><pf>0</pf></cell><cell><pf>1</pf></cell><cell><pf>0</pf></cell><cell><pf>1</pf></cell><cell><pf>1</pf></cell>
-						</row>
-						<row>
-							<cell><pf>0</pf></cell><cell><pf>0</pf></cell><cell><pf>0</pf></cell><cell><pf>0</pf></cell><cell><pf>1</pf></cell>
-						</row>
-					</tabular>
-				</table>
-			</statement>
-		</example>
-
-		<exercise label="logical-expressions-ckpt-evaluate">
-			<title>Evaluate Logical Expressions</title>
-
-			<task label="logical-expressions-ckpt-evaluate-a">
-				<statement>
-					<p>
-						Given <pf>x = 5</pf> and <pf>y = 3</pf>, what does <pf>(x &gt; y) &amp; (y ~= 0)</pf> evaluate to?
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						<pf>1</pf> (true). Both parts are true: <pf>5 &gt; 3</pf> is true and <pf>3 ~= 0</pf> is true.
-					</p>
-				</solution>
-			</task>
-
-			<task label="logical-expressions-ckpt-evaluate-b">
-				<statement>
-					<p>
-						Given <pf>a = 7</pf>, what does <pf>(a &lt; 5) | (a &gt; 10)</pf> evaluate to?
-					</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						<pf>0</pf> (false). Neither part is true: <pf>7 &lt; 5</pf> is false and <pf>7 &gt; 10</pf> is false.
-					</p>
-				</solution>
-			</task>
-		</exercise>
-
-		<table xml:id="logical-expressions-tab-relational-operators">
-			<title>Relational operators in MATLAB</title>
-
-			<tabular>
-				<col width="25%" halign="center"/>
-				<col width="25%" halign="center"/>
-				<col width="50%" halign="left"/>
-				<row header="yes">
-					<cell>Relational operator</cell>
-					<cell>Logical expression</cell>
-					<cell>Question being asked</cell>
-				</row>
-				<row>
-					<cell><pf>==</pf></cell>
-					<cell><pf>x == y</pf></cell>
-					<cell>Is <m>\texttt{x}</m> equal to <m>\texttt{y}</m>?</cell>
-				</row>
-				<row>
-					<cell><pf>~=</pf></cell>
-					<cell><pf>x ~= y</pf></cell>
-					<cell>Is <m>\texttt{x}</m> not equal to <m>\texttt{y}</m>?</cell>
-				</row>
-				<row>
-					<cell><pf>&lt;</pf></cell>
-					<cell><pf>x &lt; y</pf></cell>
-					<cell>Is <m>\texttt{x}</m> less than <m>\texttt{y}</m>?</cell>
-				</row>
-				<row>
-					<cell><pf>&lt;=</pf></cell>
-					<cell><pf>x &lt;= y</pf></cell>
-					<cell>Is <m>\texttt{x}</m> less than or equal to <m>\texttt{y}</m>?</cell>
-				</row>
-				<row>
-					<cell><pf>&gt;</pf></cell>
-					<cell><pf>x &gt; y</pf></cell>
-					<cell>Is <m>\texttt{x}</m> greater than <m>\texttt{y}</m>?</cell>
-				</row>
-				<row>
-					<cell><pf>&gt;=</pf></cell>
-					<cell><pf>x &gt;= y</pf></cell>
-					<cell><p><m>\text{Is}\ \texttt{x}\ \text{greater than or equal to}\ \texttt{y} \text{?}</m></p></cell>
-				</row>
-			</tabular>
-		</table>
-
-		<p>
-			A common beginner mistake is confusing the assignment operator <pf>=</pf> with the 
-			comparison operator <pf>==</pf>. The single equal sign assigns a value to a variable 
-			(telling MATLAB what to store), while the double equal sign compares two values 
-			(asking MATLAB a question).
-		</p>
-
-		<program language="matlab">
-			cost = 7.1;     % Telling: assign a value
-			cost == 7.1     % Asking: compare a value
-		</program>
-
-		<exercise label="logical-expressions-ckpt-assignment-vs-comparison">
-			<title>Assignment vs. Comparison</title>
-
-			<statement>
-				<p>
-					Which of the following statements is correct?
-				</p>
 			</statement>
 			<choices randomize="yes">
 				<choice correct="yes">
-					<statement>
-						<p><pf>x = 5</pf> sets x equal to 5, while <pf>x == 5</pf> tests if x equals 5</p>
-					</statement>
-					<feedback>
-						<p>Correct! The single equal sign is for assignment, and the double equal sign is for comparison.</p>
-					</feedback>
+					<statement><p>false</p></statement>
+					<feedback><p>Correct. MATLAB answers the question <pf>x == 5</pf> and stores the answer.</p></feedback>
 				</choice>
 				<choice>
-					<statement>
-						<p><pf>x = 5</pf> and <pf>x == 5</pf> both do the same thing</p>
-					</statement>
-					<feedback>
-						<p>Incorrect. These operators have completely different purposes: one assigns a value, 
-						the other asks a question.</p>
-					</feedback>
+					<statement><p>5</p></statement>
+					<feedback><p>The 5 is part of the question. Only the answer is stored.</p></feedback>
 				</choice>
 				<choice>
-					<statement>
-						<p><pf>x == 5</pf> assigns 5 to x only if x doesn't already have a value</p>
-					</statement>
-					<feedback>
-						<p>Incorrect. The <pf>==</pf> operator never assigns values; it only compares them.</p>
-					</feedback>
+					<statement><p>6</p></statement>
+					<feedback><p>That is the value of <pf>x</pf>. <pf>result</pf> holds the answer to the question on the right.</p></feedback>
+				</choice>
+				<choice>
+					<statement><p>Nothing. A line cannot have both <pf>=</pf> and <pf>==</pf></p></statement>
+					<feedback><p>It can. The single <pf>=</pf> stores what is on its right, and that is the answer to a question.</p></feedback>
 				</choice>
 			</choices>
-		</exercise>
-
-		<p>
-			Here are a few comparison examples. The parentheses are optional, but they help clarify
-			which parts of the expression are being compared.
-		</p>
-
-		<program language="matlab">
-			a = 4; 
-			b = -4;
-
-			ans1 = (a == 4);	% ← Is a equal to 4?	Yes.
-			ans2 = (a == b);	% ← Is a equal to b?	No.
-			ans3 = (b &lt; a);		% ← Is b less than a?	Yes.
-		</program>
-
-		<p>
-			This code defines two <pf>double</pf> variables, <pf>a</pf> and <pf>b</pf>, and three <pf>logical</pf> variables:
-
-			<ul marker="square">
-				<li><pf>ans1 = 1</pf> since the logical expression <pf>a == 4</pf> is true.</li>
-				<li><pf>ans2 = 0</pf> since the logical expression <pf>a == b</pf> is false.</li>
-				<li><pf>ans3 = 1</pf> since the logical expression <pf>b &lt; a</pf> is true.</li>
-			</ul>
-		</p>
-
-		<exercise label="logical-expressions-ckpt-results">
-			<title>Check Your Understanding: Logical Expressions</title>
-			
-			<task label="logical-expressions-ckpt-results-a">
-				<title>Logical Expressions</title>
-				<statement>
-					<p>
-						Let <pf>x</pf>, <pf>y</pf>, and <pf>z</pf> be numeric variables. Which of the following are valid logical expressions in MATLAB?
-					</p>
-				</statement>
-				<choices randomize="yes">
-					<choice>
-						<statement><p><pf>x = y</pf></p></statement>
-						<feedback>
-							<p>
-								Incorrect. The expression <pf>x = y</pf> uses a single equal sign, which is for assignment, not comparison.
-							</p>
-						</feedback>
-					</choice>
-					<choice correct="yes">
-						<statement><p><pf>z &gt; y</pf></p></statement>
-						<feedback>
-							<p>
-								Correct! The expression <pf>z &gt; y</pf> is a valid logical expression that asks if <pf>z</pf> is greater than <pf>y</pf>.
-							</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>y =&lt; 2</pf></p></statement>
-						<feedback>
-							<p>
-								Incorrect. The expression <pf>y =&lt; 2</pf> uses an incorrect operator; the correct operator for "less than or equal to" is <pf>&lt;=</pf>.
-							</p>
-						</feedback>
-					</choice>
-					<choice correct="yes">
-						<statement><p><pf>z ~= z</pf></p></statement>
-						<feedback>
-							<p>
-								Correct! The expression <pf>z ~= z</pf> is a valid logical expression that asks if <pf>z</pf> is not equal to <pf>z</pf>.
-							</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>x ~ z</pf></p></statement>
-						<feedback>
-							<p>
-								Incorrect. The expression <pf>x ~ z</pf> is not a valid logical expression because it lacks a proper relational operator.
-							</p>
-						</feedback>
-					</choice>
-				</choices>
-			</task>
-
-			<task label="logical-expressions-ckpt-results-b">
-				<statement>
-					<p>
-						What is the result of the following logical expression in MATLAB?
-					</p>
-					<program language="matlab">
-						p = 10 &gt; 5;
-					</program>
-				</statement>
-				<choices randomize="yes">
-					<choice correct="yes">
-						<statement><p><pf>1</pf> (logical)</p></statement>
-						<feedback>
-							<p>
-								Correct! Since 10 is indeed greater than 5, the expression evaluates to <pf>true</pf> (logical 1).
-							</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>0</pf> (logical)</p></statement>
-						<feedback>
-							<p>
-								Incorrect. Remember that 10 is greater than 5, so the expression evaluates to <pf>true</pf>.
-							</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>1</pf> (double)</p></statement>
-						<feedback>
-							<p>
-								Incorrect. While <pf>1</pf> (double) and <pf>true</pf> (logical 1) may seem similar, they are different data types in MATLAB.
-							</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>0</pf> (double)</p></statement>
-						<feedback>
-							<p>
-								Incorrect. The expression evaluates to <pf>true</pf> (logical 1), not <pf>false</pf>.
-							</p>
-						</feedback>
-					</choice>
-				</choices>
-			</task>
-
-			<task label="logical-expressions-ckpt-results-c">
-				<statement>
-					<p>
-						What is the result of the following logical expression in MATLAB?
-					</p>
-					<program language="matlab">
-						r = (pi ~= 3.14);
-					</program>
-				</statement>
-				<choices randomize="yes">
-					<choice correct="yes">
-						<statement><p><pf>1</pf> (logical)</p></statement>
-						<feedback>
-							<p>
-								Correct! Since 3.14 is only an approximation of pi, it is not equal to pi.
-							</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>0</pf> (logical)</p></statement>
-						<feedback>
-							<p>
-								Incorrect. Since 3.14 is only an approximation of pi, it is not exactly equal to the 
-								value of pi in MATLAB, so the expression evaluates to true.
-							</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>1</pf> (double)</p></statement>
-						<feedback>
-							<p>
-								Incorrect. While <pf>1</pf> (double) and <pf>true</pf> (logical 1) may seem similar, they are different data types in MATLAB.
-							</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>0</pf> (double)</p></statement>
-						<feedback>
-							<p>
-								Incorrect. The expression evaluates to true (logical 1), not false, since pi and 3.14 
-								are not exactly equal.
-							</p>
-						</feedback>
-					</choice>
-				</choices>
-			</task>
 		</exercise>
 	</subsection>
 
 	<subsection xml:id="subsec-negating-expressions">
-		<title>Negating Logical Expressions</title>
+		<title>NOT: The Opposite Question</title>
 
 		<p>
-			To ask the opposite of a logical expression, use the NOT operator <pf>~</pf>.
-			If an expression is true, its negation is false, and vice versa.
-		</p>
-
-		<program language="matlab">
-			~true	% returns false
-			~false	% returns true
-		</program>
-
-		<p>
-			The NOT operator negates a single logical value or statement. When the statement is a comparison, 
-			use parentheses so MATLAB negates the whole comparison.
+			The symbol <pf>~</pf> means NOT. It turns true into false and false into true. If <pf>isOpen</pf> is true, then <pf>~isOpen</pf> is false.
 		</p>
 
 		<p>
-			For example, the following expressions ask if <q>8 is not equal to 9</q>:
-			<ul marker="square">
-				<li><pf>~(8 == 9)</pf> <m>\quad\Rightarrow\quad</m> <q>NOT (8 is equal to 9)</q></li>
-				<li><pf>8 ~= 9</pf> <m>\quad\Rightarrow\quad</m> <q>8 is not equal to 9</q></li>
-			</ul>
+			To negate a comparison, put the comparison in parentheses:
 		</p>
+
+		<sidebyside widths="58% 38%">
+			<stack>
+				<p>Commands ⤵︎</p>
+				<program language="matlab">
+					height = 95;
+					~(height &gt;= 120)
+				</program>
+			</stack>
+			<stack>
+				<p>Output ⤵︎</p>
+				<pre>
+				ans =
+				  logical
+				   1
+				</pre>
+			</stack>
+		</sidebyside>
 
 		<p>
-			Similarly, the negation of <pf>x &gt;= 5</pf> is <pf>x &lt; 5</pf>, so the two expressions are equivalent:
-			<ul marker="square">
-				<li><pf>~(x &gt;= 5)</pf> <m>\quad\Rightarrow\quad</m> <q>NOT (x is greater than or equal to 5)</q></li>
-				<li><pf>x &lt; 5</pf> <m>\quad\Rightarrow\quad</m> <q>x is less than 5</q></li>
-			</ul>
+			You can often ask the same question without <pf>~</pf>. <q>Not at least 120</q> means <q>less than 120</q>, so <pf>height &lt; 120</pf> always gives the same answer, and it is easier to read. The opposite of <pf>&gt;=</pf> is <pf>&lt;</pf>, and the opposite of <pf>&gt;</pf> is <pf>&lt;=</pf>.
 		</p>
 
-		<p>
-			When negating expressions, use parentheses to make your intent clear and improve the readability of your code.
-		</p>
+		<paragraphs xml:id="logical-expressions-not-parentheses">
+			<title>Without the Parentheses</title>
+			<p>
+				MATLAB applies <pf>~</pf> before it compares. Without the parentheses, you ask something else:
+			</p>
+			<sidebyside widths="58% 38%">
+				<stack>
+					<p>Commands ⤵︎</p>
+					<program language="matlab">
+						height = 95;
+						~height &gt;= 120
+					</program>
+				</stack>
+				<stack>
+					<p>Output ⤵︎</p>
+					<pre>
+					ans =
+					  logical
+					   0
+					</pre>
+				</stack>
+			</sidebyside>
+			<p>
+				MATLAB starts with <pf>~height</pf>. When it needs true or false and finds a number, it takes 0 as false and every other number as true. So 95 counts as true, and <pf>~height</pf> is false, which is 0. Then MATLAB asks whether 0 is at least 120. The answer is no for every height.
+			</p>
+		</paragraphs>
 
-		<exercise label="logical-expressions-ckpt-negating">
-			<title>Negating Logical Expressions</title>
+		<exercise label="logical-expressions-ckpt-not-greater">
+			<title>Not Greater Than 10</title>
 			<statement>
 				<p>
-					Which of the following expressions correctly asks "Is <pf>x</pf> NOT greater than 10?"
-					Select all that apply.
+					Which expression always gives the same answer as <pf>~(x &gt; 10)</pf>?
 				</p>
 			</statement>
 			<choices randomize="yes">
 				<choice correct="yes">
-					<statement>
-						<p><pf>~(x &gt; 10)</pf></p>
-					</statement>
-					<feedback>
-						<p>Correct! This uses the NOT operator to negate the comparison.</p>
-					</feedback>
-				</choice>
-				<choice correct="yes">
-					<statement>
-						<p><pf>x &lt;= 10</pf></p>
-					</statement>
-					<feedback>
-						<p>Correct! This is the equivalent relational operator form without negation.</p>
-					</feedback>
+					<statement><p><pf>x &lt;= 10</pf></p></statement>
+					<feedback><p>Correct. A number that is not greater than 10 is 10 or less.</p></feedback>
 				</choice>
 				<choice>
-					<statement>
-						<p><pf>~x &gt; 10</pf></p>
-					</statement>
-					<feedback>
-						<p>Incorrect. Without parentheses, this negates x first, then compares the result to 10, 
-						which is not the intended meaning.</p>
-					</feedback>
+					<statement><p><pf>x &lt; 10</pf></p></statement>
+					<feedback><p>Try <pf>x = 10</pf>. Then <pf>~(x &gt; 10)</pf> is true, and <pf>x &lt; 10</pf> is false.</p></feedback>
 				</choice>
 				<choice>
-					<statement>
-						<p><pf>x &lt; 10</pf></p>
-					</statement>
-					<feedback>
-						<p>Incorrect. This asks if x is strictly less than 10, which excludes the case where x equals 10.</p>
-					</feedback>
+					<statement><p><pf>~x &gt; 10</pf></p></statement>
+					<feedback><p>MATLAB applies <pf>~</pf> to <pf>x</pf> first. The result is 0 or 1, and neither is greater than 10.</p></feedback>
+				</choice>
+				<choice>
+					<statement><p><pf>x ~= 10</pf></p></statement>
+					<feedback><p>Try <pf>x = 50</pf>. Then <pf>~(x &gt; 10)</pf> is false, and <pf>x ~= 10</pf> is true.</p></feedback>
 				</choice>
 			</choices>
 		</exercise>
-
 	</subsection>
 
 	<subsection xml:id="subsec-combining-two-expressions">
-		<title>Combining Logical Expressions</title>
-
-			<p>
-				Many questions involve multiple conditions. For example, to determine if a number is an even number greater than 100,
-				then you need to check two things at once:
-				<ul marker="square">
-					<li>Is the number even?</li>
-					<li>Is the number greater than 100?</li>
-				</ul>
-				Because both must be true, we join these expressions with <q>and</q>. 
-				If either of these conditions could be true, then we would join them with <q>or</q>. 
-			</p>
-
-			<p>
-				MATLAB joins logical expressions with AND and OR using the operators <pf>&amp;</pf> (AND) and <pf>|</pf> (OR). 
-			</p>
-
-			<table xml:id="logical-expressions-tab-logical-operators">
-				<title>Logical operators for combining expressions</title>
-
-				<tabular>
-					<col width="15%" halign="center"/>
-					<col width="40%" halign="center"/>
-					<col width="45%" halign="left"/>
-					<row>
-						<cell><p><m>\textbf{Logical}</m> <m>\textbf{operator}</m></p></cell>
-						<cell><p><m>\textbf{Logical expression}</m></p></cell>
-						<cell><p><m>\textbf{Question being asked}</m></p></cell>
-					</row>
-					<row>
-						<cell><pf>&amp;</pf></cell>
-						<cell><p><pf>ans1 &amp; ans2</pf></p></cell>
-						<cell>Are both <m>\texttt{ans1}</m> and <m>\texttt{ans2}</m> true?</cell>
-					</row>
-					<row>
-						<cell><pf>|</pf></cell>
-						<cell><pf>ans1 | ans2</pf></cell>
-						<cell><m>\text{Is at least one of}\ \texttt{ans1}\ \text{or}\ \texttt{ans2}\ \text{true?}</m></cell>
-					</row>
-				</tabular>
-			</table>
-
-			<p>
-				The result of combining logical expressions are exactly what you would expect from everyday language:
-				AND is true only when both sides are true, while OR is true when at least one side is true.
-			</p>
-
-			<program language="matlab">
-				% Quick checks
-				true  &amp; true	% → true:  1 (logical)
-				true  &amp; false	% → false: 0 (logical)
-				false &amp; true	% → false: 0 (logical)
-				false &amp; false	% → false: 0 (logical)
-
-				true  | true	% → true:  1 (logical)
-				true  | false	% → true:  1 (logical)
-				false | true	% → true:  1 (logical)
-				false | false	% → false: 0 (logical)
-			</program>
-
-			<p>
-				Now try these operators in context.
-			</p>
-
-			<program language="matlab">
-				<code>
-					P = 1;
-					Q = 10;
-					R = -4;
-
-					P &lt;= R &amp; P &gt; Q	  % → false	&amp; false: 0 (logical)
-					R &lt; 0 &amp; R &lt; Q	  % → true	&amp; true:  1 (logical)
-					Q == R | Q == P	  % → false	| false: 0 (logical)
-					P &lt; Q | P &lt; R	  % → true	| false: 1 (logical)
-
-					~(P &lt; Q &amp; P &lt; R)  % → NOT (true &amp; false): 1 (logical)
-					P &gt; Q | P &gt; R	  % → false | true:		  1 (logical)
-				</code>
-			</program>
-
-			<p>
-				These examples are intentionally written in a style that reads like an English sentence.
-				That habit pays off later: readable conditions produce readable <pf>if</pf>-expressions.
-			</p>
-
-		<exercise label="logical-expressions-ckpt-combining">
-			<title>Combining Logical Expressions</title>
-			<statement>
-				<p>
-					Given <pf>age = 25</pf> and <pf>hasLicense = true</pf>, which expression is the 
-					<em>most readable way</em> to ask "Is the person at least 18 years old AND has a driver's license?"
-				</p>
-			</statement>
-			<choices randomize="yes">
-				<choice correct="yes">
-					<statement>
-						<p><pf>(age &gt;= 18) &amp; hasLicense</pf></p>
-					</statement>
-					<feedback>
-						<p>Correct! This is clear and readable, using the AND operator directly with meaningful variable names.</p>
-					</feedback>
-				</choice>
-				<choice>
-					<statement>
-						<p><pf>(age &gt;= 18) | hasLicense</pf></p>
-					</statement>
-					<feedback>
-						<p>Incorrect. The OR operator returns true if either condition is true, but we need 
-						both conditions to be true.</p>
-					</feedback>
-				</choice>
-				<choice>
-					<statement>
-						<p><pf>age &gt;= 18 &amp; hasLicense == true</pf></p>
-					</statement>
-					<feedback>
-						<p>While logically correct, comparing <pf>hasLicense == true</pf> is redundant and less readable. 
-						Use <pf>hasLicense</pf> directly since it's already a logical value.</p>
-					</feedback>
-				</choice>
-				<choice>
-					<statement>
-						<p><pf>~(age &lt; 18 | ~hasLicense)</pf></p>
-					</statement>
-					<feedback>
-						<p>While logically equivalent (using De Morgan's Law), this is much harder to read. 
-						Prefer the straightforward AND version for clarity.</p>
-					</feedback>
-				</choice>
-			</choices>
-		</exercise>
-
-		<aside>
-			<title><pf>xor</pf></title>
-			<p><pf>xor</pf> is another logical operator available in MATLAB that tends to be used less than the operators listed here. If you are curious about it, see MATLAB's documentation.</p>
-		</aside>
+		<title>AND and OR</title>
 
 		<p>
-			The following table summarizes every possible outcome for each of the logical operators above.
-		</p>
-
-		<table>
-			<title>Logical Operators Truth Tables</title>
-
-			<tabular top="minor" bottom="minor" left="minor" right="minor" >
-				<col halign="center"/>
-				<col halign="center"/>
-				<col halign="center"/>
-				<col halign="center"/>
-				<col halign="center"/>
-				<row header="yes">
-					<cell colspan="2">Logical Variables</cell>
-					<cell colspan="3">Logical Operator Results</cell>
-				</row>
-				<row header="yes">
-					<cell><pf>ans1</pf></cell>
-					<cell><pf>ans2</pf></cell>
-					<cell><pf>ans1 &amp; ans2</pf></cell>
-					<cell><pf>ans1 | ans2</pf></cell>
-					<cell><pf>~ans1</pf></cell>
-				</row>
-				<row>
-					<cell><pf>1</pf></cell>
-					<cell><pf>1</pf></cell>
-					<cell><pf>1</pf></cell>
-					<cell><pf>1</pf></cell>
-					<cell><pf>0</pf></cell>
-				</row>
-				<row>
-					<cell><pf>1</pf></cell>
-					<cell><pf>0</pf></cell>
-					<cell><pf>0</pf></cell>
-					<cell><pf>1</pf></cell>
-					<cell><pf>0</pf></cell>
-				</row>
-				<row>
-					<cell><pf>0</pf></cell>
-					<cell><pf>1</pf></cell>
-					<cell><pf>0</pf></cell>
-					<cell><pf>1</pf></cell>
-					<cell><pf>1</pf></cell>
-				</row>
-				<row>
-					<cell><pf>0</pf></cell>
-					<cell><pf>0</pf></cell>
-					<cell><pf>0</pf></cell>
-					<cell><pf>0</pf></cell>
-					<cell><pf>1</pf></cell>
-				</row>
-			</tabular>
-		</table>
-
-		<p>
-			You can combine more than two logical expressions, and you can mix <pf>~</pf>, <pf>&amp;</pf>, and <pf>|</pf>
-			in the same expression. When you do, MATLAB evaluates operators in a fixed order.
-			Parentheses override everything, so you can always force the grouping you intend.
+			A swimming pool lets in new visitors when it is open and fewer than 200 people are inside. That is one decision, but it depends on two questions. Two operators join questions:
 		</p>
 
 		<p>
-			In general, the logical operator precedence chain is as follows:
+			<ul marker="square">
+				<li><p><pf>p &amp; q</pf> means <q>p AND q</q>. It is true when both sides are true.</p></li>
+				<li><p><pf>p | q</pf> means <q>p OR q</q>. It is true when at least one side is true. If both are true, it is true as well.</p></li>
+			</ul>
 		</p>
 
-		<tabular halign="center">
-			<row>
-				<cell>1st</cell><cell/><cell>2nd</cell><cell/><cell>3rd</cell><cell/><cell>4th</cell>
-			</row>
-			<row>
-				<cell><pf>()</pf></cell><cell>❯</cell><cell><pf>~</pf></cell><cell>❯</cell><cell><pf>&amp;</pf></cell><cell>❯</cell><cell><pf>|</pf></cell>
-			</row>
-		</tabular>
-
-		<table>
-			<title>Sample Logical Operator Precedence Interpretations</title>
-
-			<tabular halign="center">
+		<table xml:id="logical-expressions-tab-logical-operators">
+			<title>What <pf>&amp;</pf>, <pf>|</pf>, and <pf>~</pf> give</title>
+			<tabular halign="left" top="minor" bottom="minor">
+				<col width="17%"/>
+				<col width="17%"/>
+				<col width="22%"/>
+				<col width="22%"/>
+				<col width="22%"/>
+				<row header="yes" bottom="minor">
+					<cell><pf>p</pf></cell>
+					<cell><pf>q</pf></cell>
+					<cell><pf>p &amp; q</pf></cell>
+					<cell><pf>p | q</pf></cell>
+					<cell><pf>~p</pf></cell>
+				</row>
 				<row bottom="minor">
-					<cell>MATLAB Command</cell><cell/><cell>Interpretation</cell>
+					<cell><p>true</p></cell>
+					<cell><p>true</p></cell>
+					<cell><p>true</p></cell>
+					<cell><p>true</p></cell>
+					<cell><p>false</p></cell>
+				</row>
+				<row bottom="minor">
+					<cell><p>true</p></cell>
+					<cell><p>false</p></cell>
+					<cell><p>false</p></cell>
+					<cell><p>true</p></cell>
+					<cell><p>false</p></cell>
+				</row>
+				<row bottom="minor">
+					<cell><p>false</p></cell>
+					<cell><p>true</p></cell>
+					<cell><p>false</p></cell>
+					<cell><p>true</p></cell>
+					<cell><p>true</p></cell>
 				</row>
 				<row>
-					<cell><pf>~A &amp; B</pf></cell><cell>➜</cell><cell><pf>(~A) &amp; B</pf></cell>
-				</row>
-				<row>
-					<cell><pf>~A | B</pf></cell><cell>➜</cell><cell><pf>(~A) | B</pf></cell>
-				</row>
-				<row>
-					<cell><pf>A &amp; B | C</pf></cell><cell>➜</cell><cell><pf>(A &amp; B) | C</pf></cell>
-				</row>
-				<row>
-					<cell><pf>A | B &amp; C</pf></cell><cell>➜</cell><cell><pf>A | (B &amp; C)</pf></cell>
+					<cell><p>false</p></cell>
+					<cell><p>false</p></cell>
+					<cell><p>false</p></cell>
+					<cell><p>false</p></cell>
+					<cell><p>true</p></cell>
 				</row>
 			</tabular>
 		</table>
 
 		<p>
-			When in doubt, use parentheses. They make your code clearer to readers and reduce errors caused by
-			misinterpreting precedence.
+			You need no parentheses around the comparisons. MATLAB compares first and then joins the answers.
 		</p>
 
-		<exercise label="logical-expressions-ckpt-precedence">
-			<title>Operator Precedence</title>
-
+		<example xml:id="logical-expressions-ex-pool">
+			<title>Who Gets In?</title>
 			<statement>
 				<p>
-					According to MATLAB's operator precedence rules, which expression illustrates how 
-					<pf>A | ~B &amp; C | D</pf> is evaluated?
+					The pool opens at 9 and closes at 18 hours, so at exactly 18 it is closed. It is 17:00, and 200 people are inside.
+				</p>
+				<sidebyside widths="62% 34%">
+					<stack>
+						<p>Commands ⤵︎</p>
+						<program language="matlab">
+							hour = 17;
+							people = 200;
+							isOpen = hour &gt;= 9 &amp; hour &lt; 18;
+							hasRoom = people &lt; 200;
+							canEnter = isOpen &amp; hasRoom;
+							fprintf('Open: %i\n', isOpen)
+							fprintf('Room: %i\n', hasRoom)
+							fprintf('Enter: %i\n', canEnter)
+						</program>
+					</stack>
+					<stack>
+						<p>Output ⤵︎</p>
+						<pre>
+						Open: 1
+						Room: 0
+						Enter: 0
+						</pre>
+					</stack>
+				</sidebyside>
+				<p>
+					The pool is open, but 200 is not less than 200, so nobody else gets in. The names <pf>isOpen</pf> and <pf>hasRoom</pf> make the third question easy to read.
 				</p>
 			</statement>
+		</example>
 
-			<choices randomize="yes">
-				<choice correct="yes">
-					<statement>
-						<p><pf>A | ((~B) &amp; C) | D</pf></p>
-					</statement>
-					<feedback>
-						<p>
-							Correct! 
-							The NOT operator <pf>~</pf> is evaluated first, followed by the AND operator <pf>&amp;</pf>,
-							and finally the OR operators <pf>|</pf> are evaluated from left to right.
-						</p>
-					</feedback>
-				</choice>
-				<choice>
-					<statement>
-						<p><pf>(A | (~B)) &amp; (C | D)</pf></p>
-					</statement>
-					<feedback>
-						<p>
-							Incorrect.
-							The AND operator <pf>&amp;</pf> has higher precedence than the OR operator <pf>|</pf>, 
-							so this grouping is not correct.
-						</p>
-					</feedback>
-				</choice>
-				<choice>
-					<statement>
-						<p><pf>((A | ~B) &amp; C) | D</pf></p>
-					</statement>
-					<feedback>
-						<p>
-							Incorrect.
-							The AND operator <pf>&amp;</pf> is evaluated before the OR operator <pf>|</pf>,
-							but the NOT operator <pf>~</pf> is evaluated first.
-						</p>
-					</feedback>
-				</choice>
-				<choice>
-					<statement>
-						<p><pf>A | ~(B &amp; C) | D</pf></p>
-					</statement>
-					<feedback>
-						<p>
-							Incorrect.
-							The AND operator <pf>&amp;</pf> is evaluated before the OR operator <pf>|</pf>,
-							but the NOT operator <pf>~</pf> is evaluated first.
-						</p>
-					</feedback>
-				</choice>
-			</choices>
+		<paragraphs xml:id="logical-expressions-ranges">
+			<title>A Range Needs Two Comparisons</title>
+			<p>
+				In mathematics, you write 5 &lt; x &lt; 10. In MATLAB, <pf>5 &lt; x &lt; 10</pf> runs without an error, but it is true for every number:
+			</p>
+			<sidebyside widths="58% 38%">
+				<stack>
+					<p>Commands ⤵︎</p>
+					<program language="matlab">
+						x = 50;
+						5 &lt; x &lt; 10
+					</program>
+				</stack>
+				<stack>
+					<p>Output ⤵︎</p>
+					<pre>
+					ans =
+					  logical
+					   1
+					</pre>
+				</stack>
+			</sidebyside>
+			<p>
+				MATLAB works from left to right. It asks <pf>5 &lt; 50</pf>, and the answer is true, which counts as 1. Then it asks <pf>1 &lt; 10</pf>. That is true for 0 as well, so the answer is always yes. Name the variable in both comparisons:
+			</p>
+			<program language="matlab">
+				5 &lt; x &amp; x &lt; 10
+			</program>
+		</paragraphs>
+
+		<paragraphs xml:id="logical-expressions-one-of-two">
+			<title>One of Two Values</title>
+			<p>
+				Suppose bus 2 and bus 7 go to your street. <q>Is it bus 2 or 7?</q> also needs two full comparisons:
+			</p>
+			<program language="matlab">
+				bus == 2 | bus == 7
+			</program>
+			<p>
+				The shorter <pf>bus == 2 | 7</pf> is true for every bus. MATLAB reads it as <q>is <pf>bus</pf> equal to 2, or is 7 true?</q>, and 7 counts as true.
+			</p>
+		</paragraphs>
+
+		<exercise label="logical-expressions-ckpt-number-line">
+			<title>Find the Numbers</title>
+
+			<introduction>
+				<p>
+					A 1 means true, and a 0 means false. In the first four steps, mark every <pf>x</pf> for which the condition is true. In the last two, write the condition yourself.
+				</p>
+				<interactive xml:id="logical-expressions-viz-number-line" label="logical-expressions-viz-number-line" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/numberline.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+					<shortdescription>Mark the numbers for which a condition is true, and write conditions for marked numbers.</shortdescription>
+					<slate xml:id="logical-expressions-viz-number-line-slate" surface="div"/>
+					<script>
+						NumberLine.mount('logical-expressions-viz-number-line-slate', {
+						  from: 0, to: 10,
+						  steps: [
+						    { name: 'Compare', mark: 'x &gt; 6', cells: [7, 8, 9, 10],
+						      after: 'The number 6 is not greater than itself, so 6 does not count.' },
+						    { name: 'AND', mark: 'x &gt;= 3 &amp; x &lt; 8', cells: [3, 4, 5, 6, 7],
+						      after: 'Compare the rows. The last one has a 1 only where both rows above it have a 1.' },
+						    { name: 'OR', mark: 'x &lt; 2 | x &gt;= 9', cells: [0, 1, 9, 10],
+						      after: 'The last row has a 1 where at least one row above it has a 1.' },
+						    { name: 'NOT', mark: '~(x &gt;= 4)', cells: [0, 1, 2, 3],
+						      after: 'Each 1 became a 0, and each 0 became a 1. The condition `x &lt; 4` gives the same row.' },
+						    { name: 'Inside', write: 'x &gt;= 4 &amp; x &lt;= 6', cells: [4, 5, 6],
+						      after: 'The usual way to write this range is `x &gt;= 4 &amp; x &lt;= 6`. It also works for the decimals between 4 and 6.' },
+						    { name: 'Outside', write: 'x &lt;= 1 | x &gt;= 8', cells: [0, 1, 8, 9, 10],
+						      after: 'To be outside, `x` has to be below the range or above it.' }
+						  ],
+						  finish: 'Now type any condition with `x`, such as `2 &lt; x &lt; 5` or `x == 3 | 5`.'
+						});
+					</script>
+				</interactive>
+			</introduction>
+
+			<task label="logical-expressions-ckpt-number-line-a">
+				<statement>
+					<p>
+						After the last step, type <pf>2 &lt; x &lt; 5</pf> in the interactive. For which <pf>x</pf> is it true?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>For every <pf>x</pf></p></statement>
+						<feedback><p>Correct. The part <pf>2 &lt; x</pf> gives 0 or 1, and both are less than 5.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>For 3 and 4</p></statement>
+						<feedback><p>That is what it means in mathematics. MATLAB needs <pf>2 &lt; x &amp; x &lt; 5</pf>.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>For no <pf>x</pf></p></statement>
+						<feedback><p>Look at the row for <pf>2 &lt; x</pf> first. It holds 0 or 1. Is that less than 5?</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>For 3 and higher</p></statement>
+						<feedback><p>That is the row for <pf>2 &lt; x</pf>. MATLAB then compares each 0 and 1 in that row with 5.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="logical-expressions-ckpt-number-line-b">
+				<statement>
+					<p>
+						Which condition is true for no number at all?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p><pf>x &lt; 4 &amp; x &gt; 8</pf></p></statement>
+						<feedback><p>Correct. No number is below 4 and above 8 at the same time.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>x &lt; 4 | x &gt; 8</pf></p></statement>
+						<feedback><p>It is true for 3, and for 9.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>x &gt; 4 &amp; x &lt; 8</pf></p></statement>
+						<feedback><p>It is true for 5, 6, and 7.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>x &gt; 4 | x &lt; 8</pf></p></statement>
+						<feedback><p>It is true for every number.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="logical-expressions-ckpt-number-line-c">
+				<statement>
+					<p>
+						Write a condition with two comparisons that is true when <pf>x</pf> is 0 or more and also not equal to 5. <fillin mode="string" answer="x &gt;= 0 &amp; x ~= 5" width="20"/>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<strcmp>\s*((((x\s*&gt;=\s*0|0\s*&lt;=\s*x)|\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)|~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)\s*\))\s*&amp;{1,2}\s*((x\s*~=\s*5|5\s*~=\s*x)|\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)\s*\))|((x\s*~=\s*5|5\s*~=\s*x)|\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)\s*\))\s*&amp;{1,2}\s*((x\s*&gt;=\s*0|0\s*&lt;=\s*x)|\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)|~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)\s*\)))|\(\s*(((x\s*&gt;=\s*0|0\s*&lt;=\s*x)|\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)|~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)\s*\))\s*&amp;{1,2}\s*((x\s*~=\s*5|5\s*~=\s*x)|\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)\s*\))|((x\s*~=\s*5|5\s*~=\s*x)|\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)\s*\))\s*&amp;{1,2}\s*((x\s*&gt;=\s*0|0\s*&lt;=\s*x)|\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)|~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)\s*\)))\s*\)|~\s*\(\s*(((x\s*&lt;\s*0|0\s*&gt;\s*x)|\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)|~\s*\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)\s*\))\s*\|{1,2}\s*((x\s*==\s*5|5\s*==\s*x)|\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)|~\s*\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)\s*\))|((x\s*==\s*5|5\s*==\s*x)|\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)|~\s*\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)\s*\))\s*\|{1,2}\s*((x\s*&lt;\s*0|0\s*&gt;\s*x)|\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)|~\s*\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)\s*\)))\s*\)|\(\s*~\s*\(\s*(((x\s*&lt;\s*0|0\s*&gt;\s*x)|\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)|~\s*\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)\s*\))\s*\|{1,2}\s*((x\s*==\s*5|5\s*==\s*x)|\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)|~\s*\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)\s*\))|((x\s*==\s*5|5\s*==\s*x)|\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)|~\s*\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)\s*\))\s*\|{1,2}\s*((x\s*&lt;\s*0|0\s*&gt;\s*x)|\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)|~\s*\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)\s*\)))\s*\)\s*\))\s*;?\s*</strcmp>
+							<feedback><p>Correct. Both parts have to be true.</p></feedback>
+						</test>
+						<test>
+							<strcmp>\s*(((x\s*&gt;=\s*0|0\s*&lt;=\s*x)|\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)|~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)\s*\))\s*\|{1,2}\s*((x\s*~=\s*5|5\s*~=\s*x)|\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)\s*\))|((x\s*~=\s*5|5\s*~=\s*x)|\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)\s*\))\s*\|{1,2}\s*((x\s*&gt;=\s*0|0\s*&lt;=\s*x)|\(\s*(x\s*&gt;=\s*0|0\s*&lt;=\s*x)\s*\)|~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*&lt;\s*0|0\s*&gt;\s*x)\s*\)\s*\)))\s*;?\s*</strcmp>
+							<feedback><p>With <pf>|</pf>, one part is enough. Then the condition is true for 5, because 5 is at least 0.</p></feedback>
+						</test>
+						<test>
+							<strcmp>\s*(((x\s*&gt;\s*0|0\s*&lt;\s*x)|\(\s*(x\s*&gt;\s*0|0\s*&lt;\s*x)\s*\)|~\s*\(\s*(x\s*&lt;=\s*0|0\s*&gt;=\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*&lt;=\s*0|0\s*&gt;=\s*x)\s*\)\s*\))\s*&amp;{1,2}\s*((x\s*~=\s*5|5\s*~=\s*x)|\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)\s*\))|((x\s*~=\s*5|5\s*~=\s*x)|\(\s*(x\s*~=\s*5|5\s*~=\s*x)\s*\)|~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*==\s*5|5\s*==\s*x)\s*\)\s*\))\s*&amp;{1,2}\s*((x\s*&gt;\s*0|0\s*&lt;\s*x)|\(\s*(x\s*&gt;\s*0|0\s*&lt;\s*x)\s*\)|~\s*\(\s*(x\s*&lt;=\s*0|0\s*&gt;=\s*x)\s*\)|\(\s*~\s*\(\s*(x\s*&lt;=\s*0|0\s*&gt;=\s*x)\s*\)\s*\)))\s*;?\s*</strcmp>
+							<feedback><p>Is it true for 0?</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Is your condition true for 0 and for 7? Is it false for 5 and for -3? You need two comparisons with <pf>x</pf> and an operator between them.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
 		</exercise>
 
+		<paragraphs xml:id="logical-expressions-order">
+			<title>The Order of the Operators</title>
+			<p>
+				In one expression, MATLAB works in this order:
+			</p>
+			<p>
+				<ol>
+					<li><p>Parentheses</p></li>
+					<li><p>Powers, and then <pf>~</pf> and a minus sign in front of a value</p></li>
+					<li><p>Multiplication and division, and then addition and subtraction</p></li>
+					<li><p>Comparisons, from left to right</p></li>
+					<li><p><pf>&amp;</pf></p></li>
+					<li><p><pf>|</pf></p></li>
+				</ol>
+			</p>
+			<p>
+				So <pf>x &gt; 0 &amp; x + 1 &lt; 9</pf> needs no parentheses. When you mix <pf>&amp;</pf> and <pf>|</pf>, add them anyway. Not every reader knows that <pf>&amp;</pf> comes first.
+			</p>
+		</paragraphs>
+
+		<exercise label="logical-expressions-ckpt-order">
+			<title>What Does MATLAB Do First?</title>
+
+			<introduction>
+				<p>
+					Click the operator that MATLAB uses next, until only the answer is left.
+				</p>
+				<interactive xml:id="logical-expressions-viz-order" label="logical-expressions-viz-order" platform="javascript" source="interactives/mini-matlab.js interactives/viz.js interactives/precedence.js" css="interactives/viz.css" resize-behavior="responsive" design-width="600" aspect="6:5" dark-mode-enabled="yes">
+					<shortdescription>Evaluate logical expressions one operator at a time.</shortdescription>
+					<slate xml:id="logical-expressions-viz-order-slate" surface="div"/>
+					<script>
+						Precedence.mount('logical-expressions-viz-order-slate', {
+						  expressions: ['2 + 3 &gt; 4', '~(7 &gt; 5)', '~7 &gt; 5', '8 &gt; 5 &amp; 2 &gt; 6', '1 | 0 &amp; 0', '5 &lt; 50 &lt; 10'],
+						  traps: {
+						    '2 + 3 &gt; 4': 'MATLAB adds before it compares.',
+						    '~(7 &gt; 5)': 'The parentheses make MATLAB compare first.',
+						    '~7 &gt; 5': 'This never asks whether 7 is greater than 5.',
+						    '8 &gt; 5 &amp; 2 &gt; 6': 'Only one side is true, so the whole expression is false.',
+						    '1 | 0 &amp; 0': 'If `|` came first, the answer would be 0.',
+						    '5 &lt; 50 &lt; 10': 'The answer is 1, although 50 is not between 5 and 10.'
+						  }
+						});
+					</script>
+				</interactive>
+			</introduction>
+
+			<task label="logical-expressions-ckpt-order-a">
+				<statement>
+					<p>
+						Why is <pf>~7 &gt; 5</pf> false?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p><pf>~7</pf> is 0, and 0 is not greater than 5</p></statement>
+						<feedback><p>Correct. MATLAB applies <pf>~</pf> before it compares.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>7 is greater than 5, and <pf>~</pf> turns that into false</p></statement>
+						<feedback><p>That is <pf>~(7 &gt; 5)</pf>. Without the parentheses, MATLAB never compares 7 with 5. The answer is the same here only by chance. Try <pf>~3 &gt; 5</pf> and <pf>~(3 &gt; 5)</pf>.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>~7</pf> is -7, and -7 is not greater than 5</p></statement>
+						<feedback><p><pf>~</pf> is not a minus sign. It gives 0 or 1.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>~</pf> works only with true and false</p></statement>
+						<feedback><p>It works with numbers too. 0 counts as false, and every other number counts as true.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="logical-expressions-ckpt-order-b">
+				<statement>
+					<p>
+						What is the value of <pf>3 &gt; 2 | 1 &gt; 5 &amp; 0 &gt; 4</pf>? Type 1 or 0. <fillin mode="number" answer="1" width="4"/>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The <pf>&amp;</pf> comes first and gives false. Then <pf>|</pf> joins true and false.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Do the comparisons first: 1, 0, and 0. Then do the <pf>&amp;</pf>, and then the <pf>|</pf>.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+		</exercise>
+
+		<aside xml:id="logical-expressions-double-symbols">
+			<title>Double Symbols</title>
+			<p>
+				In other people’s code, and in some programs in this book, you will see <pf>&amp;&amp;</pf> and <pf>||</pf>. They also mean AND and OR. The double symbols skip the right side when the left side already decides the answer. For the questions in this chapter, both forms give the same result.
+			</p>
+		</aside>
 	</subsection>
 
 	<reading-questions xml:id="logical-expressions-reading-quiz" label="logical-expressions-reading-quiz">
 		<title>📖 Reading Quiz</title>
-
 		<exercise label="logical-expressions-rq">
-<title>Answer the following questions from the reading</title>
+			<title>Logical Expressions</title>
 
-			<task label="logical-expressions-rq-1">
-				<title>Logical Data Types</title>
-				<statement correct="no">
-					<p>
-						In MATLAB, <pf>true</pf> and <pf>1</pf> are the same.
-					</p>
-				</statement>
-				<feedback>
-					<p>
-						Incorrect. While <pf>true</pf> and <pf>1</pf> are represented by the same numeric value, 
-						they have different data types: <pf>true</pf> is of type <pf>logical</pf>, 
-						while <pf>1</pf> is of type <pf>double</pf>.
-					</p>
-				</feedback>
-			</task>
-
-			<task label="logical-expressions-rq-2">
-				<title>Relational Operators: Inequality</title>
-
+			<task label="logical-expressions-rq-29">
 				<statement>
 					<p>
-						Which of the following commands test that <pf>x</pf> is not equal to <pf>y</pf>?
+						What is the difference between <pf>x = 5</pf> and <pf>x == 5</pf>?
 					</p>
 				</statement>
-				<choices randomize="no">
-					<choice correct="no"><statement><p><pf>~(x = y)</pf></p></statement></choice>
-					<choice correct="yes"><statement><p><pf>~(x == y)</pf></p></statement></choice>
-					<choice correct="no"><statement><p><pf>~x == y</pf></p></statement></choice>
-					<choice correct="yes"><statement><p><pf>x ~= y</pf></p></statement><feedback><p>In MATLAB, the tilde-equals <pf>~=</pf> operator tests for inequality. Note that many other languages use <pf>!=</pf>, but MATLAB uses <pf>~=</pf>.</p></feedback></choice>
-					<choice correct="no"><statement><p><pf>x ~== y</pf></p></statement><feedback><p>In MATLAB, the tilde-equals <pf>~=</pf> operator tests for inequality. Note that many other languages use <pf>!=</pf>, but MATLAB uses <pf>~=</pf>.</p></feedback></choice>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>The first stores 5 in <pf>x</pf>. The second asks whether <pf>x</pf> is 5.</p></statement>
+						<feedback><p>Correct. One equal sign stores, and two ask.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>There is none.</p></statement>
+						<feedback><p>The first changes <pf>x</pf>. The second only gives true or false.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The first asks whether <pf>x</pf> is 5. The second stores 5 in <pf>x</pf>.</p></statement>
+						<feedback><p>It is the other way around.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>The second stores 5 in <pf>x</pf> only if <pf>x</pf> is empty.</p></statement>
+						<feedback><p>Two equal signs never store anything in <pf>x</pf>.</p></feedback>
+					</choice>
 				</choices>
 			</task>
 
-			<task label="logical-expressions-rq-3">
-				<title>Translating Relational Operators</title>
+			<task label="logical-expressions-rq-30">
 				<statement>
 					<p>
-						Give the logical expression that is equivalent to the question:
-					</p>
-					<p>
-						Is <m>7</m> greater than <m>3</m>? ➜ <fillin mode="string" answer="7 &gt; 3" width="10"/>
+						You must be at least 18 to rent a car. Which expression asks whether <pf>age</pf> is high enough?
 					</p>
 				</statement>
-				<evaluation>
-					<evaluate>
-						<test correct="yes">
-							<strcmp>(7\s*&gt;\s*3|3\s*&lt;\s*7)</strcmp>
-							<feedback><p>Correct!</p></feedback>
-						</test>
-						<test>
-							<strcmp>.*</strcmp>
-							<feedback><p>Incorrect. Use the <pf>&gt;</pf> operator to test if one value is greater than another.</p></feedback>
-						</test>
-					</evaluate>
-				</evaluation>
-				<solution component="example-solution">
-					<p>
-						The MATLAB command is <pf>7 &gt; 3</pf>, which evaluates to <pf>1</pf> (true).
-					</p>
-				</solution>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p><pf>age &gt;= 18</pf></p></statement>
+						<feedback><p>Correct. It is true for 18 and for every higher age.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>age &gt; 18</pf></p></statement>
+						<feedback><p>This is false for a person who is exactly 18.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>age == 18</pf></p></statement>
+						<feedback><p>This is false for a person who is 40.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>age &lt;= 18</pf></p></statement>
+						<feedback><p>This asks whether the person is 18 or younger.</p></feedback>
+					</choice>
+				</choices>
 			</task>
 
-			<task label="logical-expressions-rq-4">
-				<title>Basic Logical Operators</title>
+			<task label="logical-expressions-rq-31">
+				<statement correct="no">
+					<p>
+						MATLAB accepts <pf>y =&lt; 2</pf>.
+					</p>
+				</statement>
+				<feedback><p>False. The equal sign comes last: <pf>y &lt;= 2</pf>. MATLAB stops at <pf>=&lt;</pf> with an error.</p></feedback>
+			</task>
+
+			<task label="logical-expressions-rq-32">
 				<statement>
 					<p>
-						Select the value contained in <pf>ans</pf> after evaluating the following expression:
+						Type the value of the second line, 1 or 0.
 					</p>
 					<program language="matlab">
-						<code>
-							ans = (3 &gt;= 2) &amp; (3+4 == 6)
-						</code>
+						a = 9;
+						a - 4 &gt;= 5
 					</program>
-				</statement>
-				<choices>
-					<choice>
-						<statement><p><pf>ans = 1</pf> (logical)</p></statement>
-						<feedback>
-							<p>
-								Incorrect. While <pf>3 &gt;= 2</pf> is true, check the second part: is <m>3+4</m> really equal to <m>6</m>?
-							</p>
-						</feedback>
-					</choice>
-					<choice correct="yes">
-						<statement><p><pf>ans = 0</pf> (logical)</p></statement>
-						<feedback>
-							<p>
-								Correct! Even though <pf>3 &gt;= 2</pf> is true, the expression <pf>3+4 == 6</pf> is false (since <m>3+4=7</m>). 
-								For an AND operation to be true, both sides must be true.
-							</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>ans = 1</pf></p></statement>
-						<feedback>
-							<p>
-								Incorrect. The result of a logical operation is always of type <pf>logical</pf>, not <pf>double</pf>.
-							</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement>
-							<p>
-								<pf>ans = 0</pf>
-							</p>
-						</statement>
-						<feedback>
-							<p>
-								Incorrect. The result of a logical operation is always of type <pf>logical</pf>, not <pf>double</pf>.
-							</p>
-						</feedback>
-					</choice>
-					<choice>
-						<statement>
-							<p>
-								None of the above. This expression will produce an error.
-							</p>
-						</statement>
-					</choice>
-				</choices>
-			</task>
-
-			<task label="logical-expressions-rq-5">
-				<title>Understanding AND</title>
-
-				<statement correct="no">
 					<p>
-						An AND operation (<pf>&amp;</pf>) returns true if at least one of the conditions is true.
-					</p>
-				</statement>
-				<feedback>
-					<p>
-						Incorrect. An AND operation requires <em>both</em> conditions to be true. 
-						You're thinking of OR (<pf>|</pf>), which returns true if <em>at least one</em> condition is true.
-					</p>
-				</feedback>
-			</task>
-
-			<task label="logical-expressions-rq-6">
-				<title>Is p positive?</title>
-				<statement>
-					<p>
-						Give the command that is equivalent to asking the question:
-					</p>
-					<p>
-						Is <pf>p</pf> positive? ➜ <fillin mode="string" answer="p &gt; 0" width="10"/>
-					</p>
-				</statement>
-					<evaluation>
-						<evaluate>
-							<test correct="yes">
-								<strcmp>(p\s*&gt;\s*0|0\s*&lt;\s*p)</strcmp>
-								<feedback><p>Correct!</p></feedback>
-							</test>
-							<test>
-								<strcmp>.*</strcmp>
-								<feedback><p>Incorrect. Use the <pf>&gt;</pf> operator to test if <pf>p</pf> is greater than 0.</p></feedback>
-							</test>
-						</evaluate>
-					</evaluation>
-					<solution component="example-solution">
-						<p>
-							<pf>ans1 = p &gt; 0</pf> evaluates to <pf>0</pf> (false) since <m>-3</m> is not positive.
-						</p>
-					</solution>
-			</task>
-
-			<task label="logical-expressions-rq-7">
-				<title>Is p equal to 4?</title>
-
-				<statement>
-					<p>
-						Give the command that is equivalent to asking the question:
-					</p>
-					<p>
-						Is <pf>p</pf> equal to <pf>4</pf>? ➜ <fillin mode="string" answer="p == 4" width="10"/>
+						The value is <fillin mode="number" answer="1" width="4"/>.
 					</p>
 				</statement>
 				<evaluation>
 					<evaluate>
 						<test correct="yes">
-							<strcmp>(p\s*==\s*4|4\s*==\s*p)</strcmp>
-							<feedback><p>Correct!</p></feedback>
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. MATLAB subtracts first, and 5 >= 5 is true.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="0"/>
+							<feedback><p>The subtraction gives 5. Is 5 greater than or equal to 5?</p></feedback>
+						</test>
+						<test>
+							<numcmp value="5"/>
+							<feedback><p>That is the value of <pf>a - 4</pf>. MATLAB then compares it with 5.</p></feedback>
 						</test>
 						<test>
 							<strcmp>.*</strcmp>
-							<feedback><p>Incorrect. Use the <pf>==</pf> operator to test equality.</p></feedback>
+							<feedback><p>A comparison gives 1 for true and 0 for false.</p></feedback>
 						</test>
 					</evaluate>
 				</evaluation>
-				<solution component="example-solution">
-					<p>
-						<pf>ans2 = p == 4</pf> evaluates to <pf>0</pf> (false) since <m>-3 \neq 4</m>.
-					</p>
-				</solution>
 			</task>
 
-			<task label="logical-expressions-rq-8">
-				<title>Combining with AND</title>
+			<task label="logical-expressions-rq-33">
 				<statement>
 					<p>
-						Select the command that is equivalent to asking the question:
-					</p>
-					<p>
-						Is <pf>p</pf> a negative number greater than <pf>-4</pf>?
+						What does <pf>0.1 + 0.2 == 0.3</pf> give, and why?
 					</p>
 				</statement>
-				<choices>
-					<choice><statement><p><pf> p &lt; 0 &amp; p &gt;= -4 </pf></p></statement><feedback><p>The condition must be true for both parts: <pf>p</pf> is negative (<pf>p &lt; 0</pf>) AND <pf>p</pf> is greater than <pf>-4</pf> (<pf>p &gt; -4</pf>). Use the AND operator (<pf>&amp;</pf>) to combine these two conditions.</p></feedback></choice>
-					<choice><statement><p><pf> p &lt;= 0 | p &gt; -4 </pf></p></statement><feedback><p>The condition must be true for both parts: <pf>p</pf> is negative (<pf>p &lt; 0</pf>) AND <pf>p</pf> is greater than <pf>-4</pf> (<pf>p &gt; -4</pf>). Use the AND operator (<pf>&amp;</pf>) to combine these two conditions.</p></feedback></choice>
-					<choice><statement><p><pf> -4 &lt; p &lt; 0 </pf></p></statement><feedback><p>The condition must be true for both parts: <pf>p</pf> is negative (<pf>p &lt; 0</pf>) AND <pf>p</pf> is greater than <pf>-4</pf> (<pf>p &gt; -4</pf>). Use the AND operator (<pf>&amp;</pf>) to combine these two conditions.</p></feedback></choice>
-					<choice><statement><p><pf> p &lt; 0 | p &gt; -4 </pf></p></statement><feedback><p>The condition must be true for both parts: <pf>p</pf> is negative (<pf>p &lt; 0</pf>) AND <pf>p</pf> is greater than <pf>-4</pf> (<pf>p &gt; -4</pf>). Use the AND operator (<pf>&amp;</pf>) to combine these two conditions.</p></feedback></choice>
-					<choice correct="yes"><statement><p><pf>p &lt; 0 &amp; p &gt; -4</pf></p></statement><feedback><p>The condition must be true for both parts: <pf>p</pf> is negative (<pf>p &lt; 0</pf>) AND <pf>p</pf> is greater than <pf>-4</pf> (<pf>p &gt; -4</pf>). Use the AND operator (<pf>&amp;</pf>) to combine these two conditions.</p></feedback></choice>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p>0, because the stored numbers differ in a digit that you do not see</p></statement>
+						<feedback><p>Correct. MATLAB cannot store these decimals exactly.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>1, because the sum is 0.3</p></statement>
+						<feedback><p>It would be, with exact numbers. MATLAB stores 0.1 and 0.2 with a tiny error.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>An error, because <pf>==</pf> works only with whole numbers</p></statement>
+						<feedback><p>There is no error. MATLAB compares all digits, and they are not all equal.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p>0, because MATLAB compares before it adds</p></statement>
+						<feedback><p>MATLAB adds first. The sum just is not exactly 0.3.</p></feedback>
+					</choice>
 				</choices>
 			</task>
 
-			<task label="logical-expressions-rq-9">
-				<title>Negating with NOT</title>
+			<task label="logical-expressions-rq-34">
 				<statement>
 					<p>
-						Which logical expressions are equivalent to asking the question:
-					</p>
-					<p>
-						Is <pf>p</pf> NOT positive?
-					</p>
-				</statement>
-				<choices>
-					<choice correct="yes"><statement><p><pf>~(p &gt; 0)</pf></p></statement><feedback><p>The NOT operator <pf>~</pf> negates a logical value, turning true into false and false into true.</p></feedback></choice>
-					<choice correct="yes"><statement><p><pf>p &lt;= 0</pf></p></statement></choice>
-					<choice><statement><p><pf>~p &gt; 0</pf></p></statement><feedback><p>The NOT operator <pf>~</pf> negates a logical value, turning true into false and false into true.</p></feedback></choice>
-					<choice><statement><p><pf>p ~&gt; 0</pf></p></statement></choice>
-					<choice><statement><p><pf>p &lt; 0</pf></p></statement></choice>
-				</choices>
-			</task>
-
-			<task label="logical-expressions-rq-10">
-				<title>Combining with OR</title>
-
-				<statement>
-					<p>
-						Give the command that is equivalent to asking the question:
-					</p>
-					<p>
-						Is <pf>p</pf> not equal to 5 OR greater than 7? ➜ <fillin mode="string" answer="(p ~= 5) | (p &gt; 7)" width="15"/>
+						A comparison counts as 1 when it is true and as 0 when it is false. What is <pf>(8 &gt; 2) + (8 &gt; 5) + (8 &gt; 8)</pf>? <fillin mode="number" answer="2" width="4"/>
 					</p>
 				</statement>
 				<evaluation>
 					<evaluate>
 						<test correct="yes">
-							<strcmp>\(?\s*p\s*~=\s*5\s*\)?\s*\|\s*\(?\s*p\s*&gt;\s*7\s*\)?</strcmp>
-							<feedback><p>Correct!</p></feedback>
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The first two are true. 8 is not greater than 8.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="3"/>
+							<feedback><p>Is 8 greater than 8?</p></feedback>
+						</test>
+						<test>
+							<numcmp value="1"/>
+							<feedback><p>The sum counts every comparison that is true. How many are there?</p></feedback>
 						</test>
 						<test>
 							<strcmp>.*</strcmp>
-							<feedback><p>Incorrect. Use <pf>~=</pf> for "not equal" and <pf>|</pf> for OR.</p></feedback>
+							<feedback><p>Find the value of each comparison, 1 or 0. Then add the three numbers.</p></feedback>
 						</test>
 					</evaluate>
 				</evaluation>
-				<solution component="example-solution">
-					<p>
-						<pf>ans5 = (p ~= 5) | (p &gt; 7)</pf> evaluates to <pf>1</pf> (true) since <m>-3 \neq 5</m> is true.
-					</p>
-				</solution>
 			</task>
 
-			<task label="logical-expressions-rq-11">
-				<title>Operator Precedence</title>
-
+			<task label="logical-expressions-rq-35">
 				<statement>
 					<p>
-						Select the logical expression that is equivalent to the following:
+						Which expression is true exactly when <pf>hasKey</pf> is false?
 					</p>
-					<program>
-						~A &amp; B | C
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p><pf>~hasKey</pf></p></statement>
+						<feedback><p>Correct. <pf>~</pf> turns false into true.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>hasKey = false</pf></p></statement>
+						<feedback><p>One equal sign stores false in <pf>hasKey</pf>. It asks nothing.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>-hasKey</pf></p></statement>
+						<feedback><p>That is a minus sign. For false it gives 0, and for true it gives -1.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>~hasKey == false</pf></p></statement>
+						<feedback><p>MATLAB applies <pf>~</pf> first. When <pf>hasKey</pf> is false, this asks whether true equals false.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="logical-expressions-rq-36">
+				<statement correct="no">
+					<p>
+						The expression <pf>p &amp; q</pf> is true when at least one of <pf>p</pf> and <pf>q</pf> is true.
+					</p>
+				</statement>
+				<feedback><p>False. That describes <pf>p | q</pf>. For <pf>p &amp; q</pf>, both have to be true.</p></feedback>
+			</task>
+
+			<task label="logical-expressions-rq-37">
+				<statement>
+					<p>
+						Which expression is true exactly when <pf>p</pf> lies between -4 and 0, with both ends left out?
+					</p>
+				</statement>
+				<choices randomize="yes">
+					<choice correct="yes">
+						<statement><p><pf>p &gt; -4 &amp; p &lt; 0</pf></p></statement>
+						<feedback><p>Correct. Both comparisons name <pf>p</pf>, and both have to be true.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>-4 &lt; p &lt; 0</pf></p></statement>
+						<feedback><p>MATLAB compares -4 with <pf>p</pf> first and then compares the 1 or 0 with 0. Neither 1 nor 0 is less than 0, so this is always false.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>p &gt; -4 | p &lt; 0</pf></p></statement>
+						<feedback><p>One part is enough for <pf>|</pf>, and every number passes one of them.</p></feedback>
+					</choice>
+					<choice>
+						<statement><p><pf>p &gt;= -4 &amp; p &lt;= 0</pf></p></statement>
+						<feedback><p>This also lets in -4 and 0.</p></feedback>
+					</choice>
+				</choices>
+			</task>
+
+			<task label="logical-expressions-rq-38">
+				<statement>
+					<p>
+						The variable <pf>color</pf> holds 2. What does this expression give?
+					</p>
+					<program language="matlab">
+						color == 1 | 3
 					</program>
 				</statement>
-
-				<choices randomize="no">
-					<choice correct="yes">
-						<statement><p><pf>((~A) &amp; B) | C</pf></p></statement>
-						<feedback><p>MATLAB evaluates logical operators in this order: first <pf>~</pf> (NOT), then <pf>&amp;</pf> (AND), then <pf>|</pf> (OR). So <pf>~A &amp; B | C</pf> is evaluated as <pf>((~A) &amp; B) | C</pf>.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>~(A &amp; B | C)</pf></p></statement>
-						<feedback><p>MATLAB evaluates logical operators in this order: first <pf>~</pf> (NOT), then <pf>&amp;</pf> (AND), then <pf>|</pf> (OR). So <pf>~A &amp; B | C</pf> is evaluated as <pf>((~A) &amp; B) | C</pf>.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>~A &amp; (B | C)</pf></p></statement>
-						<feedback><p>MATLAB evaluates logical operators in this order: first <pf>~</pf> (NOT), then <pf>&amp;</pf> (AND), then <pf>|</pf> (OR). So <pf>~A &amp; B | C</pf> is evaluated as <pf>((~A) &amp; B) | C</pf>.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>~(A &amp; B) | C</pf></p></statement>
-						<feedback><p>MATLAB evaluates logical operators in this order: first <pf>~</pf> (NOT), then <pf>&amp;</pf> (AND), then <pf>|</pf> (OR). So <pf>~A &amp; B | C</pf> is evaluated as <pf>((~A) &amp; B) | C</pf>.</p></feedback>
-					</choice>
-				</choices>
-			</task>
-
-			<task label="logical-expressions-rq-12">
-				<title>What are the two logical values?</title>
-				<statement>
-					<p>
-						What are the two logical values in MATLAB?
-					</p>
-				</statement>
 				<choices randomize="yes">
 					<choice correct="yes">
-						<statement><p><pf>true</pf> and <pf>false</pf></p></statement>
-						<feedback><p>Correct! These are the two logical values in MATLAB.</p></feedback>
+						<statement><p>1, because 3 counts as true</p></statement>
+						<feedback><p>Correct. MATLAB asks <pf>color == 1</pf>, and then joins the answer with 3 by OR. It is true for every color.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p><pf>yes</pf> and <pf>no</pf></p></statement>
-						<feedback><p>Incorrect. MATLAB uses <pf>true</pf> and <pf>false</pf>, not <pf>yes</pf> and <pf>no</pf>.</p></feedback>
+						<statement><p>0, because 2 is neither 1 nor 3</p></statement>
+						<feedback><p>That is what you want to ask. For that, type <pf>color == 1 | color == 3</pf>.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p><pf>1</pf> and <pf>0</pf></p></statement>
-						<feedback><p>These are the numeric representations, but the logical values are <pf>true</pf> and <pf>false</pf>.</p></feedback>
+						<statement><p>1, because 2 lies between 1 and 3</p></statement>
+						<feedback><p>MATLAB does not look for a range here.</p></feedback>
 					</choice>
 					<choice>
-						<statement><p><pf>on</pf> and <pf>off</pf></p></statement>
-						<feedback><p>Incorrect. MATLAB uses <pf>true</pf> and <pf>false</pf>.</p></feedback>
+						<statement><p>An error</p></statement>
+						<feedback><p>MATLAB runs it without any message, and that makes the mistake hard to find.</p></feedback>
 					</choice>
 				</choices>
 			</task>
 
-			<task label="logical-expressions-rq-13">
-				<statement correct="no">
+			<task label="logical-expressions-rq-39">
+				<statement>
 					<p>
-						In MATLAB, <pf>true</pf> and <pf>1</pf> are the same data type.
+						What is the value of <pf>0 &gt; 1 &amp; 3 &gt; 2 | 5 &gt; 4</pf>? Type 1 or 0. <fillin mode="number" answer="1" width="4"/>
 					</p>
 				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<numcmp use-answer="yes"/>
+							<feedback><p>Correct. The <pf>&amp;</pf> comes first: false AND true is false. Then false OR true is true.</p></feedback>
+						</test>
+						<test>
+							<numcmp value="0"/>
+							<feedback><p>The <pf>|</pf> comes last, and its right side is true.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Do the three comparisons, then the <pf>&amp;</pf>, then the <pf>|</pf>.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+			</task>
+
+			<task label="logical-expressions-rq-40">
+				<statement><p>Drag each phrase to the operator that asks for it.</p></statement>
 				<feedback>
-					<p>
-						False. <pf>true</pf> is of type <pf>logical</pf>, while <pf>1</pf> is of type <pf>double</pf>.
-					</p>
+					<p><q>At least</q> and <q>at most</q> include the number itself. <q>More than</q> and <q>fewer than</q> do not.</p>
 				</feedback>
-			</task>
-
-			<task label="logical-expressions-rq-14">
-				<title>Memory usage of logical values</title>
-				<statement>
-					<p>
-						How many bytes does a <pf>logical</pf> scalar use in MATLAB?
-					</p>
-				</statement>
-				<choices randomize="yes">
-					<choice correct="yes">
-						<statement><p>1 byte</p></statement>
-						<feedback><p>Correct! Logical values use only 1 byte, compared to 8 bytes for a <pf>double</pf>.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p>8 bytes</p></statement>
-						<feedback><p>That is the size of a <pf>double</pf>, not a <pf>logical</pf>.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p>4 bytes</p></statement>
-						<feedback><p>Incorrect. Logical scalars use 1 byte in MATLAB.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p>2 bytes</p></statement>
-						<feedback><p>Incorrect. Logical scalars use 1 byte in MATLAB.</p></feedback>
-					</choice>
-				</choices>
-			</task>
-
-			<task label="logical-expressions-rq-15">
-				<statement correct="yes">
-					<p>
-						Logical values in MATLAB can be stored in variables just like numbers.
-					</p>
-				</statement>
-				<feedback>
-					<p>
-						True! You can assign <pf>true</pf> or <pf>false</pf> to a variable exactly like any numeric value.
-					</p>
-				</feedback>
-			</task>
-
-			<task label="logical-expressions-rq-16">
-				<title>Class of a logical value</title>
-				<statement>
-					<p>
-						What is the MATLAB class of the variable <pf>x</pf> after <pf>x = false</pf>?
-					</p>
-				</statement>
-				<choices randomize="yes">
-					<choice correct="yes">
-						<statement><p><pf>logical</pf></p></statement>
-						<feedback><p>Correct! Assigning <pf>false</pf> creates a variable of class <pf>logical</pf>.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>double</pf></p></statement>
-						<feedback><p>Incorrect. <pf>false</pf> creates a <pf>logical</pf>, not a <pf>double</pf>.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>int</pf></p></statement>
-						<feedback><p>Incorrect. MATLAB does not have a class named <pf>int</pf> for this purpose.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>boolean</pf></p></statement>
-						<feedback><p>Incorrect. MATLAB calls this type <pf>logical</pf>, not <pf>boolean</pf>.</p></feedback>
-					</choice>
-				</choices>
-			</task>
-
-			<task label="logical-expressions-rq-17">
-				<title>Arithmetic with logical values</title>
-				<statement>
-					<p>
-						What does MATLAB print after <pf>fprintf('%g\n', true + true)</pf>?
-					</p>
-				</statement>
-				<choices randomize="yes">
-					<choice correct="yes">
-						<statement><p><pf>2</pf></p></statement>
-						<feedback><p>Correct! <pf>true</pf> acts as <pf>1</pf> in arithmetic, so <pf>true + true = 2</pf>.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>true</pf></p></statement>
-						<feedback><p>Incorrect. MATLAB does not print the word <pf>true</pf> with <pf>fprintf('%g', ...)</pf>.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p><pf>1</pf></p></statement>
-						<feedback><p>Incorrect. Adding two <pf>true</pf> values gives <pf>2</pf>, not <pf>1</pf>.</p></feedback>
-					</choice>
-					<choice>
-						<statement><p>An error occurs.</p></statement>
-						<feedback><p>Incorrect. Logical values can participate in arithmetic; no error is raised.</p></feedback>
-					</choice>
-				</choices>
-			</task>
-
-			<task label="logical-expressions-rq-18">
-				<statement correct="no">
-					<p>
-						MATLAB will produce an error if you use a logical value in an arithmetic expression.
-					</p>
-				</statement>
-				<feedback>
-					<p>
-						False. MATLAB allows logical values in arithmetic, treating <pf>true</pf> as <pf>1</pf> and <pf>false</pf> as <pf>0</pf>.
-					</p>
-				</feedback>
+				<cardsort>
+					<match>
+						<premise>at least 10</premise>
+						<response><pf>&gt;= 10</pf></response>
+					</match>
+					<match>
+						<premise>at most 10</premise>
+						<response><pf>&lt;= 10</pf></response>
+					</match>
+					<match>
+						<premise>more than 10</premise>
+						<response><pf>&gt; 10</pf></response>
+					</match>
+					<match>
+						<premise>fewer than 10</premise>
+						<response><pf>&lt; 10</pf></response>
+					</match>
+				</cardsort>
 			</task>
 		</exercise>
-
-		<exercise label="logical-expressions-rq-19">
-			<title>Assignment vs. Comparison</title>
-			<statement>
-				<p>
-					Which operator tests whether two values are equal?
-				</p>
-			</statement>
-			<choices randomize="yes">
-				<choice correct="yes">
-					<statement><p><pf>==</pf></p></statement>
-					<feedback><p>Correct! Double equals tests equality.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>=</pf></p></statement>
-					<feedback><p>Single equals assigns a value; it does not compare.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>~=</pf></p></statement>
-					<feedback><p>This tests for inequality (not equal), not equality.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>=&gt;</pf></p></statement>
-					<feedback><p>This is not a valid MATLAB operator. Greater-than-or-equal uses <pf>&gt;=</pf>.</p></feedback>
-				</choice>
-			</choices>
-		</exercise>
-
-		<exercise label="logical-expressions-rq-20">
-			<statement correct="no">
-				<p>
-					An AND operation (<pf>&amp;</pf>) returns true if at least one of the conditions is true.
-				</p>
-			</statement>
-			<feedback>
-				<p>
-					False. AND requires <em>both</em> conditions to be true. You are thinking of OR (<pf>|</pf>), which returns true if at least one is true.
-				</p>
-			</feedback>
-		</exercise>
-
-		<exercise label="logical-expressions-rq-21">
-			<title>Result of a comparison</title>
-			<statement>
-				<p>
-					What is the value of <pf>p</pf> after <pf>p = (10 &gt; 5)</pf>?
-				</p>
-			</statement>
-			<choices randomize="yes">
-				<choice correct="yes">
-					<statement><p><pf>1</pf> (logical)</p></statement>
-					<feedback><p>Correct! Since 10 is greater than 5, the expression evaluates to <pf>true</pf>, which displays as <pf>1</pf>.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>0</pf> (logical)</p></statement>
-					<feedback><p>Incorrect. 10 is greater than 5, so the result is true.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>1</pf> (double)</p></statement>
-					<feedback><p>The numeric value is correct, but the class is <pf>logical</pf>, not <pf>double</pf>.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p>An error occurs.</p></statement>
-					<feedback><p>No error. This is a valid comparison that produces a logical result.</p></feedback>
-				</choice>
-			</choices>
-		</exercise>
-
-		<exercise label="logical-expressions-rq-22">
-			<title>Negation result</title>
-			<statement>
-				<p>
-					What does <pf>~(3 &gt; 5)</pf> evaluate to?
-				</p>
-			</statement>
-			<choices randomize="yes">
-				<choice correct="yes">
-					<statement><p><pf>1</pf> (true)</p></statement>
-					<feedback><p>Correct! <pf>3 &gt; 5</pf> is false, and NOT false is true.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>0</pf> (false)</p></statement>
-					<feedback><p>Incorrect. <pf>3 &gt; 5</pf> is false; negating it gives true.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p>An error occurs.</p></statement>
-					<feedback><p>No error. The NOT operator negates any logical value.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>-1</pf></p></statement>
-					<feedback><p>Incorrect. NOT produces <pf>true</pf> or <pf>false</pf>, not <pf>-1</pf>.</p></feedback>
-				</choice>
-			</choices>
-		</exercise>
-
-		<exercise label="logical-expressions-rq-23">
-			<statement correct="yes">
-				<p>
-					The expression <pf>x &lt;= 10</pf> is equivalent to <pf>~(x &gt; 10)</pf>.
-				</p>
-			</statement>
-			<feedback>
-				<p>
-					True. "Not greater than 10" is the same as "less than or equal to 10."
-				</p>
-			</feedback>
-		</exercise>
-
-		<exercise label="logical-expressions-rq-24">
-			<title>AND evaluation</title>
-			<statement>
-				<p>
-					Given <pf>x = 5</pf>, what does <pf>(x &gt; 0) &amp; (x &lt; 3)</pf> evaluate to?
-				</p>
-			</statement>
-			<choices randomize="yes">
-				<choice correct="yes">
-					<statement><p><pf>0</pf> (false)</p></statement>
-					<feedback><p>Correct! While <pf>5 &gt; 0</pf> is true, <pf>5 &lt; 3</pf> is false. AND requires both to be true.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>1</pf> (true)</p></statement>
-					<feedback><p>Incorrect. <pf>5 &lt; 3</pf> is false, so the AND expression is false.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p>An error occurs.</p></statement>
-					<feedback><p>No error. This is a valid logical expression.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>5</pf></p></statement>
-					<feedback><p>Incorrect. Logical expressions produce <pf>0</pf> or <pf>1</pf>, not the value of <pf>x</pf>.</p></feedback>
-				</choice>
-			</choices>
-		</exercise>
-
-		<exercise label="logical-expressions-rq-25">
-			<title>OR evaluation</title>
-			<statement>
-				<p>
-					Given <pf>x = 5</pf>, what does <pf>(x &lt; 0) | (x &gt; 4)</pf> evaluate to?
-				</p>
-			</statement>
-			<choices randomize="yes">
-				<choice correct="yes">
-					<statement><p><pf>1</pf> (true)</p></statement>
-					<feedback><p>Correct! Although <pf>5 &lt; 0</pf> is false, <pf>5 &gt; 4</pf> is true. OR requires only one to be true.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>0</pf> (false)</p></statement>
-					<feedback><p>Incorrect. <pf>5 &gt; 4</pf> is true, so the OR is true.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p>An error occurs.</p></statement>
-					<feedback><p>No error. This is a valid logical expression.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>2</pf></p></statement>
-					<feedback><p>Incorrect. Logical expressions produce <pf>0</pf> or <pf>1</pf>.</p></feedback>
-				</choice>
-			</choices>
-		</exercise>
-
-		<exercise label="logical-expressions-rq-26">
-			<title>Precedence: NOT before AND</title>
-			<statement>
-				<p>
-					How does MATLAB interpret <pf>~A &amp; B</pf>?
-				</p>
-			</statement>
-			<choices randomize="yes">
-				<choice correct="yes">
-					<statement><p><pf>(~A) &amp; B</pf></p></statement>
-					<feedback><p>Correct! NOT has higher precedence than AND, so <pf>A</pf> is negated first.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>~(A &amp; B)</pf></p></statement>
-					<feedback><p>Incorrect. NOT applies only to <pf>A</pf>, not to the whole AND expression.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>A &amp; (~B)</pf></p></statement>
-					<feedback><p>Incorrect. The NOT operator is placed before <pf>A</pf>, so it negates <pf>A</pf>, not <pf>B</pf>.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p>This causes an error.</p></statement>
-					<feedback><p>No error. This is valid MATLAB syntax.</p></feedback>
-				</choice>
-			</choices>
-		</exercise>
-
-		<exercise label="logical-expressions-rq-27">
-			<statement correct="no">
-				<p>
-					In MATLAB, <pf>A &amp; B | C</pf> is evaluated as <pf>A &amp; (B | C)</pf>.
-				</p>
-			</statement>
-			<feedback>
-				<p>
-					False. AND has higher precedence than OR, so it is evaluated as <pf>(A &amp; B) | C</pf>.
-				</p>
-			</feedback>
-		</exercise>
-
-		<exercise label="logical-expressions-rq-28">
-			<title>Inequality operator</title>
-			<statement>
-				<p>
-					Which operator is used in MATLAB to test "not equal to"?
-				</p>
-			</statement>
-			<choices randomize="yes">
-				<choice correct="yes">
-					<statement><p><pf>~=</pf></p></statement>
-					<feedback><p>Correct! Many other languages use <pf>!=</pf>, but MATLAB uses <pf>~=</pf>.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>!=</pf></p></statement>
-					<feedback><p>Incorrect. MATLAB uses <pf>~=</pf> for "not equal to."</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>&lt;&gt;</pf></p></statement>
-					<feedback><p>Incorrect. MATLAB does not use <pf>&lt;&gt;</pf>; use <pf>~=</pf>.</p></feedback>
-				</choice>
-				<choice>
-					<statement><p><pf>=/=</pf></p></statement>
-					<feedback><p>Incorrect. Use <pf>~=</pf> for inequality in MATLAB.</p></feedback>
-				</choice>
-			</choices>
-		</exercise>
-
 	</reading-questions>
 
 	<exercises xml:id="logical-expressions-sec-exercises" label="logical-expressions-sec-exercises">
 
 		<introduction>
 			<p>
-				These coding activities focus on writing short MATLAB functions that use <pf>if</pf> statements.
+				For the first exercises, find the answer on paper. Do the others in MATLAB, or in the code cells on this page. The cells run Octave, which shows 1 and 0 without the word <c>logical</c>. The expected results here leave it out too.
+			</p>
+			<p>
+				In a cell that holds a function, keep <pf>clear;</pf> on the first line. Type the function below it, and the calls below the function.
 			</p>
 		</introduction>
-		<exercise label="logical-expressions-cp-trace">
-			<title>Trace Logical Expressions</title>
 
-			<introduction>
+		<exercise label="logical-expressions-cp-predict">
+			<title>True or False?</title>
+			<statement>
 				<p>
-					For each expression, determine the result without running the code. Then verify in the cell below.
+					Suppose you run these commands:
 				</p>
-			</introduction>
-
-			<task label="logical-expressions-cp-trace-a">
-				<statement>
-					<program language="matlab">
-						x = 8;
-						result = (x &gt; 5) &amp; (x &lt; 10);
-					</program>
-					<p>What is the value of <pf>result</pf>?</p>
-					<sage language="octave">
-						<input>
-							% ==== Type your code here ====
-							x = 8;
-							result = (x &gt; 5) &amp; (x &lt; 10);
-							fprintf('result = %d\n', result)
-						</input>
-					</sage>
-					<p>When done, confirm it prints <pf>result = 1</pf>.</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						<pf>result = 1</pf> (true). Both <pf>8 &gt; 5</pf> (true) and <pf>8 &lt; 10</pf> (true) are true, so the AND result is true.
-					</p>
-				</solution>
-			</task>
-
-			<task label="logical-expressions-cp-trace-b">
-				<statement>
-					<program language="matlab">
-						a = 3;
-						b = 7;
-						result = ~(a == b) | (a &gt; b);
-					</program>
-					<p>What is the value of <pf>result</pf>?</p>
-					<sage language="octave">
-						<input>
-							% ==== Type your code here ====
-							a = 3;
-							b = 7;
-							result = ~(a == b) | (a &gt; b);
-							fprintf('result = %d\n', result)
-						</input>
-					</sage>
-					<p>When done, confirm it prints <pf>result = 1</pf>.</p>
-				</statement>
-				<solution component="example-solution">
-					<p>
-						<pf>result = 1</pf> (true). <pf>~(3 == 7)</pf> is <pf>~false = true</pf>; since the first part of OR is true, the whole expression is true.
-					</p>
-				</solution>
-			</task>
-
+				<program language="matlab">
+					a = 12;
+					b = 5;
+					c = 12;
+				</program>
+				<p>
+					Find the value of each expression without MATLAB. Type 1 for true and 0 for false.
+				</p>
+				<p>
+					<ul>
+						<li><pf>a == c</pf> <nbsp/> <fillin mode="number" answer="1" width="4"/></li>
+						<li><pf>a &gt; c</pf> <nbsp/> <fillin mode="number" answer="0" width="4"/></li>
+						<li><pf>b * 2 &lt;= a - 2</pf> <nbsp/> <fillin mode="number" answer="1" width="4"/></li>
+						<li><pf>a ~= b &amp; b &gt; c</pf> <nbsp/> <fillin mode="number" answer="0" width="4"/></li>
+						<li><pf>a ~= b | b &gt; c</pf> <nbsp/> <fillin mode="number" answer="1" width="4"/></li>
+						<li><pf>~(b &lt; 5)</pf> <nbsp/> <fillin mode="number" answer="1" width="4"/></li>
+					</ul>
+				</p>
+			</statement>
+			<evaluation>
+				<evaluate>
+					<test correct="yes">
+						<numcmp use-answer="yes"/>
+						<feedback><p>Correct. Both hold 12.</p></feedback>
+					</test>
+					<test>
+						<strcmp>.*</strcmp>
+						<feedback><p>Compare the value of <pf>a</pf> with the value of <pf>c</pf>.</p></feedback>
+					</test>
+				</evaluate>
+				<evaluate>
+					<test correct="yes">
+						<numcmp use-answer="yes"/>
+						<feedback><p>Correct. The numbers are equal, so <pf>a</pf> is not greater.</p></feedback>
+					</test>
+					<test>
+						<strcmp>.*</strcmp>
+						<feedback><p>Is 12 greater than 12?</p></feedback>
+					</test>
+				</evaluate>
+				<evaluate>
+					<test correct="yes">
+						<numcmp use-answer="yes"/>
+						<feedback><p>Correct. Both sides are 10.</p></feedback>
+					</test>
+					<test>
+						<strcmp>.*</strcmp>
+						<feedback><p>Calculate both sides first.</p></feedback>
+					</test>
+				</evaluate>
+				<evaluate>
+					<test correct="yes">
+						<numcmp use-answer="yes"/>
+						<feedback><p>Correct. The second part is false, and <pf>&amp;</pf> needs both.</p></feedback>
+					</test>
+					<test>
+						<strcmp>.*</strcmp>
+						<feedback><p>Find the value of each part, and then look in the table: the row for these two values, and the column <pf>p &amp; q</pf>.</p></feedback>
+					</test>
+				</evaluate>
+				<evaluate>
+					<test correct="yes">
+						<numcmp use-answer="yes"/>
+						<feedback><p>Correct. The first part is true, and <pf>|</pf> needs only one.</p></feedback>
+					</test>
+					<test>
+						<strcmp>.*</strcmp>
+						<feedback><p>Find the value of each part, and then look in the table: the row for these two values, and the column <pf>p | q</pf>.</p></feedback>
+					</test>
+				</evaluate>
+				<evaluate>
+					<test correct="yes">
+						<numcmp use-answer="yes"/>
+						<feedback><p>Correct. 5 is not less than 5, and <pf>~</pf> turns false into true.</p></feedback>
+					</test>
+					<test>
+						<strcmp>.*</strcmp>
+						<feedback><p>Start inside the parentheses.</p></feedback>
+					</test>
+				</evaluate>
+			</evaluation>
+			<solution component="example-solution">
+				<p>
+					The values are 1, 0, 1, 0, 1, and 1.
+				</p>
+			</solution>
 		</exercise>
 
-		<exercise label="logical-expressions-cp-write">
-			<title>Write Logical Expressions from English</title>
+		<exercise label="logical-expressions-cp-translate">
+			<title>From Words to MATLAB</title>
 
-			<introduction>
+			<task label="logical-expressions-cp-translate-a">
+				<statement>
+					<p>
+						Write an expression with two comparisons that is true when <pf>n</pf> is from 10 to 20, with 10 and 20 included. <fillin mode="string" answer="n &gt;= 10 &amp; n &lt;= 20" width="22"/>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<strcmp>\s*((((n\s*&gt;=\s*10|10\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&lt;=\s*20|20\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)\s*\))|((n\s*&lt;=\s*20|20\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&gt;=\s*10|10\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)\s*\)))|\(\s*(((n\s*&gt;=\s*10|10\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&lt;=\s*20|20\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)\s*\))|((n\s*&lt;=\s*20|20\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&gt;=\s*10|10\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)\s*\)))\s*\)|~\s*\(\s*(((n\s*&lt;\s*10|10\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&gt;\s*20|20\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)\s*\))|((n\s*&gt;\s*20|20\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&lt;\s*10|10\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)\s*\)))\s*\)|\(\s*~\s*\(\s*(((n\s*&lt;\s*10|10\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&gt;\s*20|20\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)\s*\))|((n\s*&gt;\s*20|20\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&lt;\s*10|10\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)\s*\)))\s*\)\s*\))\s*;?\s*</strcmp>
+							<feedback><p>Correct.</p></feedback>
+						</test>
+						<test>
+							<strcmp>\s*10\s*&lt;=?\s*n\s*&lt;=?\s*20\s*</strcmp>
+							<feedback><p>This is true for every number. Name <pf>n</pf> in two comparisons.</p></feedback>
+						</test>
+						<test>
+							<strcmp>\s*(((n\s*&gt;=\s*10|10\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&lt;=\s*20|20\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)\s*\))|((n\s*&lt;=\s*20|20\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&gt;=\s*10|10\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)\s*\)))\s*;?\s*</strcmp>
+							<feedback><p>Every number passes one of these two. Both have to be true.</p></feedback>
+						</test>
+						<test>
+							<strcmp>\s*(((((n\s*&gt;\s*10|10\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&lt;\s*20|20\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)\s*\))|((n\s*&lt;\s*20|20\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&gt;\s*10|10\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)\s*\)))|\(\s*(((n\s*&gt;\s*10|10\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&lt;\s*20|20\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)\s*\))|((n\s*&lt;\s*20|20\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&gt;\s*10|10\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)\s*\)))\s*\)|~\s*\(\s*(((n\s*&lt;=\s*10|10\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&gt;=\s*20|20\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)\s*\))|((n\s*&gt;=\s*20|20\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&lt;=\s*10|10\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)\s*\)))\s*\)|\(\s*~\s*\(\s*(((n\s*&lt;=\s*10|10\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&gt;=\s*20|20\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)\s*\))|((n\s*&gt;=\s*20|20\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&lt;=\s*10|10\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)\s*\)))\s*\)\s*\))|((((n\s*&gt;=\s*10|10\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&lt;\s*20|20\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)\s*\))|((n\s*&lt;\s*20|20\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&gt;=\s*10|10\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)\s*\)))|\(\s*(((n\s*&gt;=\s*10|10\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&lt;\s*20|20\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)\s*\))|((n\s*&lt;\s*20|20\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&gt;=\s*10|10\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)\s*\)))\s*\)|~\s*\(\s*(((n\s*&lt;\s*10|10\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&gt;=\s*20|20\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)\s*\))|((n\s*&gt;=\s*20|20\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&lt;\s*10|10\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)\s*\)))\s*\)|\(\s*~\s*\(\s*(((n\s*&lt;\s*10|10\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&gt;=\s*20|20\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)\s*\))|((n\s*&gt;=\s*20|20\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*20|20\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*20|20\s*&gt;\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&lt;\s*10|10\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*10|10\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*10|10\s*&lt;=\s*n)\s*\)\s*\)))\s*\)\s*\))|((((n\s*&gt;\s*10|10\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&lt;=\s*20|20\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)\s*\))|((n\s*&lt;=\s*20|20\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&gt;\s*10|10\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)\s*\)))|\(\s*(((n\s*&gt;\s*10|10\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&lt;=\s*20|20\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)\s*\))|((n\s*&lt;=\s*20|20\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&gt;\s*10|10\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)\s*\)))\s*\)|~\s*\(\s*(((n\s*&lt;=\s*10|10\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&gt;\s*20|20\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)\s*\))|((n\s*&gt;\s*20|20\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&lt;=\s*10|10\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)\s*\)))\s*\)|\(\s*~\s*\(\s*(((n\s*&lt;=\s*10|10\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&gt;\s*20|20\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)\s*\))|((n\s*&gt;\s*20|20\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*20|20\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*20|20\s*&gt;=\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&lt;=\s*10|10\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*10|10\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*10|10\s*&lt;\s*n)\s*\)\s*\)))\s*\)\s*\)))\s*;?\s*</strcmp>
+							<feedback><p>Try <pf>n = 10</pf> and <pf>n = 20</pf>. Both have to give true.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*(=&lt;|=&gt;).*</strcmp>
+							<feedback><p>The equal sign comes last, as in <pf>&gt;=</pf>.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>Try 5, 10, 15, 20, and 25 for <pf>n</pf>. Only 10, 15, and 20 may give true. You need two comparisons with <pf>n</pf>, joined by one operator.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+				<solution component="example-solution">
+					<program language="matlab">
+						n &gt;= 10 &amp; n &lt;= 20
+					</program>
+				</solution>
+			</task>
+
+			<task label="logical-expressions-cp-translate-b">
+				<statement>
+					<p>
+						Write an expression that is true when <pf>n</pf> is negative or greater than 100. <fillin mode="string" answer="n &lt; 0 | n &gt; 100" width="22"/>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<strcmp>\s*((((n\s*&lt;\s*0|0\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&gt;\s*100|100\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)\s*\))|((n\s*&gt;\s*100|100\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&lt;\s*0|0\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)\s*\)))|\(\s*(((n\s*&lt;\s*0|0\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&gt;\s*100|100\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)\s*\))|((n\s*&gt;\s*100|100\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)\s*\))\s*\|{1,2}\s*((n\s*&lt;\s*0|0\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)\s*\)))\s*\)|~\s*\(\s*(((n\s*&gt;=\s*0|0\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&lt;=\s*100|100\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)\s*\))|((n\s*&lt;=\s*100|100\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&gt;=\s*0|0\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)\s*\)))\s*\)|\(\s*~\s*\(\s*(((n\s*&gt;=\s*0|0\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&lt;=\s*100|100\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)\s*\))|((n\s*&lt;=\s*100|100\s*&gt;=\s*n)|\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)|~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&gt;=\s*0|0\s*&lt;=\s*n)|\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)|~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)\s*\)))\s*\)\s*\))\s*;?\s*</strcmp>
+							<feedback><p>Correct.</p></feedback>
+						</test>
+						<test>
+							<strcmp>\s*(((n\s*&lt;\s*0|0\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&gt;\s*100|100\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)\s*\))|((n\s*&gt;\s*100|100\s*&lt;\s*n)|\(\s*(n\s*&gt;\s*100|100\s*&lt;\s*n)\s*\)|~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&lt;=\s*100|100\s*&gt;=\s*n)\s*\)\s*\))\s*&amp;{1,2}\s*((n\s*&lt;\s*0|0\s*&gt;\s*n)|\(\s*(n\s*&lt;\s*0|0\s*&gt;\s*n)\s*\)|~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)|\(\s*~\s*\(\s*(n\s*&gt;=\s*0|0\s*&lt;=\s*n)\s*\)\s*\)))\s*;?\s*</strcmp>
+							<feedback><p>No number is both below 0 and above 100.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p><q>Negative</q> means less than 0. Join the two comparisons with the operator for OR.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+				<solution component="example-solution">
+					<program language="matlab">
+						n &lt; 0 | n &gt; 100
+					</program>
+				</solution>
+			</task>
+
+			<task label="logical-expressions-cp-translate-c">
+				<statement>
+					<p>
+						Write an expression that is true when <pf>n</pf> is even. Compare <pf>mod(n, 2)</pf> with a number. <fillin mode="string" answer="mod(n, 2) == 0" width="22"/>
+					</p>
+				</statement>
+				<evaluation>
+					<evaluate>
+						<test correct="yes">
+							<strcmp>\s*(((mod\s*\(\s*n\s*,\s*2\s*\)\s*==\s*0|0\s*==\s*mod\s*\(\s*n\s*,\s*2\s*\))|\(\s*(mod\s*\(\s*n\s*,\s*2\s*\)\s*==\s*0|0\s*==\s*mod\s*\(\s*n\s*,\s*2\s*\))\s*\)|~\s*\(\s*(mod\s*\(\s*n\s*,\s*2\s*\)\s*~=\s*0|0\s*~=\s*mod\s*\(\s*n\s*,\s*2\s*\))\s*\)|\(\s*~\s*\(\s*(mod\s*\(\s*n\s*,\s*2\s*\)\s*~=\s*0|0\s*~=\s*mod\s*\(\s*n\s*,\s*2\s*\))\s*\)\s*\))|((mod\s*\(\s*n\s*,\s*2\s*\)\s*~=\s*1|1\s*~=\s*mod\s*\(\s*n\s*,\s*2\s*\))|\(\s*(mod\s*\(\s*n\s*,\s*2\s*\)\s*~=\s*1|1\s*~=\s*mod\s*\(\s*n\s*,\s*2\s*\))\s*\)|~\s*\(\s*(mod\s*\(\s*n\s*,\s*2\s*\)\s*==\s*1|1\s*==\s*mod\s*\(\s*n\s*,\s*2\s*\))\s*\)|\(\s*~\s*\(\s*(mod\s*\(\s*n\s*,\s*2\s*\)\s*==\s*1|1\s*==\s*mod\s*\(\s*n\s*,\s*2\s*\))\s*\)\s*\))|~\s*mod\s*\(\s*n\s*,\s*2\s*\))\s*;?\s*</strcmp>
+							<feedback><p>Correct. An even number leaves nothing over when you divide it by 2.</p></feedback>
+						</test>
+						<test>
+							<strcmp>\s*mod\s*\(\s*n\s*,\s*2\s*\)\s*=\s*0\s*</strcmp>
+							<feedback><p>One equal sign stores a value. You want to ask a question.</p></feedback>
+						</test>
+						<test>
+							<strcmp>\s*mod\s*\(\s*n\s*,\s*2\s*\)\s*</strcmp>
+							<feedback><p>This gives 1 for odd numbers. Compare it with 0.</p></feedback>
+						</test>
+						<test>
+							<strcmp>.*</strcmp>
+							<feedback><p>What does <pf>mod(n, 2)</pf> give for an even number? Compare it with that value.</p></feedback>
+						</test>
+					</evaluate>
+				</evaluation>
+				<solution component="example-solution">
+					<program language="matlab">
+						mod(n, 2) == 0
+					</program>
+				</solution>
+			</task>
+
+			<task label="logical-expressions-cp-translate-d">
+				<statement>
+					<p>
+						The variables <pf>rows</pf> and <pf>cols</pf> hold the size of a grid of tiles. Write an expression that is true when the grid has more than 50 tiles and is not a square. Test it with 6 by 9, 8 by 8, and 5 by 10.
+					</p>
+					<sage language="octave">
+						<input>
+							rows = 6;
+							cols = 9;
+							%─── TYPE YOUR CODE HERE ───%
+
+							%───────────────────────────%
+						</input>
+					</sage>
+				</statement>
+				<response/>
+				<solution component="example-solution">
+					<program language="matlab">
+						rows * cols &gt; 50 &amp; rows ~= cols
+					</program>
+					<p>
+						It gives 1 for 6 by 9. It gives 0 for 8 by 8, which is a square, and 0 for 5 by 10, which has exactly 50 tiles.
+					</p>
+				</solution>
+			</task>
+		</exercise>
+
+		<exercise label="logical-expressions-cp-repair">
+			<title>Repair the Question</title>
+
+			<task label="logical-expressions-cp-repair-a">
+				<statement>
+					<p>
+						This line should ask whether <pf>t</pf> lies between 60 and 70. With <pf>t = 90;</pf> it gives 1.
+					</p>
+					<program language="matlab">
+						60 &lt; t &lt; 70
+					</program>
+					<p>
+						Say why, and write the line correctly.
+					</p>
+				</statement>
+				<response/>
+				<solution component="example-solution">
+					<p>
+						MATLAB asks <pf>60 &lt; 90</pf> first. The answer is 1, and 1 is less than 70. The correct line names <pf>t</pf> twice:
+					</p>
+					<program language="matlab">
+						60 &lt; t &amp; t &lt; 70
+					</program>
+				</solution>
+			</task>
+
+			<task label="logical-expressions-cp-repair-b">
+				<statement>
+					<p>
+						This line should ask whether <pf>day</pf> is 6 or 7. With <pf>day = 3;</pf> it gives 1.
+					</p>
+					<program language="matlab">
+						day == 6 | 7
+					</program>
+					<p>
+						Say why, and write the line correctly.
+					</p>
+				</statement>
+				<response/>
+				<solution component="example-solution">
+					<p>
+						The right side of <pf>|</pf> is the number 7, which counts as true. So the answer is always 1. The correct line compares twice:
+					</p>
+					<program language="matlab">
+						day == 6 | day == 7
+					</program>
+				</solution>
+			</task>
+
+			<task label="logical-expressions-cp-repair-c">
+				<statement>
+					<p>
+						This line should ask whether <pf>n</pf> is not greater than 3. With <pf>n = 2;</pf> it gives 0.
+					</p>
+					<program language="matlab">
+						~n &gt; 3
+					</program>
+					<p>
+						Say why, and write the line in two ways that work.
+					</p>
+				</statement>
+				<response/>
+				<solution component="example-solution">
+					<p>
+						MATLAB applies <pf>~</pf> first. <pf>~2</pf> is 0, and 0 is not greater than 3. Both of these lines work:
+					</p>
+					<program language="matlab">
+						~(n &gt; 3)
+						n &lt;= 3
+					</program>
+				</solution>
+			</task>
+
+			<task label="logical-expressions-cp-repair-d">
+				<statement>
+					<p>
+						This line should ask whether <pf>x</pf> is different from both 1 and 2. It gives 1 for every number.
+					</p>
+					<program language="matlab">
+						x ~= 1 | x ~= 2
+					</program>
+					<p>
+						Say why, and write the line correctly.
+					</p>
+				</statement>
+				<response/>
+				<solution component="example-solution">
+					<p>
+						No number equals 1 and 2 at the same time, so at least one of the two comparisons is true, and that is enough for <pf>|</pf>. Both have to be true:
+					</p>
+					<program language="matlab">
+						x ~= 1 &amp; x ~= 2
+					</program>
+				</solution>
+			</task>
+		</exercise>
+
+		<exercise label="logical-expressions-cp-passed-tests">
+			<title>How Many Tests Passed?</title>
+			<statement>
 				<p>
-					Translate each English question into a MATLAB logical expression. Use the <pf>sage</pf> cell to test your answers with sample values.
+					A student has the scores 72, 58, and 91 on three tests. A test is passed with 60 points or more. Write a script that stores the three scores, counts the passed tests with a sum of comparisons, and prints <c>Passed 2 of 3 tests</c>. Change the scores to check that the count follows.
 				</p>
-			</introduction>
+				<sage language="octave">
+					<input>
+						clear;
+						%─── TYPE YOUR CODE HERE ───%
 
-			<task label="logical-expressions-cp-write-a">
-				<statement>
+						%───────────────────────────%
+					</input>
+				</sage>
+			</statement>
+			<response/>
+			<solution component="example-solution">
+				<program language="matlab">
+					test1 = 72;
+					test2 = 58;
+					test3 = 91;
+					passed = (test1 &gt;= 60) + (test2 &gt;= 60) + (test3 &gt;= 60);
+					fprintf('Passed %i of 3 tests\n', passed)
+				</program>
+			</solution>
+		</exercise>
+
+		<exercise label="logical-expressions-cp-can-ride">
+			<title>Who May Ride?</title>
+			<statement>
+				<p>
+					Write a function named <pf>can_ride</pf>. It takes a height in centimeters and a logical value that says whether an adult comes along. It returns true for a height of at least 120. It also returns true for a height from 100 up to 120 if an adult comes along. You need only comparisons and the operators <pf>&amp;</pf>, <pf>|</pf>, and <pf>~</pf>.
+				</p>
+				<sidebyside widths="48% 48%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							can_ride(125, false)
+							can_ride(110, false)
+							can_ride(110, true)
+							can_ride(100, true)
+							can_ride(95, true)
+							can_ride(120, false)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<pre>
+						ans = 1
+						ans = 0
+						ans = 1
+						ans = 1
+						ans = 0
+						ans = 1
+						</pre>
+					</stack>
+				</sidebyside>
+				<sage language="octave">
+					<input>
+						clear;
+						%─── TYPE YOUR CODE HERE ───%
+
+						%───────────────────────────%
+					</input>
+				</sage>
+			</statement>
+			<response/>
+			<solution component="example-solution">
+				<program language="matlab">
+					function ok = can_ride(height, withAdult)
+					    ok = height &gt;= 120 | height &gt;= 100 &amp; withAdult;
+					end
+				</program>
+				<p>
+					MATLAB does the <pf>&amp;</pf> before the <pf>|</pf>. You can add parentheses around the right side to make that easy to see.
+				</p>
+			</solution>
+		</exercise>
+
+		<exercise label="logical-expressions-cp-is-open">
+			<title>Is the Shop Open?</title>
+			<statement>
+				<p>
+					A shop is open from 9 to 17 hours, but not on day 7, which is Sunday. At exactly 17 hours it is closed. Write a function named <pf>is_open</pf> that takes the day (1 to 7) and the hour and returns true when the shop is open.
+				</p>
+				<sidebyside widths="48% 48%">
+					<stack>
+						<p>Test Cases ⤵︎</p>
+						<program language="matlab">
+							is_open(3, 9)
+							is_open(3, 17)
+							is_open(7, 12)
+							is_open(6, 16.5)
+						</program>
+					</stack>
+					<stack>
+						<p>Expected ⤵︎</p>
+						<pre>
+						ans = 1
+						ans = 0
+						ans = 0
+						ans = 1
+						</pre>
+					</stack>
+				</sidebyside>
+				<sage language="octave">
+					<input>
+						clear;
+						%─── TYPE YOUR CODE HERE ───%
+
+						%───────────────────────────%
+					</input>
+				</sage>
+			</statement>
+			<response/>
+			<solution component="example-solution">
+				<program language="matlab">
+					function ok = is_open(day, hour)
+					    ok = day ~= 7 &amp; hour &gt;= 9 &amp; hour &lt; 17;
+					end
+				</program>
+			</solution>
+		</exercise>
+
+		<exercise label="logical-expressions-cp-same-question">
+			<title>Is It the Same Question?</title>
+
+			<task label="logical-expressions-cp-same-question-a">
+				<statement correct="yes">
 					<p>
-						"Is <pf>score</pf> at least 60 but less than 70?"
+						For all numbers <pf>a</pf> and <pf>b</pf>, the expressions <pf>~(a &gt; b)</pf> and <pf>a &lt;= b</pf> give the same answer.
 					</p>
-					<sage language="octave">
-						<input>
-							% ==== Type your code here ====
-							score = 65;   % change to test different values
-
-							% =============================
-						</input>
-					</sage>
-					<p>When <pf>score = 65</pf>, the result should be <pf>1</pf> (true). When <pf>score = 72</pf>, it should be <pf>0</pf> (false).</p>
 				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						score = 65;
-						result = (score &gt;= 60) &amp; (score &lt; 70);
-						fprintf('result = %d\n', result)
-					</program>
-				</solution>
+				<feedback><p>True. A number that is not greater than <pf>b</pf> is less than <pf>b</pf> or equal to it.</p></feedback>
 			</task>
 
-			<task label="logical-expressions-cp-write-b">
-				<statement>
+			<task label="logical-expressions-cp-same-question-b">
+				<statement correct="no">
 					<p>
-						"Is <pf>n</pf> outside the range 0 to 100?" (i.e., less than 0 or greater than 100)
+						For all logical values <pf>p</pf> and <pf>q</pf>, the expressions <pf>~(p &amp; q)</pf> and <pf>~p &amp; ~q</pf> give the same answer.
 					</p>
-					<sage language="octave">
-						<input>
-							% ==== Type your code here ====
-							n = 50;   % change to test different values
-
-							% =============================
-						</input>
-					</sage>
-					<p>When <pf>n = 50</pf>, the result should be <pf>0</pf> (false). When <pf>n = 110</pf>, it should be <pf>1</pf> (true).</p>
 				</statement>
-				<solution component="example-solution">
-					<program language="matlab">
-						n = 50;
-						result = (n &lt; 0) | (n &gt; 100);
-						fprintf('result = %d\n', result)
-					</program>
-				</solution>
+				<feedback><p>False. Take <pf>p = true</pf> and <pf>q = false</pf>. Then <pf>~(p &amp; q)</pf> is true, because they are not both true. But <pf>~p &amp; ~q</pf> asks whether both are false, and that is not so.</p></feedback>
 			</task>
 
+			<task label="logical-expressions-cp-same-question-c">
+				<statement correct="yes">
+					<p>
+						For all logical values <pf>p</pf> and <pf>q</pf>, the expressions <pf>~(p | q)</pf> and <pf>~p &amp; ~q</pf> give the same answer.
+					</p>
+				</statement>
+				<feedback><p>True. <q>Not at least one</q> means that neither is true. You can check all four rows of the table.</p></feedback>
+			</task>
 		</exercise>
 	</exercises>
-
 </section>

@@ -23,7 +23,11 @@
  *   finish: 'Now try commands of your own.'
  *
  * With `edit` the Editor holds one file that the reader can change, and there
- * is no Files panel.  This needs machine.js.
+ * is no Files panel.  This needs machine.js.  Its steps are other ones:
+ *
+ *   steps: [{ name: 'Run it', say: '...', run: 'party.m' },
+ *           { name: 'Rename packs', say: '...', change: 'Rename packs' },       // a button of `edits`
+ *           { name: 'Repair it', say: '...', fix: { rolls: 80 } }],             // a run of the reader's own version, without leftovers, that ends with these and shows them
  *
  *   Desktop.mount('viz-id', {
  *     files: { 'party.m': '...' }, edit: 'party.m',
@@ -31,7 +35,7 @@
  *               needs: { packs: 6 },                      // only while the Workspace holds this
  *               question: '...', answers: ['...'], right: 1, because: ['...'],
  *               expect: 'rolls =\n    48\n' }],            // what the run prints, for the tests
- *     goals: [{ text: '...', vars: { rolls: 80 } }]       // a run without leftovers that ends with these
+ *     goals: [{ text: '...', vars: { rolls: 80 } }]       // a run without leftovers that ends with these and shows them
  *   });
  */
 var Desktop = (function () {
@@ -53,6 +57,12 @@ var Desktop = (function () {
     run: ['Open a file and run it.', function (ev, vars, line, ran) { return ran; }],
     error: ['Cause an error on purpose, and read what it says.', function (ev, vars, line, ran, error) { return error instanceof M.MatlabError; }]
   };
+
+  // does the screen show every one of these, as MATLAB or as `fprintf` writes it?
+  function shows(screen, vars) {
+    var lines = screen.replace(/ =\s+/g, ' = ').split('\n').map(function (line) { return line.trim(); });
+    return Object.keys(vars).every(function (n) { return lines.indexOf(n + ' = ' + M.formatNumber(vars[n], 'short')) >= 0; });
+  }
 
   // plain-language help for MATLAB's messages
   function explain(error) {
@@ -76,11 +86,9 @@ var Desktop = (function () {
       return typeof goal === 'string' ? { test: GOALS[goal][1], item: el('li', null, GOALS[goal][0]) } : { vars: goal.vars, item: el('li', null, Viz.rich(goal.text)) };
     });
     var steps = options.steps || [], at = 0, asking = false;       // the current step; is the reader predicting?
-    var stepItems = steps.map(function (s, i) {
-      return el('li', null, el('span.step-dot', { 'aria-hidden': 'true' }, i + 1), el('span.step-name', null, s.name), el('span.viz-hidden', null, ''));
-    });
+    var tracker = Viz.tracker(steps.map(function (s) { return s.name; }));
     var stepSay = el('p.step-say', { 'aria-live': 'polite' });
-    var commandButtons = {}, fileButtons = {}, runButton = null;
+    var commandButtons = {}, fileButtons = {}, editButtons = {}, runButton = null, restartButton = null;
 
     function reached(goal) {
       if (goal.done) { return; }
@@ -123,19 +131,14 @@ var Desktop = (function () {
 
     // the part of the desktop that a step uses
     function place(step) {
-      return step.press ? commandButtons[step.press] : step.open ? fileButtons[step.open] : step.run ? runButton : form;
+      return step.fix ? editorBody : step.change ? editButtons[step.change] : step.press ? commandButtons[step.press] : step.open ? fileButtons[step.open] : step.run ? runButton : form;
     }
 
     // Show where the reader is: in the tracker, and on the desktop itself.
     function showStep() {
       if (!steps.length) { return; }
       var over = at >= steps.length;
-      stepItems.forEach(function (item, i) {
-        item.className = i < at ? 'done' : i === at ? 'now' : '';
-        item.firstChild.textContent = i < at ? '✓' : i + 1;
-        item.lastChild.textContent = i < at ? ' (done)' : '';
-        if (i === at) { item.setAttribute('aria-current', 'step'); } else { item.removeAttribute('aria-current'); }
-      });
+      tracker.at(at);
       if (stepSay.step !== at) {           // a screen reader reads it again whenever it is filled
         stepSay.step = at;
         Viz.fill(stepSay, el('b', null, over ? 'All steps done. ' : 'Step ' + (at + 1) + '. '), Viz.rich(over ? options.finish || '' : steps[at].say));
@@ -146,20 +149,15 @@ var Desktop = (function () {
       }
       Object.keys(commandButtons).forEach(function (c) { ready(commandButtons[c], function (s) { return s.press === c; }); });
       Object.keys(fileButtons).forEach(function (f) { ready(fileButtons[f], function (s) { return s.open === f; }); });
-      ready(runButton, function (s) { return s.run === open; });
+      Object.keys(editButtons).forEach(function (e) { ready(editButtons[e], function (s) { return s.change === e; }); });
+      ready(runButton, function (s) { return s.run === (options.edit || open) || s.fix; });
+      ready(restartButton, function (s) { return s.fix; });
+      if (field) { field.readOnly = !over && !steps[at].fix; }
       [input, enterButton].forEach(function (n) { ready(n, function (s) { return s.type; }); });
 
-      [].concat(panels, what, form, runButton, Object.keys(commandButtons).map(function (c) { return commandButtons[c]; }),
-        Object.keys(fileButtons).map(function (f) { return fileButtons[f]; })).forEach(function (node) {
-        if (!node) { return; }
-        node.classList.remove('step-here');
-        [].slice.call(node.children).forEach(function (child) { if (child.className === 'step-tag') { node.removeChild(child); } });
-      });
-      var here = over ? null : asking ? what : place(steps[at]);
-      if (here) {
-        here.classList.add('step-here');
-        here.appendChild(el('span.step-tag', { 'aria-hidden': 'true' }, at + 1));
-      }
+      var all = [].concat(panels, what, form, runButton, editorBody);
+      [commandButtons, fileButtons, editButtons].forEach(function (group) { Object.keys(group).forEach(function (k) { all.push(group[k]); }); });
+      Viz.point(over ? null : asking ? what : place(steps[at]), all, at + 1);
     }
 
     // Something was done: is it the current step?
@@ -362,8 +360,14 @@ var Desktop = (function () {
       drawWorkspace(out.stored.filter(function (n) { return M.has(out.vars, n) && before[n] !== out.vars[n]; }), old);
       flag([text || bad ? commandWindow : null, made.length || moved.length || gone.length ? workspace : null]);
       goals.forEach(function (g) {
-        if (g.vars && name && text && !out.error && !out.leftovers.length && Object.keys(g.vars).every(function (n) { return out.vars[n] === g.vars[n]; })) { reached(g); }
+        if (g.vars && fits(g.vars)) { reached(g); }
       });
+      function holds(vars) { return name && !out.error && !out.leftovers.length && Object.keys(vars).every(function (n) { return out.vars[n] === vars[n]; }); }
+      function fits(vars) { return holds(vars) && shows(text, vars); }
+      if (!steps.length) { return; }
+      var step = steps[at] || {};
+      if (step.fix && holds(step.fix) && !fits(step.fix)) { Viz.add(what, [el('p', null, Viz.rich('The value is right, but this run did not show ' + Object.keys(step.fix).map(function (n) { return '`' + n + ' = ' + M.formatNumber(step.fix[n], 'short') + '`'; }).join(', ') + '. Leave off the semicolon on the line that stores the value.'))]); }
+      if (step.fix) { did('fix', fits(step.fix) ? step.fix : null); } else if (step.run && name) { did('run', options.edit); } else { showStep(); }
     }
 
     function runFile(answer) {
@@ -383,8 +387,11 @@ var Desktop = (function () {
       flag([editor]);
       Viz.fill(what, Viz.quiz(edit.question, edit.answers, edit.right, edit.because, function (right, text) {
         runFile(files[options.edit] === edit.code ? { right: right, text: text } : null);      // the reader may have changed the file
+        did('change', edit.label);
         what.focus({ preventScroll: true });
       }));
+      asking = (steps[at] || {}).change === edit.label;
+      showStep();
       what.querySelector('button').focus({ preventScroll: true });
     }
 
@@ -421,7 +428,9 @@ var Desktop = (function () {
     function drawEditor() {
       if (field) {
         field.value = files[options.edit] = original;
-        Viz.fill(editorBody, field, el('div.viz-bar', null, Viz.button('Run ' + options.edit, function () { runFile(null); }, { 'class': 'main' }), Viz.button('Restart MATLAB', restart)));
+        runButton = Viz.button('Run ' + options.edit, function () { runFile(null); }, { 'class': 'main' });
+        restartButton = Viz.button('Restart MATLAB', restart);
+        Viz.fill(editorBody, field, el('div.viz-bar', null, runButton, restartButton));
         return;
       }
       runButton = open ? Viz.button('Run ' + open, function () { predict(open.replace(/\.m$/, ''), open); }, { 'class': 'main' }) : null;
@@ -437,7 +446,7 @@ var Desktop = (function () {
       drawWorkspace([]);
       if (files) { drawEditor(); }
       flag([]);
-      tell('', field ? ['Press Run ' + options.edit + '. This box then tells you what changed.', 'You can change the file, and you can type commands after `>>`.'] :
+      tell('', field && !steps.length ? ['Press Run ' + options.edit + '. This box then tells you what changed.', 'You can change the file, and you can type commands after `>>`.'] :
         steps.length ? ['After each step, this box tells you what changed.'] :
           ['Press one of the buttons, or type a command after `>>` and press Enter.', 'This box then tells you what changed.']);
       at = 0;
@@ -450,13 +459,13 @@ var Desktop = (function () {
       var typed = options.commands ? el('div.viz-choices', { role: 'group', 'aria-label': 'Commands to try' }, el('span.viz-choices-label', null, 'Commands:'),
         options.commands.map(function (c) { return (commandButtons[c] = el('button.mono', { type: 'button', onclick: function () { predict(c); } }, c)); })) :
         el('div.viz-choices', { role: 'group', 'aria-label': 'Change the file' }, el('span.viz-choices-label', null, 'Change the file:'),
-          options.edits.map(function (e) { return Viz.button(e.label, function () { change(e); }); }));
+          options.edits.map(function (e) { return (editButtons[e.label] = Viz.button(e.label, function () { change(e); })); }));
       if (files) {
         Viz.fill(fileList, Object.keys(files).map(function (name) { return (fileButtons[name] = el('button.mono', { type: 'button', onclick: function () { openFile(name); } }, name)); }));
       }
       Viz.add(root, [
         el('div.dt-top', null, typed, Viz.button('Start over', reset)),
-        steps.length ? [el('ol.steps', { 'aria-label': 'Steps' }, stepItems), stepSay] : null,
+        steps.length ? [tracker, stepSay] : null,
         what,
         el('div.dt', null,
           el('div.dt-side', null, files && !field ? filePanel : null, workspace),
@@ -467,7 +476,7 @@ var Desktop = (function () {
     });
   }
 
-  return { mount: mount, GOALS: GOALS };
+  return { mount: mount, shows: shows, GOALS: GOALS };
 })();
 
 if (typeof module !== 'undefined') { module.exports = Desktop; }

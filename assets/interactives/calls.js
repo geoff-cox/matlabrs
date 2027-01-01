@@ -11,6 +11,9 @@
  *     }]
  *   });
  *
+ * A tracker above the program shows the steps of the run, and the number of the
+ * current one also marks the workspace that MATLAB is working in.
+ *
  * `ask` stops the reader in front of one step until there is an answer.
  * `before` says which: 'command 2' (the second command), 'line 2' (line 2 of
  * the function file), or 'back' (the value goes back to the command).
@@ -45,12 +48,19 @@ var Calls = (function () {
       if (m.phase !== 'start' && m.phase !== 'end' && here !== command) { from = before.screen.length; command = here; }
       if (m.screen.length < from) { from = 0; }       // clc
       if (m.phase === 'call' || m.phase === 'end') { before = m; return; }
-      out.push({ m: m, command: here, prints: m.screen.slice(from), text: describe(m, before, run, files) });
+      out.push({ m: m, command: here, prints: m.screen.slice(from), text: describe(m, before, run, files), name: short(m) });
       before = m;
     });
     var last = out[out.length - 1];
     if (program.after) { last.text += ' ' + program.after; }
     return { name: name, run: run, steps: out };
+  }
+
+  // the name of a step in the tracker
+  function short(m) {
+    var frame = m.frames[m.frames.length - 1];
+    return m.phase === 'start' ? '' : m.phase === 'enter' ? 'Call' : m.phase === 'return' ? 'Return' : m.phase === 'error' ? 'Error' :
+      !yours(m) ? 'Line ' + (frame.line + 1) : m.phase === 'store' ? 'Store' : m.phase === 'back' ? 'Back' : m.phase === 'print' ? 'Print' : m.phase === 'show' ? 'Show' : 'Command';
   }
 
   function describe(m, before, run) {
@@ -75,6 +85,10 @@ var Calls = (function () {
           var twin = m.frames[0].vars;
           return M.has(twin, s.name) ? ' The ' + code(s.name) + ' in your Workspace still holds ' + show(twin[s.name]) + '.' : '';
         }).join(''));
+      case 'test': return line + 'asks ' + code(lineOf(m, frame).replace(/^\s*(else)?if\s*/, '').replace(/[\s,;]+$/, '')) + '. The answer is ' + (m.truth ? 'true, so MATLAB runs the lines below it.' : 'false, so MATLAB skips the lines below it.');
+      case 'else': return 'Nothing above was true, so MATLAB runs the lines below ' + code(m.st.arms[m.arm].word) + '.';
+      case 'switch': return line + 'looks for a case that equals ' + show(m.value) + '.';
+      case 'case': return line + (m.truth ? 'fits, so MATLAB runs the lines below it.' : 'does not fit.');
       case 'show': return (line || 'MATLAB ') + 'shows ' + code(m.name) + '. Nothing is stored.';
       case 'print': return (line || 'MATLAB ') + 'prints ' + code(m.text.replace(/\s+$/, '')) + '. Printing stores nothing.';
       case 'command': return m.event.type === 'clear' ? 'MATLAB removes ' + (m.event.names.length ? list(m.event.names.map(code)) : 'nothing') + ' from ' + place(m).slice(3) + '.' :
@@ -94,6 +108,8 @@ var Calls = (function () {
     }
     return '';
   }
+
+  function lineOf(m, frame) { return (frame.fn ? frame.fn.file.lines[frame.line] : '').replace(/%.*$/, ''); }
 
   // The first step that `before` names, or -1.
   function find(all, where) {
@@ -135,11 +151,11 @@ var Calls = (function () {
     var typedFile = Viz.code(el('textarea', { rows: 6, 'aria-label': 'Your function file' }));
     var typedCommands = Viz.code(el('textarea', { rows: 3, 'aria-label': 'Your commands, one per line' }));
     var own = el('div.dt-body'), otherName = el('span'), other = el('div.dt-body');
-    var theirs = panel('theirs', otherName, other, 'Workspace of the function');
+    var theirs = panel('theirs', otherName, other, 'Workspace of the function'), mine = panel('', el('span', null, 'Your Workspace'), own);
     var say = el('p.viz-say', { role: 'status', 'aria-live': 'polite' }), ask = el('div', { tabindex: '-1' });
     var next = Viz.button('Next step', function () { go(at + 1); }, { 'class': 'main' });
     var back = Viz.button('Back', function () { go(at - 1); });
-    var over = Viz.button('Start over', function () { answered = false; go(0); });
+    var over = Viz.button('Start over', function () { answered = false; go(0); }), tracker = null, trackerBox = el('div');
     var edit = Viz.button('Write your own', toggle, { 'class': 'far' });
     var chooser = Viz.choices('Program:', options.programs.map(function (p) { return p.title; }), function (i) {
       if (editing) { stop(); }
@@ -151,6 +167,8 @@ var Calls = (function () {
       made = steps(p);
       answered = false;
       fileName.textContent = made.name + '.m';
+      tracker = made.steps.length > 1 && made.steps.length < 14 ? Viz.tracker(made.steps.slice(1).map(function (s) { return s.name; })) : null;
+      Viz.fill(trackerBox, tracker);
       go(0);
     }
 
@@ -173,10 +191,13 @@ var Calls = (function () {
 
       drawSpace(own, 'Your Workspace', m.frames[0].vars, yours(m) ? m.stores : null, 'Empty');
       var called = made.steps.slice(0, at + 1).filter(function (s) { return !yours(s.m); }).pop();
-      theirs.className = 'cl-panel cl-theirs' + (running ? ' on' : '');
+      theirs.classList.toggle('on', running);
       otherName.textContent = 'Workspace of ' + (running ? top.name : made.name);
       drawSpace(other, otherName.textContent, running ? top.vars : {}, !running ? null : m.phase === 'enter' ? Object.keys(top.vars).map(function (n) { return { name: n }; }) : m.stores,
         running ? 'Empty' : called ? code(called.m.frames[1].name) + ' is done. Its workspace is gone.' : 'No function is running.');
+
+      if (tracker) { tracker.at(at - 1); }
+      Viz.point(tracker && at ? (running ? theirs : mine) : null, [theirs, mine], at);
 
       say.className = 'viz-say' + (m.phase === 'error' ? ' stop' : '');
       Viz.fill(say, Viz.rich(step.text));
@@ -269,11 +290,11 @@ var Calls = (function () {
     Viz.mount(id, function (root) {
       root.className += ' cl';
       Viz.add(root, [
-        chooser,
+        el('div.dt-top', null, chooser, over), trackerBox,
         el('div.cl-code', null, panel('', el('span', null, 'Command Window'), logBox), panel('', fileName, fileBox, 'Function file')),
-        el('div.cl-spaces', null, panel('', el('span', null, 'Your Workspace'), own), theirs),
+        el('div.cl-spaces', null, mine, theirs),
         say, ask,
-        el('div.viz-bar', null, next, back, over, edit)
+        el('div.viz-bar', null, next, back, edit)
       ]);
       chooser.pick(0);
     });
