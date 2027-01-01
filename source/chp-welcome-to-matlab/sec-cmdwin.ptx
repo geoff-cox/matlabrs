@@ -14,12 +14,12 @@
 			<p>
 				Key rules:
 				<ul marker="square">
-					<li>An <term>expression</term> is a calculation that gives a value, such as <pf>2 + 3</pf>. Type an expression or a command after the <pf>&gt;&gt;</pf> prompt and press <kbd>Enter</kbd>. MATLAB prints the <pf>&gt;&gt;</pf> for you. Do not type it.</li>
+					<li><idx>expression</idx>An <term>expression</term> is a calculation that gives a value, such as <pf>2 + 3</pf>. Type an expression or a command after the <pf>&gt;&gt;</pf> prompt and press <kbd>Enter</kbd>. MATLAB prints the <pf>&gt;&gt;</pf> for you. Do not type it.</li>
 					<li>Type <pf>*</pf> every time you multiply. In math, <m>2x</m> means 2 times <m>x</m>. MATLAB does not understand <pf>2x</pf>.</li>
-					<li>If you do not give the result of a calculation a name, MATLAB stores it in the variable <pf>ans</pf>.</li>
+					<li><idx><pf>ans</pf></idx>If you do not give the result of a calculation a name, MATLAB stores it in the variable <pf>ans</pf>.</li>
 					<li>To keep a result, give it a name. The command <pf>total = 2 + 3</pf> stores 5 in the variable <pf>total</pf>.</li>
-					<li>End a command with a <term>semicolon</term> <pf>;</pf> to hide its output. MATLAB still computes and stores the result.</li>
-					<li>Everything after a percent sign <pf>%</pf> is a <term>comment</term>. It is a note for people, and MATLAB skips it.</li>
+					<li><idx>semicolon</idx><idx sortby="0 punctuation semicolon"><pf>;</pf> (semicolon)</idx><idx><h>hiding output</h><see>semicolon</see></idx>End a command with a <term>semicolon</term> <pf>;</pf> to hide its output. MATLAB still computes and stores the result.</li>
+					<li><idx>comment</idx><idx sortby="0 punctuation percent"><pf>%</pf> (comment)</idx>Everything after a percent sign <pf>%</pf> is a <term>comment</term>. It is a note for people, and MATLAB skips it.</li>
 				</ul>
 			</p>
 		</assemblage>
@@ -73,6 +73,18 @@
 
 			<statement>
 				<p>
+					<idx>arithmetic operators</idx>
+					<idx sortby="0 arithmetic 1 plus"><pf>+</pf> (addition)</idx>
+					<idx sortby="0 arithmetic 2 minus"><pf>-</pf> (subtraction)</idx>
+					<idx sortby="0 arithmetic 3 times"><pf>*</pf> (multiplication)</idx>
+					<idx sortby="0 arithmetic 4 divide"><pf>/</pf> (division)</idx>
+					<idx sortby="0 arithmetic 5 power"><pf>^</pf> (power)</idx>
+					<idx><h>addition</h><see>arithmetic operators</see></idx>
+					<idx><h>subtraction</h><see>arithmetic operators</see></idx>
+					<idx><h>multiplication</h><see>arithmetic operators</see></idx>
+					<idx><h>division</h><see>arithmetic operators</see></idx>
+					<idx><h>exponent</h><see><pf>^</pf> (power)</see></idx>
+					<idx><h>power</h><see><pf>^</pf> (power)</see></idx>
 					You can use the Command Window like a calculator. The symbols are <pf>+</pf>, <pf>-</pf>, <pf>*</pf> for multiply, <pf>/</pf> for divide, and <pf>^</pf> for a power. To take the square root of a number, type <pf>sqrt</pf> and put the number in parentheses:
 				</p>
 
@@ -119,11 +131,17 @@
 		</sage>
 
 		<p>
+			<idx>Octave</idx>
+			<idx>code cell</idx>
 			The code cells in this book run Octave, a free program that understands the commands in this chapter. It often shows fewer digits than MATLAB, and it words its error messages differently.
 		</p>
 
 		<paragraphs xml:id="cmdwin-order-of-operations">
 			<title>Order of Operations</title>
+			<idx>order of operations</idx>
+			<idx><h>operator precedence</h><see>order of operations</see></idx>
+			<idx><h>precedence</h><see>order of operations</see></idx>
+			<idx><h>parentheses</h><h>and order of operations</h></idx>
 
 			<p>
 				What is <pf>7 - 2 * 3</pf>? MATLAB does not simply work through the line from left to right. It does the operations in this order, called <term>operator precedence</term>:
@@ -196,6 +214,8 @@
 
 		<paragraphs xml:id="cmdwin-math-to-matlab">
 			<title>From Math to MATLAB</title>
+			<idx><h>expression</h><h>typing math as</h></idx>
+			<idx><h>math notation</h><see>expression</see></idx>
 
 			<p>
 				Math leaves out multiplication signs, and its fraction bar groups everything above it and everything below it. In MATLAB you type both yourself. In this table, each letter stands for a number.
@@ -232,6 +252,21 @@
 
 		<example xml:id="cmdwin-ex-built-in-functions">
 			<title>Built-in Constants and Functions</title>
+			<idx>built-in functions</idx>
+			<idx><pf>pi</pf></idx>
+			<idx><pf>sqrt</pf></idx>
+			<idx><h>square root</h><see><pf>sqrt</pf></see></idx>
+			<idx><pf>abs</pf></idx>
+			<idx><h>absolute value</h><see><pf>abs</pf></see></idx>
+			<idx><pf>exp</pf></idx>
+			<idx><h>exponential function</h><see><pf>exp</pf></see></idx>
+			<idx><pf>sin</pf></idx>
+			<idx><pf>round</pf></idx>
+			<idx><pf>floor</pf></idx>
+			<idx><pf>ceil</pf></idx>
+			<idx>rounding</idx>
+			<idx><pf>mod</pf></idx>
+			<idx><h>remainder</h><see><pf>mod</pf></see></idx>
 
 			<statement>
 				<p>
@@ -260,6 +295,8 @@
 				</sidebyside>
 
 				<p>
+					<idx>radians</idx>
+					<idx><h>angle</h><see>radians</see></idx>
 					The input of <pf>sin</pf> is an angle in radians. For 30 degrees, type <pf>sin(30 * pi/180)</pf>. If you type <pf>sin(30)</pf>, the answer is <c>-0.9880</c>.
 				</p>
 
@@ -326,12 +363,15 @@
 
 		<paragraphs xml:id="cmdwin-stored-and-shown">
 			<title>Stored and Displayed Numbers</title>
+			<idx><h>number</h><h>stored and displayed</h></idx>
+			<idx><h>digits, hidden</h><see>number</see></idx>
 
 			<p>
 				MATLAB stores about 16 digits of every number and usually shows 4 decimal places. The rounding is only on the screen. MATLAB calculates with the stored number.
 			</p>
 
 			<p>
+				<idx>scientific notation</idx>
 				When a number with a decimal part is 1000 or larger, or 0.001 or smaller, MATLAB switches to <term>scientific notation</term>. A minus sign makes no difference, so <pf>-2.5</pf> is still shown as <c>-2.5000</c>. MATLAB displays <pf>1234.5678</pf> as <c>1.2346e+03</c>, which means <m>1.2346 \times 10^{3}</m>. The letter <c>e</c> stands for <q>times ten to the power</q>. A code cell may show <c>1234.6</c> instead. The number is the same.
 			</p>
 
@@ -361,6 +401,7 @@
 			</p>
 
 			<p>
+				<idx><pf>format</pf></idx>
 				Do not retype a number that you read off the screen, because the hidden digits are lost. Use <pf>ans</pf> or a variable instead. If you ever want to see more digits, read <xref ref="subsec-format" text="custom">The <pf>format</pf> command</xref> in the back of the book.
 			</p>
 		</paragraphs>
@@ -447,6 +488,7 @@
 
 		<paragraphs xml:id="cmdwin-error-messages">
 			<title>When MATLAB Shows an Error</title>
+			<idx>error message</idx>
 
 			<p>
 				Everyone gets error messages, many times a day. An error means that MATLAB could not carry out the command, and nothing is damaged. Read the message, fix the command, and run it again.
@@ -457,12 +499,15 @@
 					<li>
 						<title><pf>Sqrt(9)</pf></title>
 						<p>
+							<idx><h>capital letters</h><see>case sensitivity</see></idx>
 							MATLAB answers <c>Unrecognized function or variable 'Sqrt'.</c> It knows no such name, so check the spelling and the capital letters. The function is <pf>sqrt</pf>.
 						</p>
 					</li>
 					<li>
 						<title><pf>2pi</pf></title>
 						<p>
+							<idx><h>error message</h><h>Invalid expression</h></idx>
+							<idx><h>multiplication sign, missing</h><see>error message</see></idx>
 							MATLAB answers <c>Invalid expression.</c> and tells you to check for a missing multiplication operator. Type the <pf>*</pf>, as in <pf>2*pi</pf>.
 						</p>
 					</li>
@@ -486,9 +531,9 @@
 			<p>
 				You do not have to retype a long command to change one part of it.
 				<ul marker="square">
-					<li>Press the up arrow key to bring back your last command. Press it again for the one before. Edit the line and press <kbd>Enter</kbd>.</li>
-					<li>Type the first letters of a name and press <kbd>Tab</kbd>. MATLAB completes the name or lists the names that fit.</li>
-					<li>Type <pf>help round</pf> to read a short description of <pf>round</pf>. This works for every built-in function.</li>
+					<li><idx>up arrow key</idx>Press the up arrow key to bring back your last command. Press it again for the one before. Edit the line and press <kbd>Enter</kbd>.</li>
+					<li><idx>Tab key</idx>Type the first letters of a name and press <kbd>Tab</kbd>. MATLAB completes the name or lists the names that fit.</li>
+					<li><idx><pf>help</pf></idx>Type <pf>help round</pf> to read a short description of <pf>round</pf>. This works for every built-in function.</li>
 				</ul>
 			</p>
 		</paragraphs>

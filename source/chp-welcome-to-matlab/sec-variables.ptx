@@ -6,10 +6,12 @@
 		<title>Creating and Using Variables</title>
 
 		<p>
+			<idx>variable</idx>
 			Suppose you computed the area of a triangle and need it again in the next three commands. You could type the number each time. It is easier to give it a name, such as <pf>area</pf>, and use the name. A name for a stored value is called a <term>variable</term>.
 		</p>
 
 		<p>
+			<idx>workspace</idx>
 			MATLAB keeps all variables in the <term>workspace</term>. The Workspace panel of the
 			<xref ref="subsec-matlab-desktop" text="custom">MATLAB Desktop</xref> lists them, and any
 			command in the <xref ref="subsec-cmdwin" text="custom">Command Window</xref> can use them.
@@ -19,6 +21,10 @@
 			<title>Variable Assignment in MATLAB</title>
 
 			<p>
+				<idx>assignment</idx>
+				<idx>assignment operator</idx>
+				<idx sortby="0 assignment"><pf>=</pf> (assignment)</idx>
+				<idx><h>equal sign</h><h>single, for assignment</h></idx>
 				You create a variable with the <term>assignment operator</term> <pf>=</pf>:
 			</p>
 
@@ -36,15 +42,18 @@
 			</p>
 
 			<p>
+				<idx><h>variable</h><h>naming rules</h></idx>
+				<idx><h>name, rules for</h><see>variable</see></idx>
 				A variable name must:
 				<ul marker="square">
 					<li>start with a letter,</li>
 					<li>contain only letters, digits, and underscores, and</li>
-					<li>not be a <term>keyword</term>, one of the <xref ref="variables-tab-keywords" text="custom">20 words</xref> that MATLAB keeps for its own use, such as <pf>if</pf> and <pf>end</pf>.</li>
+					<li><idx>keyword</idx>not be a <term>keyword</term>, one of the <xref ref="variables-tab-keywords" text="custom">20 words</xref> that MATLAB keeps for its own use, such as <pf>if</pf> and <pf>end</pf>.</li>
 				</ul>
 			</p>
 
 			<p>
+				<idx>case sensitivity</idx>
 				Names are case-sensitive, so <pf>Area</pf> and <pf>area</pf> are different variables.
 			</p>
 		</assemblage>
@@ -135,10 +144,12 @@
 		</exercise>
 
 		<p>
+			<idx><h>variable</h><h>names to avoid</h></idx>
 			The names <pf>pi</pf> and <pf>iskeyword</pf> follow the rules, but do not use them. MATLAB already uses <pf>pi</pf> for the number <m>\pi</m> and <pf>iskeyword</pf> for the command that lists the keywords. After <pf>pi = 3</pf>, MATLAB uses 3 for <pf>pi</pf> until you type <pf>clear pi</pf>. The same happens to a function if you use its name, such as <pf>sqrt</pf>, for a variable. MATLAB also has functions named <pf>area</pf>, <pf>height</pf>, and <pf>width</pf>. This book does not need them, so it uses the names for variables.
 		</p>
 
 		<p>
+			<idx><h>variable</h><h>descriptive names</h></idx>
 			Choose names that say what the value means. A reader who sees <pf>tankCapacity</pf> knows what the number is for. A reader who sees <pf>x</pf> has to guess, and next week that reader will be you.
 		</p>
 
@@ -199,11 +210,13 @@
 		</paragraphs>
 
 		<p>
+			<idx><pf>iskeyword</pf></idx>
 			None of the words in this table can be a variable name. Type <pf>iskeyword</pf> to list them in MATLAB.
 		</p>
 
 		<table xml:id="variables-tab-keywords">
 			<title>The 20 MATLAB keywords</title>
+			<idx><h>keyword</h><h>list of</h></idx>
 			<tabular>
 				<row>
 					<cell><pf>function</pf></cell>
@@ -298,6 +311,7 @@
 
 		<paragraphs xml:id="variables-values-not-formulas">
 			<title>A Variable Stores a Value, Not a Formula</title>
+			<idx><h>variable</h><h>stores a value, not a formula</h></idx>
 
 			<p>
 				This table follows the triangle program and then computes the area once more. The value that each line stores is in bold. A dash means that the variable does not exist yet.
@@ -446,6 +460,7 @@
 
 		<example xml:id="variables-ex-update">
 			<title>Updating a Variable</title>
+			<idx><h>variable</h><h>updating</h></idx>
 			<statement>
 				<p>
 					A game score starts at 20, and the player earns 5 points.
@@ -467,6 +482,7 @@
 				</p>
 
 				<p>
+					<idx><h>error message</h><h>Incorrect use of <pf>'='</pf> operator</h></idx>
 					The left side says where to store the result, so in this chapter it is always one variable name. Lines such as <pf>25 = score</pf> and <pf>score + 5 = 25</pf> are errors. MATLAB answers <c>Incorrect use of '=' operator.</c> It does not solve equations for you this way.
 				</p>
 			</statement>
@@ -587,6 +603,7 @@
 
 		<example xml:id="variables-ex-case">
 			<title>One Name or Two?</title>
+			<idx>case sensitivity</idx>
 			<statement>
 				<p>
 					Someone wants to raise a price from 10 to 12 and compute the cost of three items:

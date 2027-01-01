@@ -34,15 +34,21 @@
 		</p>
 
 		<p>
+			<idx>script</idx>
+			<idx><h>program</h><see>script</see></idx>
 			A <term>script</term> is a file that holds MATLAB commands. When you run the file, MATLAB carries out the commands from top to bottom, as if you had typed each one at the prompt. To repeat the calculation, you change one number in the file and run it again.
 		</p>
 
 		<paragraphs xml:id="scripts-first-script">
 			<title>Write, Save, and Run</title>
+			<idx><h>script</h><h>writing, saving, and running</h></idx>
+			<idx sortby="m file"><pf>.m</pf> file</idx>
+			<idx>Run button</idx>
 			<p>
 				To write a script, click <q>New Script</q> on the <q>Home</q> tab. An empty file opens in the Editor. Nothing runs while you type there.
 			</p>
 			<p>
+				<idx>current folder</idx>
 				To save it, click <q>Save</q> on the <q>Editor</q> tab, and give the file a name that ends in <c>.m</c>, such as <c>fuelCost.m</c>. The file appears in the Files panel, which shows the files in the current working directory. MATLAB also calls this directory the current folder.
 			</p>
 			<p>
@@ -58,6 +64,7 @@
 
 		<paragraphs xml:id="scripts-names">
 			<title>Naming a Script</title>
+			<idx><h>script</h><h>naming</h></idx>
 
 			<p>
 				A script name follows the rules for variable names. It starts with a letter and continues with letters, digits, or underscores. Avoid two kinds of names that follow the rules but cause trouble:
@@ -74,6 +81,8 @@
 
 		<example xml:id="scripts-ex-basic">
 			<title>What a Script Leaves Behind</title>
+			<idx><h>script</h><h>and the workspace</h></idx>
+			<idx><h>workspace</h><h>and scripts</h></idx>
 			<statement>
 				<p>
 					You have 75 books to pack, and a box holds 20. This script is saved as <c>packing.m</c>. It shows nothing, because every line ends with a semicolon.
@@ -141,6 +150,7 @@
 
 	<subsection xml:id="subsec-scripts-order">
 		<title>Order, Clear, and Errors</title>
+		<idx><h>script</h><h>order of the lines</h></idx>
 
 		<p>
 			MATLAB runs a script one line at a time, starting at the top. A line can use only names that already have a value. In this version of <c>fuelCost.m</c>, a new first line clears the Workspace, and the last two lines have changed places:
@@ -156,6 +166,7 @@
 		</program>
 
 		<p>
+			<idx><h>error message</h><h>Unrecognized function or variable</h></idx>
 			MATLAB stops and prints a message in red:
 		</p>
 
@@ -167,6 +178,8 @@
 		</pre>
 
 		<p>
+			<idx><h>error message</h><h>reading</h></idx>
+			<idx><h>debugging</h><see>error message</see></idx>
 			Read the message in this order:
 			<ol>
 				<li>
@@ -195,6 +208,7 @@
 
 		<paragraphs xml:id="scripts-leftovers">
 			<title>Leftovers From an Earlier Run</title>
+			<idx><h>script</h><h>leftover variables</h></idx>
 			<p>
 				A script does not start with an empty Workspace. It can use variables that an earlier run left there, and then a mistake can stay hidden.
 			</p>
@@ -202,6 +216,8 @@
 
 		<paragraphs xml:id="scripts-clear-first">
 			<title>Two Lines for the Top of a Script</title>
+			<idx><h><pf>clear</pf></h><h>at the top of a script</h></idx>
+			<idx><h><pf>clc</pf></h><h>at the top of a script</h></idx>
 
 			<p>
 				Start every script with these two lines:
@@ -323,6 +339,9 @@
 
 	<subsection xml:id="subsec-scripts-fprintf">
 		<title>Reporting with fprintf</title>
+		<idx><pf>fprintf</pf></idx>
+		<idx><h>printing</h><see><pf>fprintf</pf> and <pf>disp</pf></see></idx>
+		<idx><h>output on the screen</h><see><pf>fprintf</pf> and <pf>disp</pf></see></idx>
 
 		<p>
 			If you leave off a semicolon, MATLAB shows a name and a value, such as <c>cost = 29.2500</c>. With <pf>fprintf</pf>, you write the whole line yourself, with words and units:
@@ -345,19 +364,30 @@
 		</pre>
 
 		<p>
+			<idx>quotes, single and double</idx>
+			<idx sortby="0 punctuation quote 1 single"><pf>' '</pf> (single quotes)</idx>
+			<idx sortby="0 punctuation quote 2 double"><pf>" "</pf> (double quotes)</idx>
+			<idx>text</idx>
+			<idx><h>string</h><see>text</see></idx>
 			The text to print stands in single quotes. Double quotes work too. Use them when the text has an apostrophe, as in <pf>fprintf("Today's trip\n")</pf>. MATLAB prints the text as you typed it, with two exceptions:
 			<ul marker="square">
 				<li>
-					<p>A <term>placeholder</term> starts with a percent sign and holds the place of a value. Here <pf>%i</pf> holds the place of <pf>miles</pf>. The value itself comes after the text and a comma. Inside the quotes, a percent sign does not start a comment.</p>
+					<p><idx>placeholder</idx>A <term>placeholder</term> starts with a percent sign and holds the place of a value. Here <pf>%i</pf> holds the place of <pf>miles</pf>. The value itself comes after the text and a comma. Inside the quotes, a percent sign does not start a comment.</p>
 				</li>
 				<li>
-					<p>The code <pf>\n</pf> starts a new line.</p>
+					<p><idx sortby="0 text newline"><pf>\n</pf> (new line)</idx><idx><h>new line</h><see><pf>\n</pf> (new line)</see></idx>The code <pf>\n</pf> starts a new line.</p>
 				</li>
 			</ul>
 		</p>
 
 		<table xml:id="scripts-tab-fprintf-placeholders">
 			<title>Placeholders for <pf>fprintf</pf></title>
+			<idx><h>placeholder</h><h>table of</h></idx>
+			<idx sortby="0 text placeholder i"><pf>%i</pf> (whole number)</idx>
+			<idx sortby="0 text placeholder f"><pf>%f</pf> (decimal number)</idx>
+			<idx sortby="0 text placeholder g"><pf>%g</pf> (number without extra zeros)</idx>
+			<idx sortby="0 text placeholder s"><pf>%s</pf> (text)</idx>
+			<idx><h>decimals, number of</h><see>placeholder</see></idx>
 			<tabular halign="left" top="minor" bottom="minor">
 				<col width="17%"/>
 				<col width="33%"/>
@@ -403,10 +433,13 @@
 		</table>
 
 		<p>
+			<idx sortby="0 text placeholder d"><pf>%d</pf> (whole number)</idx>
+			<idx><h>text</h><h>stored in a variable</h></idx>
 			To get another number of decimals, change the 2 in <pf>%.2f</pf>. You will also see <pf>%d</pf>, which does the same as <pf>%i</pf>. Text can be stored in a variable, as in <pf>city = 'Oslo';</pf>, and printed with <pf>%s</pf>.
 		</p>
 
 		<p>
+			<idx><h><pf>fprintf</pf></h><h>several values</h></idx>
 			One command can print several values. They fill the placeholders from left to right:
 		</p>
 
@@ -424,6 +457,7 @@
 
 		<paragraphs xml:id="scripts-fprintf-problems">
 			<title>When the Output Looks Wrong</title>
+			<idx><h><pf>fprintf</pf></h><h>when the output looks wrong</h></idx>
 
 			<p>
 				Find what you see in the first column:
@@ -597,6 +631,7 @@
 
 		<example xml:id="scripts-ex-comments">
 			<title>A Script That Others Can Read</title>
+			<idx>comment</idx>
 			<statement>
 				<p>
 					Here is the finished version of <c>fuelCost.m</c>:
@@ -633,6 +668,7 @@
 					Write a comment when it tells the reader something that the command does not, such as the purpose of the script or the unit of a number. A comment such as <pf>% store 30 in milesPerGallon</pf> only repeats the command.
 				</p>
 				<p>
+					<idx><h>comment</h><h>switching off a command with</h></idx>
 					You can also type <pf>%</pf> in front of a command to switch it off for a test. Delete the <pf>%</pf> to switch it on again.
 				</p>
 			</statement>
@@ -640,6 +676,7 @@
 
 		<paragraphs xml:id="scripts-disp">
 			<title>Printing With disp</title>
+			<idx><pf>disp</pf></idx>
 			<p>
 				To see one value or one text without a placeholder, use <pf>disp</pf>. The command <pf>disp('Done')</pf> prints <c>Done</c> and starts a new line by itself.
 			</p>
@@ -647,6 +684,7 @@
 
 		<paragraphs xml:id="scripts-fprintf-width">
 			<title>Lining Up Numbers</title>
+			<idx><h><pf>fprintf</pf></h><h>lining up numbers</h></idx>
 			<p>
 				A number in front of the point sets the width. The placeholder <pf>%8.2f</pf> uses 8 characters and puts the number at the right end of them. The commands
 			</p>
