@@ -9,6 +9,7 @@
 
 	<subsection xml:id="subsec-if-statement">
 		<title>Run Lines Only When a Condition Is True</title>
+		<idx><pf>if</pf> statement</idx>
 
 		<p>
 			A phone shows a warning when its battery is low. On other days, it shows nothing. The commands for the warning should run only when a logical expression is true. That is what an <pf>if</pf> statement does:
@@ -23,6 +24,8 @@
 		</program>
 
 		<p>
+			<idx><h>condition</h><h>of an <pf>if</pf> statement</h></idx>
+			<idx><h>body</h><h>of an <pf>if</pf> statement</h></idx>
 			The logical expression after <pf>if</pf> is its condition. The lines between <pf>if</pf> and <pf>end</pf> are the <term>body</term>.
 		</p>
 
@@ -56,6 +59,8 @@
 
 		<assemblage xml:id="if-statement-box-if">
 			<title>The if Statement</title>
+			<idx><h><pf>if</pf> statement</h><h>syntax</h></idx>
+			<idx><h><pf>end</pf></h><h>of an <pf>if</pf> statement</h></idx>
 			<program language="matlab">
 				if condition
 				    % commands that run when the condition is true
@@ -71,6 +76,7 @@
 		</assemblage>
 
 		<p>
+			<idx>indentation</idx>
 			The Editor moves the lines of the body to the right. MATLAB does not need these spaces, but they show a reader which lines belong to the <pf>if</pf>. If your lines get out of place, select them and press <kbd>Ctrl</kbd>+<kbd>I</kbd>. On a Mac, press <kbd>Command</kbd>+<kbd>I</kbd>.
 		</p>
 
@@ -102,6 +108,7 @@
 					With <pf>price = 60</pf>, the body does not run, and <pf>price</pf> keeps its value. The script prints <c>You pay $60.00</c>.
 				</p>
 				<p>
+					<idx><h><pf>if</pf> statement</h><h>testing</h></idx>
 					Test such a script with three prices: one above 75, one below it, and 75 itself. The number at the border is the one that <pf>&gt;</pf> and <pf>&gt;=</pf> treat differently.
 				</p>
 			</statement>
@@ -109,6 +116,8 @@
 
 		<paragraphs xml:id="if-statement-errors">
 			<title>When MATLAB Stops</title>
+			<idx><h>error message</h><h>Incorrect use of <pf>'='</pf> operator</h></idx>
+			<idx><h>error message</h><h>At least one END is missing</h></idx>
 			<p>
 				Two mistakes stop a file before its first line runs:
 			</p>
@@ -203,6 +212,7 @@
 
 	<subsection xml:id="subsec-if-else-statement">
 		<title>One of Two: else</title>
+		<idx><pf>else</pf></idx>
 
 		<p>
 			Often you want one thing when the condition is true and another thing when it is false. The keyword <pf>else</pf> adds a second body:
@@ -287,6 +297,8 @@
 
 		<paragraphs xml:id="if-statement-every-path">
 			<title>An Output Needs a Value in Every Case</title>
+			<idx><h>output</h><h>without a value</h></idx>
+			<idx><h>error message</h><h>Output argument not assigned a value</h></idx>
 			<p>
 				In a function, both bodies have to store a value in the output. Without the <pf>else</pf> part, <pf>p = weekly_pay(30)</pf> would still work, because the first body runs. But <pf>p = weekly_pay(45)</pf> would stop with this message:
 			</p>
@@ -372,6 +384,7 @@
 
 	<subsection xml:id="subsec-if-elseif-else-statement">
 		<title>One of Several: elseif</title>
+		<idx><pf>elseif</pf></idx>
 
 		<p>
 			A swimming club gives a gold badge for 400 meters, a silver badge for 200, and a bronze badge for 100. For more than two cases, add a condition with <pf>elseif</pf>, as often as you need:
@@ -418,6 +431,7 @@
 
 		<paragraphs xml:id="if-statement-order">
 			<title>The Order Matters</title>
+			<idx><h><pf>elseif</pf></h><h>order of the conditions</h></idx>
 			<p>
 				When MATLAB reaches <pf>elseif meters &gt;= 200</pf>, it already knows that <pf>meters &gt;= 400</pf> is false. So you do not have to write <pf>meters &gt;= 200 &amp; meters &lt; 400</pf>.
 			</p>
@@ -428,6 +442,7 @@
 
 		<paragraphs xml:id="if-statement-separate">
 			<title>A Chain or Separate ifs?</title>
+			<idx><h><pf>if</pf> statement</h><h>chain or separate</h></idx>
 			<p>
 				In a chain, one body at most runs. Separate <pf>if</pf> statements do not know about each other. Each one checks its own condition, so several bodies can run. Use a chain when the cases exclude each other, like the badges. Use separate <pf>if</pf> statements when each question stands by itself:
 			</p>
@@ -569,6 +584,8 @@
 
 	<subsection xml:id="subsec-if-nested">
 		<title>An if Inside an if</title>
+		<idx><h><pf>if</pf> statement</h><h>nested</h></idx>
+		<idx><h>nested <pf>if</pf></h><see><pf>if</pf> statement</see></idx>
 
 		<p>
 			Some questions make sense only after another one has been answered. At a cinema, the age matters only for people who have a ticket. An <pf>if</pf> can stand in the body of another <pf>if</pf>. This is called a <term>nested</term> <pf>if</pf>:
@@ -608,6 +625,7 @@
 
 		<table xml:id="if-statement-tab-which-form">
 			<title>Which form do you need?</title>
+			<idx><h><pf>if</pf> statement</h><h>choosing a form</h></idx>
 			<tabular halign="left" top="minor" bottom="minor">
 				<col width="58%"/>
 				<col width="42%"/>

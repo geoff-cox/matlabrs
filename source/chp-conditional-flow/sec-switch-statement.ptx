@@ -9,6 +9,9 @@
 
 	<subsection xml:id="subsec-switch-statement">
 		<title>Choosing by a Value</title>
+		<idx><pf>switch</pf> statement</idx>
+		<idx><pf>case</pf></idx>
+		<idx><pf>otherwise</pf></idx>
 
 		<p>
 			A store has three levels, and the elevator shows what is sold on each. With an <pf>if</pf>, you would compare the same variable again and again: <pf>level == 1</pf>, <pf>level == 2</pf>, <pf>level == 3</pf>. A <pf>switch</pf> statement names the variable once and then lists the values:
@@ -34,6 +37,8 @@
 
 		<assemblage xml:id="switch-statement-box-switch">
 			<title>The switch Statement</title>
+			<idx><h><pf>switch</pf> statement</h><h>syntax</h></idx>
+			<idx><h><pf>end</pf></h><h>of a <pf>switch</pf> statement</h></idx>
 			<program language="matlab">
 				switch variable
 				    case value1
@@ -47,7 +52,7 @@
 			<p>
 				<ul marker="square">
 					<li><p>MATLAB runs the body of the first case that fits, and no other.</p></li>
-					<li><p>Curly braces hold a list of values. One of them has to fit.</p></li>
+					<li><p><idx sortby="0 brackets curly"><pf>{ }</pf> (list of values in a case)</idx><idx>curly braces</idx><idx><h><pf>case</pf></h><h>with several values</h></idx>Curly braces hold a list of values. One of them has to fit.</p></li>
 					<li><p><pf>otherwise</pf> is optional. Without it, no body runs when no case fits.</p></li>
 					<li><p>One <pf>end</pf> closes the whole statement.</p></li>
 				</ul>
@@ -93,6 +98,8 @@
 					</stack>
 				</sidebyside>
 				<p>
+					<idx><pf>NaN</pf></idx>
+					<idx><h>not a number</h><see><pf>NaN</pf></see></idx>
 					The last answer is wrong, because there is no month 15. The <pf>otherwise</pf> body takes every value that is left over, also the ones that make no sense. To catch them, list the other seven months in a <pf>case</pf> of their own, and let <pf>otherwise</pf> store <pf>NaN</pf>. This value means <q>not a number</q>. Use it when there is no sensible answer.
 				</p>
 			</statement>
@@ -182,6 +189,7 @@
 
 	<subsection xml:id="subsec-switch-text">
 		<title>Cases With Text</title>
+		<idx><h><pf>switch</pf> statement</h><h>with text</h></idx>
 
 		<p>
 			A case can also be text. Then put it in quotes:
@@ -216,11 +224,14 @@
 		</sidebyside>
 
 		<p>
+			<idx><pf>lower</pf></idx>
 			The text has to match exactly. Capital letters count, and so do spaces. For <pf>'Dime'</pf>, no case fits, and <pf>cents</pf> becomes <pf>NaN</pf>. If your program should accept both, change the text to small letters first, with <pf>switch lower(coin)</pf>.
 		</p>
 
 		<paragraphs xml:id="switch-statement-compare-text">
 			<title>Text in an if</title>
+			<idx><pf>strcmp</pf></idx>
+			<idx><h>text</h><h>comparing</h></idx>
 			<p>
 				Do not compare text with <pf>==</pf>. It compares letter by letter and gives one answer for each letter. For <pf>'dime'</pf> and <pf>'penny'</pf>, which differ in length, MATLAB stops with an error. Use the function <pf>strcmp</pf>, short for <q>string compare</q>. String is another word for text. The function gives true when the two texts are exactly the same, and false when they are not:
 			</p>
@@ -261,6 +272,7 @@
 
 	<subsection xml:id="subsec-switch-or-if">
 		<title>switch or if?</title>
+		<idx><h><pf>switch</pf> statement</h><h>or <pf>if</pf></h></idx>
 
 		<p>
 			A <pf>switch</pf> asks only one kind of question: does this variable equal one of these values? For a range, such as <q>from 50 to 80</q>, or for a question about two variables, use an <pf>if</pf>.
@@ -300,6 +312,7 @@
 
 		<paragraphs xml:id="switch-statement-condition-in-case">
 			<title>A Condition Does Not Belong in a case</title>
+			<idx><h><pf>case</pf></h><h>with a condition</h></idx>
 			<p>
 				MATLAB runs this code without an error, but it prints <c>Slow</c>:
 			</p>

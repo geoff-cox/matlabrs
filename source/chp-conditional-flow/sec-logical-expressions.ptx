@@ -31,11 +31,24 @@
 		</p>
 
 		<p>
+			<idx>logical expression</idx>
+			<idx>condition</idx>
+			<idx><pf>true</pf></idx>
+			<idx><pf>false</pf></idx>
+			<idx><h>Boolean expression</h><see>logical expression</see></idx>
 			An expression that asks a yes-or-no question is called a <term>logical expression</term>, or a <term>condition</term>. Its value is <term>true</term>, shown as 1, or <term>false</term>, shown as 0. The simplest questions compare two numbers with a <term>relational operator</term>.
 		</p>
 
 		<assemblage xml:id="logical-expressions-box-relational">
 			<title>Relational Operators</title>
+			<idx>relational operators</idx>
+			<idx><h>comparison operators</h><see>relational operators</see></idx>
+			<idx sortby="0 comparison 1 equal"><pf>==</pf> (equal to)</idx>
+			<idx sortby="0 comparison 2 not equal"><pf>~=</pf> (not equal to)</idx>
+			<idx sortby="0 comparison 3 less"><pf>&lt;</pf> (less than)</idx>
+			<idx sortby="0 comparison 4 less or equal"><pf>&lt;=</pf> (less than or equal to)</idx>
+			<idx sortby="0 comparison 5 greater"><pf>&gt;</pf> (greater than)</idx>
+			<idx sortby="0 comparison 6 greater or equal"><pf>&gt;=</pf> (greater than or equal to)</idx>
 			<tabular halign="left" top="minor" bottom="minor">
 				<col width="20%"/>
 				<col width="30%"/>
@@ -83,6 +96,7 @@
 
 		<paragraphs xml:id="logical-expressions-assign-or-compare">
 			<title>One Equal Sign or Two</title>
+			<idx><h>equal sign</h><h>single or double</h></idx>
 			<p>
 				One equal sign stores a value. Two equal signs ask a question.
 			</p>
@@ -125,8 +139,10 @@
 
 		<example xml:id="logical-expressions-ex-divides">
 			<title>Is It a Whole Number of Boxes?</title>
+			<idx><h><pf>mod</pf></h><h>testing for even numbers and multiples</h></idx>
 			<statement>
 				<p>
+					<idx><h>even number, testing for</h><see><pf>mod</pf></see></idx>
 					A box holds 12 eggs. Do 150 eggs fill whole boxes, with none left over? The function <pf>mod</pf> gives the number left over, so compare it with 0:
 				</p>
 				<sidebyside widths="58% 38%">
@@ -154,6 +170,8 @@
 
 		<paragraphs xml:id="logical-expressions-decimals">
 			<title>Decimals and ==</title>
+			<idx>decimal numbers, comparing</idx>
+			<idx><h sortby="0 comparison 1 equal"><pf>==</pf> (equal to)</h><h>and decimal numbers</h></idx>
 			<p>
 				Be careful with <pf>==</pf> when the numbers have decimals:
 			</p>
@@ -247,6 +265,7 @@
 
 	<subsection xml:id="subsec-logical-values">
 		<title>True and False Are Values</title>
+		<idx>logical value</idx>
 
 		<p>
 			The answer to a question is a value, so you can store it in a variable:
@@ -270,10 +289,18 @@
 		</sidebyside>
 
 		<p>
+			<idx><pf>true</pf></idx>
+			<idx><pf>false</pf></idx>
 			MATLAB first compares 12 with 20 and then stores the answer in <pf>isLow</pf>. A name that begins with <c>is</c> or <c>has</c> tells the reader that the variable holds true or false. You can also type the values yourself, as in <pf>hasTicket = true</pf>.
 		</p>
 
 		<p>
+			<idx>class</idx>
+			<idx><h>data type</h><see>class</see></idx>
+			<idx sortby="logical class"><pf>logical</pf> (class)</idx>
+			<idx sortby="double class"><pf>double</pf> (class)</idx>
+			<idx sortby="char class"><pf>char</pf> (class)</idx>
+			<idx><pf>whos</pf></idx>
 			Every value in MATLAB has a <term>class</term>, which says what kind of value it is. The value in <pf>isLow</pf> has the class <c>logical</c>, and an ordinary number has the class <c>double</c>. Text in single quotes has the class <c>char</c>. The command <pf>whos</pf> lists your variables with their classes:
 		</p>
 
@@ -286,6 +313,7 @@
 
 		<example xml:id="logical-expressions-ex-count">
 			<title>Count the Yes Answers</title>
+			<idx><h>logical value</h><h>in a calculation</h></idx>
 			<statement>
 				<p>
 					In a calculation, true counts as 1 and false counts as 0. So a sum of comparisons tells you how many of them are true. This script counts the days with more than 10 millimeters of rain:
@@ -337,6 +365,9 @@
 
 	<subsection xml:id="subsec-negating-expressions">
 		<title>NOT: The Opposite Question</title>
+		<idx>NOT</idx>
+		<idx sortby="0 logic 3 not"><pf>~</pf> (NOT)</idx>
+		<idx>logical operators</idx>
 
 		<p>
 			The symbol <pf>~</pf> means NOT. It turns true into false and false into true. If <pf>isOpen</pf> is true, then <pf>~isOpen</pf> is false.
@@ -370,6 +401,7 @@
 
 		<paragraphs xml:id="logical-expressions-not-parentheses">
 			<title>Without the Parentheses</title>
+			<idx><h>parentheses</h><h>with NOT</h></idx>
 			<p>
 				MATLAB applies <pf>~</pf> before it compares. Without the parentheses, you ask something else:
 			</p>
@@ -425,6 +457,11 @@
 
 	<subsection xml:id="subsec-combining-two-expressions">
 		<title>AND and OR</title>
+		<idx>AND</idx>
+		<idx>OR</idx>
+		<idx sortby="0 logic 1 and"><pf>&amp;</pf> (AND)</idx>
+		<idx sortby="0 logic 2 or"><pf>|</pf> (OR)</idx>
+		<idx>logical operators</idx>
 
 		<p>
 			A swimming pool lets in new visitors when it is open and fewer than 200 people are inside. That is one decision, but it depends on two questions. Two operators join questions:
@@ -439,6 +476,7 @@
 
 		<table xml:id="logical-expressions-tab-logical-operators">
 			<title>What <pf>&amp;</pf>, <pf>|</pf>, and <pf>~</pf> give</title>
+			<idx>truth table</idx>
 			<tabular halign="left" top="minor" bottom="minor">
 				<col width="17%"/>
 				<col width="17%"/>
@@ -524,6 +562,7 @@
 
 		<paragraphs xml:id="logical-expressions-ranges">
 			<title>A Range Needs Two Comparisons</title>
+			<idx>range, testing for a</idx>
 			<p>
 				In mathematics, you write 5 &lt; x &lt; 10. In MATLAB, <pf>5 &lt; x &lt; 10</pf> runs without an error, but it is true for every number:
 			</p>
@@ -554,6 +593,7 @@
 
 		<paragraphs xml:id="logical-expressions-one-of-two">
 			<title>One of Two Values</title>
+			<idx><h>logical expression</h><h>one of two values</h></idx>
 			<p>
 				Suppose bus 2 and bus 7 go to your street. <q>Is it bus 2 or 7?</q> also needs two full comparisons:
 			</p>
@@ -681,6 +721,7 @@
 
 		<paragraphs xml:id="logical-expressions-order">
 			<title>The Order of the Operators</title>
+			<idx>order of operations</idx>
 			<p>
 				In one expression, MATLAB works in this order:
 			</p>
@@ -772,12 +813,14 @@
 			</task>
 		</exercise>
 
-		<aside xml:id="logical-expressions-double-symbols">
+		<paragraphs xml:id="logical-expressions-double-symbols">
 			<title>Double Symbols</title>
+			<idx sortby="0 logic 1 and double"><pf>&amp;&amp;</pf> (AND)</idx>
+			<idx sortby="0 logic 2 or double"><pf>||</pf> (OR)</idx>
 			<p>
 				In other people’s code, and in some programs in this book, you will see <pf>&amp;&amp;</pf> and <pf>||</pf>. They also mean AND and OR. The double symbols skip the right side when the left side already decides the answer. For the questions in this chapter, both forms give the same result.
 			</p>
-		</aside>
+		</paragraphs>
 	</subsection>
 
 	<reading-questions xml:id="logical-expressions-reading-quiz" label="logical-expressions-reading-quiz">

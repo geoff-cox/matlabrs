@@ -6,6 +6,10 @@
 		<title>What a Function Is</title>
 
 		<p>
+			<idx><h>function</h><h>calling</h></idx>
+			<idx><h>call</h><see>function</see></idx>
+			<idx>input</idx>
+			<idx>output</idx>
 			<pf>sqrt(16)</pf> is a <term>function call</term>. The name of the function is <pf>sqrt</pf>, the <term>input</term> is 16, and the <term>output</term> is 4. You do not see the commands that compute the 4, and you do not need to.
 		</p>
 
@@ -20,6 +24,7 @@
 		</program>
 
 		<p>
+			<idx>function</idx>
 			The same formula appears three times. If it has a mistake, you have to repair it in three places. Instead, write the formula once and give it a name. That is a <term>function</term>:
 		</p>
 
@@ -35,6 +40,8 @@
 
 		<table xml:id="functions-tab-header">
 			<title>The header <pf>function cm = inches_to_cm(inches)</pf></title>
+			<idx sortby="function keyword"><pf>function</pf> (keyword)</idx>
+			<idx>header</idx>
 			<tabular halign="left" top="minor" bottom="minor">
 				<col width="26%"/>
 				<col width="16%"/>
@@ -68,6 +75,8 @@
 		</table>
 
 		<p>
+			<idx><h>body</h><h>of a function</h></idx>
+			<idx>returning a value</idx>
 			The lines between the header and <pf>end</pf> are the <term>body</term>. This body has one line. It reads the input and stores a value in the output. The function <term>returns</term> this value to the call. The script can now call the function, as it calls <pf>sqrt</pf>:
 		</p>
 
@@ -79,6 +88,8 @@
 
 		<assemblage xml:id="functions-box-syntax">
 			<title>MATLAB Function Syntax</title>
+			<idx><h>function</h><h>syntax</h></idx>
+			<idx><h><pf>end</pf></h><h>of a function</h></idx>
 			<program language="matlab">
 				function output = functionName(input1, input2)
 				    % commands that store a value in output
@@ -120,6 +131,7 @@
 
 		<example xml:id="functions-ex-one-input">
 			<title>Inches to Centimeters</title>
+			<idx><h>function</h><h>with one input</h></idx>
 			<statement>
 				<p>
 					This function is saved as <c>inches_to_cm.m</c>:
@@ -157,6 +169,8 @@
 
 		<paragraphs xml:id="functions-first-function">
 			<title>Save It, Then Call It</title>
+			<idx><h>function</h><h>saving</h></idx>
+			<idx sortby="m file"><pf>.m</pf> file</idx>
 			<p>
 				Type a function in a new file in the Editor, as you did with a script, and save it as <c>inches_to_cm.m</c>. The file name is the name in the header plus <c>.m</c>, because MATLAB finds a function by the name of its file.
 			</p>
@@ -170,6 +184,7 @@
 
 		<paragraphs xml:id="functions-testing">
 			<title>Test It First</title>
+			<idx><h>function</h><h>testing</h></idx>
 
 			<p>
 				Test a new function with inputs whose answers you know. One inch is 2.54 centimeters, so <pf>inches_to_cm(1)</pf> has to give 2.5400. Zero inches are zero centimeters, so <pf>inches_to_cm(0)</pf> has to give 0. If both are right, try a number from your problem.
@@ -182,24 +197,26 @@
 			<p>
 				<ul>
 					<li>
-						<p>The call <pf>inches_to_cm</pf> gives <c>Not enough input arguments.</c> There is no value for <pf>inches</pf>.</p>
+						<p><idx><h>error message</h><h>Not enough input arguments</h></idx>The call <pf>inches_to_cm</pf> gives <c>Not enough input arguments.</c> There is no value for <pf>inches</pf>.</p>
 					</li>
 					<li>
-						<p>The call <pf>inches_to_cm(5, 2)</pf> gives <c>Too many input arguments.</c> The header has only one input.</p>
+						<p><idx><h>error message</h><h>Too many input arguments</h></idx>The call <pf>inches_to_cm(5, 2)</pf> gives <c>Too many input arguments.</c> The header has only one input.</p>
 					</li>
 					<li>
-						<p>The call <pf>inch_to_cm(5)</pf> gives <c>Unrecognized function or variable 'inch_to_cm'.</c> No file has this name. Check the spelling, and check that the file is in the current folder.</p>
+						<p><idx><h>error message</h><h>Unrecognized function or variable</h></idx>The call <pf>inch_to_cm(5)</pf> gives <c>Unrecognized function or variable 'inch_to_cm'.</c> No file has this name. Check the spelling, and check that the file is in the current folder.</p>
 					</li>
 				</ul>
 			</p>
 
 			<p>
+				<idx>argument</idx>
 				The word <em>argument</em> in these messages means an input or an output.
 			</p>
 		</paragraphs>
 
 		<paragraphs xml:id="functions-no-clear">
 			<title>No clear in a Function</title>
+			<idx><h><pf>clear</pf></h><h>not in a function</h></idx>
 
 			<p>
 				Do not type <pf>clear;</pf> or <pf>clc;</pf> in a function file. With a command above the header, MATLAB reads the file as a script. A <pf>clear</pf> in the body would remove the inputs. A function does not need it, because it never sees leftovers from an earlier run.
@@ -210,12 +227,15 @@
 			<title>Where to Save Your Function File</title>
 
 			<p>
+				<idx>MATLAB path</idx>
+				<idx><h>path</h><see>MATLAB path</see></idx>
 				Save the file in the current folder, next to the scripts that call it. MATLAB looks there first. It also looks in a list of other folders, which is called the <term>MATLAB path</term>. MATLAB does not look in a folder inside the current folder, unless that folder is on the path.
 			</p>
 		</paragraphs>
 
 		<paragraphs xml:id="functions-in-a-cell">
 			<title>Functions in a Code Cell</title>
+			<idx><h>code cell</h><h>functions in</h></idx>
 
 			<p>
 				A code cell on this page is not a function file. It holds the function and also the commands that call it, so it works like a script. Keep <pf>clear;</pf> on the first line, then type the function, and then the lines that call it. Run this cell. Then add a call that converts 60 inches. It should give 152.40.
@@ -263,6 +283,7 @@
 
 	<subsection xml:id="subsec-functions-two-inputs">
 		<title>More Than One Input</title>
+		<idx><h>function</h><h>with several inputs</h></idx>
 
 		<p>
 			The gas that you need for a trip depends on two values, the miles you drive and the miles your car goes on one gallon. A function for this has two inputs, with a comma between them.
@@ -304,6 +325,7 @@
 
 		<paragraphs xml:id="functions-input-order">
 			<title>The Order of the Inputs</title>
+			<idx><h>input</h><h>order of</h></idx>
 
 			<p>
 				The first value in the call goes to the first input in the header, and the second value to the second. So <pf>trip_gallons(270, 30)</pf> stores 270 in <pf>miles</pf> and 30 in <pf>milesPerGallon</pf>.
@@ -352,6 +374,7 @@
 
 	<subsection xml:id="subsec-functions-call">
 		<title>What Happens During a Call</title>
+		<idx><h>function</h><h>what happens during a call</h></idx>
 
 		<p>
 			Suppose your Workspace already has a <pf>miles</pf> and a <pf>gallons</pf>. Does a call to <pf>trip_gallons</pf> change them?
@@ -408,11 +431,17 @@
 		</table>
 
 		<p>
+			<idx>base workspace</idx>
+			<idx>private workspace</idx>
+			<idx><h>workspace</h><h>base</h></idx>
+			<idx><h>workspace</h><h>private</h></idx>
+			<idx><h>function workspace</h><see>private workspace</see></idx>
 			Your <pf>miles</pf> is still 100. The two variables share a name, but they are in different workspaces. The Command Window and your scripts use the <term>base workspace</term>, the one you see in the Workspace panel. A function has its own <term>private workspace</term>. MATLAB's documentation calls it the function workspace.
 		</p>
 
 		<paragraphs xml:id="functions-inputs-as-expressions">
 			<title>Variables and Calculations as Inputs</title>
+			<idx><h>input</h><h>variables and calculations as</h></idx>
 
 			<p>
 				An input does not have to be a number that you type. Suppose <pf>width</pf> is 10 and <pf>height</pf> is 4:
@@ -449,6 +478,7 @@
 			</p>
 
 			<p>
+				<idx><h>function</h><h>call inside another call</h></idx>
 				The value can also come from another call. In <pf>round(inches_to_cm(width))</pf>, MATLAB carries out the inner call first. Then <pf>round</pf> receives 25.4 and returns 25.
 			</p>
 		</paragraphs>
@@ -584,6 +614,7 @@
 
 	<subsection xml:id="subsec-functions-return-print">
 		<title>Returning and Printing</title>
+		<idx><h>returning a value</h><h>compared with printing</h></idx>
 
 		<p>
 			These two functions compute the same number:
@@ -611,6 +642,7 @@
 		</program>
 
 		<p>
+			<idx><h>error message</h><h>Too many output arguments</h></idx>
 			The first command shows <c>total = 35.5600</c>. The second stops with the error <c>Too many output arguments.</c> It asks <pf>print_cm</pf> for one output, but the header has none. So even one is too many.
 		</p>
 
@@ -720,6 +752,9 @@
 
 	<subsection xml:id="subsec-functions-two-outputs">
 		<title>More Than One Output</title>
+		<idx><h>function</h><h>with several outputs</h></idx>
+		<idx sortby="0 brackets square"><pf>[ ]</pf> (several outputs)</idx>
+		<idx><h>square brackets</h><h>for several outputs</h></idx>
 
 		<p>
 			A function can return several values. The outputs stand in square brackets, with commas between them, both in the header and in the call.
@@ -791,6 +826,8 @@
 			</tabular>
 
 			<p>
+				<idx sortby="0 punctuation tilde"><pf>~</pf> (skipped output)</idx>
+				<idx><h>output</h><h>skipping</h></idx>
 				With one name on the left, you always get the first output. To get only the second, put a tilde, <pf>~</pf>, in the place of the first.
 			</p>
 		</paragraphs>
@@ -878,6 +915,8 @@
 
 		<paragraphs xml:id="functions-unset-output">
 			<title>When an Output Gets No Value</title>
+			<idx><h>output</h><h>without a value</h></idx>
+			<idx><h>error message</h><h>Output argument not assigned a value</h></idx>
 
 			<p>
 				Suppose the last line of the body stores its result under another name:
@@ -907,6 +946,7 @@
 
 		<paragraphs xml:id="functions-reading-a-header">
 			<title>Reading a Header</title>
+			<idx><h>header</h><h>reading</h></idx>
 
 			<p>
 				To use a function, you do not have to read its body. These two lines are enough:
@@ -918,6 +958,8 @@
 			</program>
 
 			<p>
+				<idx><pf>help</pf></idx>
+				<idx><h>comment</h><h>as help for a function</h></idx>
 				The header says that the function needs one input and returns two outputs, the whole hours first. The comment says what it does. Type <pf>help split_minutes</pf>, and MATLAB prints that comment. Write one below the header of every function that you keep.
 			</p>
 		</paragraphs>
@@ -952,6 +994,7 @@
 
 	<subsection xml:id="subsec-functions-from-script">
 		<title>From a Script to a Function</title>
+		<idx><h>function</h><h>from a script</h></idx>
 
 		<p>
 			This script computes the cost of the gas for one trip:
@@ -1023,6 +1066,7 @@
 
 		<paragraphs xml:id="functions-call-functions">
 			<title>A Function That Calls Another</title>
+			<idx><h>function</h><h>calling another function</h></idx>
 
 			<p>
 				The body of a function can call other functions. The function <pf>trip_gallons</pf> already computes the gallons, so <pf>trip_cost</pf> can use it:
@@ -1377,13 +1421,15 @@
 			<p>
 				In a code cell on this page, keep <pf>clear;</pf> on the first line. Type the function below it, and the calls below the function. Leave <pf>clc</pf> out of a cell. The expected results are the ones MATLAB shows. The cells may show fewer digits.
 			</p>
-			<aside>
+			<assemblage>
 				<title>More Than One Function in a File</title>
+				<idx>local functions</idx>
+				<idx><h>function</h><h>local</h></idx>
 
 			<p>
 				A MATLAB script can contain functions too, and a function file can contain more functions below the first one. They are called <term>local functions</term>, and only the code in that file can use them. A script file then needs a name that none of its functions has. In this chapter, each function has a file of its own.
 			</p>
-		</aside>
+		</assemblage>
 		</introduction>
 
 		<exercise xml:id="functions-cp-first-function" label="functions-cp-first-function">
