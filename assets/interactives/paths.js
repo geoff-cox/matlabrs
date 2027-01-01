@@ -55,6 +55,7 @@ var Paths = (function () {
     lines.forEach(function (l, i) { if (l.kind === 'body' && i < first) { l.kind = 'first'; } });
 
     run.moments.forEach(function (m) {
+      if (m.frames.length > 1 && m.phase !== 'error') { return; }       // inside a function that a line calls
       if (/^(start|end|call|enter|return)$/.test(m.phase) || m.phase === 'error' && !(m.frames[0].line < lines.length)) { return; }
       var l = lines[m.frames[0].line];
       if (!l.order) { l.order = ++order; }

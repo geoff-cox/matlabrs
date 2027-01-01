@@ -8,6 +8,8 @@
  *
  * The reader clicks the operation to do next.  Any operation whose inputs
  * are already plain numbers is accepted, because it cannot change the answer.
+ * Only `&&` and `||` are stricter: their left side comes first, and when it
+ * settles the answer, the right side is never worked out.
  */
 var Precedence = (function () {
   'use strict';
@@ -48,20 +50,27 @@ var Precedence = (function () {
     return M.parse(tokens.map(function (t, i) { return { t: t.t, v: t.v, text: t.text, s: i, e: i + 1 }; }));
   }
 
-  function operations(node, depth, found) {
-    if (node.k === 'bin' || node.k === 'sign' || node.k === 'call') { found.push({ node: node, depth: depth }); }
+  // `after` is the `&&` or `||` whose left side has to be worked out before this
+  // operation, or whose left side has already settled the answer without it
+  function operations(node, depth, found, after) {
+    if (node.k === 'bin' || node.k === 'sign' || node.k === 'call') { found.push({ node: node, depth: depth, after: after || null }); }
     var deeper = node.k === 'paren' || node.k === 'call' ? depth + 1 : depth;
     [node.l, node.r, node.x].concat(node.args || []).forEach(function (child) {
-      if (child) { operations(child, deeper, found); }
+      if (child) { operations(child, deeper, found, after || (child === node.r && isShort(node) && (node.l.k !== 'num' || settled(node)) ? node : null)); }
     });
     return found;
   }
+  function isShort(node) { return node.op === '&&' || node.op === '||'; }
+  function settled(node) { return isShort(node) && node.l.k === 'num' && M.decides(node.op, node.l.v); }
 
   function inputs(node) {
     return node.k === 'bin' ? [node.l, node.r] : node.k === 'sign' ? [node.x] : node.args;
   }
-  function ready(node) { return inputs(node).every(function (x) { return x.k === 'num'; }); }
+  function ready(node) { return settled(node) || inputs(node).every(function (x) { return x.k === 'num'; }); }
+  // the operations that can be done now
+  function open(tokens) { return operations(tree(tokens), 0, []).filter(function (o) { return !o.after && ready(o.node); }); }
   function result(node) {
+    if (settled(node)) { return M.truth(node.l.v); }
     var v = inputs(node).map(function (x) { return x.v; });
     return node.k === 'bin' ? M.apply(node.op, v[0], v[1]) : node.k === 'sign' ? M.before(node.op, v[0]) : M.call(node.name, v);
   }
@@ -92,7 +101,7 @@ var Precedence = (function () {
 
   // the operation to do next: innermost parentheses, then rank, then left
   function best(tokens) {
-    return operations(tree(tokens), 0, []).filter(function (o) { return ready(o.node); }).sort(function (a, b) {
+    return open(tokens).sort(function (a, b) {
       return b.depth - a.depth || rank(b.node) - rank(a.node) || a.node.opS - b.node.opS;
     })[0].node;
   }
@@ -118,7 +127,11 @@ var Precedence = (function () {
   }
 
   // why a clicked operation has to wait
-  function whyNot(node) {
+  function whyNot(node, after) {
+    if (after) {
+      return settled(after) ? 'MATLAB never does that one. The left side of `' + after.op + '` is ' + (after.op === '&&' ? 'false' : 'true') + ', and that settles the answer.' :
+        'Not yet. MATLAB works out the left side of `' + after.op + '` first. It may not need the right side.';
+    }
     var blocker = inputs(node).filter(function (x) { return x.k !== 'num'; })[0];
     if (node.k === 'call') { return 'Not yet. `' + node.name + '` needs ' + (M.FUNCTIONS[node.name][1] === 1 ? 'one number' : 'two numbers') + ', so the work inside its parentheses comes first.'; }
     if (blocker.k === 'paren') { return 'Not yet. The work inside the parentheses comes first.'; }
@@ -127,7 +140,9 @@ var Precedence = (function () {
       if (rank(node) === 4) { return 'Not yet. Comparisons are on the same level, so MATLAB works from left to right.'; }
       return 'Not yet. ' + (blocker.op === node.op ? 'Both operations' : '`' + blocker.op + '` and `' + node.op + '`') + ' are on the same level, so MATLAB works from left to right.';
     }
-    return 'Not yet. ' + cap(work(blocker)) + ' comes before ' + work(node) + '.';
+    var first = cap(work(blocker)), then = work(node);
+    if (first === then) { first = '`' + blocker.op + '`'; then = '`' + node.op + '`'; }      // & and && are both AND
+    return 'Not yet. ' + first + ' comes before ' + then + '.';
   }
   function cap(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
 
@@ -173,11 +188,11 @@ var Precedence = (function () {
       Viz.fill(say, Viz.rich(message));
     }
 
-    function click(node) {
-      if (!ready(node)) {
+    function click(node, after) {
+      if (after || !ready(node)) {
         misses++;
         hint.hidden = false;
-        tell('bad', whyNot(node));
+        tell('bad', whyNot(node, after));
         return;
       }
       take(node, false);
@@ -192,8 +207,9 @@ var Precedence = (function () {
         return;
       }
       line = write(tokens, node.s, node.e);
+      if (settled(node) && node.r.k !== 'num') { note = ' The left side settles it, so MATLAB skips the right side.'; }
       if (!helped && node.opS !== first.opS) {
-        note = ' You could also do `' + write(tokens, first.s, first.e) + '` first. The answer is the same.';
+        note += ' You could also do `' + write(tokens, first.s, first.e) + '` first. The answer is the same.';
       }
       history.push({ tokens: tokens, node: node });
       hint.hidden = true;
@@ -219,10 +235,10 @@ var Precedence = (function () {
 
     function draw() {
       var ops = {};
-      if (!done) { operations(tree(tokens), 0, []).forEach(function (o) { ops[o.node.opS] = o.node; }); }
+      if (!done) { operations(tree(tokens), 0, []).forEach(function (o) { ops[o.node.opS] = o; }); }
       Viz.fill(now, el('span.viz-hidden', null, write(tokens, 0, tokens.length)), tokens.map(function (t, i) {
         if (ops[i]) {
-          return Viz.button(t.text, function () { click(ops[i]); }, { 'aria-label': spoken(tokens, i) });
+          return Viz.button(t.text, function () { click(ops[i].node, ops[i].after); }, { 'aria-label': spoken(tokens, i) });
         }
         return el('span.mono' + (t.fresh ? '.result' : ''), null, text(tokens, i));
       }));
@@ -266,7 +282,7 @@ var Precedence = (function () {
     });
   }
 
-  return { mount: mount, start: start, best: best, tree: tree, write: write, operations: operations, ready: ready, result: result, replace: replace, settle: settle, whyNot: whyNot, spoken: spoken, missingTimes: missingTimes };
+  return { mount: mount, start: start, best: best, tree: tree, write: write, operations: operations, open: open, ready: ready, result: result, replace: replace, settle: settle, whyNot: whyNot, spoken: spoken, missingTimes: missingTimes };
 })();
 
 if (typeof module !== 'undefined') { module.exports = Precedence; }

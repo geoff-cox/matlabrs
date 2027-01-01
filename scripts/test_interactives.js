@@ -5,6 +5,8 @@
  * 2. The order-of-operations stepper: every accepted order gives the same value.
  * 3. The settings in the book's source: every ready-made program, expression,
  *    and command does what the page around it says.
+ * 4. The answers that readers type: a condition is accepted exactly when it
+ *    means what the question asks for.
  */
 'use strict';
 const assert = require('assert'), fs = require('fs'), path = require('path');
@@ -168,14 +170,14 @@ function stepThrough(text, choose) {
   return tokens[0].v;
 }
 const anyReady = tokens => {
-  const ready = Precedence.operations(Precedence.tree(tokens), 0, []).filter(o => Precedence.ready(o.node));
+  const ready = Precedence.open(tokens);
   return ready[pick(ready.length)].node;
 };
 const close = (a, b) => Number(a) === Number(b) || (isNaN(a) && isNaN(b)) || Math.abs(a - b) <= 1e-9 * Math.abs(b);
 function condition(depth) {
   if (depth <= 0 || pick(4) === 0) { return random(1) + [' < ', ' <= ', ' > ', ' >= ', ' == ', ' ~= '][pick(6)] + random(1); }
   const a = () => condition(depth - 1);
-  return [() => a() + ' & ' + a(), () => a() + ' | ' + a(), () => '~(' + a() + ')', () => '(' + a() + ')'][pick(4)]();
+  return [() => a() + [' & ', ' && '][pick(2)] + a(), () => a() + [' | ', ' || '][pick(2)] + a(), () => '~(' + a() + ')', () => '(' + a() + ')'][pick(4)]();
 }
 for (let i = 0; i < 2000; i++) {
   const text = i % 2 ? condition(3) : random(4);
@@ -183,6 +185,20 @@ for (let i = 0; i < 2000; i++) {
   assert(close(stepThrough(text, Precedence.best), value(text)), text);
   assert(close(stepThrough(text, anyReady), value(text)), text);
 }
+
+// `&&` and `||` skip their right side when the left side settles the answer
+const press = (text, symbol) => { const t = Precedence.start(text), o = Precedence.operations(Precedence.tree(t), 0, []).find(x => (x.node.op || x.node.name) === symbol); return [!o.after && Precedence.ready(o.node), o]; };
+[['false && factorial(-1) > 0', false], ['true || factorial(-1) > 0', true], ['1 > 2 && factorial(-1) > 0', false], ['(2 > 1 || factorial(-1) > 0) & 3 > 2', true], ['true && 3 > 2', true]].forEach(([text, want]) => {
+  checks += 2;
+  assert.strictEqual(stepThrough(text, Precedence.best), want, text);
+  for (let k = 0; k < 20; k++) { assert.strictEqual(stepThrough(text, anyReady), want, text); }
+});
+[['false && factorial(-1) > 0', '&&', true], ['false && factorial(-1) > 0', 'factorial', false], ['1 > 2 && factorial(-1) > 0', 'factorial', false], ['true && 3 > 2', '&&', false], ['false & 3 > 2', '>', true]].forEach(([text, symbol, can]) => same(press(text, symbol)[0], can, text + ', ' + symbol));
+[['false && factorial(-1) > 0', 'factorial', 'never does that one'], ['1 > 2 && factorial(3) > 0', 'factorial', 'left side of `&&` first'], ['1 > 2 || 2 > 1', '||', 'comparison comes before OR'], ['1 & 0 && 1', '&&', '`&` comes before `&&`'], ['0 || 0 | 1', '||', '`|` comes before `||`']].forEach(([text, symbol, want]) => {
+  const o = press(text, symbol)[1];
+  checks++;
+  assert(Precedence.whyNot(o.node, o.after).includes(want), Precedence.whyNot(o.node, o.after));
+});
 
 /* ---------- names and displays ---------- */
 
@@ -222,6 +238,31 @@ const walked = code => Paths.walk(code, 'demo');
 ['{6, -7}', '{6 - 7, 2}', '{6-7}', "{'a', 'b'}", '{mod(7, 4), 2}'].forEach(list => same(walked('x = 1;\nswitch x\n  case ' + list + '\n    disp(1)\nend').run.error, null, list));
 
 ['if (x > 3) disp(1), end', 'if (x > 3) y = 1; end', 'if (x > 3) disp(1)\nend', 'if x > 9\n  disp(1)\nelseif (x > 3) disp(2)\nend'].forEach(code => { checks++; assert(/on a line of its own/.test(walked('x = 4;\n' + code).run.error.message), code); });
+
+// a function that a line calls keeps its own conditions
+{
+  const made = walked('x = 3;\nif x > 1\n  y = f(x)\nend\nfunction y = f(x)\n  y = 8;\n  if x > 10\n    y = 1;\n  end\nend');
+  same([made.run.screen, made.lines[2].note, made.lines[2].truth, made.lines.slice(4).some(l => l.ran || l.note)], ['y =\n     8\n', '', undefined, false], 'local function');
+  same(Paths.answer(made), [2], 'local function');
+  const stops = walked('x = 3;\nif x > 1\n  y = f(x)\nend\nfunction y = f(x)\n  if x > 2\n    y = z;\n  end\nend');
+  same(stops.lines[2].note, 'MATLAB stops here', 'an error in a local function');
+}
+
+// Desktop: a repaired script also has to show the value
+[['rolls =\n    80\n', true], ['boxes =\n    10\n', false], ['', false], ['rolls = 80\n', true], ['rolls =\n    48\n', false], ['myrolls =\n    80\n', false], ['boxes =\n    10\nrolls =\n    80\n', true]].forEach(([screen, want]) => same(Desktop.shows(screen, { rolls: 80 }), want, screen));
+
+// NumberLine: the last row is the whole condition, and a skipped part has no value
+const ten = NumberLine.list(0, 10);
+['((x == 4) + (x == 5) + (x == 6))', '(x > 3)', '((x > 3))', 'x > 2 & x < 5', '(x > 2 & x < 5) | x == 9', '(mod(x, 2))', 'x', '~(x >= 4)', 'x > 0 && factorial(x - 1) > 0', 'x < 3 || sqrt(x) > 2', '(x > 0 && factorial(x - 1) > 0) | x == 0'].forEach(text => {
+  const tree = NumberLine.read(text), all = NumberLine.table(tree, ten), last = all[all.length - 1];
+  same([last.on, last.skipped], [NumberLine.solve(tree, ten), []], text);
+  ten.forEach(x => { checks++; assert(NumberLine.why(text, tree, x).startsWith('Look at x = ' + x), text); });
+});
+{
+  const text = 'x > 0 && factorial(x - 1) > 0', all = NumberLine.table(NumberLine.read(text), ten);
+  same(all.map(p => p.skipped), [[], [0], []], text);
+  same(NumberLine.why(text, NumberLine.read(text), 0), 'Look at x = 0. `0 > 0` is false. That settles it, so MATLAB skips `factorial(0 - 1) > 0`. So the whole condition is false.', text);
+}
 
 // NumberLine: reasons that are true
 [
@@ -383,4 +424,64 @@ sources(path.join(root, 'source')).forEach(file => {
   }
 });
 assert(found > 0, 'no interactives found in the source');
+
+/* ---------- 4. the answers that readers type ---------- */
+
+// Runestone looks for  ^\s* pattern \s*$  without parentheses around the pattern
+const grading = {};
+sources(path.join(root, 'source')).forEach(file => {
+  const xml = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+  for (const m of xml.matchAll(/<(exercise|task)\b[^>]*label="([^"]+)"[^>]*>((?:(?!<(?:exercise|task)\b)[\s\S])*?)<\/\1>/g)) {
+    const tests = [...m[3].matchAll(/<test( correct="yes")?>\s*<strcmp>([\s\S]*?)<\/strcmp>/g)].map(t => [Boolean(t[1]), plain(t[2])]);
+    tests.forEach(([, pattern]) => {
+      let depth = 0;
+      checks++;
+      assert(![...pattern.replace(/\\./g, '__').replace(/\[[^\]]*\]/g, '_')].some(c => { depth += c === '(' ? 1 : c === ')' ? -1 : 0; return c === '|' && !depth; }), m[2] + ' needs parentheses around its choices: ' + pattern);
+    });
+    if (tests.length) { grading[m[2]] = tests.map(([ok, pattern]) => [ok, new RegExp('^\\s*' + pattern + '\\s*$')]); }
+  }
+});
+const accepts = (label, text) => { const hit = grading[label].find(([, re]) => re.test(text)); return Boolean(hit && hit[0]); };
+
+// Spell a condition in many ways.  The book has to accept a spelling exactly
+// when MATLAB gives the same answers for it as for the condition asked for.
+const FLIP = { '>': '<', '<': '>', '>=': '<=', '<=': '>=', '==': '==', '~=': '~=' }, NOT = { '>': '<=', '<': '>=', '>=': '<', '<=': '>', '==': '~=', '~=': '==' };
+[['logical-expressions-ckpt-number-line-c', 'x', ['>=', 0], '&', ['~=', 5]],
+  ['logical-expressions-cp-translate-a', 'n', ['>=', 10], '&', ['<=', 20]],
+  ['logical-expressions-cp-translate-b', 'n', ['<', 0], '|', ['>', 100]]].forEach(([label, name, first, join, second]) => {
+  const points = [-7, -1, -0.5, 0, 0.5, 4, 5, 6, 9, 9.5, 10, 11, 15, 20, 20.5, 21, 99, 100, 100.5, 101];
+  const solve = text => { try { const tree = M.parse(M.tokenize(text)); return points.map(v => M.truth(M.evaluate(tree, { [name]: v }))).join(); } catch (err) { return 'error'; } };
+  const wanted = `${name} ${first[0]} ${first[1]} ${join} ${name} ${second[0]} ${second[1]}`, want = solve(wanted);
+  const spell = ([op, value]) => {
+    const yes = [`${name} ${op} ${value}`, `${value}${FLIP[op]}${name}`], no = [`${name} ${NOT[op]} ${value}`, `${value} ${FLIP[NOT[op]]} ${name}`];
+    return yes.concat(no).flatMap(t => [t, `(${t})`, `~(${t})`, `(~(${t}))`]);
+  };
+  let good = 0, bad = 0;
+  const judge = text => {
+    const right = solve(text) === want;
+    checks++;
+    if (right) { good++; } else { bad++; }
+    assert.strictEqual(accepts(label, text), right, label + ' gets this wrong: ' + text);
+  };
+  assert(want !== 'error' && accepts(label, wanted), label);
+  spell(first).forEach(a => spell(second).forEach(b => ['&', '|', '&&', '||'].forEach(op => [[a, b], [b, a]].forEach(([l, r]) => {
+    const text = `${l} ${op} ${r}`;
+    [text, `(${text})`, `~(${text})`, `(~(${text}))`].forEach(judge);
+  }))));
+  // one parenthesis or ~ too many or too few
+  [wanted, `(${wanted})`, `(${name} ${first[0]} ${first[1]}) ${join} (${name} ${second[0]} ${second[1]})`, `~(${name} ${NOT[first[0]]} ${first[1]}) ${join} (${name} ${second[0]} ${second[1]})`,
+    `~(${name} ${NOT[first[0]]} ${first[1]} ${join === '&' ? '|' : '&'} ${name} ${NOT[second[0]]} ${second[1]})`].forEach(text => {
+    for (let i = 0; i <= text.length; i++) {
+      if (/[()~]/.test(text[i] || '') && text[i + 1] !== '=') { const t = text.slice(0, i) + text.slice(i + 1); if (solve(t) !== want) { judge(t); } }
+      ['(', ')', '~'].forEach(c => { const t = text.slice(0, i) + c + text.slice(i); if (solve(t) !== want) { judge(t); } });
+    }
+  });
+  checks++;
+  assert(good > 50 && bad > 500, label + ': ' + good + ' right and ' + bad + ' wrong spellings');
+});
+const hint = (label, text) => grading[label].findIndex(([, re]) => re.test(text));
+['n > 10 & n < 20', '(n > 10 & n < 20)', '(n >= 10 & n < 20)', '~(n <= 10 | n >= 20)', '(n > 10 && n <= 20)'].forEach(text => same(hint('logical-expressions-cp-translate-a', text), hint('logical-expressions-cp-translate-a', 'n > 10 & n < 20'), text));
+['~(n < 10) | (n > 20)', '~(n < 10 | n > 20', '(n >= 10 & n <= 20', 'n >= 10 & n <= 20)'].forEach(text => same(accepts('logical-expressions-cp-translate-a', text), false, text));
+[['mod(n, 2) == 0', true], ['(mod(n,2)==0)', true], ['~mod(n, 2)', true], ['~(mod(n, 2) == 1)', true], ['(mod(n, 2) == 0', false], ['mod(n, 2) == 0)', false], ['~mod(n, 2) == 0', false], ['mod(n, 2) ~= 1', true], ['mod(n, 2) = 0', false]].forEach(([text, want]) => same(accepts('logical-expressions-cp-translate-c', text), want, text));
+
 console.log(`${checks} checks passed, ${found} interactives in the book`);

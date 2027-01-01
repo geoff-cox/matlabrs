@@ -322,6 +322,9 @@ var MiniMatlab = (function () {
   // is read, and env.call(node) may run a function that the reader wrote.
   // `test` is for the condition of an `if`: there MATLAB does not look at the
   // right side of `&` and `|` either when the left side settles the answer.
+  // does the left side alone settle an AND or an OR?
+  function decides(op, left) { return /^[&|]/.test(op) && truth(left) === (op.charAt(0) === '|'); }
+
   function evaluate(node, vars, env, test) {
     switch (node.k) {
       case 'num': case 'text': return node.v;
@@ -336,8 +339,7 @@ var MiniMatlab = (function () {
         return before(node.op, evaluate(node.x, vars, env));
       case 'bin':
         var logical = /^[&|]/.test(node.op), a = evaluate(node.l, vars, env, test && logical), short = test || node.op.length === 2;
-        if (short && node.op.charAt(0) === '&' && !truth(a)) { return false; }       // the right side is not looked at
-        if (short && node.op.charAt(0) === '|' && truth(a)) { return true; }
+        if (short && decides(node.op, a)) { return truth(a); }       // the right side is not looked at
         return apply(node.op, a, evaluate(node.r, vars, env, test && logical));
       case 'name':
         if (has(vars, node.name)) {
@@ -531,7 +533,7 @@ var MiniMatlab = (function () {
   return {
     KEYWORDS: KEYWORDS, COMMANDS: COMMANDS, LEFT_OUT: LEFT_OUT, CONSTANTS: CONSTANTS, FUNCTIONS: FUNCTIONS, TEXT_FUNCTIONS: TEXT_FUNCTIONS,
     MatlabError: MatlabError, Unsupported: Unsupported,
-    tokenize: tokenize, parse: parse, evaluate: evaluate, apply: apply, call: call, before: before, truth: truth,
+    tokenize: tokenize, parse: parse, evaluate: evaluate, apply: apply, call: call, before: before, truth: truth, decides: decides,
     statements: statements, classify: classify, has: has, byName: byName,
     isText: isText, textOf: textOf,
     formatNumber: formatNumber, rounded: rounded, displayLines: displayLines, Session: Session

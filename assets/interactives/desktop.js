@@ -27,7 +27,7 @@
  *
  *   steps: [{ name: 'Run it', say: '...', run: 'party.m' },
  *           { name: 'Rename packs', say: '...', change: 'Rename packs' },       // a button of `edits`
- *           { name: 'Repair it', say: '...', fix: { rolls: 80 } }],             // a run of the reader's own version, without leftovers, that ends with these
+ *           { name: 'Repair it', say: '...', fix: { rolls: 80 } }],             // a run of the reader's own version, without leftovers, that ends with these and shows them
  *
  *   Desktop.mount('viz-id', {
  *     files: { 'party.m': '...' }, edit: 'party.m',
@@ -35,7 +35,7 @@
  *               needs: { packs: 6 },                      // only while the Workspace holds this
  *               question: '...', answers: ['...'], right: 1, because: ['...'],
  *               expect: 'rolls =\n    48\n' }],            // what the run prints, for the tests
- *     goals: [{ text: '...', vars: { rolls: 80 } }]       // a run without leftovers that ends with these
+ *     goals: [{ text: '...', vars: { rolls: 80 } }]       // a run without leftovers that ends with these and shows them
  *   });
  */
 var Desktop = (function () {
@@ -57,6 +57,12 @@ var Desktop = (function () {
     run: ['Open a file and run it.', function (ev, vars, line, ran) { return ran; }],
     error: ['Cause an error on purpose, and read what it says.', function (ev, vars, line, ran, error) { return error instanceof M.MatlabError; }]
   };
+
+  // does the screen show every one of these, as MATLAB or as `fprintf` writes it?
+  function shows(screen, vars) {
+    var lines = screen.replace(/ =\s+/g, ' = ').split('\n').map(function (line) { return line.trim(); });
+    return Object.keys(vars).every(function (n) { return lines.indexOf(n + ' = ' + M.formatNumber(vars[n], 'short')) >= 0; });
+  }
 
   // plain-language help for MATLAB's messages
   function explain(error) {
@@ -356,9 +362,11 @@ var Desktop = (function () {
       goals.forEach(function (g) {
         if (g.vars && fits(g.vars)) { reached(g); }
       });
-      function fits(vars) { return name && text && !out.error && !out.leftovers.length && Object.keys(vars).every(function (n) { return out.vars[n] === vars[n]; }); }
+      function holds(vars) { return name && !out.error && !out.leftovers.length && Object.keys(vars).every(function (n) { return out.vars[n] === vars[n]; }); }
+      function fits(vars) { return holds(vars) && shows(text, vars); }
       if (!steps.length) { return; }
       var step = steps[at] || {};
+      if (step.fix && holds(step.fix) && !fits(step.fix)) { Viz.add(what, [el('p', null, Viz.rich('The value is right, but this run did not show ' + Object.keys(step.fix).map(function (n) { return '`' + n + ' = ' + M.formatNumber(step.fix[n], 'short') + '`'; }).join(', ') + '. Leave off the semicolon on the line that stores the value.'))]); }
       if (step.fix) { did('fix', fits(step.fix) ? step.fix : null); } else if (step.run && name) { did('run', options.edit); } else { showStep(); }
     }
 
@@ -468,7 +476,7 @@ var Desktop = (function () {
     });
   }
 
-  return { mount: mount, GOALS: GOALS };
+  return { mount: mount, shows: shows, GOALS: GOALS };
 })();
 
 if (typeof module !== 'undefined') { module.exports = Desktop; }

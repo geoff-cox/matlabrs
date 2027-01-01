@@ -39,12 +39,31 @@ var NumberLine = (function () {
       [node.l, node.r, node.x].concat(node.args || []).forEach(function (child) { if (child) { walk(child); } });
       if (node.k === 'bin' && /[<>=&|]/.test(node.op) || node.k === 'sign' && node.op === '~') { found.push(node); }
     })(tree);
-    if (found[found.length - 1] !== tree && found.length && tree.k === 'paren') { return found; }
-    return found.indexOf(tree) < 0 ? found.concat(tree) : found;
+    return found[found.length - 1] === bare(tree) ? found : found.concat(tree);
   }
 
   function at(node, x) { return M.truth(M.evaluate(node, { x: x })); }
   function list(from, to) { var all = []; for (var x = from; x <= to; x++) { all.push(x); } return all; }
+  // The parts that MATLAB works out for this x.  `&&` and `||` skip their right
+  // side when the left side settles the answer.
+  function reached(tree, x) {
+    var all = [];
+    (function walk(node) {
+      all.push(node);
+      if (node.l) { walk(node.l); }
+      if (/^(&&|\|\|)$/.test(node.op) && M.decides(node.op, M.evaluate(node.l, { x: x }))) { return; }
+      [node.r, node.x].concat(node.args || []).forEach(function (child) { if (child) { walk(child); } });
+    })(tree);
+    return all;
+  }
+  // one row for each part: for which x is it true, and for which is it skipped?
+  function table(tree, xs) {
+    var seen = xs.map(function (x) { return reached(tree, x); });
+    return parts(tree).map(function (node) {
+      var skipped = xs.filter(function (x, i) { return seen[i].indexOf(node) < 0; });
+      return { node: node, skipped: skipped, on: xs.filter(function (x) { return skipped.indexOf(x) < 0 && at(node, x); }) };
+    });
+  }
   function solve(tree, xs) { return xs.filter(function (x) { return at(tree, x); }); }
 
   // the condition with a number in the place of x
@@ -57,14 +76,16 @@ var NumberLine = (function () {
 
   // why the answer for this x is what it is; `more` goes before the advice
   function why(text, tree, x, more) {
-    var top = bare(tree), end = at(tree, x) ? 'true' : 'false', says = [], chain = '', odd = false;
+    var top = bare(tree), end = at(tree, x) ? 'true' : 'false', says = [], chain = '', odd = false, seen = reached(tree, x);
     function code(n) { return '`' + put(text.slice(n.s, n.e), x) + '`'; }
     function word(n) { return at(n, x) ? 'true' : 'false'; }
     function say(n) {
       n = bare(n);
+      if (seen.indexOf(n) < 0) { says.push('That settles it, so MATLAB skips ' + code(n)); return; }
       if (isLogic(n)) {
         (n.k === 'sign' ? [n.x] : [n.l, n.r]).forEach(function (part) {
           say(part);
+          if (seen.indexOf(part) < 0) { return; }
           if (!isLogic(bare(part)) && !isCompare(bare(part)) && bare(part).k !== 'name') { says.push(code(part) + ' is a number, not a comparison, and every number but 0 counts as true'); }
           if (bare(part).k === 'name') { says.push('`' + put(bare(part).name, x) + '` stands alone, and every number but 0 counts as true'); }
         });
@@ -100,12 +121,12 @@ var NumberLine = (function () {
     }
 
     // a row of cells, one for each x; `wrong` lists the x to mark as wrong
-    function row(label, on, wrong, strong) {
+    function row(label, on, wrong, strong, skipped) {
       return el('div.nl-row' + (strong ? '.strong' : ''), { role: 'group', 'aria-label': label },
         el('div.nl-label', null, Viz.rich(label)),
         el('div.nl-cells', { style: 'grid-template-columns: repeat(' + xs.length + ', minmax(0, 1fr))' }, xs.map(function (x) {
-          var yes = on.indexOf(x) >= 0, bad = (wrong || []).indexOf(x) >= 0;
-          return el('span.nl-cell' + (yes ? '.on' : '') + (bad ? '.bad' : ''), null, el('span.viz-hidden', null, 'x = ' + x + ': '), yes ? '1' : '0', bad ? el('span.viz-hidden', null, ' (not as asked)') : null);
+          var yes = on.indexOf(x) >= 0, not = (skipped || []).indexOf(x) >= 0, bad = (wrong || []).indexOf(x) >= 0;
+          return el('span.nl-cell' + (yes ? '.on' : '') + (bad ? '.bad' : ''), null, el('span.viz-hidden', null, 'x = ' + x + ': '), not ? [el('span', { 'aria-hidden': 'true' }, '–'), el('span.viz-hidden', null, 'skipped')] : yes ? '1' : '0', bad ? el('span.viz-hidden', null, ' (not as asked)') : null);
         })));
     }
     function heads() {
@@ -113,12 +134,12 @@ var NumberLine = (function () {
         el('div.nl-cells', { style: 'grid-template-columns: repeat(' + xs.length + ', minmax(0, 1fr))' }, xs.map(function (x) { return el('span.nl-head', null, x); })));
     }
     // what each part of a condition says about each x
-    function table(text, tree, wrong) {
-      var all = parts(tree);
-      return all.map(function (node, i) {
+    function rowsOf(text, tree, wrong) {
+      var all = table(tree, xs);
+      return all.map(function (part, i) {
         var last = i === all.length - 1;
-        return row('`' + (last ? text : text.slice(node.s, node.e)) + '`', solve(node, xs), last ? wrong : null, last);
-      });
+        return row('`' + (last ? text : text.slice(part.node.s, part.node.e)) + '`', part.on, last ? wrong : null, last, part.skipped);
+      }).concat(all.some(function (part) { return part.skipped.length; }) ? el('p.viz-note', null, Viz.rich('A dash means that MATLAB skips this part. With `&&` and `||`, it does that when the left side alone settles the answer.')) : []);
     }
 
     function draw() {
@@ -166,7 +187,7 @@ var NumberLine = (function () {
       if (!tree) { return; }
       have = solve(tree, xs);
       wrong = xs.filter(function (x) { return (want.indexOf(x) >= 0) !== (have.indexOf(x) >= 0); });
-      Viz.fill(rows, table(text, tree, wrong));
+      Viz.fill(rows, rowsOf(text, tree, wrong));
       if (wrong.length) { message('bad', why(text, tree, wrong[0], ' It should be ' + (want.indexOf(wrong[0]) >= 0 ? 'true' : 'false') + '.')); return; }
       done('Right. ', true);
     }
@@ -190,7 +211,7 @@ var NumberLine = (function () {
     function done(praise, own) {
       var step = steps[now], text = step.mark || step.write, last = now === steps.length - 1;
       solved = true;
-      if (!own) { Viz.fill(rows, table(text, read(text))); }
+      if (!own) { Viz.fill(rows, rowsOf(text, read(text))); }
       message(praise ? 'good' : '', praise + (step.after || ''));
       if (step.mark) { [].forEach.call(task.querySelectorAll('button'), function (b) { b.disabled = true; }); }
       Viz.point(null, [task.firstChild, task.lastChild], 0);
@@ -203,7 +224,7 @@ var NumberLine = (function () {
       var text = field.value.trim().replace(/;$/, ''), tree = parsed(text), count;
       if (!tree) { return; }
       count = solve(tree, xs).length;
-      Viz.fill(rows, heads(), table(text, tree));
+      Viz.fill(rows, heads(), rowsOf(text, tree));
       message('', count === xs.length ? 'It is true for every `x` here.' : count ? 'It is true for ' + count + ' of the ' + xs.length + ' numbers.' : 'It is true for no `x` here.');
     }
 
@@ -219,7 +240,7 @@ var NumberLine = (function () {
     });
   }
 
-  return { mount: mount, read: read, parts: parts, solve: solve, list: list, why: why };
+  return { mount: mount, read: read, parts: parts, table: table, solve: solve, list: list, why: why };
 })();
 
 if (typeof module !== 'undefined') { module.exports = NumberLine; }
